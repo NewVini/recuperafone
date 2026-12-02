@@ -1,0 +1,79 @@
+[
+  {
+    "file": "saudacao-saudacao-1.ogg",
+    "category": "saudacao",
+    "name": "Saudação 1",
+    "transcript": "Oi! Tudo bem? Que bom que você chamou! Me conta, tá procurando qual celular?",
+    "durationMs": 5811
+  },
+  {
+    "file": "saudacao-saudacao-2.ogg",
+    "category": "saudacao",
+    "name": "Saudação 2",
+    "transcript": "Oiê, tudo bom? Seja bem-vindo! Tô aqui pra te ajudar a escolher o celular perfeito.",
+    "durationMs": 6251
+  },
+  {
+    "file": "conferindo_estoque-conferindo-o-estoque-1.ogg",
+    "category": "conferindo_estoque",
+    "name": "Conferindo o estoque 1",
+    "transcript": "Só um minutinho, deixa eu conferir aqui no estoque pra você, tá?",
+    "durationMs": 3371
+  },
+  {
+    "file": "conferindo_estoque-conferindo-o-estoque-2.ogg",
+    "category": "conferindo_estoque",
+    "name": "Conferindo o estoque 2",
+    "transcript": "Peraí, vou dar uma olhadinha no estoque e já te falo certinho.",
+    "durationMs": 3571
+  },
+  {
+    "file": "conferindo_estoque-conferindo-o-estoque-3.ogg",
+    "category": "conferindo_estoque",
+    "name": "Conferindo o estoque 3",
+    "transcript": "Deixa comigo! Vou ver aqui quais modelos a gente tem disponíveis.",
+    "durationMs": 4211
+  },
+  {
+    "file": "enviando_foto-enviando-a-foto-1.ogg",
+    "category": "enviando_foto",
+    "name": "Enviando a foto 1",
+    "transcript": "Vou te mandar a foto agora, olha só que lindo que ele é!",
+    "durationMs": 3571
+  },
+  {
+    "file": "enviando_foto-enviando-a-foto-2.ogg",
+    "category": "enviando_foto",
+    "name": "Enviando a foto 2",
+    "transcript": "Te mando a foto aqui, um segundinho.",
+    "durationMs": 2651
+  },
+  {
+    "file": "fechamento-fechamento-1.ogg",
+    "category": "fechamento",
+    "name": "Fechamento 1",
+    "transcript": "Perfeito! Vou separar o seu agora mesmo, tá bom?",
+    "durationMs": 3891
+  },
+  {
+    "file": "fechamento-fechamento-2.ogg",
+    "category": "fechamento",
+    "name": "Fechamento 2",
+    "transcript": "Ótima escolha! Já vou deixar ele reservado pra você.",
+    "durationMs": 3451
+  },
+  {
+    "file": "follow_up-follow-up-1.ogg",
+    "category": "follow_up",
+    "name": "Follow-up 1",
+    "transcript": "Oi, tudo bem? Passando aqui pra saber se ficou alguma dúvida sobre o celular. Tô aqui pra te ajudar, viu?",
+    "durationMs": 6771
+  },
+  {
+    "file": "chamando_equipe-chamando-a-equipe-2.ogg",
+    "category": "chamando_equipe",
+    "name": "Chamando a equipe 2",
+    "transcript": "Já vou pedir pra um colega te atender, tá? Ele te responde rapidinho.",
+    "durationMs": 4331
+  }
+]
