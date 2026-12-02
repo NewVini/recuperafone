@@ -1,0 +1,82 @@
+import React from 'react';
+import { AdminSaasLinks } from './AdminSaasLinks';
+import { BrandLogo } from './Brand';
+import { LogoutButton } from './LogoutButton';
+
+/** Sidebar do painel admin (copiada do design). `active` é o href do item atual. */
+export function AdminSidebarDetail({ active, overdue, chipsOff }: { active: string; overdue?: number; chipsOff?: number }) {
+  const on = (k: string) => (k === active ? { className: 'on', 'aria-current': 'page' } : {});
+  return (
+<aside className="g" style={{ position: "relative", flex: "1 1 220px", maxWidth: "260px", borderRadius: "24px", padding: "20px 14px", display: "flex", flexDirection: "column", gap: "20px", boxSizing: "border-box" }}>
+  {' '}
+  <div style={{ display: "flex", alignItems: "center", gap: "10px", padding: "0 6px" }}>
+    {' '}
+    <BrandLogo height={46} />
+    {' '}
+    <span style={{ fontSize: "11px", fontWeight: "800", color: "var(--act)" }}>{"ADMIN"}</span>
+    {' '}
+  </div>
+  {' '}
+  <nav className="nav" aria-label="Navegação do admin" style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
+    {' '}
+    <a href="#/admin" {...on('#/admin')}>
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M3 3v18h18" />
+        <path d="M7 15l4-4 3 3 5-6" />
+      </svg>
+      {"Visão geral"}
+    </a>
+    {' '}
+    <a href="#/admin/lojas" {...on('#/admin/lojas')}>
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M3 9l1.5-5h15L21 9" />
+        <path d="M4 9v11h16V9" />
+        <path d="M9 20v-6h6v6" />
+      </svg>
+      {"Lojas"}
+    </a>
+    {' '}
+    <AdminSaasLinks on={on} />
+    <a href="#/admin/faturas" {...on('#/admin/faturas')}>
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M6 2h9l5 5v15H6z" />
+        <path d="M14 2v6h6" />
+        <path d="M9 13h6M9 17h6" />
+      </svg>
+      {"Faturas"}
+      <span className="num" style={{ marginLeft: "auto", fontSize: "11px", fontWeight: "800", padding: "2px 7px", borderRadius: "999px", background: "var(--rds)", color: "var(--rd)" }}>
+        {overdue ?? 0}
+      </span>
+    </a>
+    {' '}
+    <a href="#/admin/chips" {...on('#/admin/chips')}>
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <rect x="6" y="2" width="12" height="20" rx="3" />
+        <path d="M11 18h2" />
+      </svg>
+      {"Chips e instâncias"}
+      <span className="num" style={{ marginLeft: "auto", fontSize: "11px", fontWeight: "800", padding: "2px 7px", borderRadius: "999px", background: "var(--ors)", color: "var(--or)" }}>
+        {chipsOff ?? 0}
+      </span>
+    </a>
+    {' '}
+    <a href="#/admin?sec=ia">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5z" />
+      </svg>
+      {"Uso de IA"}
+    </a>
+    {' '}
+    <a href="#/admin/seguranca?tab=auditoria">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" aria-hidden="true">
+        <path d="M4 6h16M4 12h16M4 18h10" />
+      </svg>
+      {"Logs e auditoria"}
+    </a>
+    {' '}
+  </nav>
+  {' '}
+  <LogoutButton />
+</aside>
+  );
+}

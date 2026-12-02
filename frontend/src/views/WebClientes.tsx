@@ -1,0 +1,212 @@
+// View derivada (tools/dc2tsx.py) de design/Web-Clientes.dc.html — esqueleto fiel ao design.
+import React from 'react';
+import { Face } from '../components/Face';
+import { WebSidebar } from '../components/WebSidebar';
+
+export function WebClientesView(v: any) {
+  return (
+    <div className={`rf s-Web-Clientes ${v.tema}`} style={{ position: "relative", minHeight: "100vh", overflow: "hidden", boxSizing: "border-box", padding: "20px", display: "flex", flexWrap: "wrap", gap: "20px", alignItems: "flex-start" }}>
+      {' '}
+      {' '}
+      <div className="glow" style={{ width: "520px", height: "520px", right: "-200px", top: "460px", background: "var(--glow2)" }} />
+      {' '}
+      <WebSidebar active="clientes" />
+      {' '}
+      <main style={{ position: "relative", flex: "999 1 560px", minWidth: "0", display: "flex", flexDirection: "column", gap: "20px" }}>
+        {' '}
+        <header style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "12px", minHeight: "52px" }}>
+          {' '}
+          <div style={{ display: "flex", flexDirection: "column" }}>
+            <span style={{ fontSize: "13px", color: "var(--mu)", fontWeight: "600" }}>
+              {"Identificados automaticamente pelo número do WhatsApp"}
+            </span>
+            <h1 style={{ margin: "0", fontSize: "28px", fontWeight: "800", letterSpacing: "-.02em" }}>
+              {"Clientes"}
+            </h1>
+          </div>
+          {' '}
+          <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
+            <button className="btn" onClick={v.importContacts}>
+              {"Importar contatos"}
+            </button>
+            <button className="btn" onClick={v.exportCsv}>
+              {"Exportar CSV"}
+            </button>
+          </div>
+          {' '}
+        </header>
+        {' '}
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "14px" }}>
+          {' '}
+          <div className="g" style={{ borderRadius: "22px", padding: "18px", display: "flex", flexDirection: "column", gap: "6px" }}>
+            <span style={{ fontSize: "13px", color: "var(--mu)", fontWeight: "600" }}>
+              {"Clientes na base"}
+            </span>
+            <span className="num" style={{ fontSize: "30px", fontWeight: "800" }}>
+              {v.stats.customers}
+            </span>
+          </div>
+          {' '}
+          <div className="g" style={{ borderRadius: "22px", padding: "18px", display: "flex", flexDirection: "column", gap: "6px" }}>
+            <span style={{ fontSize: "13px", color: "var(--mu)", fontWeight: "600" }}>
+              {"Novos neste mês"}
+            </span>
+            <span className="num" style={{ fontSize: "30px", fontWeight: "800" }}>
+              {v.stats.newThisMonth}
+            </span>
+          </div>
+          {' '}
+          <div className="g" style={{ borderRadius: "22px", padding: "18px", display: "flex", flexDirection: "column", gap: "6px" }}>
+            <span style={{ fontSize: "13px", color: "var(--mu)", fontWeight: "600" }}>
+              {"Recuperados no mês"}
+            </span>
+            <span className="num" style={{ fontSize: "30px", fontWeight: "800", color: "var(--act)" }}>
+              {v.stats.recoveredThisMonth}
+            </span>
+          </div>
+          {' '}
+          <div className="g" style={{ borderRadius: "22px", padding: "18px", display: "flex", flexDirection: "column", gap: "6px" }}>
+            <span style={{ fontSize: "13px", color: "var(--mu)", fontWeight: "600" }}>
+              {"Taxa de recompra"}
+            </span>
+            <span className="num" style={{ fontSize: "30px", fontWeight: "800" }}>
+              {v.stats.repurchase}
+            </span>
+          </div>
+          {' '}
+        </div>
+        {' '}
+        <section className="g" style={{ borderRadius: "24px", padding: "18px 8px 8px", display: "flex", flexDirection: "column", gap: "14px" }}>
+          {' '}
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", alignItems: "center", padding: "0 12px" }}>
+            {' '}
+            <label style={{ flex: "1 1 260px", display: "flex", alignItems: "center", gap: "10px", height: "42px", padding: "0 12px", borderRadius: "12px", background: "var(--line)", color: "var(--mu)" }}>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20l-3.5-3.5" />
+              </svg>
+              <span className="sr">
+                {"Buscar cliente"}
+              </span>
+              <input type="search" value={v.q} onChange={v.onSearch} placeholder="Buscar por nome ou telefone" style={{ flex: "1", border: "0", background: "transparent", outline: "none", fontSize: "14px", color: "var(--tx)" }} />
+            </label>
+            {' '}
+            <div role="tablist" aria-label="Segmentos" style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
+              {' '}
+              {(v.segs as any[]).map((s: any, i7: number) => (
+                <React.Fragment key={i7}>
+                  {' '}
+                  <button role="tab" aria-selected={s.on} onClick={s.pick} style={{ height: "36px", padding: "0 12px", borderRadius: "10px", border: "1px solid var(--gb)", cursor: "pointer", fontSize: "12px", fontWeight: "800", background: s.bg, color: s.fg }}>
+                    {s.label}
+                  </button>
+                  {' '}
+                </React.Fragment>
+              ))}
+              {' '}
+            </div>
+            {' '}
+          </div>
+          {' '}
+          <div style={{ overflowX: "auto" }}>
+            {' '}
+            <table>
+              <thead>
+                <tr>
+                  <th>
+                    {"Cliente"}
+                  </th>
+                  <th>
+                    {"Telefone"}
+                  </th>
+                  <th>
+                    {"Chegou em"}
+                  </th>
+                  <th>
+                    {"Última conversa"}
+                  </th>
+                  <th>
+                    {"Situação"}
+                  </th>
+                  <th>
+                    {"Pedidos"}
+                  </th>
+                  <th>
+                    {"Total gasto"}
+                  </th>
+                  <th>
+                    <span className="sr">
+                      {"Ações"}
+                    </span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {(v.rows as any[]).map((c: any, i8: number) => (
+                  <React.Fragment key={i8}>
+                    {' '}
+                    <tr>
+                      <td>
+                        <span style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                          <span style={{ width: "34px", height: "34px", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12px", fontWeight: "800", background: c.bg, color: c.fg }}>
+                            <Face src={c.avatar} initials={c.ini} />
+                          </span>
+                          <a href={`#/clientes/${c.id}`} style={{ fontWeight: "800", color: "var(--tx)", textDecoration: "none" }}>
+                            {c.name}
+                          </a>
+                        </span>
+                      </td>
+                      <td className="num" style={{ color: "var(--mu)" }}>
+                        {c.tel}
+                      </td>
+                      <td className="num">
+                        {c.first}
+                      </td>
+                      <td>
+                        {c.last}
+                      </td>
+                      <td>
+                        <span className="pill" style={{ background: c.bg, color: c.fg }}>
+                          {c.tag}
+                        </span>
+                      </td>
+                      <td className="num">
+                        {c.orders}
+                      </td>
+                      <td className="num" style={{ fontWeight: "800" }}>
+                        {c.total}
+                      </td>
+                      <td>
+                        <a href={c.conv ? `#/conversas/${c.conv}` : "#/conversas"} className="btn" style={{ height: "32px", padding: "0 12px", fontSize: "12px" }}>
+                          {"Abrir conversa"}
+                        </a>
+                      </td>
+                    </tr>
+                    {' '}
+                  </React.Fragment>
+                ))}
+              </tbody>
+            </table>
+            {' '}
+          </div>
+          {' '}
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "6px 12px 10px", fontSize: "13px", color: "var(--mu)", fontWeight: "700" }}>
+            <span>
+              {`Mostrando ${v.count} de ${v.totalLabel}`}
+            </span>
+            <span style={{ display: "flex", gap: "6px" }}>
+              <button className="btn" onClick={v.prev} disabled={!v.hasPrev} style={{ height: "34px" }}>
+                {"Anterior"}
+              </button>
+              <button className="btn" onClick={v.next} disabled={!v.hasNext} style={{ height: "34px" }}>
+                {"Próxima"}
+              </button>
+            </span>
+          </div>
+          {' '}
+        </section>
+        {' '}
+      </main>
+      {' '}
+    </div>
+  );
+}

@@ -1,0 +1,241 @@
+// View derivada (tools/dc2tsx.py) de design/Admin-Loja.dc.html — esqueleto fiel ao design.
+import React from 'react';
+import { AdminSidebarDetail } from '../components/AdminSidebarDetail';
+
+export function AdminLojaView(v: any) {
+  return (
+    <div className={`rf s-Admin-Loja ${v.tema}`} style={{ position: "relative", minHeight: "100vh", overflow: "hidden", boxSizing: "border-box", padding: "20px", display: "flex", flexWrap: "wrap", gap: "20px", alignItems: "flex-start" }}>
+      {' '}
+      {' '}
+      <div className="glow" style={{ width: "520px", height: "520px", right: "-200px", top: "460px", background: "var(--glow2)" }} />
+      {' '}
+      <AdminSidebarDetail active="#/admin/lojas" overdue={v.badges?.overdue} chipsOff={v.badges?.chipsOff} />
+      {' '}
+      <main style={{ position: "relative", flex: "999 1 560px", minWidth: "0", display: "flex", flexDirection: "column", gap: "20px" }}>
+        {' '}
+        <header style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "12px", minHeight: "52px" }}>
+          {' '}
+          <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
+            {' '}
+            <nav aria-label="Trilha" style={{ fontSize: "13px", fontWeight: "700", color: "var(--mu)" }}>
+              <a href="#/admin" style={{ textDecoration: "none" }}>
+                {"Lojas"}
+              </a>
+              {` › ${v.t.name}`}
+            </nav>
+            {' '}
+            <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+              <h1 style={{ margin: "0", fontSize: "28px", fontWeight: "800", letterSpacing: "-.02em" }}>
+                {v.t.name}
+              </h1>
+              <span className="pill" style={v.t.status === "active" ? { background: "var(--acs)", color: "var(--act)" } : { background: "var(--rds)", color: "var(--rd)" }}>
+                {v.t.status === "active" ? "Ativa" : "Suspensa"}
+              </span>
+            </div>
+            {' '}
+            <span style={{ fontSize: "13px", color: "var(--mu)", fontWeight: "600" }}>
+              {v.ownerLine}
+            </span>
+            {' '}
+          </div>
+          {' '}
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
+            <button className="btn" onClick={v.impersonate}>
+              {"Acessar como a loja"}
+            </button>
+            <button className="btn" onClick={v.changePlan}>
+              {"Mudar plano"}
+            </button>
+            <button className="btn" onClick={v.suspend} style={{ color: "var(--rd)" }}>
+              {v.t.status === "active" ? "Suspender" : "Reativar"}
+            </button>
+          </div>
+          {' '}
+        </header>
+        {' '}
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: "14px" }}>
+          {' '}
+          <div className="g" style={{ borderRadius: "22px", padding: "18px", display: "flex", flexDirection: "column", gap: "6px" }}>
+            <span style={{ fontSize: "13px", color: "var(--mu)", fontWeight: "600" }}>
+              {"Plano"}
+            </span>
+            <span style={{ fontSize: "24px", fontWeight: "800" }}>
+              {v.t.plan}
+            </span>
+            <span className="num" style={{ fontSize: "12px", color: "var(--mu)", fontWeight: "700" }}>
+              {`${v.t.planPrice} · desde ${v.t.planSince}`}
+            </span>
+          </div>
+          {' '}
+          <div className="g" style={{ borderRadius: "22px", padding: "18px", display: "flex", flexDirection: "column", gap: "6px" }}>
+            <span style={{ fontSize: "13px", color: "var(--mu)", fontWeight: "600" }}>
+              {"Leads no mês"}
+            </span>
+            <span className="num" style={{ fontSize: "24px", fontWeight: "800" }}>
+              {v.t.leads}
+            </span>
+            <span style={{ height: "6px", borderRadius: "6px", background: "var(--line)" }}>
+              <span style={{ display: "block", height: "6px", borderRadius: "6px", width: `${Math.min(100, v.t.pct)}%`, background: "var(--ac)" }} />
+            </span>
+          </div>
+          {' '}
+          <div className="g" style={{ borderRadius: "22px", padding: "18px", display: "flex", flexDirection: "column", gap: "6px" }}>
+            <span style={{ fontSize: "13px", color: "var(--mu)", fontWeight: "600" }}>
+              {"Vendas recuperadas"}
+            </span>
+            <span className="num" style={{ fontSize: "24px", fontWeight: "800", color: "var(--act)" }}>
+              {`${v.t.salesLabel} · ${v.t.revenue}`}
+            </span>
+            <span style={{ fontSize: "12px", color: "var(--mu)", fontWeight: "700" }}>
+              {`ROI de ${v.t.roi} sobre o plano`}
+            </span>
+          </div>
+          {' '}
+          <div className="g" style={{ borderRadius: "22px", padding: "18px", display: "flex", flexDirection: "column", gap: "6px" }}>
+            <span style={{ fontSize: "13px", color: "var(--mu)", fontWeight: "600" }}>
+              {"Saúde da conta"}
+            </span>
+            <span style={{ fontSize: "24px", fontWeight: "800", color: "var(--act)" }}>
+              {v.t.health.label}
+            </span>
+            <span style={{ fontSize: "12px", color: "var(--mu)", fontWeight: "700" }}>
+              {v.t.health.detail}
+            </span>
+          </div>
+          {' '}
+        </div>
+        {' '}
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "14px", alignItems: "flex-start" }}>
+          {' '}
+          <div style={{ flex: "2 1 460px", minWidth: "0", display: "flex", flexDirection: "column", gap: "14px" }}>
+            {' '}
+            <section className="g" style={{ borderRadius: "24px", padding: "22px", display: "flex", flexDirection: "column", gap: "12px" }}>
+              {' '}
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <h2 style={{ margin: "0", fontSize: "16px", fontWeight: "800" }}>
+                  {"Chip e instância"}
+                </h2>
+                <button className="btn" onClick={v.restart} disabled={!v.t.instance} style={{ height: "34px" }}>
+                  {"Reiniciar instância"}
+                </button>
+              </div>
+              {' '}
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", gap: "12px" }}>
+                {' '}
+                <span style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
+                  <span style={{ fontSize: "12px", color: "var(--mu)", fontWeight: "700" }}>
+                    {"Número"}
+                  </span>
+                  <span className="num" style={{ fontWeight: "800" }}>
+                    {v.t.instance?.number ?? "—"}
+                  </span>
+                </span>
+                {' '}
+                <span style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
+                  <span style={{ fontSize: "12px", color: "var(--mu)", fontWeight: "700" }}>
+                    {"Status"}
+                  </span>
+                  <span style={{ fontWeight: "800", color: v.t.instance?.status === "connected" ? "var(--act)" : "var(--or)" }}>
+                    {v.t.instance?.statusLabel ?? "Sem instância"}
+                  </span>
+                </span>
+                {' '}
+                <span style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
+                  <span style={{ fontSize: "12px", color: "var(--mu)", fontWeight: "700" }}>
+                    {"Disponibilidade (30 d)"}
+                  </span>
+                  <span className="num" style={{ fontWeight: "800" }}>
+                    {v.t.instance?.uptime ?? "—"}
+                  </span>
+                </span>
+                {' '}
+                <span style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
+                  <span style={{ fontSize: "12px", color: "var(--mu)", fontWeight: "700" }}>
+                    {"Instância"}
+                  </span>
+                  <span className="num" style={{ fontWeight: "800" }}>
+                    {v.t.instance?.server ?? "—"}
+                  </span>
+                </span>
+                {' '}
+              </div>
+              {' '}
+            </section>
+            {' '}
+            <section className="g" style={{ borderRadius: "24px", padding: "18px 8px 8px", display: "flex", flexDirection: "column", gap: "10px" }}>
+              {' '}
+              <h2 style={{ margin: "0", fontSize: "16px", fontWeight: "800", padding: "0 12px" }}>
+                {"Faturas da loja"}
+              </h2>
+              {' '}
+              <div style={{ overflowX: "auto" }}>
+                <table>
+                  <thead>
+                    <tr>
+                      <th>
+                        {"Mês"}
+                      </th>
+                      <th>
+                        {"Valor"}
+                      </th>
+                      <th>
+                        {"Método"}
+                      </th>
+                      <th>
+                        {"Status"}
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {(v.t.invoices as any[]).map((i: any) => (
+                      <tr key={i.id}>
+                        <td>{i.monthShort}</td><td className="num" style={{ fontWeight: "800" }}>{i.amount}</td><td>{i.method === "Cartão" && v.card ? `Cartão •••• ${v.card}` : i.method}</td>
+                        <td><span className="pill" style={{ background: i.status === "paid" ? "var(--acs)" : i.status === "overdue" ? "var(--rds)" : "var(--ors)", color: i.status === "paid" ? "var(--act)" : i.status === "overdue" ? "var(--rd)" : "var(--or)" }}>{i.statusLabel}</span></td>
+                      </tr>
+                    ))}
+</tbody>
+                </table>
+              </div>
+              {' '}
+            </section>
+            {' '}
+            <section className="g" style={{ borderRadius: "24px", padding: "22px", display: "flex", flexDirection: "column", gap: "10px" }}>
+              {' '}
+              <h2 style={{ margin: "0", fontSize: "16px", fontWeight: "800" }}>
+                {"Notas internas"}
+              </h2>
+              {' '}
+              <label>
+                <span className="sr">
+                  {"Nota interna"}
+                </span>
+                <textarea className="fld" rows={3} placeholder="Visível só para a equipe Recuperafone" value={v.note} onChange={(e: any) => v.setNote(e.target.value)} onBlur={v.saveNote} />
+              </label>
+              {' '}
+            </section>
+            {' '}
+          </div>
+          {' '}
+          <section className="g" style={{ flex: "1 1 300px", minWidth: "0", borderRadius: "24px", padding: "22px", display: "flex", flexDirection: "column", gap: "14px" }}>
+            {' '}
+            <h2 style={{ margin: "0", fontSize: "16px", fontWeight: "800" }}>
+              {"Linha do tempo"}
+            </h2>
+            {(v.t.timeline as any[]).map((e: any, k: number) => (
+              <div key={k} style={{ display: "flex", gap: "12px" }}>
+                <span style={{ flex: "none", marginTop: "5px", width: "8px", height: "8px", borderRadius: "50%", background: e.color }} />
+                <span style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
+                  <span style={{ fontSize: "14px", fontWeight: "700" }}>{e.text}</span>
+                  <span style={{ fontSize: "12px", color: "var(--mu)", fontWeight: "600" }}>{e.when}</span>
+                </span>
+              </div>
+            ))}
+          </section>
+          {' '}
+        </div>
+        {' '}
+      </main>
+      {' '}
+    </div>
+  );
+}

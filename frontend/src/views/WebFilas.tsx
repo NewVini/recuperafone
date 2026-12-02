@@ -1,0 +1,208 @@
+// View derivada (tools/dc2tsx.py) de design/Web-Filas.dc.html — esqueleto fiel ao design.
+import React from 'react';
+import { WebSidebar } from '../components/WebSidebar';
+
+export function WebFilasView(v: any) {
+  return (
+    <div className={`rf s-Web-Filas ${v.tema}`} style={{ position: "relative", minHeight: "100vh", overflow: "hidden", boxSizing: "border-box", padding: "20px", display: "flex", flexWrap: "wrap", gap: "20px", alignItems: "flex-start" }}>
+      {' '}
+      {' '}
+      <div className="glow" style={{ width: "520px", height: "520px", right: "-200px", top: "460px", background: "var(--glow2)" }} />
+      {' '}
+      <WebSidebar active="filas" />
+      {' '}
+      <main style={{ position: "relative", flex: "999 1 560px", minWidth: "0", display: "flex", flexDirection: "column", gap: "20px" }}>
+        {' '}
+        <header style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "12px", minHeight: "52px" }}>
+          {' '}
+          <div style={{ display: "flex", flexDirection: "column" }}>
+            <span style={{ fontSize: "13px", color: "var(--mu)", fontWeight: "600" }}>
+              {"Cada conversa entra na primeira fila cujas regras ela cumpre, de cima para baixo"}
+            </span>
+            <h1 style={{ margin: "0", fontSize: "28px", fontWeight: "800", letterSpacing: "-.02em" }}>
+              {"Filas e regras"}
+            </h1>
+          </div>
+          {' '}
+          <button className="btn pri" onClick={v.newQueue}>
+            {"+ Nova fila"}
+          </button>
+          {' '}
+        </header>
+        {' '}
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "14px", alignItems: "flex-start" }}>
+          {' '}
+          <section className="g" style={{ flex: "1 1 300px", maxWidth: "380px", borderRadius: "24px", padding: "14px", display: "flex", flexDirection: "column", gap: "8px" }}>
+            {' '}
+            <span style={{ fontSize: "12px", fontWeight: "800", color: "var(--mu)", padding: "4px 6px", letterSpacing: ".06em" }}>
+              {"ORDEM DE PRIORIDADE"}
+            </span>
+            {' '}
+            {(v.queues as any[]).map((q: any, i6: number) => (
+              <React.Fragment key={i6}>
+                {' '}
+                <button onClick={q.pick} aria-pressed={q.on} style={{ display: "flex", alignItems: "center", gap: "12px", padding: "12px", borderRadius: "16px", border: `1px solid ${q.border}`, background: q.bg, color: "var(--tx)", cursor: "pointer", textAlign: "left" }}>
+                  {' '}
+                  <span className="num" style={{ flex: "none", width: "22px", fontSize: "13px", fontWeight: "800", color: "var(--mu)" }}>
+                    {q.pos}
+                  </span>
+                  {' '}
+                  <span style={{ flex: "none", width: "10px", height: "10px", borderRadius: "50%", background: q.color }} />
+                  {' '}
+                  <span style={{ flex: "1", display: "flex", flexDirection: "column", gap: "2px" }}>
+                    <span style={{ fontSize: "14px", fontWeight: "800" }}>
+                      {q.name}
+                    </span>
+                    <span style={{ fontSize: "12px", color: "var(--mu)", fontWeight: "600" }}>
+                      {q.summary}
+                    </span>
+                  </span>
+                  {' '}
+                  <span className="num" style={{ fontSize: "13px", fontWeight: "800", padding: "3px 9px", borderRadius: "999px", background: "var(--line)" }}>
+                    {q.count}
+                  </span>
+                  {' '}
+                </button>
+                {' '}
+              </React.Fragment>
+            ))}
+            {' '}
+          </section>
+          {' '}
+          <section className="g" style={{ flex: "999 1 460px", minWidth: "0", borderRadius: "24px", padding: "22px", display: "flex", flexDirection: "column", gap: "18px" }}>
+            {' '}
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", alignItems: "flex-end" }}>
+              {' '}
+              <label style={{ flex: "1 1 240px", display: "flex", flexDirection: "column", gap: "6px", fontSize: "12px", fontWeight: "700", color: "var(--mu)" }}>
+                {"Nome da fila"}
+                <input className="fld" value={v.sel.name} onChange={(e: any) => v.setName(e.target.value)} />
+              </label>
+              {' '}
+              <span style={{ display: "flex", alignItems: "center", gap: "8px", height: "42px", padding: "0 14px", borderRadius: "12px", background: "var(--acs)", color: "var(--act)", fontSize: "13px", fontWeight: "800" }}>
+                <span className="num">
+                  {v.sel.count}
+                </span>
+                {" clientes se encaixam agora"}
+              </span>
+              {' '}
+            </div>
+            {' '}
+            <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+              {' '}
+              <h2 style={{ margin: "0", fontSize: "15px", fontWeight: "800" }}>
+                {"Entra nesta fila quando"}
+              </h2>
+              {' '}
+              {(v.sel.conds as any[]).map((c: any, i7: number) => (
+                <React.Fragment key={i7}>
+                  {' '}
+                  <div style={{ display: "grid", gridTemplateColumns: "44px minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) 42px", gap: "8px", alignItems: "center" }}>
+                    {' '}
+                    <span style={{ fontSize: "12px", fontWeight: "800", color: "var(--act)" }}>
+                      {c.join}
+                    </span>
+                    {' '}
+                    <label>
+                      <span className="sr">
+                        {"Campo"}
+                      </span>
+                      <select className="fld" value={c.field} onChange={(e: any) => v.setCond(i7, { field: e.target.value })}>
+                        {(v.fieldOpts as any[]).map((o: any) => <option key={o[0]} value={o[0]}>{o[1]}</option>)}
+                      </select>
+                    </label>
+                    {' '}
+                    <label>
+                      <span className="sr">
+                        {"Operador"}
+                      </span>
+                      <select className="fld" value={c.op} onChange={(e: any) => v.setCond(i7, { op: e.target.value })}>
+                        {(v.opOpts(c.field) as any[]).map((o: any) => <option key={o[0]} value={o[0]}>{o[1]}</option>)}
+                      </select>
+                    </label>
+                    {' '}
+                    <label>
+                      <span className="sr">
+                        {"Valor"}
+                      </span>
+                      <input className="fld" value={c.val} onChange={(e: any) => v.setCond(i7, { value: e.target.value })} />
+                    </label>
+                    {' '}
+                    <button aria-label="Remover condição" onClick={() => v.removeCond(i7)} className="btn" style={{ width: "42px", padding: "0" }}>
+                      {"×"}
+                    </button>
+                    {' '}
+                  </div>
+                  {' '}
+                </React.Fragment>
+              ))}
+              {' '}
+              <button className="btn" onClick={v.addCond} style={{ alignSelf: "flex-start", borderStyle: "dashed", color: "var(--act)" }}>
+                {"+ Adicionar condição"}
+              </button>
+              {' '}
+            </div>
+            {' '}
+            <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+              {' '}
+              <h2 style={{ margin: "0", fontSize: "15px", fontWeight: "800" }}>
+                {"Sequência automática"}
+              </h2>
+              {' '}
+              <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+                {' '}
+                {(v.sel.steps as any[]).map((s: any, i8: number) => (
+                  <React.Fragment key={i8}>
+                    {' '}
+                    <div style={{ display: "flex", alignItems: "center", gap: "14px", padding: "12px 14px", borderRadius: "14px", background: "var(--line)" }}>
+                      {' '}
+                      <span className="num" style={{ flex: "none", width: "64px", fontSize: "13px", fontWeight: "800", color: "var(--act)" }}>
+                        {s.when}
+                      </span>
+                      {' '}
+                      <span style={{ flex: "1", display: "flex", flexDirection: "column", gap: "2px" }}>
+                        <span style={{ fontSize: "14px", fontWeight: "800" }}>
+                          {s.what}
+                        </span>
+                        <span style={{ fontSize: "12px", color: "var(--mu)", fontWeight: "600" }}>
+                          {s.detail}
+                        </span>
+                      </span>
+                      {' '}
+                      <button className="btn" onClick={() => v.editStep(i8)} style={{ height: "32px", padding: "0 12px", fontSize: "12px" }}>
+                        {"Editar"}
+                      </button>
+                      {' '}
+                    </div>
+                    {' '}
+                  </React.Fragment>
+                ))}
+                {' '}
+              </div>
+              {' '}
+              <button className="btn" onClick={v.addStep} style={{ alignSelf: "flex-start", borderStyle: "dashed", color: "var(--act)" }}>
+                {"+ Adicionar etapa"}
+              </button>
+              {' '}
+            </div>
+            {' '}
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", justifyContent: "flex-end", paddingTop: "14px", borderTop: "1px solid var(--line)" }}>
+              {' '}
+              {v.err ? <span role="alert" style={{ color: "var(--rd)", fontSize: "13px", fontWeight: 700, alignSelf: "center" }}>{v.err}</span> : null}
+              <button className="btn" onClick={v.togglePause} disabled={!v.sel.id}>
+                {v.sel.active === false ? "Reativar fila" : "Pausar fila"}
+              </button>
+              <button className="btn pri" onClick={v.save} disabled={v.saving}>
+                {"Salvar regras"}
+              </button>
+              {' '}
+            </div>
+            {' '}
+          </section>
+          {' '}
+        </div>
+        {' '}
+      </main>
+      {' '}
+    </div>
+  );
+}

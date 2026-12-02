@@ -1,0 +1,59 @@
+import React, { useState } from 'react';
+import { useSession } from '../lib/session';
+import { BrandLogo, BrandMark } from './Brand';
+import { LogoutButton } from './LogoutButton';
+
+const KEY = 'rf.sidebar';
+const readMin = () => { try { return localStorage.getItem(KEY) === 'min'; } catch { return false; } };
+
+const I = (d: any) => <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{d}</svg>;
+const ITEMS: { key: string; href: string; label: string; icon: any }[] = [
+  { key: 'painel', href: '#/painel', label: 'Painel', icon: I(<><path d="M3 3v18h18" /><path d="M7 15l4-4 3 3 5-6" /></>) },
+  { key: 'conversas', href: '#/conversas', label: 'Conversas', icon: I(<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" />) },
+  { key: 'clientes', href: '#/clientes', label: 'Clientes', icon: I(<><circle cx="9" cy="8" r="4" /><path d="M2 21a7 7 0 0 1 14 0" /><path d="M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3" /></>) },
+  { key: 'estoque', href: '#/estoque', label: 'Estoque', icon: I(<><path d="M21 8l-9-5-9 5 9 5 9-5z" /><path d="M3 8v8l9 5 9-5V8" /><path d="M12 13v8" /></>) },
+  { key: 'filas', href: '#/filas', label: 'Filas e regras', icon: I(<><circle cx="5" cy="12" r="2.5" /><circle cx="19" cy="5" r="2.5" /><circle cx="19" cy="19" r="2.5" /><path d="M7.5 12h3a3 3 0 0 0 3-3V7.5a2.5 2.5 0 0 1 2.5-2.5M10.5 12a3 3 0 0 1 3 3v1.5a2.5 2.5 0 0 0 2.5 2.5" /></>) },
+  { key: 'config', href: '#/config', label: 'Configuração', icon: I(<><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1" /><circle cx="15" cy="6" r="2" /><circle cx="9" cy="12" r="2" /><circle cx="17" cy="18" r="2" /></>) },
+  { key: 'assinatura', href: '#/assinatura', label: 'Assinatura', icon: I(<><rect x="2" y="5" width="20" height="14" rx="2" /><path d="M2 10h20" /></>) },
+  { key: 'perfil', href: '#/perfil', label: 'Meu perfil', icon: I(<><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></>) },
+];
+
+/**
+ * Menu lateral único de todas as telas da loja (web). Recolhe para só os ícones; a escolha fica salva no navegador
+ * e vale para todas as telas. Fica fixo ao rolar a página.
+ */
+export function WebSidebar({ active }: { active: string }) {
+  const { me } = useSession();
+  const [min, setMin] = useState(readMin);
+  const leads = me?.tenant?.leads ?? { label: '—', pct: 0 };
+  const chipOk = me?.tenant?.chip?.status === 'connected';
+  const owner = me?.user?.role === 'owner';
+  const toggle = () => { const v = !min; setMin(v); try { localStorage.setItem(KEY, v ? 'min' : 'full'); } catch { /* sem storage: só nesta tela */ } };
+  return (
+    <aside className={`g sb${min ? ' min' : ''}`} aria-label="Menu">
+      <div className="sb-top">
+        {min ? <BrandMark size={44} /> : <BrandLogo height={56} />}
+        <button type="button" className="sb-tog" onClick={toggle} aria-expanded={!min} aria-label={min ? 'Expandir menu' : 'Recolher menu'} title={min ? 'Expandir menu' : 'Recolher menu'}>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+        </button>
+      </div>
+      <nav className="nav sb-nav" aria-label="Navegação principal">
+        {ITEMS.filter((it) => it.key !== 'assinatura' || owner || !me).map((it) => (
+          <a key={it.key} href={it.href} className={it.key === active ? 'on' : undefined} aria-current={it.key === active ? 'page' : undefined} title={min ? it.label : undefined}>
+            {it.icon}
+            <span className="sb-label">{it.label}</span>
+            {it.key === 'conversas' && (me?.tenant?.conversations ?? 0) > 0 ? <span className="sb-badge num">{me.tenant.conversations}</span> : null}
+          </a>
+        ))}
+      </nav>
+      <div className="sb-foot" title={min ? `${chipOk ? 'Chip conectado' : 'Chip desconectado'} · Leads do mês ${leads.label}` : undefined}>
+        <span className="sb-meter">
+          <span className="sb-meter-row"><span>Leads do mês</span><span className="num">{leads.label}</span></span>
+          <span className="sb-bar"><span style={{ width: `${Math.min(100, leads.pct)}%`, ['--holo-c' as any]: leads.pct >= 90 ? 'var(--or)' : 'var(--ac)' }} /></span>
+        </span>
+        <span className={`sb-chip${chipOk ? ' ok' : ''}`}><span className="sb-dot" /><span className="sb-label">{chipOk ? 'Chip conectado' : 'Chip desconectado'}</span></span>
+      </div>
+      <LogoutButton />
+    </aside>
+  );
+}

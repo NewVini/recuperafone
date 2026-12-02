@@ -1,0 +1,161 @@
+// View derivada (tools/dc2tsx.py) de design/Cliente.dc.html — esqueleto fiel ao design.
+import React from 'react';
+import { Face } from '../components/Face';
+import { RecoveryControl } from '../components/Recovery';
+import { MobileTabBar } from '../components/MobileTabBar';
+
+export function ClienteView(v: any) {
+  return (
+    <div className={`rf s-Cliente ${v.tema}`} style={{ position: "relative", width: "100%", height: "100vh", overflow: "hidden", boxSizing: "border-box" }}>
+      {' '}
+      {' '}
+      <div className="glow" style={{ width: "260px", height: "260px", left: "-120px", top: "520px", background: "var(--glow2)" }} />
+      {' '}
+      <main className="app-scroll" style={{ position: "absolute", inset: 0, overflowY: "auto", padding: "24px 20px 110px", display: "flex", flexDirection: "column", gap: "12px" }}>
+        {' '}
+        <header style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: "44px" }}>
+          {' '}
+          <a href={v.back} aria-label="Voltar para o chat" className="g" style={{ width: "44px", height: "44px", borderRadius: "14px", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--tx)" }}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+          </a>
+          {' '}
+          <h1 style={{ margin: "0", fontSize: "17px", fontWeight: "800" }}>
+            {"Ficha do cliente"}
+          </h1>
+          {' '}
+          <button aria-label="Editar cliente" onClick={v.edit} className="g" style={{ width: "44px", height: "44px", borderRadius: "14px", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--tx)", cursor: "pointer" }}>
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M12 20h9" />
+              <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z" />
+            </svg>
+          </button>
+          {' '}
+        </header>
+        {' '}
+        <section className="g" style={{ borderRadius: "24px", padding: "18px", display: "flex", flexDirection: "column", gap: "12px" }}>
+          {' '}
+          <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
+            {' '}
+            <span style={{ width: "60px", height: "60px", borderRadius: "50%", background: "var(--acs)", color: "var(--act)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: "800", fontSize: "20px" }}>
+              <Face src={v.c.avatar} initials={v.c.initials} />
+            </span>
+            {' '}
+            <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
+              {' '}
+              <span style={{ fontWeight: "800", fontSize: "19px" }}>
+                {v.c.name}
+              </span>
+              {' '}
+              <span className="num" style={{ fontSize: "13px", color: "var(--mu)", fontWeight: "600" }}>
+                {v.c.phone}
+              </span>
+              {' '}
+              <span style={{ fontSize: "12px", color: "var(--mu)", fontWeight: "600" }}>
+                {`Cliente desde ${v.c.since}${v.c.source ? ` · via ${v.c.source.replace("Anúncio no ", "")}` : ""}`}
+              </span>
+              {' '}
+            </div>
+            {' '}
+          </div>
+          {' '}
+          <div style={{ display: "flex", gap: "6px", flexWrap: "wrap" }}>
+            {' '}
+            <span style={{ fontSize: "11px", fontWeight: "800", padding: "4px 9px", borderRadius: "999px", background: v.segBg, color: v.segFg }}>
+              {v.segLabel}
+            </span>
+            {(v.c.tags as any[]).map((t: string) => (
+              <span key={t} style={{ fontSize: "11px", fontWeight: "700", padding: "4px 9px", borderRadius: "999px", background: "var(--line)", color: "var(--tx)" }}>{t}</span>
+            ))}
+            {' '}
+          </div>
+          {' '}
+        </section>
+        {' '}
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "8px" }}>
+          {' '}
+          <div className="g" style={{ borderRadius: "18px", padding: "12px", display: "flex", flexDirection: "column", gap: "4px" }}>
+            <span style={{ fontSize: "11px", color: "var(--mu)", fontWeight: "600" }}>
+              {"Pedidos"}
+            </span>
+            <span className="num" style={{ fontSize: "20px", fontWeight: "800" }}>
+              {v.c.orders}
+            </span>
+          </div>
+          {' '}
+          <div className="g" style={{ borderRadius: "18px", padding: "12px", display: "flex", flexDirection: "column", gap: "4px" }}>
+            <span style={{ fontSize: "11px", color: "var(--mu)", fontWeight: "600" }}>
+              {"Total gasto"}
+            </span>
+            <span className="num" style={{ fontSize: "17px", fontWeight: "800", lineHeight: "26px" }}>
+              {v.c.total}
+            </span>
+          </div>
+          {' '}
+          <div className="g" style={{ borderRadius: "18px", padding: "12px", display: "flex", flexDirection: "column", gap: "4px" }}>
+            <span style={{ fontSize: "11px", color: "var(--mu)", fontWeight: "600" }}>
+              {"Recuperações"}
+            </span>
+            <span className="num" style={{ fontSize: "20px", fontWeight: "800", color: "var(--act)" }}>
+              {v.c.recoveries}
+            </span>
+          </div>
+          {' '}
+        </div>
+        {' '}
+        <section className="g" style={{ borderRadius: "20px", padding: "14px 16px", display: "flex", flexDirection: "column", gap: "6px" }}>
+          {' '}
+          <span style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "13px", fontWeight: "800" }}>
+            <span style={{ fontSize: "10px", fontWeight: "800", padding: "3px 7px", borderRadius: "6px", background: "var(--acs)", color: "var(--act)" }}>
+              {"IA"}
+            </span>
+            {"Resumo do cliente"}
+          </span>
+          {' '}
+          <p style={{ margin: "0", fontSize: "13px", lineHeight: "19px", color: "var(--mu)" }}>
+            {v.c.aiSummaryShort ?? v.c.aiSummary ?? "A IA ainda está conhecendo este cliente."}
+          </p>
+          {' '}
+        </section>
+        {' '}
+        <section style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+          {' '}
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+            <h2 style={{ margin: "0", fontSize: "15px", fontWeight: "800" }}>
+              {"Histórico de conversas"}
+            </h2>
+            <span style={{ fontSize: "12px", color: "var(--mu)", fontWeight: "600" }}>
+              {`${v.c.conversations.length} ${v.c.conversations.length === 1 ? "conversa" : "conversas"}`}
+            </span>
+          </div>
+          {' '}
+          {(v.c.conversations as any[]).slice(0, 3).map((x: any) => (
+<a key={x.id} href={x.open ? `#/conversas/${x.id}` : undefined} className="g" style={{ display: "flex", alignItems: "center", gap: "12px", padding: "10px 12px", borderRadius: "16px", textDecoration: "none", color: "var(--tx)" }}>
+            <span className="num" style={{ flex: "none", width: "44px", fontSize: "12px", fontWeight: "800", color: "var(--mu)" }}>
+              {x.date}
+            </span>
+            <span style={{ flex: "1", display: "flex", flexDirection: "column", gap: "2px" }}>
+              <span style={{ fontSize: "14px", fontWeight: "700" }}>
+                {x.topicLong ?? x.topic ?? "Conversa"}
+              </span>
+              <span style={x.highlight ? { fontSize: "12px", fontWeight: "700", color: "var(--act)" } : { fontSize: "12px", fontWeight: "600", color: "var(--mu)" }}>
+                {x.subtitle}
+              </span>
+            </span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" style={{ color: "var(--mu)" }}>
+              <path d="M9 6l6 6-6 6" />
+            </svg>
+          </a>
+          ))}
+          {v.conv ? <section className="g" style={{ borderRadius: "20px", padding: "14px 16px" }}><RecoveryControl conv={v.conv} onChanged={v.reload} /></section> : null}
+          {' '}
+        </section>
+        {' '}
+      </main>
+      {' '}
+      <MobileTabBar active="conversas" />
+      {' '}
+    </div>
+  );
+}

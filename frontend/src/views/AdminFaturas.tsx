@@ -1,0 +1,199 @@
+// View derivada (tools/dc2tsx.py) de design/Admin-Faturas.dc.html — esqueleto fiel ao design.
+import React from 'react';
+import { AdminSidebarDetail } from '../components/AdminSidebarDetail';
+
+export function AdminFaturasView(v: any) {
+  return (
+    <div className={`rf s-Admin-Faturas ${v.tema}`} style={{ position: "relative", minHeight: "100vh", overflow: "hidden", boxSizing: "border-box", padding: "20px", display: "flex", flexWrap: "wrap", gap: "20px", alignItems: "flex-start" }}>
+      {' '}
+      {' '}
+      <div className="glow" style={{ width: "520px", height: "520px", right: "-200px", top: "460px", background: "var(--glow2)" }} />
+      {' '}
+      <AdminSidebarDetail active="#/admin/faturas" overdue={v.badges?.overdue} chipsOff={v.badges?.chipsOff} />
+      {' '}
+      <main style={{ position: "relative", flex: "999 1 560px", minWidth: "0", display: "flex", flexDirection: "column", gap: "20px" }}>
+        {' '}
+        <header style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "12px", minHeight: "52px" }}>
+          {' '}
+          <div style={{ display: "flex", flexDirection: "column" }}>
+            <span style={{ fontSize: "13px", color: "var(--mu)", fontWeight: "600" }}>
+              {`Cobranças de ${v.month}`}
+            </span>
+            <h1 style={{ margin: "0", fontSize: "28px", fontWeight: "800", letterSpacing: "-.02em" }}>
+              {"Faturas"}
+            </h1>
+          </div>
+          {' '}
+          <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+            <button className="btn" onClick={v.exportCsv}>
+              {"Exportar"}
+            </button>
+            <button className="btn pri" onClick={v.chargeAll}>
+              {"Cobrar todas as vencidas"}
+            </button>
+          </div>
+          {' '}
+        </header>
+        {' '}
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: "14px" }}>
+          {' '}
+          <div className="g" style={{ borderRadius: "22px", padding: "18px", display: "flex", flexDirection: "column", gap: "6px" }}>
+            <span style={{ fontSize: "13px", color: "var(--mu)", fontWeight: "600" }}>
+              {"Faturado no mês"}
+            </span>
+            <span className="num" style={{ fontSize: "28px", fontWeight: "800" }}>
+              {v.p.billed}
+            </span>
+            <span style={{ fontSize: "12px", color: "var(--mu)", fontWeight: "700" }}>
+              {`inclui ${v.p.overage} de excedente`}
+            </span>
+          </div>
+          {' '}
+          <div className="g" style={{ borderRadius: "22px", padding: "18px", display: "flex", flexDirection: "column", gap: "6px" }}>
+            <span style={{ fontSize: "13px", color: "var(--mu)", fontWeight: "600" }}>
+              {"Recebido"}
+            </span>
+            <span className="num" style={{ fontSize: "28px", fontWeight: "800", color: "var(--act)" }}>
+              {v.p.received}
+            </span>
+          </div>
+          {' '}
+          <div className="g" style={{ borderRadius: "22px", padding: "18px", display: "flex", flexDirection: "column", gap: "6px" }}>
+            <span style={{ fontSize: "13px", color: "var(--mu)", fontWeight: "600" }}>
+              {"Pendentes"}
+            </span>
+            <span className="num" style={{ fontSize: "28px", fontWeight: "800" }}>
+              {v.p.dueSoon}
+            </span>
+            <span style={{ fontSize: "12px", color: "var(--mu)", fontWeight: "700" }}>
+              {"vencem nos próximos 5 dias"}
+            </span>
+          </div>
+          {' '}
+          <div className="g" style={{ borderRadius: "22px", padding: "18px", display: "flex", flexDirection: "column", gap: "6px" }}>
+            <span style={{ fontSize: "13px", color: "var(--mu)", fontWeight: "600" }}>
+              {"Vencidas"}
+            </span>
+            <span className="num" style={{ fontSize: "28px", fontWeight: "800", color: "var(--rd)" }}>
+              {v.overdueTotal}
+            </span>
+            <span style={{ fontSize: "12px", color: "var(--mu)", fontWeight: "700" }}>
+              {`${v.overdueCount} lojas · inadimplência ${v.p.delinquency}`}
+            </span>
+          </div>
+          {' '}
+        </div>
+        {' '}
+        <section className="g" style={{ borderRadius: "24px", padding: "18px 8px 8px", display: "flex", flexDirection: "column", gap: "12px" }}>
+          {' '}
+          <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "10px", padding: "0 12px" }}>
+            {' '}
+            <div role="tablist" aria-label="Status" style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
+              {' '}
+              {(v.filters as any[]).map((f: any, i7: number) => (
+                <React.Fragment key={i7}>
+                  {' '}
+                  <button role="tab" aria-selected={f.on} onClick={f.pick} style={{ height: "34px", padding: "0 12px", borderRadius: "10px", border: "1px solid var(--gb)", cursor: "pointer", fontSize: "12px", fontWeight: "800", background: f.bg, color: f.fg }}>
+                    {f.label}
+                  </button>
+                  {' '}
+                </React.Fragment>
+              ))}
+              {' '}
+            </div>
+            {' '}
+            <span style={{ fontSize: "13px", color: "var(--mu)", fontWeight: "700" }}>
+              {"Cobrança automática: cartão no dia 1º, pix e boleto com 5 dias de prazo"}
+            </span>
+            {' '}
+          </div>
+          {' '}
+          <div style={{ overflowX: "auto" }}>
+            <table>
+              <thead>
+                <tr>
+                  <th>
+                    {"Loja"}
+                  </th>
+                  <th>
+                    {"Plano"}
+                  </th>
+                  <th>
+                    {"Leads"}
+                  </th>
+                  <th>
+                    {"Valor"}
+                  </th>
+                  <th>
+                    {"Método"}
+                  </th>
+                  <th>
+                    {"Vencimento"}
+                  </th>
+                  <th>
+                    {"Status"}
+                  </th>
+                  <th>
+                    <span className="sr">
+                      {"Ações"}
+                    </span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {(v.rows as any[]).map((r: any, i8: number) => (
+                  <React.Fragment key={i8}>
+                    {' '}
+                    <tr>
+                      <td style={{ fontWeight: "800" }}>
+                        {r.loja}
+                      </td>
+                      <td>
+                        {r.plano}
+                      </td>
+                      <td className="num">
+                        {r.leads}
+                      </td>
+                      <td className="num" style={{ fontWeight: "800" }}>
+                        {r.valor}
+                      </td>
+                      <td>
+                        {r.met}
+                      </td>
+                      <td className="num">
+                        {r.venc}
+                      </td>
+                      <td>
+                        <span className="pill" style={{ background: r.bg, color: r.fg }}>
+                          {r.st}
+                        </span>
+                      </td>
+                      <td>
+                        {r.late ? (
+                          <>
+                            <span style={{ display: "flex", gap: "6px" }}>
+                              <button onClick={r.pay} className="btn" style={{ height: "32px", padding: "0 12px", fontSize: "12px" }}>
+                                {"Marcar como paga"}
+                              </button>
+                              <button className="btn" onClick={r.resend} style={{ height: "32px", padding: "0 12px", fontSize: "12px" }}>
+                                {"Reenviar cobrança"}
+                              </button>
+                            </span>
+                          </>
+                        ) : null}
+                      </td>
+                    </tr>
+                    {' '}
+                  </React.Fragment>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {' '}
+        </section>
+        {' '}
+      </main>
+      {' '}
+    </div>
+  );
+}

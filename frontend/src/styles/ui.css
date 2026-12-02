@@ -1,0 +1,233 @@
+/* ==========================================================================================
+   UI única do sistema (padrão da tela "Plano e cobrança"): painéis opacos, sem textura, sem
+   brilho de fundo e sem botões em 3D; verde só nas ações principais e nos status.
+   Carregado por último: remapeia os tokens antigos de cada tela (--glass, --glass2, --gb, --line)
+   para as superfícies opacas, então todas as telas (loja, admin, celular) mudam juntas.
+   Os gráficos do painel (holograma) e os balões das conversas mantêm o próprio estilo.
+   ========================================================================================== */
+.rf[class]{
+  --ui-panel:#101512;--ui-raise:#161c18;--ui-raise2:#1d241f;--ui-border:#222a25;--ui-border2:#2f3933;--ui-input:#0c100e;
+  --ui-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 18px 40px -30px rgba(0,0,0,.9);
+  --glass:var(--ui-panel);--glass2:var(--ui-raise);--gb:var(--ui-border);--line:var(--ui-border);
+  --sp-panel:var(--ui-panel);--sp-raise:var(--ui-raise);--sp-raise2:var(--ui-raise2);--sp-border:var(--ui-border);--sp-border2:var(--ui-border2);--sp-input:var(--ui-input);--sp-shadow:var(--ui-shadow);
+  --cv-panel:var(--ui-panel);--cv-raise:var(--ui-raise);--cv-raise2:var(--ui-raise2);--cv-border:var(--ui-border);--cv-shadow:var(--ui-shadow);
+  --sa-panel:var(--ui-panel);--sa-raise:var(--ui-raise);--sa-line:var(--ui-border);
+}
+.rf.claro[class]{
+  --bg:#E6EAE8;
+  --ui-panel:#ffffff;--ui-raise:#f3f6f4;--ui-raise2:#e8ede9;--ui-border:#dce2de;--ui-border2:#c8d1cb;--ui-input:#ffffff;
+  --ui-shadow:0 1px 2px rgba(16,21,19,.05),0 14px 32px -26px rgba(16,21,19,.4);
+}
+
+/* cartões: opacos, borda fina, sombra discreta (sem granulado, sem luz no topo) */
+.rf .g,.rf.claro .g{background-color:var(--ui-panel);background-image:none;border-color:var(--ui-border);box-shadow:var(--ui-shadow)}
+/* brilhos de fundo: fora */
+.rf .glow{display:none!important}
+
+/* botões: planos, sem "afundar"; primário verde sólido */
+.rf .btn,.rf .mbtn,.rf .fb-btn,.rf .hud-btn,.rf .sa-btn,.rf .btn2,.rf .sb-tog{box-shadow:none;border-color:var(--ui-border2);transition:background .15s,border-color .15s,filter .15s}
+.rf .btn:active,.rf .mbtn:active,.rf .fb-btn:active:not(:disabled),.rf .hud-btn:active,.rf .sa-btn:active{transform:none;box-shadow:none}
+.rf .btn:hover:not(:disabled):not(.pri),.rf .mbtn:hover:not(.pri),.rf .fb-btn:hover:not(:disabled):not(.pri),.rf .btn2:hover{background:var(--ui-raise2)}
+.rf .btn.pri,.rf .mbtn.pri,.rf .fb-btn.pri,.rf .sa-btn.pri{border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
+.rf .btn.pri:hover,.rf .mbtn.pri:hover,.rf .fb-btn.pri:hover:not(:disabled),.rf .sa-btn.pri:hover{filter:brightness(1.06)}
+.modal .mbtn.pri{box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
+
+/* campos: fundo de entrada, borda visível, foco verde */
+.rf .fld,.rf .mfld,.rf .in,.rf .sel,.modal .mfld,.rf .sa-in{background-color:var(--ui-input);border-color:var(--ui-border2);box-shadow:none}
+.rf .fld:focus,.rf .mfld:focus,.rf .in:focus,.rf .sel:focus,.modal .mfld:focus,.rf .sa-in:focus{border-color:var(--ac);box-shadow:0 0 0 3px var(--acs);outline:none}
+
+/* tabelas */
+.rf th{font-size:12px;font-weight:700;color:var(--mu)}
+.rf td{border-top-color:var(--ui-border)}
+
+/* sidebar: painel opaco, barra de leads plana */
+.rf .sb-foot{background:var(--ui-raise)}
+.rf .sb-bar{height:6px;background:var(--ui-raise2);box-shadow:none;border:0}
+.rf .sb-bar::before{display:none}
+.rf .sb-bar span,.rf.claro .sb-bar span{background:var(--ac);box-shadow:none}
+.rf .sb-bar span::before,.rf .sb-bar span::after{display:none}
+
+/* modal e avisos */
+.modal{background:var(--ui-panel,#101512);border-color:var(--ui-border,#222a25);box-shadow:0 30px 80px -30px rgba(0,0,0,.7)}
+.modal-back{background:rgba(3,6,4,.62)}
+.toast{z-index:120;box-shadow:0 12px 30px -12px rgba(0,0,0,.5)}
+
+/* admin: link do afiliado não estica a tabela */
+.sa-table .sa-copy code{max-width:150px}
+.sa-table th,.sa-table td{padding-left:10px;padding-right:10px}
+.sa-table th:first-child,.sa-table td:first-child{padding-left:16px}
+.sa-table td{white-space:normal}
+.sa-table td.r,.sa-table td.num,.sa-table td.sa-nowrap{white-space:nowrap}
+
+/* sair da conta: pé das barras laterais (loja e admin) */
+.sb-out-wrap{margin-top:auto;padding-top:10px;border-top:1px solid var(--ui-border)}
+.sb-out{display:flex;align-items:center;gap:12px;width:100%;height:44px;padding:0 12px;border:0;border-radius:12px;background:transparent;color:var(--mu);font:700 14px Manrope,system-ui,sans-serif;text-align:left;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
+.sb-out svg{flex:none}
+.sb-out:hover:not(:disabled){background:var(--rds);color:var(--rd)}
+.sb-out:disabled{opacity:.6;cursor:default}
+.rf .sb.min .sb-out{justify-content:center;padding:0}
+.rf .sb .sb-foot{margin-top:auto}
+.rf .sb .sb-foot+.sb-out-wrap{margin-top:0}
+
+/* ===== Estoque: foto do produto (miniaturas + painel de edição) ===== */
+.pe-cell{display:flex;align-items:center;gap:12px;min-width:0}
+.pe-thumb{flex:none;width:40px;height:40px;padding:0;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--ui-raise);border:1px solid var(--ui-border);color:var(--mu);cursor:pointer;transition:border-color .15s,color .15s}
+.pe-thumb img{width:100%;height:100%;object-fit:cover;display:block;background:#fff}
+.pe-thumb.empty{border-style:dashed;border-color:var(--ui-border2)}
+button.pe-thumb:hover{border-color:var(--ac);color:var(--act)}
+.pe-thumb.lg{width:46px;height:46px;border-radius:12px;cursor:inherit}
+.pe-photo{display:flex;flex-direction:column;gap:10px}
+.pe-lbl{display:flex;flex-direction:column;gap:2px}
+.pe-lbl b{font-size:13px;font-weight:800}
+.pe-lbl span{font-size:12.5px;color:var(--mu);font-weight:500}
+.pe-drop{position:relative;display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:4/3;max-height:260px;border-radius:14px;border:1.5px dashed var(--ui-border2);background:var(--ui-raise);overflow:hidden;cursor:pointer;transition:border-color .15s,background .15s}
+.pe-drop:hover,.pe-drop.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 6%,var(--ui-raise))}
+.pe-drop.has{border-style:solid;border-color:var(--ui-border);background:#fff}
+.pe-drop.ro{cursor:default}
+.pe-drop.ro:hover{border-color:var(--ui-border2);background:var(--ui-raise)}
+.pe-drop img{width:100%;height:100%;object-fit:contain;display:block}
+.pe-empty{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px;text-align:center;color:var(--mu)}
+.pe-empty b{font-size:14px;font-weight:800;color:var(--tx)}
+.pe-empty span{font-size:12.5px;font-weight:500}
+.pe-busy{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.45);color:#fff;font-size:13px;font-weight:700}
+.pe-photo-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.pe-tag{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--acs);color:var(--act)}
+.pe-check{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:12px;background:var(--ui-raise);font-size:13px;font-weight:600;line-height:1.45;cursor:pointer}
+.pe-check input{width:16px;height:16px;margin:2px 0 0;accent-color:var(--ac);flex:none}
+.pe-note{font-size:12.5px;color:var(--mu);font-weight:500}
+.pe-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pe-err{margin:0;padding:10px 12px;border-radius:10px;background:var(--rds);color:var(--rd);font-size:13px;font-weight:700}
+.pe-actions{display:flex;justify-content:flex-end;gap:10px}
+.pe-actions .sp-btn{min-width:120px}
+.sp-field input:disabled{opacity:.6;cursor:not-allowed}
+@media (max-width:640px){.pe-grid{grid-template-columns:1fr}.pe-actions .sp-btn{flex:1}}
+/* tabela do estoque cabe no cartão (com a miniatura) e o nome pode quebrar linha */
+.s-Web-Estoque th,.s-Web-Estoque td{padding-left:8px;padding-right:8px}
+.s-Web-Estoque td:first-child{white-space:normal;min-width:170px}
+.pe-cell>span{line-height:1.3}
+
+/* ===== Admin: Segurança e Infraestrutura ===== */
+.sec-chip{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.sec-chip i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.sec-chip.ok{background:var(--acs);color:var(--act)}
+.sec-chip.warn{background:var(--ors);color:var(--or)}
+.sec-chip.bad{background:var(--rds);color:var(--rd)}
+.sec-chip.muted{background:var(--ui-raise2);color:var(--mu)}
+.sec-link{background:none;border:0;padding:0;color:var(--tx);font:inherit;font-weight:700;cursor:pointer;text-decoration:underline;text-decoration-color:var(--ui-border2);text-underline-offset:3px}
+.sec-link:hover{color:var(--act)}
+.sec-alert{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:14px 18px;border-radius:14px;border:1px solid var(--ui-border);background:var(--ui-panel)}
+.sec-alert>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.sec-alert b{font-size:14px;font-weight:800}
+.sec-alert span{font-size:13px;color:var(--mu);font-weight:500}
+.sec-alert.on{border-color:color-mix(in srgb,var(--rd) 45%,var(--ui-border));background:color-mix(in srgb,var(--rd) 8%,var(--ui-panel))}
+.sec-alert.on b{color:var(--rd)}
+.sec-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+.sec-side{display:flex;flex-direction:column;gap:16px;min-width:0}
+.sec-score{display:grid;grid-template-columns:auto 1fr;gap:14px 18px;align-items:center}
+.sec-grade{--p:0%;width:96px;height:96px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(closest-side,var(--ui-panel) 78%,transparent 79%),conic-gradient(var(--ac) var(--p),var(--ui-raise2) 0)}
+.sec-grade b{font-size:32px;font-weight:800;line-height:1}
+.sec-grade span{font-size:11.5px;color:var(--mu);font-weight:700}
+.sec-grade.gC,.sec-grade.gD{background:radial-gradient(closest-side,var(--ui-panel) 78%,transparent 79%),conic-gradient(var(--or) var(--p),var(--ui-raise2) 0)}
+.sec-score-txt h2{margin:0;font-size:16px;font-weight:800}
+.sec-score-txt p{margin:4px 0 0;font-size:13px;color:var(--mu)}
+.sec-checks{grid-column:1/-1;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border-top:1px solid var(--ui-border)}
+.sec-checks li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--ui-border)}
+.sec-checks li:last-child{border-bottom:0}
+.sec-checks li>i{flex:none;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:800;margin-top:1px}
+.sec-checks li.ok>i{background:var(--acs);color:var(--act)}
+.sec-checks li.bad>i{background:var(--rds);color:var(--rd)}
+.sec-checks li div{display:flex;flex-direction:column;gap:1px;min-width:0}
+.sec-checks li b{font-size:13.5px;font-weight:700}
+.sec-checks li span{font-size:12.5px;color:var(--mu)}
+.sec-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.sec-bars{display:flex;align-items:flex-end;gap:3px;height:110px;padding-top:6px}
+.sec-bars.sm{height:70px;gap:2px}
+.sec-bars span{flex:1;min-width:2px;border-radius:3px 3px 0 0;background:var(--ui-raise2)}
+.sec-bars span.on{background:color-mix(in srgb,var(--ac) 70%,var(--ui-raise2))}
+.sec-bars span.err{background:var(--rd)}
+.sec-bars-ax{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mu);margin-top:6px}
+.sec-feed{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.sec-feed li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--ui-border)}
+.sec-feed li:last-child{border-bottom:0}
+.sec-feed div{display:flex;flex-direction:column;min-width:0}
+.sec-feed b{font-size:13px;font-weight:700}
+.sec-feed span{font-size:12px;color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sec-feed em{font-style:normal;font-size:12px;color:var(--mu);white-space:nowrap}
+.sec-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;padding:14px}
+.sec-detail{max-width:360px;white-space:normal!important;font-size:12.5px;color:var(--mu);word-break:break-word}
+.sec-off td{opacity:.5}
+.sec-explain p{margin:0 0 12px;font-size:13.5px;line-height:1.55;color:var(--mu)}
+.sec-explain b{color:var(--tx)}
+.sec-mfa{gap:14px}
+.sec-mfa-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.sec-mfa-head h2{margin:0}
+.sec-setup{display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap;padding:14px;border-radius:14px;background:var(--ui-raise)}
+.sec-setup img{background:#fff;border-radius:12px;padding:8px;width:190px;height:190px}
+.sec-setup ol{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:12px;font-size:13.5px;line-height:1.5;flex:1;min-width:240px}
+.sec-setup code{font-size:13px;letter-spacing:.06em;padding:3px 6px;border-radius:6px;background:var(--ui-panel);border:1px solid var(--ui-border);word-break:break-all}
+.sec-code{max-width:170px;font-size:18px!important;letter-spacing:.2em;text-align:center}
+.sec-codes{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:14px;border:1px dashed color-mix(in srgb,var(--or) 50%,var(--ui-border));background:color-mix(in srgb,var(--or) 6%,var(--ui-panel))}
+.sec-codes b{font-size:14px}
+.sec-codes>span{font-size:13px;color:var(--mu)}
+.sec-codes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.sec-codes-grid code{font-size:14px;letter-spacing:.06em;padding:8px;border-radius:8px;background:var(--ui-panel);border:1px solid var(--ui-border);text-align:center}
+.sec-sec-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.sec-sec-head h2{margin:0}
+.sa-card>.sec-sec-head{padding:0 0 10px}
+.sa-table-wrap>.sec-sec-head{padding:14px 16px 10px}
+.sec-secret{display:block;font-size:15px;padding:10px 12px;border-radius:10px;background:var(--ui-raise);border:1px solid var(--ui-border);word-break:break-all;user-select:all}
+.sec-status{display:flex;flex-wrap:wrap;gap:8px}
+.sec-status .sec-chip{height:28px;padding:0 12px;font-size:12.5px}
+.sec-meter{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.sec-meter-top{display:flex;justify-content:space-between;font-size:13px;font-weight:700}
+.sec-meter-bar{height:8px;border-radius:99px;background:var(--ui-raise2);overflow:hidden}
+.sec-meter-bar i{display:block;height:100%;border-radius:inherit;background:var(--ac)}
+.sec-meter-bar.warn i{background:var(--or)}
+.sec-meter-bar.bad i{background:var(--rd)}
+.sec-meter em{font-style:normal;font-size:12px;color:var(--mu)}
+.sec-dl{display:grid;grid-template-columns:1fr;gap:0;margin:0}
+.sec-dl>div{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--ui-border);font-size:13.5px}
+.sec-dl>div:last-child{border-bottom:0}
+.sec-dl dt{color:var(--mu);font-weight:600}
+.sec-dl dd{margin:0;font-weight:700;text-align:right;min-width:0;word-break:break-word}
+.sa-kpi.hot b{color:var(--rd)}
+@media (max-width:1100px){.sec-top{grid-template-columns:1fr}}
+
+/* ===== Configuração da IA: interruptor "usar minha própria chave do Google" ===== */
+.aip-key{display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:16px;border:1px solid var(--ui-border);background:var(--ui-raise)}
+.aip-key.on{border-color:color-mix(in srgb,var(--ac) 40%,var(--ui-border))}
+.aip-key-top{display:flex;align-items:center;gap:14px}
+.aip-key-ic{flex:none;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--ui-raise2);color:var(--mu)}
+.aip-key.on .aip-key-ic{background:color-mix(in srgb,var(--ac) 16%,var(--ui-raise2));color:var(--act)}
+.aip-key-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.aip-key-txt b{font-size:14px;font-weight:800;color:var(--tx)}
+.aip-key-txt span{font-size:12.5px;line-height:18px;font-weight:600;color:var(--mu)}
+.aip-key-sw{flex:none;position:relative;width:46px;height:28px;border-radius:14px;border:0;padding:0;cursor:pointer;background:var(--ui-border2);transition:background .15s}
+.aip-key-sw i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .15s}
+.aip-key-sw.on{background:var(--ac)}
+.aip-key-sw.on i{left:21px}
+.aip-key-sw:disabled{opacity:.6;cursor:wait}
+.aip-key-sw:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.aip-key-form{display:flex;flex-direction:column;gap:10px;padding-top:12px;border-top:1px solid var(--ui-border)}
+.aip-key-acts{display:flex;gap:8px;flex-wrap:wrap}
+.aip-key-meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--ui-border)}
+.aip-key-link{background:none;border:0;padding:0;color:var(--tx);font:700 12.5px Manrope,system-ui,sans-serif;cursor:pointer;text-decoration:underline;text-decoration-color:var(--ui-border2);text-underline-offset:3px}
+.aip-key-link:hover{text-decoration-color:var(--tx)}
+@media (max-width:520px){.aip-key-top{align-items:flex-start}.aip-key-sw{margin-top:6px}}
+
+/* ===== Admin → Assinaturas: condições especiais por loja (vitalício, preço combinado, fatura avulsa) ===== */
+.sa-special{display:flex;flex-direction:column;gap:8px;margin:12px 0;padding:14px;border-radius:14px;border:1px solid var(--ui-border);background:var(--ui-raise)}
+.sa-special.on{border-color:color-mix(in srgb,var(--ac) 40%,var(--ui-border))}
+.sa-special .sa-special-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sa-special .sa-special-head b{font-size:14px;font-weight:800;color:var(--tx)}
+.sa-special p{margin:0;font-size:12.5px;line-height:18px;font-weight:600;color:var(--mu)}
+.sa-special-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;margin-top:4px}
+.sa-special-row .sa-f{flex:1 1 150px;min-width:0}
+.sa-sub{margin:18px 0 6px;font-size:13px;font-weight:800;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}
+.sa-badge.s-lifetime{background:var(--acs);color:var(--act);border-color:transparent}
+
+/* ===== Plano e cobrança da loja: acesso vitalício ===== */
+.sp-facts dd.good{color:var(--act)}
+.sp-note.sp-gift{display:flex;align-items:flex-start;gap:10px;margin:14px 0 0;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--ac) 9%,var(--ui-raise));border:1px solid color-mix(in srgb,var(--ac) 30%,var(--ui-border));color:var(--tx)}
+.sp-note.sp-gift svg{flex:none;margin-top:2px;color:var(--act)}
+.sp-note.sp-gift b{font-weight:800}

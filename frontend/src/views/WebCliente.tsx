@@ -1,0 +1,290 @@
+// View derivada (tools/dc2tsx.py) de design/Web-Cliente.dc.html — esqueleto fiel ao design.
+import React from 'react';
+import { Face } from '../components/Face';
+import { WebSidebar } from '../components/WebSidebar';
+
+export function WebClienteView(v: any) {
+  return (
+    <div className={`rf s-Web-Cliente ${v.tema}`} style={{ position: "relative", minHeight: "100vh", overflow: "hidden", boxSizing: "border-box", padding: "20px", display: "flex", flexWrap: "wrap", gap: "20px", alignItems: "flex-start" }}>
+      {' '}
+      {' '}
+      <div className="glow" style={{ width: "520px", height: "520px", right: "-200px", top: "460px", background: "var(--glow2)" }} />
+      {' '}
+      <WebSidebar active="clientes" />
+      {' '}
+      <main style={{ position: "relative", flex: "999 1 560px", minWidth: "0", display: "flex", flexDirection: "column", gap: "20px" }}>
+        {' '}
+        <header style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "16px" }}>
+          {' '}
+          <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
+            {' '}
+            <span style={{ width: "72px", height: "72px", borderRadius: "50%", background: "var(--acs)", color: "var(--act)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: "800", fontSize: "24px" }}>
+              <Face src={v.c.avatar} initials={v.c.initials} />
+            </span>
+            {' '}
+            <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
+              {' '}
+              <nav aria-label="Trilha" style={{ fontSize: "13px", fontWeight: "700", color: "var(--mu)" }}>
+                <a href="#/clientes" style={{ textDecoration: "none" }}>
+                  {"Clientes"}
+                </a>
+                {` › ${v.c.name}`}
+              </nav>
+              {' '}
+              <h1 style={{ margin: "0", fontSize: "28px", fontWeight: "800", letterSpacing: "-.02em" }}>
+                {v.c.name}
+              </h1>
+              {' '}
+              <span style={{ display: "flex", flexWrap: "wrap", gap: "6px", alignItems: "center" }}>
+                <span className="num" style={{ fontSize: "14px", color: "var(--mu)", fontWeight: "600", marginRight: "6px" }}>
+                  {v.c.phone}
+                </span>
+                <span className="pill" style={{ background: v.segBg, color: v.segFg }}>{v.segLabel}</span>
+                {(v.c.tags as any[]).map((t: string) => <span key={t} className="pill" style={{ background: "var(--line)" }}>{t}</span>)}
+              </span>
+              {' '}
+            </div>
+            {' '}
+          </div>
+          {' '}
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
+            <button className="btn" onClick={v.edit}>
+              {"Editar"}
+            </button>
+            <a href={v.c.openConversationId ? `#/conversas/${v.c.openConversationId}` : "#/conversas"} className="btn pri">
+              {"Abrir conversa"}
+            </a>
+          </div>
+          {' '}
+        </header>
+        {' '}
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: "14px" }}>
+          {' '}
+          <div className="g" style={{ borderRadius: "22px", padding: "18px", display: "flex", flexDirection: "column", gap: "6px" }}>
+            <span style={{ fontSize: "13px", color: "var(--mu)", fontWeight: "600" }}>
+              {"Total gasto"}
+            </span>
+            <span className="num" style={{ fontSize: "28px", fontWeight: "800" }}>
+              {v.c.total}
+            </span>
+          </div>
+          {' '}
+          <div className="g" style={{ borderRadius: "22px", padding: "18px", display: "flex", flexDirection: "column", gap: "6px" }}>
+            <span style={{ fontSize: "13px", color: "var(--mu)", fontWeight: "600" }}>
+              {"Pedidos"}
+            </span>
+            <span className="num" style={{ fontSize: "28px", fontWeight: "800" }}>
+              {v.c.orders}
+            </span>
+          </div>
+          {' '}
+          <div className="g" style={{ borderRadius: "22px", padding: "18px", display: "flex", flexDirection: "column", gap: "6px" }}>
+            <span style={{ fontSize: "13px", color: "var(--mu)", fontWeight: "600" }}>
+              {"Recuperado pela IA"}
+            </span>
+            <span className="num" style={{ fontSize: "28px", fontWeight: "800", color: "var(--act)" }}>
+              {v.c.recoveredByAi}
+            </span>
+          </div>
+          {' '}
+          <div className="g" style={{ borderRadius: "22px", padding: "18px", display: "flex", flexDirection: "column", gap: "6px" }}>
+            <span style={{ fontSize: "13px", color: "var(--mu)", fontWeight: "600" }}>
+              {"Cliente desde"}
+            </span>
+            <span className="num" style={{ fontSize: "28px", fontWeight: "800" }}>
+              {v.c.since}
+            </span>
+          </div>
+          {' '}
+        </div>
+        {' '}
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "14px", alignItems: "flex-start" }}>
+          {' '}
+          <div style={{ flex: "2 1 460px", minWidth: "0", display: "flex", flexDirection: "column", gap: "14px" }}>
+            {' '}
+            <section className="g" style={{ borderRadius: "24px", padding: "22px", display: "flex", flexDirection: "column", gap: "10px" }}>
+              {' '}
+              <h2 style={{ margin: "0", fontSize: "16px", fontWeight: "800", display: "flex", alignItems: "center", gap: "8px" }}>
+                <span className="pill" style={{ background: "var(--acs)", color: "var(--act)" }}>
+                  {"IA"}
+                </span>
+                {"Resumo do cliente"}
+              </h2>
+              {' '}
+              <p style={{ margin: "0", fontSize: "15px", lineHeight: "23px" }}>
+                {v.c.aiSummary ?? "A IA ainda está conhecendo este cliente."}
+              </p>
+              {' '}
+              <span style={{ fontSize: "12px", color: "var(--mu)", fontWeight: "600" }}>
+                {v.c.aiSuggestion ?? ""}
+              </span>
+              {' '}
+            </section>
+            {' '}
+            <section className="g" style={{ borderRadius: "24px", padding: "22px", display: "flex", flexDirection: "column", gap: "14px" }}>
+              {' '}
+              <h2 style={{ margin: "0", fontSize: "16px", fontWeight: "800" }}>
+                {"Jornada nas filas"}
+              </h2>
+              {' '}
+              <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "10px", fontSize: "13px", fontWeight: "700" }}>
+                {(v.c.journey as any[]).map((j: any, k: number) => (
+                  <React.Fragment key={k}>
+                    {k ? <span aria-hidden="true" style={{ color: "var(--mu)" }}>{"→"}</span> : null}{k ? ' ' : null}
+                    <span style={{ display: "flex", flexDirection: "column", gap: "2px", padding: "10px 12px", borderRadius: "14px", background: v.jbg(j.key), ...(j.key === 'recovered' ? { color: "var(--onac)" } : {}) }}>
+                      <span style={{ fontWeight: "800", ...(v.jfg(j.key) ? { color: v.jfg(j.key) } : {}) }}>{j.label}</span>
+                      <span style={j.key === 'recovered' ? {} : { color: "var(--mu)" }}>{j.detail}</span>
+                    </span>{' '}
+                  </React.Fragment>
+                ))}
+              </div>
+              {' '}
+            </section>
+            {' '}
+            <section className="g" style={{ borderRadius: "24px", padding: "18px 8px 8px", display: "flex", flexDirection: "column", gap: "10px" }}>
+              {' '}
+              <h2 style={{ margin: "0", fontSize: "16px", fontWeight: "800", padding: "0 12px" }}>
+                {"Pedidos"}
+              </h2>
+              {' '}
+              <div style={{ overflowX: "auto" }}>
+                <table>
+                  <thead>
+                    <tr>
+                      <th>
+                        {"Data"}
+                      </th>
+                      <th>
+                        {"Produto"}
+                      </th>
+                      <th>
+                        {"Valor"}
+                      </th>
+                      <th>
+                        {"Pagamento"}
+                      </th>
+                      <th>
+                        {"Origem"}
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {(v.c.sales as any[]).map((o: any) => (
+                      <tr key={o.id}>
+                        <td className="num">{o.date}</td>
+                        <td>{o.product}</td>
+                        <td className="num" style={{ fontWeight: "800" }}>{o.amount}</td>
+                        <td>{o.payment}</td>
+                        <td><span className="pill" style={o.recovered ? { background: "var(--acs)", color: "var(--act)" } : { background: "var(--line)" }}>{o.originLabel}</span></td>
+                      </tr>
+                    ))}
+</tbody>
+                </table>
+              </div>
+              {' '}
+            </section>
+            {' '}
+          </div>
+          {' '}
+          <div style={{ flex: "1 1 300px", minWidth: "0", display: "flex", flexDirection: "column", gap: "14px" }}>
+            {' '}
+            <section className="g" style={{ borderRadius: "24px", padding: "22px", display: "flex", flexDirection: "column", gap: "10px" }}>
+              {' '}
+              <h2 style={{ margin: "0 0 4px", fontSize: "16px", fontWeight: "800" }}>
+                {"Dados"}
+              </h2>
+              {' '}
+              <span style={{ display: "flex", justifyContent: "space-between", gap: "10px", fontSize: "14px" }}>
+                <span style={{ color: "var(--mu)", fontWeight: "600" }}>
+                  {"Fila atual"}
+                </span>
+                <span style={{ fontWeight: "800", color: "var(--act)" }}>
+                  {v.c.currentQueue}
+                </span>
+              </span>
+              {' '}
+              <span style={{ display: "flex", justifyContent: "space-between", gap: "10px", fontSize: "14px" }}>
+                <span style={{ color: "var(--mu)", fontWeight: "600" }}>
+                  {"Origem"}
+                </span>
+                <span style={{ fontWeight: "700" }}>
+                  {v.c.source ?? "WhatsApp"}
+                </span>
+              </span>
+              {' '}
+              <span style={{ display: "flex", justifyContent: "space-between", gap: "10px", fontSize: "14px" }}>
+                <span style={{ color: "var(--mu)", fontWeight: "600" }}>
+                  {"Cidade"}
+                </span>
+                <span style={{ fontWeight: "700" }}>
+                  {v.c.city ?? "não informada"}
+                </span>
+              </span>
+              {' '}
+              <span style={{ display: "flex", justifyContent: "space-between", gap: "10px", fontSize: "14px" }}>
+                <span style={{ color: "var(--mu)", fontWeight: "600" }}>
+                  {"E-mail"}
+                </span>
+                <span style={{ fontWeight: "700" }}>
+                  {v.c.email ?? "não informado"}
+                </span>
+              </span>
+              {' '}
+              <span style={{ display: "flex", justifyContent: "space-between", gap: "10px", fontSize: "14px" }}>
+                <span style={{ color: "var(--mu)", fontWeight: "600" }}>
+                  {"Atendente"}
+                </span>
+                <span style={{ fontWeight: "700" }}>
+                  {v.c.attendant}
+                </span>
+              </span>
+              {' '}
+            </section>
+            {' '}
+            <section className="g" style={{ borderRadius: "24px", padding: "22px", display: "flex", flexDirection: "column", gap: "14px" }}>
+              {' '}
+              <h2 style={{ margin: "0", fontSize: "16px", fontWeight: "800" }}>
+                {"Conversas"}
+              </h2>
+              {' '}
+              {(v.c.conversations as any[]).slice(0, 3).map((x: any) => (
+              <a key={x.id} href={x.open ? `#/conversas/${x.id}` : undefined} style={{ display: "flex", gap: "12px", textDecoration: "none", color: "var(--tx)" }}>
+                <span style={{ flex: "none", marginTop: "5px", width: "8px", height: "8px", borderRadius: "50%", background: x.highlight ? "var(--ac)" : "var(--mu)" }} />
+                <span style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
+                  <span style={{ fontSize: "14px", fontWeight: "800" }}>{x.title}</span>
+                  <span style={{ fontSize: "12px", color: "var(--mu)", fontWeight: "600" }}>{x.meta}</span>
+                </span>
+              </a>
+            ))}
+              {' '}
+            </section>
+            {' '}
+            <section className="g" style={{ borderRadius: "24px", padding: "22px", display: "flex", flexDirection: "column", gap: "10px" }}>
+              {' '}
+              <h2 style={{ margin: "0", fontSize: "16px", fontWeight: "800" }}>
+                {"Notas da equipe"}
+              </h2>
+              {' '}
+              <label>
+                <span className="sr">
+                  {"Nova nota"}
+                </span>
+                <textarea className="fld" rows={3} placeholder="Escreva uma nota sobre este cliente…" value={v.note} onChange={(e: any) => v.setNote(e.target.value)} />
+              </label>
+              {' '}
+              {(v.c.notes as any[]).map((n: any) => <p key={n.id} style={{ margin: 0, fontSize: "13px", lineHeight: "19px" }}><strong>{n.author}</strong>{` · ${n.date}: `}{n.text}</p>)}
+              <button className="btn" onClick={v.saveNote} disabled={!v.note.trim()} style={{ alignSelf: "flex-end", height: "36px" }}>
+                {"Salvar nota"}
+              </button>
+              {' '}
+            </section>
+            {' '}
+          </div>
+          {' '}
+        </div>
+        {' '}
+      </main>
+      {' '}
+    </div>
+  );
+}
