@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Recuperafone — Conversas web</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.rf{--bg:#070908;--glass:rgba(255,255,255,.055);--gb:rgba(255,255,255,.11);--glass2:rgba(255,255,255,.09);--tx:#F2F5F3;--mu:#9AA5A0;--ac:#2BD97C;--act:#2BD97C;--acs:rgba(43,217,124,.14);--onac:#04140A;--or:#F5B544;--ors:rgba(245,181,68,.14);--bl:#7AB8FF;--bls:rgba(122,184,255,.14);--rd:#FF8A8A;--rds:rgba(255,122,122,.14);--glow:rgba(43,217,124,.26);--glow2:rgba(43,217,124,.10);--line:rgba(255,255,255,.08);font-family:Manrope,system-ui,sans-serif;color:var(--tx);background:var(--bg)}
+.rf.claro{--bg:#DCE0DE;--glass:rgba(255,255,255,.55);--gb:rgba(255,255,255,.9);--glass2:rgba(255,255,255,.78);--tx:#101513;--mu:#4A5450;--act:#0B7A43;--acs:rgba(22,163,74,.16);--or:#8A5300;--ors:rgba(245,165,36,.22);--bl:#1F5FAF;--bls:rgba(90,169,255,.22);--rd:#B42318;--rds:rgba(220,60,40,.14);--glow:rgba(43,217,124,.34);--glow2:rgba(120,130,125,.30);--line:rgba(16,21,19,.09)}
+.g{background:var(--glass);border:1px solid var(--gb);backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%)}
+.glow{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none}
+.num{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.rail a{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:var(--mu)}
+.rail a:hover{background:var(--line);color:var(--tx)}
+.rail a.on{background:var(--acs);color:var(--act)}
+.live{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+button,input{font-family:inherit}
+input::placeholder{color:var(--mu)}
+a{color:var(--act)}a:hover{color:var(--tx)}
+</style>
+</helmet>
+<div class="rf {{tema}}" style="position: relative; min-height: 100vh; overflow: hidden; box-sizing: border-box; padding: 20px; display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch">
+<div class="glow" style="width: 520px; height: 520px; left: 200px; top: -240px; background: var(--glow)"></div>
+<div class="glow" style="width: 480px; height: 480px; right: -160px; top: 380px; background: var(--glow2)"></div>
+
+<nav class="g rail" aria-label="Navegação principal" style="position: relative; flex: 0 0 72px; border-radius: 24px; padding: 14px 0; display: flex; flex-direction: column; align-items: center; gap: 6px; box-sizing: border-box">
+<span style="width: 44px; height: 44px; border-radius: 14px; background: var(--ac); color: var(--onac); display: flex; align-items: center; justify-content: center; margin-bottom: 10px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v5h-5"/><path d="M9 12l2 2 4-4"/></svg></span>
+<a href="Web-Painel.dc.html" aria-label="Painel"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></a>
+<a href="Web-Conversas.dc.html" class="on" aria-label="Conversas" aria-current="page"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></a>
+<a href="Web-Clientes.dc.html" aria-label="Clientes"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></svg></a>
+<a href="Web-Estoque.dc.html" aria-label="Estoque"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></a>
+<a href="Web-Config.dc.html" aria-label="Configuração"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></a>
+</nav>
+
+<section class="g" aria-label="Fila de atendimento" style="position: relative; flex: 1 1 320px; max-width: 380px; border-radius: 24px; padding: 18px 14px; display: flex; flex-direction: column; gap: 12px; box-sizing: border-box; min-height: 820px">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 0 4px">
+<h1 style="margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -.02em">Conversas</h1>
+<span style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--act); background: var(--acs); padding: 5px 10px; border-radius: 999px"><span class="live" style="width: 7px; height: 7px; border-radius: 50%; background: var(--ac)"></span>Ao vivo</span>
+</div>
+<label style="display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 12px; border-radius: 14px; background: var(--line); color: var(--mu)">
+<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Buscar conversa</span>
+<input type="search" placeholder="Buscar nome, telefone, produto" style="flex: 1; border: 0; background: transparent; outline: none; font-size: 14px; color: var(--tx)">
+</label>
+<div role="tablist" aria-label="Filas" style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{queues}}" as="q" hint-placeholder-count="5">
+<button role="tab" aria-selected="{{q.on}}" onClick="{{q.pick}}" style="height: 34px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--gb); cursor: pointer; display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; background: {{q.bg}}; color: {{q.fg}}">{{q.label}}<span class="num" style="font-size: 11px; font-weight: 800">{{q.count}}</span></button>
+</sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<sc-for list="{{items}}" as="c" hint-placeholder-count="6">
+<a href="Web-Conversas.dc.html" style="display: flex; gap: 12px; padding: 10px; border-radius: 16px; text-decoration: none; color: var(--tx); background: {{c.sel}}">
+<span style="flex: none; width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; background: {{c.avBg}}; color: {{c.avFg}}">{{c.ini}}</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="display: flex; justify-content: space-between; gap: 8px"><span style="font-weight: 800; font-size: 14px">{{c.name}}</span><span style="font-size: 11px; color: var(--mu); font-weight: 600">{{c.time}}</span></span>
+<span style="font-size: 13px; color: var(--mu); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{c.msg}}</span>
+<span style="display: flex; gap: 6px; flex-wrap: wrap"><span style="font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: {{c.qBg}}; color: {{c.qFg}}">{{c.qLabel}}</span><sc-if value="{{c.sold}}" hint-placeholder-val="{{ false }}"><span style="font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: var(--ac); color: var(--onac)">Venda recuperada</span></sc-if></span>
+</span>
+</a>
+</sc-for>
+</div>
+</section>
+
+<section class="g" aria-label="Conversa com Carla Mendes" style="position: relative; flex: 999 1 420px; min-width: 0; border-radius: 24px; display: flex; flex-direction: column; box-sizing: border-box; min-height: 820px">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--line)">
+<span style="width: 42px; height: 42px; border-radius: 50%; background: var(--acs); color: var(--act); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px">CM</span>
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font-weight: 800; font-size: 16px">Carla Mendes</span><span class="num" style="font-size: 12px; color: var(--mu); font-weight: 600">+55 85 98812-4471 · IA atendendo</span></span>
+<span style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; padding: 6px 10px; border-radius: 999px; background: var(--ac); color: var(--onac)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Venda recuperada · R$ 349,90</span>
+<button style="height: 38px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--gb); background: var(--glass2); color: var(--tx); font-size: 13px; font-weight: 800; cursor: pointer">Assumir conversa</button>
+</header>
+<div style="flex: 1; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+<span style="align-self: center; font-size: 11px; font-weight: 700; color: var(--mu); padding: 4px 10px; border-radius: 999px; background: var(--line)">Ontem</span>
+<div class="g" style="align-self: flex-start; max-width: 60%; padding: 10px 14px; border-radius: 18px 18px 18px 6px; font-size: 14px; line-height: 20px">Oi! Vi o Runner Pro no Instagram, tem no 38?<span style="display: block; text-align: right; font-size: 11px; color: var(--mu)">19:42</span></div>
+<div style="align-self: flex-end; max-width: 60%; padding: 10px 14px; border-radius: 18px 18px 6px 18px; font-size: 14px; line-height: 20px; background: var(--acs); border: 1px solid var(--gb)">Oi, Carla! Tem sim: Runner Pro preto no 38, 3 unidades em estoque. Quer que eu separe um pra você?<span style="display: flex; justify-content: flex-end; gap: 6px; font-size: 11px; color: var(--mu)"><span style="font-weight: 800; color: var(--act)">IA</span>19:42</span></div>
+<span style="align-self: center; font-size: 11px; font-weight: 700; color: var(--or); background: var(--ors); padding: 5px 10px; border-radius: 999px">Sem resposta há 24h · movida para Em recuperação</span>
+<div style="align-self: flex-end; max-width: 60%; padding: 10px 14px; border-radius: 18px 18px 6px 18px; font-size: 14px; line-height: 20px; background: var(--acs); border: 1px solid var(--gb)">Carla, seu Runner Pro 38 continua separado. Fechando até as 18h, o frete sai grátis.<span style="display: flex; justify-content: flex-end; gap: 6px; font-size: 11px; color: var(--mu)"><span style="font-weight: 800; color: var(--act)">IA · Follow-up 1</span>10:15</span></div>
+<span style="align-self: center; font-size: 11px; font-weight: 700; color: var(--mu); padding: 4px 10px; border-radius: 999px; background: var(--line)">Hoje</span>
+<div class="g" style="align-self: flex-start; max-width: 60%; padding: 10px 14px; border-radius: 18px 18px 18px 6px; font-size: 14px; line-height: 20px">Fechado! Manda o pix que já pago<span style="display: block; text-align: right; font-size: 11px; color: var(--mu)">11:03</span></div>
+<div style="align-self: flex-end; max-width: 60%; padding: 10px 14px; border-radius: 18px 18px 6px 18px; font-size: 14px; line-height: 20px; background: var(--acs); border: 1px solid var(--gb)">Perfeito! Total de R$ 349,90. Te enviei a chave pix logo abaixo.<span style="display: flex; justify-content: flex-end; gap: 6px; font-size: 11px; color: var(--mu)"><span style="font-weight: 800; color: var(--act)">IA</span>11:03</span></div>
+<span style="align-self: center; font-size: 11px; font-weight: 800; color: var(--onac); background: var(--ac); padding: 5px 10px; border-radius: 999px">Pagamento confirmado · estoque atualizado (−1)</span>
+</div>
+<div style="display: flex; gap: 10px; padding: 14px 20px 18px; border-top: 1px solid var(--line)">
+<label style="flex: 1; display: flex; align-items: center; height: 48px; padding: 0 14px; border-radius: 16px; background: var(--line)">
+<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Mensagem</span>
+<input type="text" placeholder="Escreva para intervir… ( / para respostas rápidas)" style="flex: 1; border: 0; background: transparent; outline: none; font-size: 14px; color: var(--tx)">
+</label>
+<button aria-label="Enviar" style="width: 48px; height: 48px; border-radius: 16px; border: 0; background: var(--ac); color: var(--onac); display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
+</div>
+</section>
+
+<aside class="g" aria-label="Ficha do cliente" style="position: relative; flex: 1 1 260px; max-width: 320px; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 16px; box-sizing: border-box">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center">
+<span style="width: 64px; height: 64px; border-radius: 50%; background: var(--acs); color: var(--act); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px">CM</span>
+<span style="font-weight: 800; font-size: 17px">Carla Mendes</span>
+<span style="font-size: 12px; color: var(--mu); font-weight: 600">Cliente desde 12/03/2026</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<span style="padding: 12px; border-radius: 14px; background: var(--line); display: flex; flex-direction: column"><span style="font-size: 11px; color: var(--mu); font-weight: 700">Pedidos</span><span class="num" style="font-size: 18px; font-weight: 800">3</span></span>
+<span style="padding: 12px; border-radius: 14px; background: var(--line); display: flex; flex-direction: column"><span style="font-size: 11px; color: var(--mu); font-weight: 700">Total gasto</span><span class="num" style="font-size: 18px; font-weight: 800">R$ 829,70</span></span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; font-weight: 800; color: var(--mu)">Resumo da IA</span>
+<p style="margin: 0; font-size: 13px; line-height: 19px">Responde melhor após 19h. Hesita pelo frete; fechou com frete grátis. Interesse em tênis de corrida, numeração 38.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; font-weight: 800; color: var(--mu)">Histórico</span>
+<span style="display: flex; justify-content: space-between; font-size: 13px"><span style="font-weight: 700">20/11 · Runner Pro</span><span style="font-weight: 800; color: var(--act)">Recuperada</span></span>
+<span style="display: flex; justify-content: space-between; font-size: 13px"><span style="font-weight: 700">02/09 · Troca</span><span style="color: var(--mu); font-weight: 700">Resolvido</span></span>
+<span style="display: flex; justify-content: space-between; font-size: 13px"><span style="font-weight: 700">14/05 · Kit meias</span><span style="color: var(--mu); font-weight: 700">Compra</span></span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; font-weight: 800; color: var(--mu)">Produto da conversa</span>
+<span style="display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 14px; background: var(--line)"><span style="display: flex; flex-direction: column; flex: 1"><span style="font-size: 13px; font-weight: 800">Runner Pro 38 preto</span><span class="num" style="font-size: 12px; color: var(--mu); font-weight: 600">Estoque: 2 un. · R$ 349,90</span></span><span style="font-size: 11px; font-weight: 800; color: var(--or)">Em baixa</span></span>
+</div>
+</aside>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["escuro","claro"],"default":"claro","section":"Tema"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { q: 'todas' }; }
+  renderVals() {
+    var self = this;
+    var Q = {
+      novos: { label: 'Novo', bg: 'var(--bls)', fg: 'var(--bl)' },
+      rec: { label: 'Em recuperação', bg: 'var(--ors)', fg: 'var(--or)' },
+      antigos: { label: 'Antigo sem resposta', bg: 'var(--line)', fg: 'var(--mu)' }
+    };
+    var all = [
+      { ini: 'CM', name: 'Carla Mendes', time: '2 min', msg: 'Fechado! Manda o pix que já pago', q: 'rec', sold: true, sel: true },
+      { ini: 'RS', name: 'Rafael Souza', time: 'agora', msg: 'Tem o Runner Pro azul no 42?', q: 'novos', sold: false },
+      { ini: 'JP', name: 'Juliana Prado', time: '18 min', msg: 'Vou pensar e te aviso', q: 'rec', sold: false },
+      { ini: 'ML', name: 'Marcos Lima', time: '32 min', msg: 'Qual o prazo de entrega para Fortaleza?', q: 'novos', sold: false },
+      { ini: 'DA', name: 'Diego Alves', time: '1 h', msg: 'Pode ser no cartão em 3x', q: 'rec', sold: true },
+      { ini: 'PG', name: 'Patrícia Gomes', time: '34 d', msg: 'Ok, obrigada', q: 'antigos', sold: false },
+      { ini: 'AR', name: 'Ana Ribeiro', time: '41 d', msg: 'Ainda tem o kit presente?', q: 'antigos', sold: false }
+    ];
+    var cur = this.state.q;
+    return {
+      tema: this.props.tema === 'escuro' ? 'escuro' : 'claro',
+      queues: [['todas', 'Todas', '48'], ['novos', 'Novos', '12'], ['rec', 'Em recuperação', '21'], ['antigos', 'Sem resposta', '9'], ['vendas', 'Recuperadas', '6']].map(function (t) {
+        var on = cur === t[0];
+        return { label: t[1], count: t[2], on: on ? 'true' : 'false', bg: on ? 'var(--ac)' : 'transparent', fg: on ? 'var(--onac)' : 'var(--tx)', pick: function () { self.setState({ q: t[0] }); } };
+      }),
+      items: all.filter(function (c) { return cur === 'todas' ? true : (cur === 'vendas' ? c.sold : c.q === cur); }).map(function (c) {
+        var s = Q[c.q];
+        return Object.assign({}, c, { qLabel: s.label, qBg: s.bg, qFg: s.fg, avBg: c.sold ? 'var(--acs)' : s.bg, avFg: c.sold ? 'var(--act)' : s.fg, sel: c.sel ? 'var(--glass2)' : 'transparent' });
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

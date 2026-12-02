@@ -1,0 +1,413 @@
+{
+ "size": {
+  "w": 390,
+  "h": 844
+ },
+ "viewport": {
+  "w": 390,
+  "h": 844
+ },
+ "texts": [
+  {
+   "t": "Recupere vendas no WhatsApp, no automático.",
+   "kind": "text",
+   "tag": "h1",
+   "path": "div.rf.escuro > main > div > div > h1",
+   "x": 24,
+   "y": 122,
+   "w": 285,
+   "h": 108,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "30px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro",
+     "backgroundColor": "rgb(7, 9, 8)",
+     "borderRadius": "0px",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    }
+   }
+  },
+  {
+   "t": "Entre para ver suas conversas, filas e o que a IA já recuperou hoje.",
+   "kind": "text",
+   "tag": "p",
+   "path": "div.rf.escuro > main > div > div > p",
+   "x": 24,
+   "y": 239,
+   "w": 324,
+   "h": 41,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro",
+     "backgroundColor": "rgb(7, 9, 8)",
+     "borderRadius": "0px",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    }
+   }
+  },
+  {
+   "t": "E-mail",
+   "kind": "text",
+   "tag": "label",
+   "path": "x-dc > div.rf.escuro > main > form > label",
+   "x": 24,
+   "y": 304,
+   "w": 40,
+   "h": 16,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "13px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro",
+     "backgroundColor": "rgb(7, 9, 8)",
+     "borderRadius": "0px",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    }
+   }
+  },
+  {
+   "t": "Senha",
+   "kind": "text",
+   "tag": "label",
+   "path": "x-dc > div.rf.escuro > main > form > label",
+   "x": 24,
+   "y": 390,
+   "w": 40,
+   "h": 16,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "13px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro",
+     "backgroundColor": "rgb(7, 9, 8)",
+     "borderRadius": "0px",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    }
+   }
+  },
+  {
+   "t": "Esqueci a senha",
+   "kind": "text",
+   "tag": "a",
+   "path": "x-dc > div.rf.escuro > main > form > a",
+   "x": 263,
+   "y": 476,
+   "w": 103,
+   "h": 16,
+   "style": {
+    "color": "rgb(43, 217, 124)",
+    "fontSize": "13px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro",
+     "backgroundColor": "rgb(7, 9, 8)",
+     "borderRadius": "0px",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    }
+   }
+  },
+  {
+   "t": "Entrar",
+   "kind": "text",
+   "tag": "a",
+   "path": "x-dc > div.rf.escuro > main > form > a",
+   "x": 171,
+   "y": 521,
+   "w": 49,
+   "h": 20,
+   "style": {
+    "color": "rgb(4, 20, 10)",
+    "fontSize": "16px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.escuro > main > form > a",
+     "backgroundColor": "rgb(43, 217, 124)",
+     "borderRadius": "16px",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 24,
+     "y": 504,
+     "w": 342,
+     "h": 54
+    }
+   }
+  },
+  {
+   "t": "ou",
+   "kind": "text",
+   "tag": "div",
+   "path": "x-dc > div.rf.escuro > main > div",
+   "x": 188,
+   "y": 580,
+   "w": 15,
+   "h": 15,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "12px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro",
+     "backgroundColor": "rgb(7, 9, 8)",
+     "borderRadius": "0px",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    }
+   }
+  },
+  {
+   "t": "Receber link de acesso por e-mail",
+   "kind": "text",
+   "tag": "a",
+   "path": "x-dc > div.rf.escuro > main > div > a.g",
+   "x": 86,
+   "y": 635,
+   "w": 247,
+   "h": 19,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "15px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.escuro > main > div > a.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "16px",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 24,
+     "y": 617,
+     "w": 342,
+     "h": 54
+    }
+   }
+  },
+  {
+   "t": "Receber código no WhatsApp",
+   "kind": "text",
+   "tag": "a",
+   "path": "x-dc > div.rf.escuro > main > div > a.g",
+   "x": 100,
+   "y": 699,
+   "w": 218,
+   "h": 19,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "15px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.escuro > main > div > a.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "16px",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 24,
+     "y": 681,
+     "w": 342,
+     "h": 54
+    }
+   }
+  },
+  {
+   "t": "Ainda não usa o Recuperafone?",
+   "kind": "text",
+   "tag": "p",
+   "path": "x-dc > div.rf.escuro > p",
+   "x": 26,
+   "y": 787,
+   "w": 217,
+   "h": 17,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "14px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro",
+     "backgroundColor": "rgb(7, 9, 8)",
+     "borderRadius": "0px",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    }
+   }
+  },
+  {
+   "t": "Criar conta grátis",
+   "kind": "text",
+   "tag": "a",
+   "path": "x-dc > div.rf.escuro > p > a",
+   "x": 244,
+   "y": 787,
+   "w": 120,
+   "h": 17,
+   "style": {
+    "color": "rgb(43, 217, 124)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro",
+     "backgroundColor": "rgb(7, 9, 8)",
+     "borderRadius": "0px",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    }
+   }
+  },
+  {
+   "t": "voce@sualoja.com.br",
+   "kind": "placeholder",
+   "tag": "input",
+   "path": "div.rf.escuro > main > form > label > input.fld",
+   "x": 24,
+   "y": 326,
+   "w": 342,
+   "h": 52,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "15px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "input",
+     "path": "div.rf.escuro > main > form > label > input.fld",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "16px",
+     "padding": "0px 16px 0px 16px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 24,
+     "y": 326,
+     "w": 342,
+     "h": 52
+    }
+   }
+  },
+  {
+   "t": "•••••••••••",
+   "kind": "value",
+   "tag": "input",
+   "path": "div.rf.escuro > main > form > label > input.fld",
+   "x": 24,
+   "y": 412,
+   "w": 342,
+   "h": 52,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "15px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "input",
+     "path": "div.rf.escuro > main > form > label > input.fld",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "16px",
+     "padding": "0px 16px 0px 16px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 24,
+     "y": 412,
+     "w": 342,
+     "h": 52
+    }
+   }
+  }
+ ],
+ "title": "Recuperafone — Entrar",
+ "shim": {
+  "errors": [],
+  "warnings": []
+ },
+ "console": [],
+ "url": "http://127.0.0.1:38655/Login.dc.html?tema=escuro",
+ "sanity": {
+  "leftovers": [],
+  "scTags": 0,
+  "inlineHandlers": 0,
+  "rootSize": [
+   390,
+   844
+  ],
+  "elements": 33,
+  "stats": {
+   "loops": [],
+   "ifs": [],
+   "renders": 1
+  },
+  "preview": {
+   "width": 390,
+   "height": 844
+  },
+  "props": {
+   "tema": "escuro"
+  }
+ },
+ "screen": {
+  "name": "Login",
+  "route": "/#/login",
+  "width": 390,
+  "height": 844,
+  "tema": "escuro",
+  "login": null
+ }
+}

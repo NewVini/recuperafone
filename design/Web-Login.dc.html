@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Recuperafone — Entrar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.rf{--bg:#070908;--glass:rgba(255,255,255,.055);--gb:rgba(255,255,255,.11);--glass2:rgba(255,255,255,.09);--tx:#F2F5F3;--mu:#9AA5A0;--ac:#2BD97C;--act:#2BD97C;--acs:rgba(43,217,124,.14);--onac:#04140A;--or:#F5B544;--ors:rgba(245,181,68,.14);--bl:#7AB8FF;--bls:rgba(122,184,255,.14);--rd:#FF8A8A;--rds:rgba(255,122,122,.14);--glow:rgba(43,217,124,.24);--glow2:rgba(43,217,124,.10);--line:rgba(255,255,255,.08);--bar:rgba(255,255,255,.22);font-family:Manrope,system-ui,sans-serif;color:var(--tx);background:var(--bg)}
+.rf.claro{--bg:#DCE0DE;--glass:rgba(255,255,255,.55);--gb:rgba(255,255,255,.9);--glass2:rgba(255,255,255,.78);--tx:#101513;--mu:#4A5450;--act:#0B7A43;--acs:rgba(22,163,74,.16);--or:#8A5300;--ors:rgba(245,165,36,.22);--bl:#1F5FAF;--bls:rgba(90,169,255,.22);--rd:#B42318;--rds:rgba(220,60,40,.14);--glow:rgba(43,217,124,.34);--glow2:rgba(120,130,125,.30);--line:rgba(16,21,19,.09);--bar:rgba(16,21,19,.18)}
+.g{background:var(--glass);border:1px solid var(--gb);backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%)}
+.glow{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none}
+.num{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.nav a{display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:12px;text-decoration:none;color:var(--mu);font-size:14px;font-weight:700}
+.nav a:hover{background:var(--line);color:var(--tx)}
+.nav a.on{background:var(--acs);color:var(--act)}
+table{border-collapse:collapse;width:100%}
+th{font-size:12px;color:var(--mu);font-weight:700;text-align:left;padding:0 12px 10px;white-space:nowrap}
+td{font-size:14px;padding:12px;border-top:1px solid var(--line);white-space:nowrap}
+.fld{height:42px;border-radius:12px;border:1px solid var(--gb);background:var(--glass2);color:var(--tx);font:600 14px Manrope,system-ui,sans-serif;padding:0 12px;outline:none;width:100%;box-sizing:border-box}
+textarea.fld{height:auto;padding:12px;line-height:20px;resize:vertical;font-weight:500}
+.fld option{color:#101513}
+.fld::placeholder{color:var(--mu)}
+.btn{height:42px;padding:0 16px;border-radius:12px;border:1px solid var(--gb);background:var(--glass2);color:var(--tx);font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn.pri{background:var(--ac);color:var(--onac);border:0}
+.pill{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+button,input,select,textarea{font-family:inherit}
+a{color:var(--act)}a:hover{color:var(--tx)}
+</style>
+</helmet>
+<div class="rf {{tema}}" style="position: relative; min-height: 100vh; overflow: hidden; box-sizing: border-box; padding: 20px; display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch">
+<div class="glow" style="width: 620px; height: 620px; left: -200px; top: -240px; background: var(--glow)"></div>
+<div class="glow" style="width: 520px; height: 520px; right: -200px; bottom: -200px; background: var(--glow2)"></div>
+<section class="g" style="position: relative; flex: 1 1 520px; min-width: 0; border-radius: 28px; padding: 40px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; box-sizing: border-box; min-height: 820px">
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="width: 44px; height: 44px; border-radius: 14px; background: var(--ac); color: var(--onac); display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v5h-5"/><path d="M9 12l2 2 4-4"/></svg></span>
+<span style="font-size: 20px; font-weight: 800; letter-spacing: -.02em">Recuperafone</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 18px; max-width: 560px">
+<h1 style="margin: 0; font-size: 52px; line-height: 58px; font-weight: 800; letter-spacing: -.035em">Cada conversa parada no WhatsApp é uma venda esperando.</h1>
+<p style="margin: 0; font-size: 18px; line-height: 28px; color: var(--mu)">A IA atende na hora, organiza seus clientes em filas e volta a falar com quem sumiu, usando o estoque real da sua loja.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<div style="flex: 1 1 220px; border-radius: 22px; padding: 18px; background: var(--glass2); border: 1px solid var(--gb); display: flex; flex-direction: column; gap: 10px">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; color: var(--act)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Venda recuperada</span>
+<span style="font-size: 15px; font-weight: 700">Carla M. · Runner Pro 38</span>
+<span class="num" style="font-size: 26px; font-weight: 800">R$ 349,90</span>
+<span style="font-size: 12px; color: var(--mu); font-weight: 600">Sem resposta há 1 dia → follow-up da IA → pix confirmado</span>
+</div>
+<div style="flex: 1 1 220px; border-radius: 22px; padding: 18px; background: var(--glass2); border: 1px solid var(--gb); display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 13px; font-weight: 800; color: var(--mu)">Filas agora</span>
+<span style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 700"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 50%; background: var(--bl)"></span>Novos</span><span class="num">12</span></span>
+<span style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 700"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 50%; background: var(--or)"></span>Em recuperação</span><span class="num">21</span></span>
+<span style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 700"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 50%; background: var(--mu)"></span>Sem resposta</span><span class="num">9</span></span>
+</div>
+</div>
+</section>
+
+<section style="position: relative; flex: 1 1 420px; max-width: 560px; min-width: 0; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box">
+<div style="width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -.02em">Entrar</h2>
+<p style="margin: 0; font-size: 15px; color: var(--mu)">Bem-vindo de volta. Sua IA não parou de atender.</p>
+</div>
+<form style="display: flex; flex-direction: column; gap: 14px; margin: 0">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700; color: var(--mu)">E-mail<input class="fld" type="email" placeholder="voce@sualoja.com.br" autocomplete="email" style="height: 50px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700; color: var(--mu)"><span style="display: flex; justify-content: space-between">Senha<a href="Web-Login.dc.html" style="text-decoration: none; font-weight: 800">Esqueci a senha</a></span><input class="fld" type="password" value="senhasegura" autocomplete="current-password" style="height: 50px"></label>
+<label style="display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; color: var(--mu)"><input type="checkbox" checked style="width: 18px; height: 18px; margin: 0; accent-color: #2BD97C">Manter conectado neste computador</label>
+<a href="Web-Painel.dc.html" class="btn pri" style="height: 52px; font-size: 16px">Entrar</a>
+</form>
+<div style="display: flex; align-items: center; gap: 12px; color: var(--mu); font-size: 12px; font-weight: 700"><span style="flex: 1; height: 1px; background: var(--line)"></span>ou<span style="flex: 1; height: 1px; background: var(--line)"></span></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<a href="Web-Painel.dc.html" class="btn" style="height: 48px">Link por e-mail</a>
+<a href="Web-Painel.dc.html" class="btn" style="height: 48px">Código no WhatsApp</a>
+</div>
+<p style="margin: 0; text-align: center; font-size: 14px; color: var(--mu); font-weight: 600">Ainda não tem conta? <a href="Web-Cadastro.dc.html" style="font-weight: 800; text-decoration: none">Criar conta</a></p>
+<p style="margin: 0; text-align: center; font-size: 12px; color: var(--mu)">Acesso da equipe Recuperafone: <a href="Admin.dc.html" style="font-weight: 700; text-decoration: none">painel admin</a></p>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["escuro","claro"],"default":"escuro","section":"Tema"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() { return { tema: this.props.tema === 'claro' ? 'claro' : 'escuro' }; }
+}
+</script>
+</body>
+</html>

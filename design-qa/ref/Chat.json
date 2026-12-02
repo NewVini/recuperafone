@@ -1,0 +1,777 @@
+{
+ "size": {
+  "w": 390,
+  "h": 844
+ },
+ "viewport": {
+  "w": 390,
+  "h": 844
+ },
+ "texts": [
+  {
+   "t": "CM",
+   "kind": "text",
+   "tag": "span",
+   "path": "x-dc > div.rf.escuro > header > a > span",
+   "x": 81,
+   "y": 39,
+   "w": 24,
+   "h": 17,
+   "style": {
+    "color": "rgb(43, 217, 124)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "span",
+     "path": "x-dc > div.rf.escuro > header > a > span",
+     "backgroundColor": "rgba(43, 217, 124, 0.14)",
+     "borderRadius": "50%",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 72,
+     "y": 26,
+     "w": 42,
+     "h": 42
+    }
+   }
+  },
+  {
+   "t": "Carla Mendes",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > header > a > span > span",
+   "x": 124,
+   "y": 30,
+   "w": 110,
+   "h": 20,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "16px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro",
+     "backgroundColor": "rgb(7, 9, 8)",
+     "borderRadius": "0px",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    }
+   }
+  },
+  {
+   "t": "+55 85 98812-4471 · Ver ficha",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > header > a > span > span",
+   "x": 124,
+   "y": 50,
+   "w": 176,
+   "h": 15,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "12px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro",
+     "backgroundColor": "rgb(7, 9, 8)",
+     "borderRadius": "0px",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    }
+   }
+  },
+  {
+   "t": "Venda recuperada ·",
+   "kind": "text",
+   "tag": "span",
+   "path": "x-dc > div.rf.escuro > div > span > span",
+   "x": 79,
+   "y": 96,
+   "w": 138,
+   "h": 17,
+   "style": {
+    "color": "rgb(43, 217, 124)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro > div",
+     "backgroundColor": "rgba(43, 217, 124, 0.14)",
+     "borderRadius": "18px",
+     "padding": "12px 14px 12px 14px",
+     "borderColor": "rgb(43, 217, 124)",
+     "borderWidth": "1px",
+     "x": 16,
+     "y": 82,
+     "w": 358,
+     "h": 62
+    }
+   }
+  },
+  {
+   "t": "R$ 349,90",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > div > span > span > span.num",
+   "x": 217,
+   "y": 96,
+   "w": 69,
+   "h": 17,
+   "style": {
+    "color": "rgb(43, 217, 124)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro > div",
+     "backgroundColor": "rgba(43, 217, 124, 0.14)",
+     "borderRadius": "18px",
+     "padding": "12px 14px 12px 14px",
+     "borderColor": "rgb(43, 217, 124)",
+     "borderWidth": "1px",
+     "x": 16,
+     "y": 82,
+     "w": 358,
+     "h": 62
+    }
+   }
+  },
+  {
+   "t": "Runner Pro 38 preto · −1 un. no estoque",
+   "kind": "text",
+   "tag": "span",
+   "path": "x-dc > div.rf.escuro > div > span > span",
+   "x": 79,
+   "y": 115,
+   "w": 228,
+   "h": 15,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "12px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro > div",
+     "backgroundColor": "rgba(43, 217, 124, 0.14)",
+     "borderRadius": "18px",
+     "padding": "12px 14px 12px 14px",
+     "borderColor": "rgb(43, 217, 124)",
+     "borderWidth": "1px",
+     "x": 16,
+     "y": 82,
+     "w": 358,
+     "h": 62
+    }
+   }
+  },
+  {
+   "t": "Ontem",
+   "kind": "text",
+   "tag": "span",
+   "path": "x-dc > div.rf.escuro > section[aria-label=\"Mensagens\"] > span.g",
+   "x": 177,
+   "y": 163,
+   "w": 36,
+   "h": 14,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "11px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "span",
+     "path": "x-dc > div.rf.escuro > section[aria-label=\"Mensagens\"] > span.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "999px",
+     "padding": "4px 10px 4px 10px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 166,
+     "y": 158,
+     "w": 58,
+     "h": 24
+    }
+   }
+  },
+  {
+   "t": "Oi! Vi o Runner Pro no Instagram, tem no 38?",
+   "kind": "text",
+   "tag": "div",
+   "path": "x-dc > div.rf.escuro > section[aria-label=\"Mensagens\"] > div.g",
+   "x": 29,
+   "y": 202,
+   "w": 269,
+   "h": 37,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro > section[aria-label=\"Mensagens\"] > div.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "18px 18px 18px 6px",
+     "padding": "10px 12px 10px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 16,
+     "y": 190,
+     "w": 296,
+     "h": 84
+    }
+   }
+  },
+  {
+   "t": "19:42",
+   "kind": "text",
+   "tag": "span",
+   "path": "x-dc > div.rf.escuro > section[aria-label=\"Mensagens\"] > div.g > span",
+   "x": 271,
+   "y": 246,
+   "w": 28,
+   "h": 14,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "11px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro > section[aria-label=\"Mensagens\"] > div.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "18px 18px 18px 6px",
+     "padding": "10px 12px 10px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 16,
+     "y": 190,
+     "w": 296,
+     "h": 84
+    }
+   }
+  },
+  {
+   "t": "Oi, Carla! Tem sim: Runner Pro preto no 38, 3 unidades em estoque. Quer que eu separe um pra você?",
+   "kind": "text",
+   "tag": "div",
+   "path": "x-dc > div.rf.escuro > section[aria-label=\"Mensagens\"] > div",
+   "x": 81,
+   "y": 294,
+   "w": 269,
+   "h": 57,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro > section[aria-label=\"Mensagens\"] > div",
+     "backgroundColor": "rgba(43, 217, 124, 0.14)",
+     "borderRadius": "18px 18px 6px",
+     "padding": "10px 12px 10px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 68,
+     "y": 282,
+     "w": 306,
+     "h": 104
+    }
+   }
+  },
+  {
+   "t": "IA",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > section[aria-label=\"Mensagens\"] > div > span > span",
+   "x": 315,
+   "y": 358,
+   "w": 12,
+   "h": 14,
+   "style": {
+    "color": "rgb(43, 217, 124)",
+    "fontSize": "11px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro > section[aria-label=\"Mensagens\"] > div",
+     "backgroundColor": "rgba(43, 217, 124, 0.14)",
+     "borderRadius": "18px 18px 6px",
+     "padding": "10px 12px 10px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 68,
+     "y": 282,
+     "w": 306,
+     "h": 104
+    }
+   }
+  },
+  {
+   "t": "19:42",
+   "kind": "text",
+   "tag": "span",
+   "path": "x-dc > div.rf.escuro > section[aria-label=\"Mensagens\"] > div > span",
+   "x": 333,
+   "y": 358,
+   "w": 28,
+   "h": 14,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "11px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro > section[aria-label=\"Mensagens\"] > div",
+     "backgroundColor": "rgba(43, 217, 124, 0.14)",
+     "borderRadius": "18px 18px 6px",
+     "padding": "10px 12px 10px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 68,
+     "y": 282,
+     "w": 306,
+     "h": 104
+    }
+   }
+  },
+  {
+   "t": "Sem resposta há 24h · movida para Em recuperação",
+   "kind": "text",
+   "tag": "span",
+   "path": "x-dc > div.rf.escuro > section[aria-label=\"Mensagens\"] > span",
+   "x": 56,
+   "y": 399,
+   "w": 278,
+   "h": 14,
+   "style": {
+    "color": "rgb(245, 181, 68)",
+    "fontSize": "11px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "span",
+     "path": "x-dc > div.rf.escuro > section[aria-label=\"Mensagens\"] > span",
+     "backgroundColor": "rgba(245, 181, 68, 0.14)",
+     "borderRadius": "999px",
+     "padding": "5px 10px 5px 10px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 46,
+     "y": 394,
+     "w": 298,
+     "h": 24
+    }
+   }
+  },
+  {
+   "t": "Carla, seu Runner Pro 38 continua separado. Fechando até as 18h, o frete sai grátis.",
+   "kind": "text",
+   "tag": "div",
+   "path": "x-dc > div.rf.escuro > section[aria-label=\"Mensagens\"] > div",
+   "x": 81,
+   "y": 438,
+   "w": 279,
+   "h": 57,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro > section[aria-label=\"Mensagens\"] > div",
+     "backgroundColor": "rgba(43, 217, 124, 0.14)",
+     "borderRadius": "18px 18px 6px",
+     "padding": "10px 12px 10px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 68,
+     "y": 426,
+     "w": 306,
+     "h": 104
+    }
+   }
+  },
+  {
+   "t": "IA · Follow-up 1",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > section[aria-label=\"Mensagens\"] > div > span > span",
+   "x": 247,
+   "y": 502,
+   "w": 82,
+   "h": 14,
+   "style": {
+    "color": "rgb(43, 217, 124)",
+    "fontSize": "11px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro > section[aria-label=\"Mensagens\"] > div",
+     "backgroundColor": "rgba(43, 217, 124, 0.14)",
+     "borderRadius": "18px 18px 6px",
+     "padding": "10px 12px 10px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 68,
+     "y": 426,
+     "w": 306,
+     "h": 104
+    }
+   }
+  },
+  {
+   "t": "10:15",
+   "kind": "text",
+   "tag": "span",
+   "path": "x-dc > div.rf.escuro > section[aria-label=\"Mensagens\"] > div > span",
+   "x": 335,
+   "y": 502,
+   "w": 26,
+   "h": 14,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "11px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro > section[aria-label=\"Mensagens\"] > div",
+     "backgroundColor": "rgba(43, 217, 124, 0.14)",
+     "borderRadius": "18px 18px 6px",
+     "padding": "10px 12px 10px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 68,
+     "y": 426,
+     "w": 306,
+     "h": 104
+    }
+   }
+  },
+  {
+   "t": "Hoje",
+   "kind": "text",
+   "tag": "span",
+   "path": "x-dc > div.rf.escuro > section[aria-label=\"Mensagens\"] > span.g",
+   "x": 183,
+   "y": 543,
+   "w": 25,
+   "h": 14,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "11px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "span",
+     "path": "x-dc > div.rf.escuro > section[aria-label=\"Mensagens\"] > span.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "999px",
+     "padding": "4px 10px 4px 10px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 172,
+     "y": 538,
+     "w": 47,
+     "h": 24
+    }
+   }
+  },
+  {
+   "t": "Fechado! Manda o pix que já pago",
+   "kind": "text",
+   "tag": "div",
+   "path": "x-dc > div.rf.escuro > section[aria-label=\"Mensagens\"] > div.g",
+   "x": 29,
+   "y": 582,
+   "w": 228,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro > section[aria-label=\"Mensagens\"] > div.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "18px 18px 18px 6px",
+     "padding": "10px 12px 10px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 16,
+     "y": 570,
+     "w": 254,
+     "h": 64
+    }
+   }
+  },
+  {
+   "t": "11:03",
+   "kind": "text",
+   "tag": "span",
+   "path": "x-dc > div.rf.escuro > section[aria-label=\"Mensagens\"] > div.g > span",
+   "x": 231,
+   "y": 606,
+   "w": 26,
+   "h": 14,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "11px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro > section[aria-label=\"Mensagens\"] > div.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "18px 18px 18px 6px",
+     "padding": "10px 12px 10px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 16,
+     "y": 570,
+     "w": 254,
+     "h": 64
+    }
+   }
+  },
+  {
+   "t": "Perfeito! Total de R$ 349,90. Te enviei a chave pix logo abaixo.",
+   "kind": "text",
+   "tag": "div",
+   "path": "x-dc > div.rf.escuro > section[aria-label=\"Mensagens\"] > div",
+   "x": 81,
+   "y": 654,
+   "w": 264,
+   "h": 37,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro > section[aria-label=\"Mensagens\"] > div",
+     "backgroundColor": "rgba(43, 217, 124, 0.14)",
+     "borderRadius": "18px 18px 6px",
+     "padding": "10px 12px 10px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 68,
+     "y": 642,
+     "w": 306,
+     "h": 84
+    }
+   }
+  },
+  {
+   "t": "IA",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > section[aria-label=\"Mensagens\"] > div > span > span",
+   "x": 318,
+   "y": 698,
+   "w": 12,
+   "h": 14,
+   "style": {
+    "color": "rgb(43, 217, 124)",
+    "fontSize": "11px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro > section[aria-label=\"Mensagens\"] > div",
+     "backgroundColor": "rgba(43, 217, 124, 0.14)",
+     "borderRadius": "18px 18px 6px",
+     "padding": "10px 12px 10px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 68,
+     "y": 642,
+     "w": 306,
+     "h": 84
+    }
+   }
+  },
+  {
+   "t": "11:03",
+   "kind": "text",
+   "tag": "span",
+   "path": "x-dc > div.rf.escuro > section[aria-label=\"Mensagens\"] > div > span",
+   "x": 335,
+   "y": 698,
+   "w": 26,
+   "h": 14,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "11px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro > section[aria-label=\"Mensagens\"] > div",
+     "backgroundColor": "rgba(43, 217, 124, 0.14)",
+     "borderRadius": "18px 18px 6px",
+     "padding": "10px 12px 10px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 68,
+     "y": 642,
+     "w": 306,
+     "h": 84
+    }
+   }
+  },
+  {
+   "t": "Pagamento confirmado · venda recuperada",
+   "kind": "text",
+   "tag": "span",
+   "path": "x-dc > div.rf.escuro > section[aria-label=\"Mensagens\"] > span",
+   "x": 87,
+   "y": 739,
+   "w": 235,
+   "h": 14,
+   "style": {
+    "color": "rgb(4, 20, 10)",
+    "fontSize": "11px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "span",
+     "path": "x-dc > div.rf.escuro > section[aria-label=\"Mensagens\"] > span",
+     "backgroundColor": "rgb(43, 217, 124)",
+     "borderRadius": "999px",
+     "padding": "5px 10px 5px 10px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 59,
+     "y": 734,
+     "w": 273,
+     "h": 24
+    }
+   }
+  },
+  {
+   "t": "IA atendendo",
+   "kind": "text",
+   "tag": "span",
+   "path": "x-dc > div.rf.escuro > footer.g > div > span",
+   "x": 73,
+   "y": 737,
+   "w": 85,
+   "h": 16,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "13px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "footer",
+     "path": "x-dc > div.rf.escuro > footer.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "24px 24px 0px 0px",
+     "padding": "12px 16px 24px 16px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 0,
+     "y": 715,
+     "w": 390,
+     "h": 129
+    }
+   }
+  },
+  {
+   "t": "Assumir conversa",
+   "kind": "text",
+   "tag": "button",
+   "path": "x-dc > div.rf.escuro > footer.g > div > button",
+   "x": 252,
+   "y": 738,
+   "w": 108,
+   "h": 15,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "12px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.escuro > footer.g > div > button",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "10px",
+     "padding": "0px 12px 0px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 239,
+     "y": 728,
+     "w": 134,
+     "h": 34
+    }
+   }
+  },
+  {
+   "t": "Escreva para intervir…",
+   "kind": "placeholder",
+   "tag": "input",
+   "path": "div.rf.escuro > footer.g > div > label > input",
+   "x": 31,
+   "y": 787,
+   "w": 272,
+   "h": 19,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "input",
+     "path": "div.rf.escuro > footer.g > div > label > input",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "1px 2px 1px 2px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 31,
+     "y": 787,
+     "w": 272,
+     "h": 19
+    }
+   }
+  }
+ ],
+ "title": "Recuperafone — Chat",
+ "shim": {
+  "errors": [],
+  "warnings": []
+ },
+ "console": [],
+ "url": "http://127.0.0.1:38655/Chat.dc.html?tema=escuro",
+ "sanity": {
+  "leftovers": [],
+  "scTags": 0,
+  "inlineHandlers": 0,
+  "rootSize": [
+   390,
+   844
+  ],
+  "elements": 59,
+  "stats": {
+   "loops": [],
+   "ifs": [],
+   "renders": 1
+  },
+  "preview": {
+   "width": 390,
+   "height": 844
+  },
+  "props": {
+   "tema": "escuro"
+  }
+ },
+ "screen": {
+  "name": "Chat",
+  "route": "/#/conversas/c_carla",
+  "width": 390,
+  "height": 844,
+  "tema": "escuro",
+  "login": "owner"
+ }
+}

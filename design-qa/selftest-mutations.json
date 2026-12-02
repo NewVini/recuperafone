@@ -1,0 +1,28 @@
+{
+  "_doc": "Versão levemente alterada do design, usada por selftest.py para provar que o compare detecta divergências (e respeita as exceções aprovadas).",
+  "Login.dc.html": [
+    [">Entrar</a>", ">Acessar</a>"],
+    [">Esqueci a senha</a>", "></a>"]
+  ],
+  "Main.dc.html": [
+    ["font-size: 22px; font-weight: 800; letter-spacing: -.02em\">Painel</h1>", "font-size: 24px; font-weight: 800; letter-spacing: -.02em\">Painel</h1>"]
+  ],
+  "OnbChip.dc.html": [
+    ["font-weight: 800; letter-spacing: -.02em\">Conecte o chip da loja", "font-weight: 800; letter-spacing: -.02em; color: #F5B544\">Conecte o chip da loja"]
+  ],
+  "Web-Painel.dc.html": [
+    ["Relatório de recuperação</h1>", "Relatório de recuperações</h1>"]
+  ],
+  "Admin-Faturas.dc.html": [
+    ["td{font-size:14px;padding:12px", "td{font-size:14px;padding:15px"]
+  ],
+  "Web-Clientes.dc.html": [
+    ["--ac:#2BD97C", "--ac:#36C9B0"]
+  ],
+  "Config.dc.html": [
+    ["<span style=\"font-size: 12px; font-weight: 700; color: var(--mu)\">Tom de voz</span>", "<div role=\"tablist\" style=\"display: flex; gap: 6px; height: 120px; align-items: center\"><button>Identidade e tom</button><button>Contexto</button><button>Imagem → texto</button></div><span style=\"font-size: 12px; font-weight: 700; color: var(--mu)\">Tom de voz</span>"]
+  ],
+  "Web-Conversas.dc.html": [
+    ["<span style=\"font-size: 12px; font-weight: 800; color: var(--mu)\">Produto da conversa</span>", "<button style=\"height: 40px; border-radius: 12px\">Marcar venda recuperada feita</button><span style=\"font-size: 12px; font-weight: 800; color: var(--mu)\">Produto da conversa</span>"]
+  ]
+}

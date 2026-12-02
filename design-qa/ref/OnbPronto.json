@@ -1,0 +1,553 @@
+{
+ "size": {
+  "w": 390,
+  "h": 844
+ },
+ "viewport": {
+  "w": 390,
+  "h": 844
+ },
+ "texts": [
+  {
+   "t": "Tudo pronto, Larissa!",
+   "kind": "text",
+   "tag": "h1",
+   "path": "x-dc > div.rf.escuro > main > div > h1",
+   "x": 54,
+   "y": 158,
+   "w": 281,
+   "h": 34,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "28px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro",
+     "backgroundColor": "rgb(7, 9, 8)",
+     "borderRadius": "0px",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    }
+   }
+  },
+  {
+   "t": "A Rê já está atendendo no seu WhatsApp.",
+   "kind": "text",
+   "tag": "p",
+   "path": "x-dc > div.rf.escuro > main > div > p",
+   "x": 56,
+   "y": 207,
+   "w": 277,
+   "h": 17,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro",
+     "backgroundColor": "rgb(7, 9, 8)",
+     "borderRadius": "0px",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    }
+   }
+  },
+  {
+   "t": "✓",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > main > section.g > span > span",
+   "x": 41,
+   "y": 264,
+   "w": 12,
+   "h": 17,
+   "style": {
+    "color": "rgb(43, 217, 124)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "section",
+     "path": "x-dc > div.rf.escuro > main > section.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "22px",
+     "padding": "6px 16px 6px 16px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 24,
+     "y": 244,
+     "w": 342,
+     "h": 228
+    }
+   }
+  },
+  {
+   "t": "Plano Crescimento · 1.000 leads",
+   "kind": "text",
+   "tag": "span",
+   "path": "x-dc > div.rf.escuro > main > section.g > span",
+   "x": 65,
+   "y": 264,
+   "w": 219,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "section",
+     "path": "x-dc > div.rf.escuro > main > section.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "22px",
+     "padding": "6px 16px 6px 16px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 24,
+     "y": 244,
+     "w": 342,
+     "h": 228
+    }
+   }
+  },
+  {
+   "t": "✓",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > main > section.g > span > span",
+   "x": 41,
+   "y": 307,
+   "w": 12,
+   "h": 17,
+   "style": {
+    "color": "rgb(43, 217, 124)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "section",
+     "path": "x-dc > div.rf.escuro > main > section.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "22px",
+     "padding": "6px 16px 6px 16px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 24,
+     "y": 244,
+     "w": 342,
+     "h": 228
+    }
+   }
+  },
+  {
+   "t": "Chip +55 85 99104-2280 conectado",
+   "kind": "text",
+   "tag": "span",
+   "path": "x-dc > div.rf.escuro > main > section.g > span",
+   "x": 65,
+   "y": 307,
+   "w": 249,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "section",
+     "path": "x-dc > div.rf.escuro > main > section.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "22px",
+     "padding": "6px 16px 6px 16px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 24,
+     "y": 244,
+     "w": 342,
+     "h": 228
+    }
+   }
+  },
+  {
+   "t": "✓",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > main > section.g > span > span",
+   "x": 41,
+   "y": 350,
+   "w": 12,
+   "h": 17,
+   "style": {
+    "color": "rgb(43, 217, 124)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "section",
+     "path": "x-dc > div.rf.escuro > main > section.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "22px",
+     "padding": "6px 16px 6px 16px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 24,
+     "y": 244,
+     "w": 342,
+     "h": 228
+    }
+   }
+  },
+  {
+   "t": "IA “Rê” com tom amigável",
+   "kind": "text",
+   "tag": "span",
+   "path": "x-dc > div.rf.escuro > main > section.g > span",
+   "x": 65,
+   "y": 350,
+   "w": 177,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "section",
+     "path": "x-dc > div.rf.escuro > main > section.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "22px",
+     "padding": "6px 16px 6px 16px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 24,
+     "y": 244,
+     "w": 342,
+     "h": 228
+    }
+   }
+  },
+  {
+   "t": "✓",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > main > section.g > span > span",
+   "x": 41,
+   "y": 393,
+   "w": 12,
+   "h": 17,
+   "style": {
+    "color": "rgb(43, 217, 124)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "section",
+     "path": "x-dc > div.rf.escuro > main > section.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "22px",
+     "padding": "6px 16px 6px 16px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 24,
+     "y": 244,
+     "w": 342,
+     "h": 228
+    }
+   }
+  },
+  {
+   "t": "128 produtos no estoque",
+   "kind": "text",
+   "tag": "span",
+   "path": "x-dc > div.rf.escuro > main > section.g > span",
+   "x": 65,
+   "y": 393,
+   "w": 169,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "section",
+     "path": "x-dc > div.rf.escuro > main > section.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "22px",
+     "padding": "6px 16px 6px 16px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 24,
+     "y": 244,
+     "w": 342,
+     "h": 228
+    }
+   }
+  },
+  {
+   "t": "✓",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > main > section.g > span > span",
+   "x": 41,
+   "y": 436,
+   "w": 12,
+   "h": 17,
+   "style": {
+    "color": "rgb(43, 217, 124)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "section",
+     "path": "x-dc > div.rf.escuro > main > section.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "22px",
+     "padding": "6px 16px 6px 16px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 24,
+     "y": 244,
+     "w": 342,
+     "h": 228
+    }
+   }
+  },
+  {
+   "t": "3 filas padrão criadas",
+   "kind": "text",
+   "tag": "span",
+   "path": "x-dc > div.rf.escuro > main > section.g > span",
+   "x": 65,
+   "y": 436,
+   "w": 147,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "section",
+     "path": "x-dc > div.rf.escuro > main > section.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "22px",
+     "padding": "6px 16px 6px 16px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 24,
+     "y": 244,
+     "w": 342,
+     "h": 228
+    }
+   }
+  },
+  {
+   "t": "PRIMEIRA RECUPERAÇÃO",
+   "kind": "text",
+   "tag": "span",
+   "path": "x-dc > div.rf.escuro > main > section > span",
+   "x": 41,
+   "y": 507,
+   "w": 167,
+   "h": 15,
+   "style": {
+    "color": "rgb(43, 217, 124)",
+    "fontSize": "12px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "section",
+     "path": "x-dc > div.rf.escuro > main > section",
+     "backgroundColor": "rgba(43, 217, 124, 0.14)",
+     "borderRadius": "22px",
+     "padding": "16px 16px 16px 16px",
+     "borderColor": "rgb(43, 217, 124)",
+     "borderWidth": "1px",
+     "x": 24,
+     "y": 490,
+     "w": 342,
+     "h": 205
+    }
+   }
+  },
+  {
+   "t": "46",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > main > section > span > span.num",
+   "x": 41,
+   "y": 533,
+   "w": 20,
+   "h": 20,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "16px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "section",
+     "path": "x-dc > div.rf.escuro > main > section",
+     "backgroundColor": "rgba(43, 217, 124, 0.14)",
+     "borderRadius": "22px",
+     "padding": "16px 16px 16px 16px",
+     "borderColor": "rgb(43, 217, 124)",
+     "borderWidth": "1px",
+     "x": 24,
+     "y": 490,
+     "w": 342,
+     "h": 205
+    }
+   }
+  },
+  {
+   "t": "conversas ficaram sem resposta nos últimos 30 dias",
+   "kind": "text",
+   "tag": "span",
+   "path": "x-dc > div.rf.escuro > main > section > span",
+   "x": 41,
+   "y": 533,
+   "w": 282,
+   "h": 42,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "16px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "section",
+     "path": "x-dc > div.rf.escuro > main > section",
+     "backgroundColor": "rgba(43, 217, 124, 0.14)",
+     "borderRadius": "22px",
+     "padding": "16px 16px 16px 16px",
+     "borderColor": "rgb(43, 217, 124)",
+     "borderWidth": "1px",
+     "x": 24,
+     "y": 490,
+     "w": 342,
+     "h": 205
+    }
+   }
+  },
+  {
+   "t": "A IA pode retomar essas conversas agora, com base no que cada cliente pediu.",
+   "kind": "text",
+   "tag": "span",
+   "path": "x-dc > div.rf.escuro > main > section > span",
+   "x": 41,
+   "y": 587,
+   "w": 290,
+   "h": 35,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "section",
+     "path": "x-dc > div.rf.escuro > main > section",
+     "backgroundColor": "rgba(43, 217, 124, 0.14)",
+     "borderRadius": "22px",
+     "padding": "16px 16px 16px 16px",
+     "borderColor": "rgb(43, 217, 124)",
+     "borderWidth": "1px",
+     "x": 24,
+     "y": 490,
+     "w": 342,
+     "h": 205
+    }
+   }
+  },
+  {
+   "t": "Começar recuperação",
+   "kind": "text",
+   "tag": "button",
+   "path": "x-dc > div.rf.escuro > main > section > button",
+   "x": 118,
+   "y": 648,
+   "w": 154,
+   "h": 17,
+   "style": {
+    "color": "rgb(4, 20, 10)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.escuro > main > section > button",
+     "backgroundColor": "rgb(43, 217, 124)",
+     "borderRadius": "12px",
+     "padding": "1px 6px 1px 6px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 41,
+     "y": 634,
+     "w": 308,
+     "h": 44
+    }
+   }
+  },
+  {
+   "t": "Ir para o painel",
+   "kind": "text",
+   "tag": "a",
+   "path": "x-dc > div.rf.escuro > div > a",
+   "x": 137,
+   "y": 771,
+   "w": 116,
+   "h": 20,
+   "style": {
+    "color": "rgb(4, 20, 10)",
+    "fontSize": "16px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.escuro > div > a",
+     "backgroundColor": "rgb(43, 217, 124)",
+     "borderRadius": "16px",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 24,
+     "y": 754,
+     "w": 342,
+     "h": 54
+    }
+   }
+  }
+ ],
+ "title": "Recuperafone — Tudo pronto",
+ "shim": {
+  "errors": [],
+  "warnings": []
+ },
+ "console": [],
+ "url": "http://127.0.0.1:38655/OnbPronto.dc.html?tema=escuro",
+ "sanity": {
+  "leftovers": [],
+  "scTags": 0,
+  "inlineHandlers": 0,
+  "rootSize": [
+   390,
+   844
+  ],
+  "elements": 30,
+  "stats": {
+   "loops": [],
+   "ifs": [],
+   "renders": 1
+  },
+  "preview": {
+   "width": 390,
+   "height": 844
+  },
+  "props": {
+   "tema": "escuro"
+  }
+ },
+ "screen": {
+  "name": "OnbPronto",
+  "route": "/#/onboarding/pronto",
+  "width": 390,
+  "height": 844,
+  "tema": "escuro",
+  "login": "owner"
+ }
+}

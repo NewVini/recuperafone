@@ -1,0 +1,581 @@
+{
+ "size": {
+  "w": 390,
+  "h": 844
+ },
+ "viewport": {
+  "w": 390,
+  "h": 844
+ },
+ "texts": [
+  {
+   "t": "ETAPA 1 DE 5",
+   "kind": "text",
+   "tag": "span",
+   "path": "x-dc > div.rf.escuro > main > div > span",
+   "x": 24,
+   "y": 86,
+   "w": 85,
+   "h": 15,
+   "style": {
+    "color": "rgb(43, 217, 124)",
+    "fontSize": "12px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro",
+     "backgroundColor": "rgb(7, 9, 8)",
+     "borderRadius": "0px",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    }
+   }
+  },
+  {
+   "t": "Crie sua conta",
+   "kind": "text",
+   "tag": "h1",
+   "path": "x-dc > div.rf.escuro > main > div > h1",
+   "x": 24,
+   "y": 107,
+   "w": 178,
+   "h": 31,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "26px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro",
+     "backgroundColor": "rgb(7, 9, 8)",
+     "borderRadius": "0px",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    }
+   }
+  },
+  {
+   "t": "Leva 5 minutos para deixar a IA atendendo no seu WhatsApp.",
+   "kind": "text",
+   "tag": "p",
+   "path": "x-dc > div.rf.escuro > main > div > p",
+   "x": 24,
+   "y": 146,
+   "w": 331,
+   "h": 37,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro",
+     "backgroundColor": "rgb(7, 9, 8)",
+     "borderRadius": "0px",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    }
+   }
+  },
+  {
+   "t": "Seu nome",
+   "kind": "text",
+   "tag": "label",
+   "path": "x-dc > div.rf.escuro > main > form > label",
+   "x": 24,
+   "y": 203,
+   "w": 63,
+   "h": 16,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "13px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro",
+     "backgroundColor": "rgb(7, 9, 8)",
+     "borderRadius": "0px",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    }
+   }
+  },
+  {
+   "t": "Nome da loja",
+   "kind": "text",
+   "tag": "label",
+   "path": "div.rf.escuro > main > form > div > label",
+   "x": 24,
+   "y": 285,
+   "w": 82,
+   "h": 16,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "13px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro",
+     "backgroundColor": "rgb(7, 9, 8)",
+     "borderRadius": "0px",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    }
+   }
+  },
+  {
+   "t": "Segmento",
+   "kind": "text",
+   "tag": "label",
+   "path": "div.rf.escuro > main > form > div > label",
+   "x": 200,
+   "y": 285,
+   "w": 65,
+   "h": 16,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "13px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro",
+     "backgroundColor": "rgb(7, 9, 8)",
+     "borderRadius": "0px",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    }
+   }
+  },
+  {
+   "t": "WhatsApp para contato",
+   "kind": "text",
+   "tag": "label",
+   "path": "x-dc > div.rf.escuro > main > form > label",
+   "x": 24,
+   "y": 367,
+   "w": 151,
+   "h": 16,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "13px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro",
+     "backgroundColor": "rgb(7, 9, 8)",
+     "borderRadius": "0px",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    }
+   }
+  },
+  {
+   "t": "E-mail",
+   "kind": "text",
+   "tag": "label",
+   "path": "x-dc > div.rf.escuro > main > form > label",
+   "x": 24,
+   "y": 449,
+   "w": 40,
+   "h": 16,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "13px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro",
+     "backgroundColor": "rgb(7, 9, 8)",
+     "borderRadius": "0px",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    }
+   }
+  },
+  {
+   "t": "Senha",
+   "kind": "text",
+   "tag": "label",
+   "path": "x-dc > div.rf.escuro > main > form > label",
+   "x": 24,
+   "y": 531,
+   "w": 40,
+   "h": 16,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "13px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro",
+     "backgroundColor": "rgb(7, 9, 8)",
+     "borderRadius": "0px",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    }
+   }
+  },
+  {
+   "t": "Li e aceito os Termos de uso e a Política de privacidade (LGPD).",
+   "kind": "text",
+   "tag": "label",
+   "path": "x-dc > div.rf.escuro > main > form > label",
+   "x": 54,
+   "y": 618,
+   "w": 268,
+   "h": 35,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "13px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro",
+     "backgroundColor": "rgb(7, 9, 8)",
+     "borderRadius": "0px",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    }
+   }
+  },
+  {
+   "t": "Continuar",
+   "kind": "text",
+   "tag": "a",
+   "path": "x-dc > div.rf.escuro > div > a",
+   "x": 155,
+   "y": 742,
+   "w": 79,
+   "h": 20,
+   "style": {
+    "color": "rgb(4, 20, 10)",
+    "fontSize": "16px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.escuro > div > a",
+     "backgroundColor": "rgb(43, 217, 124)",
+     "borderRadius": "16px",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 24,
+     "y": 725,
+     "w": 342,
+     "h": 54
+    }
+   }
+  },
+  {
+   "t": "Já tem conta?",
+   "kind": "text",
+   "tag": "p",
+   "path": "x-dc > div.rf.escuro > div > p",
+   "x": 125,
+   "y": 791,
+   "w": 98,
+   "h": 17,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "14px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro",
+     "backgroundColor": "rgb(7, 9, 8)",
+     "borderRadius": "0px",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    }
+   }
+  },
+  {
+   "t": "Entrar",
+   "kind": "text",
+   "tag": "a",
+   "path": "x-dc > div.rf.escuro > div > p > a",
+   "x": 223,
+   "y": 791,
+   "w": 43,
+   "h": 17,
+   "style": {
+    "color": "rgb(43, 217, 124)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro",
+     "backgroundColor": "rgb(7, 9, 8)",
+     "borderRadius": "0px",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    }
+   }
+  },
+  {
+   "t": "Como devemos te chamar",
+   "kind": "placeholder",
+   "tag": "input",
+   "path": "div.rf.escuro > main > form > label > input.fld",
+   "x": 24,
+   "y": 225,
+   "w": 342,
+   "h": 48,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "15px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "input",
+     "path": "div.rf.escuro > main > form > label > input.fld",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "14px",
+     "padding": "0px 14px 0px 14px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 24,
+     "y": 225,
+     "w": 342,
+     "h": 48
+    }
+   }
+  },
+  {
+   "t": "Loja Aurora",
+   "kind": "placeholder",
+   "tag": "input",
+   "path": "main > form > div > label > input.fld",
+   "x": 24,
+   "y": 307,
+   "w": 166,
+   "h": 48,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "15px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "input",
+     "path": "main > form > div > label > input.fld",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "14px",
+     "padding": "0px 14px 0px 14px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 24,
+     "y": 307,
+     "w": 166,
+     "h": 48
+    }
+   }
+  },
+  {
+   "t": "Moda e calçados",
+   "kind": "select",
+   "tag": "select",
+   "path": "main > form > div > label > select.fld",
+   "x": 200,
+   "y": 307,
+   "w": 166,
+   "h": 48,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "15px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "select",
+     "path": "main > form > div > label > select.fld",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "14px",
+     "padding": "0px 14px 0px 14px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 200,
+     "y": 307,
+     "w": 166,
+     "h": 48
+    }
+   }
+  },
+  {
+   "t": "(85) 99999-0000",
+   "kind": "placeholder",
+   "tag": "input",
+   "path": "div.rf.escuro > main > form > label > input.fld",
+   "x": 24,
+   "y": 389,
+   "w": 342,
+   "h": 48,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "15px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "input",
+     "path": "div.rf.escuro > main > form > label > input.fld",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "14px",
+     "padding": "0px 14px 0px 14px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 24,
+     "y": 389,
+     "w": 342,
+     "h": 48
+    }
+   }
+  },
+  {
+   "t": "voce@sualoja.com.br",
+   "kind": "placeholder",
+   "tag": "input",
+   "path": "div.rf.escuro > main > form > label > input.fld",
+   "x": 24,
+   "y": 471,
+   "w": 342,
+   "h": 48,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "15px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "input",
+     "path": "div.rf.escuro > main > form > label > input.fld",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "14px",
+     "padding": "0px 14px 0px 14px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 24,
+     "y": 471,
+     "w": 342,
+     "h": 48
+    }
+   }
+  },
+  {
+   "t": "Mínimo de 8 caracteres",
+   "kind": "placeholder",
+   "tag": "input",
+   "path": "div.rf.escuro > main > form > label > input.fld",
+   "x": 24,
+   "y": 553,
+   "w": 342,
+   "h": 48,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "15px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "input",
+     "path": "div.rf.escuro > main > form > label > input.fld",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "14px",
+     "padding": "0px 14px 0px 14px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 24,
+     "y": 553,
+     "w": 342,
+     "h": 48
+    }
+   }
+  }
+ ],
+ "title": "Recuperafone — Criar conta",
+ "shim": {
+  "errors": [],
+  "warnings": []
+ },
+ "console": [],
+ "url": "http://127.0.0.1:38655/Cadastro.dc.html?tema=escuro",
+ "sanity": {
+  "leftovers": [],
+  "scTags": 0,
+  "inlineHandlers": 0,
+  "rootSize": [
+   390,
+   844
+  ],
+  "elements": 43,
+  "stats": {
+   "loops": [],
+   "ifs": [],
+   "renders": 1
+  },
+  "preview": {
+   "width": 390,
+   "height": 844
+  },
+  "props": {
+   "tema": "escuro"
+  }
+ },
+ "screen": {
+  "name": "Cadastro",
+  "route": "/#/cadastro",
+  "width": 390,
+  "height": 844,
+  "tema": "escuro",
+  "login": null
+ }
+}

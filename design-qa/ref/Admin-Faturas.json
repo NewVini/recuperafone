@@ -1,0 +1,2840 @@
+{
+ "size": {
+  "w": 1440,
+  "h": 1000
+ },
+ "viewport": {
+  "w": 1440,
+  "h": 1000
+ },
+ "texts": [
+  {
+   "t": "Recuperafone",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > aside.g > div > span > span",
+   "x": 89,
+   "y": 43,
+   "w": 107,
+   "h": 20,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "16px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "aside",
+     "path": "x-dc > div.rf.escuro > aside.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "24px",
+     "padding": "20px 14px 20px 14px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 20,
+     "y": 20,
+     "w": 221,
+     "h": 374
+    }
+   }
+  },
+  {
+   "t": "ADMIN",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > aside.g > div > span > span",
+   "x": 89,
+   "y": 63,
+   "w": 38,
+   "h": 14,
+   "style": {
+    "color": "rgb(43, 217, 124)",
+    "fontSize": "11px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "aside",
+     "path": "x-dc > div.rf.escuro > aside.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "24px",
+     "padding": "20px 14px 20px 14px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 20,
+     "y": 20,
+     "w": 221,
+     "h": 374
+    }
+   }
+  },
+  {
+   "t": "Visão geral",
+   "kind": "text",
+   "tag": "a",
+   "path": "x-dc > div.rf.escuro > aside.g > nav[aria-label=\"Navegação do admin\"] > a",
+   "x": 78,
+   "y": 113,
+   "w": 77,
+   "h": 17,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.escuro > aside.g > nav[aria-label=\"Navegação do admin\"] > a",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "12px",
+     "padding": "0px 12px 0px 12px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 35,
+     "y": 99,
+     "w": 191,
+     "h": 44
+    }
+   }
+  },
+  {
+   "t": "Lojas",
+   "kind": "text",
+   "tag": "a",
+   "path": "x-dc > div.rf.escuro > aside.g > nav[aria-label=\"Navegação do admin\"] > a",
+   "x": 78,
+   "y": 159,
+   "w": 36,
+   "h": 17,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.escuro > aside.g > nav[aria-label=\"Navegação do admin\"] > a",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "12px",
+     "padding": "0px 12px 0px 12px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 35,
+     "y": 145,
+     "w": 191,
+     "h": 44
+    }
+   }
+  },
+  {
+   "t": "Faturas",
+   "kind": "text",
+   "tag": "a",
+   "path": "x-dc > div.rf.escuro > aside.g > nav[aria-label=\"Navegação do admin\"] > a.on",
+   "x": 78,
+   "y": 205,
+   "w": 51,
+   "h": 17,
+   "style": {
+    "color": "rgb(43, 217, 124)",
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.escuro > aside.g > nav[aria-label=\"Navegação do admin\"] > a.on",
+     "backgroundColor": "rgba(43, 217, 124, 0.14)",
+     "borderRadius": "12px",
+     "padding": "0px 12px 0px 12px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 35,
+     "y": 191,
+     "w": 191,
+     "h": 44
+    }
+   }
+  },
+  {
+   "t": "4",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > aside.g > nav[aria-label=\"Navegação do admin\"] > a.on > span.num",
+   "x": 200,
+   "y": 206,
+   "w": 7,
+   "h": 14,
+   "style": {
+    "color": "rgb(255, 138, 138)",
+    "fontSize": "11px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "span",
+     "path": "div.rf.escuro > aside.g > nav[aria-label=\"Navegação do admin\"] > a.on > span.num",
+     "backgroundColor": "rgba(255, 122, 122, 0.14)",
+     "borderRadius": "999px",
+     "padding": "2px 7px 2px 7px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 193,
+     "y": 204,
+     "w": 21,
+     "h": 18
+    }
+   }
+  },
+  {
+   "t": "Chips e instâncias",
+   "kind": "text",
+   "tag": "a",
+   "path": "x-dc > div.rf.escuro > aside.g > nav[aria-label=\"Navegação do admin\"] > a",
+   "x": 75,
+   "y": 242,
+   "w": 70,
+   "h": 34,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.escuro > aside.g > nav[aria-label=\"Navegação do admin\"] > a",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "12px",
+     "padding": "0px 12px 0px 12px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 35,
+     "y": 237,
+     "w": 191,
+     "h": 44
+    }
+   }
+  },
+  {
+   "t": "7",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > aside.g > nav[aria-label=\"Navegação do admin\"] > a > span.num",
+   "x": 200,
+   "y": 252,
+   "w": 7,
+   "h": 14,
+   "style": {
+    "color": "rgb(245, 181, 68)",
+    "fontSize": "11px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "span",
+     "path": "div.rf.escuro > aside.g > nav[aria-label=\"Navegação do admin\"] > a > span.num",
+     "backgroundColor": "rgba(245, 181, 68, 0.14)",
+     "borderRadius": "999px",
+     "padding": "2px 7px 2px 7px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 193,
+     "y": 250,
+     "w": 21,
+     "h": 18
+    }
+   }
+  },
+  {
+   "t": "Uso de IA",
+   "kind": "text",
+   "tag": "a",
+   "path": "x-dc > div.rf.escuro > aside.g > nav[aria-label=\"Navegação do admin\"] > a",
+   "x": 78,
+   "y": 297,
+   "w": 65,
+   "h": 17,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.escuro > aside.g > nav[aria-label=\"Navegação do admin\"] > a",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "12px",
+     "padding": "0px 12px 0px 12px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 35,
+     "y": 283,
+     "w": 191,
+     "h": 44
+    }
+   }
+  },
+  {
+   "t": "Logs e auditoria",
+   "kind": "text",
+   "tag": "a",
+   "path": "x-dc > div.rf.escuro > aside.g > nav[aria-label=\"Navegação do admin\"] > a",
+   "x": 78,
+   "y": 343,
+   "w": 109,
+   "h": 17,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.escuro > aside.g > nav[aria-label=\"Navegação do admin\"] > a",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "12px",
+     "padding": "0px 12px 0px 12px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 35,
+     "y": 329,
+     "w": 191,
+     "h": 44
+    }
+   }
+  },
+  {
+   "t": "Cobranças de novembro de 2026",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > main > header > div > span",
+   "x": 261,
+   "y": 21,
+   "w": 209,
+   "h": 16,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "13px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro",
+     "backgroundColor": "rgb(7, 9, 8)",
+     "borderRadius": "0px",
+     "padding": "20px 20px 20px 20px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 0,
+     "y": 0,
+     "w": 1440,
+     "h": 1000
+    }
+   }
+  },
+  {
+   "t": "Faturas",
+   "kind": "text",
+   "tag": "h1",
+   "path": "div.rf.escuro > main > header > div > h1",
+   "x": 261,
+   "y": 37,
+   "w": 101,
+   "h": 34,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "28px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro",
+     "backgroundColor": "rgb(7, 9, 8)",
+     "borderRadius": "0px",
+     "padding": "20px 20px 20px 20px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 0,
+     "y": 0,
+     "w": 1440,
+     "h": 1000
+    }
+   }
+  },
+  {
+   "t": "Exportar",
+   "kind": "text",
+   "tag": "button",
+   "path": "div.rf.escuro > main > header > div > button.btn",
+   "x": 1144,
+   "y": 38,
+   "w": 56,
+   "h": 16,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "13px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "div.rf.escuro > main > header > div > button.btn",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "12px",
+     "padding": "0px 16px 0px 16px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 1127,
+     "y": 25,
+     "w": 90,
+     "h": 42
+    }
+   }
+  },
+  {
+   "t": "Cobrar todas as vencidas",
+   "kind": "text",
+   "tag": "button",
+   "path": "div.rf.escuro > main > header > div > button.btn.pri",
+   "x": 1241,
+   "y": 38,
+   "w": 163,
+   "h": 16,
+   "style": {
+    "color": "rgb(4, 20, 10)",
+    "fontSize": "13px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "div.rf.escuro > main > header > div > button.btn.pri",
+     "backgroundColor": "rgb(43, 217, 124)",
+     "borderRadius": "12px",
+     "padding": "0px 16px 0px 16px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 1225,
+     "y": 25,
+     "w": 195,
+     "h": 42
+    }
+   }
+  },
+  {
+   "t": "Faturado no mês",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > main > div > div.g > span",
+   "x": 280,
+   "y": 111,
+   "w": 105,
+   "h": 16,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "13px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro > main > div > div.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "22px",
+     "padding": "18px 18px 18px 18px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 261,
+     "y": 92,
+     "w": 279,
+     "h": 115
+    }
+   }
+  },
+  {
+   "t": "R$ 51.240",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > main > div > div.g > span.num",
+   "x": 280,
+   "y": 133,
+   "w": 137,
+   "h": 34,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "28px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro > main > div > div.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "22px",
+     "padding": "18px 18px 18px 18px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 261,
+     "y": 92,
+     "w": 279,
+     "h": 115
+    }
+   }
+  },
+  {
+   "t": "inclui R$ 2.620 de excedente",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > main > div > div.g > span",
+   "x": 280,
+   "y": 173,
+   "w": 170,
+   "h": 15,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "12px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro > main > div > div.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "22px",
+     "padding": "18px 18px 18px 18px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 261,
+     "y": 92,
+     "w": 279,
+     "h": 115
+    }
+   }
+  },
+  {
+   "t": "Recebido",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > main > div > div.g > span",
+   "x": 573,
+   "y": 111,
+   "w": 59,
+   "h": 16,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "13px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro > main > div > div.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "22px",
+     "padding": "18px 18px 18px 18px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 554,
+     "y": 92,
+     "w": 279,
+     "h": 115
+    }
+   }
+  },
+  {
+   "t": "R$ 49.311",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > main > div > div.g > span.num",
+   "x": 573,
+   "y": 133,
+   "w": 137,
+   "h": 34,
+   "style": {
+    "color": "rgb(43, 217, 124)",
+    "fontSize": "28px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro > main > div > div.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "22px",
+     "padding": "18px 18px 18px 18px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 554,
+     "y": 92,
+     "w": 279,
+     "h": 115
+    }
+   }
+  },
+  {
+   "t": "Pendentes",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > main > div > div.g > span",
+   "x": 866,
+   "y": 111,
+   "w": 67,
+   "h": 16,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "13px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro > main > div > div.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "22px",
+     "padding": "18px 18px 18px 18px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 847,
+     "y": 92,
+     "w": 279,
+     "h": 115
+    }
+   }
+  },
+  {
+   "t": "R$ 694",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > main > div > div.g > span.num",
+   "x": 866,
+   "y": 133,
+   "w": 95,
+   "h": 34,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "28px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro > main > div > div.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "22px",
+     "padding": "18px 18px 18px 18px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 847,
+     "y": 92,
+     "w": 279,
+     "h": 115
+    }
+   }
+  },
+  {
+   "t": "vencem nos próximos 5 dias",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > main > div > div.g > span",
+   "x": 866,
+   "y": 173,
+   "w": 166,
+   "h": 15,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "12px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro > main > div > div.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "22px",
+     "padding": "18px 18px 18px 18px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 847,
+     "y": 92,
+     "w": 279,
+     "h": 115
+    }
+   }
+  },
+  {
+   "t": "Vencidas",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > main > div > div.g > span",
+   "x": 1160,
+   "y": 111,
+   "w": 58,
+   "h": 16,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "13px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro > main > div > div.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "22px",
+     "padding": "18px 18px 18px 18px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 1141,
+     "y": 92,
+     "w": 279,
+     "h": 115
+    }
+   }
+  },
+  {
+   "t": "R$ 1.235",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > main > div > div.g > span.num",
+   "x": 1160,
+   "y": 133,
+   "w": 120,
+   "h": 34,
+   "style": {
+    "color": "rgb(255, 138, 138)",
+    "fontSize": "28px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro > main > div > div.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "22px",
+     "padding": "18px 18px 18px 18px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 1141,
+     "y": 92,
+     "w": 279,
+     "h": 115
+    }
+   }
+  },
+  {
+   "t": "4 lojas · inadimplência 2,4%",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > main > div > div.g > span",
+   "x": 1160,
+   "y": 173,
+   "w": 165,
+   "h": 15,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "12px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro > main > div > div.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "22px",
+     "padding": "18px 18px 18px 18px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 1141,
+     "y": 92,
+     "w": 279,
+     "h": 115
+    }
+   }
+  },
+  {
+   "t": "Todas",
+   "kind": "text",
+   "tag": "button",
+   "path": "main > section.g > div > div[aria-label=\"Status\"] > button",
+   "x": 295,
+   "y": 256,
+   "w": 36,
+   "h": 15,
+   "style": {
+    "color": "rgb(4, 20, 10)",
+    "fontSize": "12px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "main > section.g > div > div[aria-label=\"Status\"] > button",
+     "backgroundColor": "rgb(43, 217, 124)",
+     "borderRadius": "10px",
+     "padding": "0px 12px 0px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 282,
+     "y": 246,
+     "w": 62,
+     "h": 34
+    }
+   }
+  },
+  {
+   "t": "Pagas",
+   "kind": "text",
+   "tag": "button",
+   "path": "main > section.g > div > div[aria-label=\"Status\"] > button",
+   "x": 363,
+   "y": 256,
+   "w": 36,
+   "h": 15,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "12px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "main > section.g > div > div[aria-label=\"Status\"] > button",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "10px",
+     "padding": "0px 12px 0px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 350,
+     "y": 246,
+     "w": 62,
+     "h": 34
+    }
+   }
+  },
+  {
+   "t": "Pendentes",
+   "kind": "text",
+   "tag": "button",
+   "path": "main > section.g > div > div[aria-label=\"Status\"] > button",
+   "x": 431,
+   "y": 256,
+   "w": 64,
+   "h": 15,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "12px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "main > section.g > div > div[aria-label=\"Status\"] > button",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "10px",
+     "padding": "0px 12px 0px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 418,
+     "y": 246,
+     "w": 90,
+     "h": 34
+    }
+   }
+  },
+  {
+   "t": "Vencidas",
+   "kind": "text",
+   "tag": "button",
+   "path": "main > section.g > div > div[aria-label=\"Status\"] > button",
+   "x": 527,
+   "y": 256,
+   "w": 55,
+   "h": 15,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "12px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "main > section.g > div > div[aria-label=\"Status\"] > button",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "10px",
+     "padding": "0px 12px 0px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 514,
+     "y": 246,
+     "w": 81,
+     "h": 34
+    }
+   }
+  },
+  {
+   "t": "Cobrança automática: cartão no dia 1º, pix e boleto com 5 dias de prazo",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > main > section.g > div > span",
+   "x": 948,
+   "y": 255,
+   "w": 451,
+   "h": 16,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "13px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "section",
+     "path": "x-dc > div.rf.escuro > main > section.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "24px",
+     "padding": "18px 8px 8px 8px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 261,
+     "y": 227,
+     "w": 1159,
+     "h": 495
+    }
+   }
+  },
+  {
+   "t": "Loja",
+   "kind": "text",
+   "tag": "th",
+   "path": "div > table > thead > tr > th",
+   "x": 282,
+   "y": 292,
+   "w": 24,
+   "h": 15,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "12px",
+    "fontWeight": "700"
+   }
+  },
+  {
+   "t": "Plano",
+   "kind": "text",
+   "tag": "th",
+   "path": "div > table > thead > tr > th",
+   "x": 473,
+   "y": 292,
+   "w": 33,
+   "h": 15,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "12px",
+    "fontWeight": "700"
+   }
+  },
+  {
+   "t": "Leads",
+   "kind": "text",
+   "tag": "th",
+   "path": "div > table > thead > tr > th",
+   "x": 661,
+   "y": 292,
+   "w": 35,
+   "h": 15,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "12px",
+    "fontWeight": "700"
+   }
+  },
+  {
+   "t": "Valor",
+   "kind": "text",
+   "tag": "th",
+   "path": "div > table > thead > tr > th",
+   "x": 728,
+   "y": 292,
+   "w": 31,
+   "h": 15,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "12px",
+    "fontWeight": "700"
+   }
+  },
+  {
+   "t": "Método",
+   "kind": "text",
+   "tag": "th",
+   "path": "div > table > thead > tr > th",
+   "x": 826,
+   "y": 292,
+   "w": 45,
+   "h": 15,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "12px",
+    "fontWeight": "700"
+   }
+  },
+  {
+   "t": "Vencimento",
+   "kind": "text",
+   "tag": "th",
+   "path": "div > table > thead > tr > th",
+   "x": 899,
+   "y": 292,
+   "w": 70,
+   "h": 15,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "12px",
+    "fontWeight": "700"
+   }
+  },
+  {
+   "t": "Status",
+   "kind": "text",
+   "tag": "th",
+   "path": "div > table > thead > tr > th",
+   "x": 998,
+   "y": 292,
+   "w": 38,
+   "h": 15,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "12px",
+    "fontWeight": "700"
+   }
+  },
+  {
+   "t": "Pet Mais",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td",
+   "x": 282,
+   "y": 338,
+   "w": 59,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 270,
+     "y": 318,
+     "w": 192,
+     "h": 57
+    }
+   }
+  },
+  {
+   "t": "Crescimento",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td",
+   "x": 473,
+   "y": 338,
+   "w": 84,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 461,
+     "y": 318,
+     "w": 188,
+     "h": 57
+    }
+   }
+  },
+  {
+   "t": "960",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td.num",
+   "x": 661,
+   "y": 338,
+   "w": 26,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td.num",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 649,
+     "y": 318,
+     "w": 66,
+     "h": 57
+    }
+   }
+  },
+  {
+   "t": "R$ 247,00",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td.num",
+   "x": 728,
+   "y": 338,
+   "w": 69,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td.num",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 716,
+     "y": 318,
+     "w": 98,
+     "h": 57
+    }
+   }
+  },
+  {
+   "t": "Boleto",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td",
+   "x": 826,
+   "y": 338,
+   "w": 42,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 814,
+     "y": 318,
+     "w": 73,
+     "h": 57
+    }
+   }
+  },
+  {
+   "t": "06/11",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td.num",
+   "x": 899,
+   "y": 338,
+   "w": 40,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td.num",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 887,
+     "y": 318,
+     "w": 100,
+     "h": 57
+    }
+   }
+  },
+  {
+   "t": "Vencida",
+   "kind": "text",
+   "tag": "span",
+   "path": "table > tbody > tr > td > span.pill",
+   "x": 1007,
+   "y": 340,
+   "w": 48,
+   "h": 15,
+   "style": {
+    "color": "rgb(255, 138, 138)",
+    "fontSize": "12px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "span",
+     "path": "table > tbody > tr > td > span.pill",
+     "backgroundColor": "rgba(255, 122, 122, 0.14)",
+     "borderRadius": "999px",
+     "padding": "3px 9px 3px 9px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 998,
+     "y": 337,
+     "w": 66,
+     "h": 21
+    }
+   }
+  },
+  {
+   "t": "Marcar como paga",
+   "kind": "text",
+   "tag": "button",
+   "path": "tbody > tr > td > span > button.btn",
+   "x": 1115,
+   "y": 339,
+   "w": 110,
+   "h": 15,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "12px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "tbody > tr > td > span > button.btn",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "12px",
+     "padding": "0px 12px 0px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 1102,
+     "y": 330,
+     "w": 136,
+     "h": 32
+    }
+   }
+  },
+  {
+   "t": "Reenviar cobrança",
+   "kind": "text",
+   "tag": "button",
+   "path": "tbody > tr > td > span > button.btn",
+   "x": 1257,
+   "y": 339,
+   "w": 111,
+   "h": 15,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "12px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "tbody > tr > td > span > button.btn",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "12px",
+     "padding": "0px 12px 0px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 1244,
+     "y": 330,
+     "w": 137,
+     "h": 32
+    }
+   }
+  },
+  {
+   "t": "Suplementos Força",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td",
+   "x": 282,
+   "y": 395,
+   "w": 133,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 270,
+     "y": 375,
+     "w": 192,
+     "h": 57
+    }
+   }
+  },
+  {
+   "t": "Crescimento",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td",
+   "x": 473,
+   "y": 395,
+   "w": 84,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 461,
+     "y": 375,
+     "w": 188,
+     "h": 57
+    }
+   }
+  },
+  {
+   "t": "512",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td.num",
+   "x": 661,
+   "y": 395,
+   "w": 26,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td.num",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 649,
+     "y": 375,
+     "w": 66,
+     "h": 57
+    }
+   }
+  },
+  {
+   "t": "R$ 247,00",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td.num",
+   "x": 728,
+   "y": 395,
+   "w": 69,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td.num",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 716,
+     "y": 375,
+     "w": 98,
+     "h": 57
+    }
+   }
+  },
+  {
+   "t": "Pix",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td",
+   "x": 826,
+   "y": 395,
+   "w": 20,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 814,
+     "y": 375,
+     "w": 73,
+     "h": 57
+    }
+   }
+  },
+  {
+   "t": "06/11",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td.num",
+   "x": 899,
+   "y": 395,
+   "w": 40,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td.num",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 887,
+     "y": 375,
+     "w": 100,
+     "h": 57
+    }
+   }
+  },
+  {
+   "t": "Vencida",
+   "kind": "text",
+   "tag": "span",
+   "path": "table > tbody > tr > td > span.pill",
+   "x": 1007,
+   "y": 397,
+   "w": 48,
+   "h": 15,
+   "style": {
+    "color": "rgb(255, 138, 138)",
+    "fontSize": "12px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "span",
+     "path": "table > tbody > tr > td > span.pill",
+     "backgroundColor": "rgba(255, 122, 122, 0.14)",
+     "borderRadius": "999px",
+     "padding": "3px 9px 3px 9px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 998,
+     "y": 394,
+     "w": 66,
+     "h": 21
+    }
+   }
+  },
+  {
+   "t": "Marcar como paga",
+   "kind": "text",
+   "tag": "button",
+   "path": "tbody > tr > td > span > button.btn",
+   "x": 1115,
+   "y": 396,
+   "w": 110,
+   "h": 15,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "12px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "tbody > tr > td > span > button.btn",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "12px",
+     "padding": "0px 12px 0px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 1102,
+     "y": 387,
+     "w": 136,
+     "h": 32
+    }
+   }
+  },
+  {
+   "t": "Reenviar cobrança",
+   "kind": "text",
+   "tag": "button",
+   "path": "tbody > tr > td > span > button.btn",
+   "x": 1257,
+   "y": 396,
+   "w": 111,
+   "h": 15,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "12px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "tbody > tr > td > span > button.btn",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "12px",
+     "padding": "0px 12px 0px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 1244,
+     "y": 387,
+     "w": 137,
+     "h": 32
+    }
+   }
+  },
+  {
+   "t": "Casa Doce Confeitaria",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td",
+   "x": 282,
+   "y": 452,
+   "w": 154,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 270,
+     "y": 432,
+     "w": 192,
+     "h": 57
+    }
+   }
+  },
+  {
+   "t": "Crescimento",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td",
+   "x": 473,
+   "y": 452,
+   "w": 84,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 461,
+     "y": 432,
+     "w": 188,
+     "h": 57
+    }
+   }
+  },
+  {
+   "t": "688",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td.num",
+   "x": 661,
+   "y": 452,
+   "w": 26,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td.num",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 649,
+     "y": 432,
+     "w": 66,
+     "h": 57
+    }
+   }
+  },
+  {
+   "t": "R$ 247,00",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td.num",
+   "x": 728,
+   "y": 452,
+   "w": 69,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td.num",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 716,
+     "y": 432,
+     "w": 98,
+     "h": 57
+    }
+   }
+  },
+  {
+   "t": "Boleto",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td",
+   "x": 826,
+   "y": 452,
+   "w": 42,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 814,
+     "y": 432,
+     "w": 73,
+     "h": 57
+    }
+   }
+  },
+  {
+   "t": "08/11",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td.num",
+   "x": 899,
+   "y": 452,
+   "w": 40,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td.num",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 887,
+     "y": 432,
+     "w": 100,
+     "h": 57
+    }
+   }
+  },
+  {
+   "t": "Vencida",
+   "kind": "text",
+   "tag": "span",
+   "path": "table > tbody > tr > td > span.pill",
+   "x": 1007,
+   "y": 454,
+   "w": 48,
+   "h": 15,
+   "style": {
+    "color": "rgb(255, 138, 138)",
+    "fontSize": "12px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "span",
+     "path": "table > tbody > tr > td > span.pill",
+     "backgroundColor": "rgba(255, 122, 122, 0.14)",
+     "borderRadius": "999px",
+     "padding": "3px 9px 3px 9px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 998,
+     "y": 451,
+     "w": 66,
+     "h": 21
+    }
+   }
+  },
+  {
+   "t": "Marcar como paga",
+   "kind": "text",
+   "tag": "button",
+   "path": "tbody > tr > td > span > button.btn",
+   "x": 1115,
+   "y": 453,
+   "w": 110,
+   "h": 15,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "12px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "tbody > tr > td > span > button.btn",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "12px",
+     "padding": "0px 12px 0px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 1102,
+     "y": 444,
+     "w": 136,
+     "h": 32
+    }
+   }
+  },
+  {
+   "t": "Reenviar cobrança",
+   "kind": "text",
+   "tag": "button",
+   "path": "tbody > tr > td > span > button.btn",
+   "x": 1257,
+   "y": 453,
+   "w": 111,
+   "h": 15,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "12px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "tbody > tr > td > span > button.btn",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "12px",
+     "padding": "0px 12px 0px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 1244,
+     "y": 444,
+     "w": 137,
+     "h": 32
+    }
+   }
+  },
+  {
+   "t": "Mega Tech Acessórios",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td",
+   "x": 282,
+   "y": 509,
+   "w": 157,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 270,
+     "y": 489,
+     "w": 192,
+     "h": 57
+    }
+   }
+  },
+  {
+   "t": "Crescimento (2 meses)",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td",
+   "x": 473,
+   "y": 509,
+   "w": 154,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 461,
+     "y": 489,
+     "w": 188,
+     "h": 57
+    }
+   }
+  },
+  {
+   "t": "1.734",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td.num",
+   "x": 661,
+   "y": 509,
+   "w": 39,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td.num",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 649,
+     "y": 489,
+     "w": 66,
+     "h": 57
+    }
+   }
+  },
+  {
+   "t": "R$ 494,00",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td.num",
+   "x": 728,
+   "y": 509,
+   "w": 69,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td.num",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 716,
+     "y": 489,
+     "w": 98,
+     "h": 57
+    }
+   }
+  },
+  {
+   "t": "Boleto",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td",
+   "x": 826,
+   "y": 509,
+   "w": 42,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 814,
+     "y": 489,
+     "w": 73,
+     "h": 57
+    }
+   }
+  },
+  {
+   "t": "10/10",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td.num",
+   "x": 899,
+   "y": 509,
+   "w": 40,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td.num",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 887,
+     "y": 489,
+     "w": 100,
+     "h": 57
+    }
+   }
+  },
+  {
+   "t": "Vencida",
+   "kind": "text",
+   "tag": "span",
+   "path": "table > tbody > tr > td > span.pill",
+   "x": 1007,
+   "y": 511,
+   "w": 48,
+   "h": 15,
+   "style": {
+    "color": "rgb(255, 138, 138)",
+    "fontSize": "12px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "span",
+     "path": "table > tbody > tr > td > span.pill",
+     "backgroundColor": "rgba(255, 122, 122, 0.14)",
+     "borderRadius": "999px",
+     "padding": "3px 9px 3px 9px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 998,
+     "y": 508,
+     "w": 66,
+     "h": 21
+    }
+   }
+  },
+  {
+   "t": "Marcar como paga",
+   "kind": "text",
+   "tag": "button",
+   "path": "tbody > tr > td > span > button.btn",
+   "x": 1115,
+   "y": 510,
+   "w": 110,
+   "h": 15,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "12px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "tbody > tr > td > span > button.btn",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "12px",
+     "padding": "0px 12px 0px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 1102,
+     "y": 501,
+     "w": 136,
+     "h": 32
+    }
+   }
+  },
+  {
+   "t": "Reenviar cobrança",
+   "kind": "text",
+   "tag": "button",
+   "path": "tbody > tr > td > span > button.btn",
+   "x": 1257,
+   "y": 510,
+   "w": 111,
+   "h": 15,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "12px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "tbody > tr > td > span > button.btn",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "12px",
+     "padding": "0px 12px 0px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 1244,
+     "y": 501,
+     "w": 137,
+     "h": 32
+    }
+   }
+  },
+  {
+   "t": "Ótica Visão Clara",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td",
+   "x": 282,
+   "y": 558,
+   "w": 119,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 270,
+     "y": 546,
+     "w": 192,
+     "h": 42
+    }
+   }
+  },
+  {
+   "t": "Start",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td",
+   "x": 473,
+   "y": 558,
+   "w": 32,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 461,
+     "y": 546,
+     "w": 188,
+     "h": 42
+    }
+   }
+  },
+  {
+   "t": "118",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td.num",
+   "x": 661,
+   "y": 558,
+   "w": 26,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td.num",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 649,
+     "y": 546,
+     "w": 66,
+     "h": 42
+    }
+   }
+  },
+  {
+   "t": "R$ 97,00",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td.num",
+   "x": 728,
+   "y": 558,
+   "w": 60,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td.num",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 716,
+     "y": 546,
+     "w": 98,
+     "h": 42
+    }
+   }
+  },
+  {
+   "t": "Pix",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td",
+   "x": 826,
+   "y": 558,
+   "w": 20,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 814,
+     "y": 546,
+     "w": 73,
+     "h": 42
+    }
+   }
+  },
+  {
+   "t": "24/11",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td.num",
+   "x": 899,
+   "y": 558,
+   "w": 40,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td.num",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 887,
+     "y": 546,
+     "w": 100,
+     "h": 42
+    }
+   }
+  },
+  {
+   "t": "Pendente",
+   "kind": "text",
+   "tag": "span",
+   "path": "table > tbody > tr > td > span.pill",
+   "x": 1007,
+   "y": 560,
+   "w": 56,
+   "h": 15,
+   "style": {
+    "color": "rgb(245, 181, 68)",
+    "fontSize": "12px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "span",
+     "path": "table > tbody > tr > td > span.pill",
+     "backgroundColor": "rgba(245, 181, 68, 0.14)",
+     "borderRadius": "999px",
+     "padding": "3px 9px 3px 9px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 998,
+     "y": 557,
+     "w": 74,
+     "h": 21
+    }
+   }
+  },
+  {
+   "t": "Mundo Kids",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td",
+   "x": 282,
+   "y": 600,
+   "w": 83,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 270,
+     "y": 588,
+     "w": 192,
+     "h": 42
+    }
+   }
+  },
+  {
+   "t": "Escala",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td",
+   "x": 473,
+   "y": 600,
+   "w": 43,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 461,
+     "y": 588,
+     "w": 188,
+     "h": 42
+    }
+   }
+  },
+  {
+   "t": "1.920",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td.num",
+   "x": 661,
+   "y": 600,
+   "w": 39,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td.num",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 649,
+     "y": 588,
+     "w": 66,
+     "h": 42
+    }
+   }
+  },
+  {
+   "t": "R$ 597,00",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td.num",
+   "x": 728,
+   "y": 600,
+   "w": 69,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td.num",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 716,
+     "y": 588,
+     "w": 98,
+     "h": 42
+    }
+   }
+  },
+  {
+   "t": "Boleto",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td",
+   "x": 826,
+   "y": 600,
+   "w": 42,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 814,
+     "y": 588,
+     "w": 73,
+     "h": 42
+    }
+   }
+  },
+  {
+   "t": "25/11",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td.num",
+   "x": 899,
+   "y": 600,
+   "w": 40,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td.num",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 887,
+     "y": 588,
+     "w": 100,
+     "h": 42
+    }
+   }
+  },
+  {
+   "t": "Pendente",
+   "kind": "text",
+   "tag": "span",
+   "path": "table > tbody > tr > td > span.pill",
+   "x": 1007,
+   "y": 602,
+   "w": 56,
+   "h": 15,
+   "style": {
+    "color": "rgb(245, 181, 68)",
+    "fontSize": "12px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "span",
+     "path": "table > tbody > tr > td > span.pill",
+     "backgroundColor": "rgba(245, 181, 68, 0.14)",
+     "borderRadius": "999px",
+     "padding": "3px 9px 3px 9px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 998,
+     "y": 599,
+     "w": 74,
+     "h": 21
+    }
+   }
+  },
+  {
+   "t": "Loja Aurora",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td",
+   "x": 282,
+   "y": 642,
+   "w": 80,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 270,
+     "y": 630,
+     "w": 192,
+     "h": 42
+    }
+   }
+  },
+  {
+   "t": "Crescimento",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td",
+   "x": 473,
+   "y": 642,
+   "w": 84,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 461,
+     "y": 630,
+     "w": 188,
+     "h": 42
+    }
+   }
+  },
+  {
+   "t": "742",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td.num",
+   "x": 661,
+   "y": 642,
+   "w": 26,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td.num",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 649,
+     "y": 630,
+     "w": 66,
+     "h": 42
+    }
+   }
+  },
+  {
+   "t": "R$ 247,00",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td.num",
+   "x": 728,
+   "y": 642,
+   "w": 69,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td.num",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 716,
+     "y": 630,
+     "w": 98,
+     "h": 42
+    }
+   }
+  },
+  {
+   "t": "Cartão",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td",
+   "x": 826,
+   "y": 642,
+   "w": 44,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 814,
+     "y": 630,
+     "w": 73,
+     "h": 42
+    }
+   }
+  },
+  {
+   "t": "01/11",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td.num",
+   "x": 899,
+   "y": 642,
+   "w": 40,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td.num",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 887,
+     "y": 630,
+     "w": 100,
+     "h": 42
+    }
+   }
+  },
+  {
+   "t": "Paga",
+   "kind": "text",
+   "tag": "span",
+   "path": "table > tbody > tr > td > span.pill",
+   "x": 1007,
+   "y": 644,
+   "w": 29,
+   "h": 15,
+   "style": {
+    "color": "rgb(43, 217, 124)",
+    "fontSize": "12px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "span",
+     "path": "table > tbody > tr > td > span.pill",
+     "backgroundColor": "rgba(43, 217, 124, 0.14)",
+     "borderRadius": "999px",
+     "padding": "3px 9px 3px 9px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 998,
+     "y": 641,
+     "w": 47,
+     "h": 21
+    }
+   }
+  },
+  {
+   "t": "Casa & Cozinha Prime",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td",
+   "x": 282,
+   "y": 684,
+   "w": 151,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 270,
+     "y": 672,
+     "w": 192,
+     "h": 42
+    }
+   }
+  },
+  {
+   "t": "Escala",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td",
+   "x": 473,
+   "y": 684,
+   "w": 43,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 461,
+     "y": 672,
+     "w": 188,
+     "h": 42
+    }
+   }
+  },
+  {
+   "t": "2.410",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td.num",
+   "x": 661,
+   "y": 684,
+   "w": 39,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td.num",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 649,
+     "y": 672,
+     "w": 66,
+     "h": 42
+    }
+   }
+  },
+  {
+   "t": "R$ 597,00",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td.num",
+   "x": 728,
+   "y": 684,
+   "w": 69,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td.num",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 716,
+     "y": 672,
+     "w": 98,
+     "h": 42
+    }
+   }
+  },
+  {
+   "t": "Cartão",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td",
+   "x": 826,
+   "y": 684,
+   "w": 44,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 814,
+     "y": 672,
+     "w": 73,
+     "h": 42
+    }
+   }
+  },
+  {
+   "t": "01/11",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td.num",
+   "x": 899,
+   "y": 684,
+   "w": 40,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td.num",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 887,
+     "y": 672,
+     "w": 100,
+     "h": 42
+    }
+   }
+  },
+  {
+   "t": "Paga",
+   "kind": "text",
+   "tag": "span",
+   "path": "table > tbody > tr > td > span.pill",
+   "x": 1007,
+   "y": 686,
+   "w": 29,
+   "h": 15,
+   "style": {
+    "color": "rgb(43, 217, 124)",
+    "fontSize": "12px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "span",
+     "path": "table > tbody > tr > td > span.pill",
+     "backgroundColor": "rgba(43, 217, 124, 0.14)",
+     "borderRadius": "999px",
+     "padding": "3px 9px 3px 9px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 998,
+     "y": 683,
+     "w": 47,
+     "h": 21
+    }
+   }
+  }
+ ],
+ "title": "Recuperafone — Admin · Faturas",
+ "shim": {
+  "errors": [],
+  "warnings": []
+ },
+ "console": [],
+ "url": "http://127.0.0.1:38655/Admin-Faturas.dc.html?tema=escuro",
+ "sanity": {
+  "leftovers": [],
+  "scTags": 0,
+  "inlineHandlers": 0,
+  "rootSize": [
+   1440,
+   1000
+  ],
+  "elements": 178,
+  "stats": {
+   "loops": [
+    {
+     "list": "{{filters}}",
+     "as": "f",
+     "hint": "4",
+     "count": 4
+    },
+    {
+     "list": "{{rows}}",
+     "as": "r",
+     "hint": "8",
+     "count": 8
+    }
+   ],
+   "ifs": [
+    {
+     "value": "{{r.late}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{r.late}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{r.late}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{r.late}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{r.late}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{r.late}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{r.late}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{r.late}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    }
+   ],
+   "renders": 1
+  },
+  "preview": {
+   "width": 1440,
+   "height": 1000
+  },
+  "props": {
+   "tema": "escuro"
+  }
+ },
+ "screen": {
+  "name": "Admin-Faturas",
+  "route": "/#/admin/faturas",
+  "width": 1440,
+  "height": 1000,
+  "tema": "escuro",
+  "login": "admin"
+ }
+}

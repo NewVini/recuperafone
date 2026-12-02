@@ -1,0 +1,2702 @@
+{
+ "size": {
+  "w": 1440,
+  "h": 900
+ },
+ "viewport": {
+  "w": 1440,
+  "h": 900
+ },
+ "texts": [
+  {
+   "t": "Conversas",
+   "kind": "text",
+   "tag": "h1",
+   "path": "x-dc > div.rf.claro > section[aria-label=\"Fila de atendimento\"] > div > h1",
+   "x": 127,
+   "y": 39,
+   "w": 113,
+   "h": 26,
+   "style": {
+    "color": "rgb(16, 21, 19)",
+    "fontSize": "22px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "section",
+     "path": "x-dc > div.rf.claro > section[aria-label=\"Fila de atendimento\"]",
+     "backgroundColor": "rgba(255, 255, 255, 0.55)",
+     "borderRadius": "24px",
+     "padding": "18px 14px 18px 14px",
+     "borderColor": "rgba(255, 255, 255, 0.9)",
+     "borderWidth": "1px",
+     "x": 108,
+     "y": 20,
+     "w": 350,
+     "h": 860
+    }
+   }
+  },
+  {
+   "t": "Ao vivo",
+   "kind": "text",
+   "tag": "span",
+   "path": "x-dc > div.rf.claro > section[aria-label=\"Fila de atendimento\"] > div > span",
+   "x": 386,
+   "y": 45,
+   "w": 44,
+   "h": 15,
+   "style": {
+    "color": "rgb(11, 122, 67)",
+    "fontSize": "12px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "span",
+     "path": "x-dc > div.rf.claro > section[aria-label=\"Fila de atendimento\"] > div > span",
+     "backgroundColor": "rgba(22, 163, 74, 0.16)",
+     "borderRadius": "999px",
+     "padding": "5px 10px 5px 10px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 363,
+     "y": 40,
+     "w": 77,
+     "h": 25
+    }
+   }
+  },
+  {
+   "t": "Todas",
+   "kind": "text",
+   "tag": "button",
+   "path": "x-dc > div.rf.claro > section[aria-label=\"Fila de atendimento\"] > div[aria-label=\"Filas\"] > button",
+   "x": 134,
+   "y": 141,
+   "w": 36,
+   "h": 15,
+   "style": {
+    "color": "rgb(4, 20, 10)",
+    "fontSize": "12px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.claro > section[aria-label=\"Fila de atendimento\"] > div[aria-label=\"Filas\"] > button",
+     "backgroundColor": "rgb(43, 217, 124)",
+     "borderRadius": "10px",
+     "padding": "0px 10px 0px 10px",
+     "borderColor": "rgba(255, 255, 255, 0.9)",
+     "borderWidth": "1px",
+     "x": 123,
+     "y": 131,
+     "w": 77,
+     "h": 34
+    }
+   }
+  },
+  {
+   "t": "48",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.claro > section[aria-label=\"Fila de atendimento\"] > div[aria-label=\"Filas\"] > button > span.num",
+   "x": 176,
+   "y": 141,
+   "w": 14,
+   "h": 14,
+   "style": {
+    "color": "rgb(4, 20, 10)",
+    "fontSize": "11px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.claro > section[aria-label=\"Fila de atendimento\"] > div[aria-label=\"Filas\"] > button",
+     "backgroundColor": "rgb(43, 217, 124)",
+     "borderRadius": "10px",
+     "padding": "0px 10px 0px 10px",
+     "borderColor": "rgba(255, 255, 255, 0.9)",
+     "borderWidth": "1px",
+     "x": 123,
+     "y": 131,
+     "w": 77,
+     "h": 34
+    }
+   }
+  },
+  {
+   "t": "Novos",
+   "kind": "text",
+   "tag": "button",
+   "path": "x-dc > div.rf.claro > section[aria-label=\"Fila de atendimento\"] > div[aria-label=\"Filas\"] > button",
+   "x": 217,
+   "y": 141,
+   "w": 37,
+   "h": 15,
+   "style": {
+    "color": "rgb(16, 21, 19)",
+    "fontSize": "12px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.claro > section[aria-label=\"Fila de atendimento\"] > div[aria-label=\"Filas\"] > button",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "10px",
+     "padding": "0px 10px 0px 10px",
+     "borderColor": "rgba(255, 255, 255, 0.9)",
+     "borderWidth": "1px",
+     "x": 206,
+     "y": 131,
+     "w": 79,
+     "h": 34
+    }
+   }
+  },
+  {
+   "t": "12",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.claro > section[aria-label=\"Fila de atendimento\"] > div[aria-label=\"Filas\"] > button > span.num",
+   "x": 261,
+   "y": 141,
+   "w": 14,
+   "h": 14,
+   "style": {
+    "color": "rgb(16, 21, 19)",
+    "fontSize": "11px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.claro > section[aria-label=\"Fila de atendimento\"] > div[aria-label=\"Filas\"] > button",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "10px",
+     "padding": "0px 10px 0px 10px",
+     "borderColor": "rgba(255, 255, 255, 0.9)",
+     "borderWidth": "1px",
+     "x": 206,
+     "y": 131,
+     "w": 79,
+     "h": 34
+    }
+   }
+  },
+  {
+   "t": "Em recuperação",
+   "kind": "text",
+   "tag": "button",
+   "path": "x-dc > div.rf.claro > section[aria-label=\"Fila de atendimento\"] > div[aria-label=\"Filas\"] > button",
+   "x": 303,
+   "y": 141,
+   "w": 95,
+   "h": 15,
+   "style": {
+    "color": "rgb(16, 21, 19)",
+    "fontSize": "12px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.claro > section[aria-label=\"Fila de atendimento\"] > div[aria-label=\"Filas\"] > button",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "10px",
+     "padding": "0px 10px 0px 10px",
+     "borderColor": "rgba(255, 255, 255, 0.9)",
+     "borderWidth": "1px",
+     "x": 292,
+     "y": 131,
+     "w": 137,
+     "h": 34
+    }
+   }
+  },
+  {
+   "t": "21",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.claro > section[aria-label=\"Fila de atendimento\"] > div[aria-label=\"Filas\"] > button > span.num",
+   "x": 404,
+   "y": 141,
+   "w": 14,
+   "h": 14,
+   "style": {
+    "color": "rgb(16, 21, 19)",
+    "fontSize": "11px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.claro > section[aria-label=\"Fila de atendimento\"] > div[aria-label=\"Filas\"] > button",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "10px",
+     "padding": "0px 10px 0px 10px",
+     "borderColor": "rgba(255, 255, 255, 0.9)",
+     "borderWidth": "1px",
+     "x": 292,
+     "y": 131,
+     "w": 137,
+     "h": 34
+    }
+   }
+  },
+  {
+   "t": "Sem resposta",
+   "kind": "text",
+   "tag": "button",
+   "path": "x-dc > div.rf.claro > section[aria-label=\"Fila de atendimento\"] > div[aria-label=\"Filas\"] > button",
+   "x": 134,
+   "y": 181,
+   "w": 80,
+   "h": 15,
+   "style": {
+    "color": "rgb(16, 21, 19)",
+    "fontSize": "12px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.claro > section[aria-label=\"Fila de atendimento\"] > div[aria-label=\"Filas\"] > button",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "10px",
+     "padding": "0px 10px 0px 10px",
+     "borderColor": "rgba(255, 255, 255, 0.9)",
+     "borderWidth": "1px",
+     "x": 123,
+     "y": 171,
+     "w": 115,
+     "h": 34
+    }
+   }
+  },
+  {
+   "t": "9",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.claro > section[aria-label=\"Fila de atendimento\"] > div[aria-label=\"Filas\"] > button > span.num",
+   "x": 220,
+   "y": 181,
+   "w": 7,
+   "h": 14,
+   "style": {
+    "color": "rgb(16, 21, 19)",
+    "fontSize": "11px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.claro > section[aria-label=\"Fila de atendimento\"] > div[aria-label=\"Filas\"] > button",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "10px",
+     "padding": "0px 10px 0px 10px",
+     "borderColor": "rgba(255, 255, 255, 0.9)",
+     "borderWidth": "1px",
+     "x": 123,
+     "y": 171,
+     "w": 115,
+     "h": 34
+    }
+   }
+  },
+  {
+   "t": "Recuperadas",
+   "kind": "text",
+   "tag": "button",
+   "path": "x-dc > div.rf.claro > section[aria-label=\"Fila de atendimento\"] > div[aria-label=\"Filas\"] > button",
+   "x": 255,
+   "y": 181,
+   "w": 77,
+   "h": 15,
+   "style": {
+    "color": "rgb(16, 21, 19)",
+    "fontSize": "12px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.claro > section[aria-label=\"Fila de atendimento\"] > div[aria-label=\"Filas\"] > button",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "10px",
+     "padding": "0px 10px 0px 10px",
+     "borderColor": "rgba(255, 255, 255, 0.9)",
+     "borderWidth": "1px",
+     "x": 244,
+     "y": 171,
+     "w": 112,
+     "h": 34
+    }
+   }
+  },
+  {
+   "t": "6",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.claro > section[aria-label=\"Fila de atendimento\"] > div[aria-label=\"Filas\"] > button > span.num",
+   "x": 338,
+   "y": 181,
+   "w": 7,
+   "h": 14,
+   "style": {
+    "color": "rgb(16, 21, 19)",
+    "fontSize": "11px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.claro > section[aria-label=\"Fila de atendimento\"] > div[aria-label=\"Filas\"] > button",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "10px",
+     "padding": "0px 10px 0px 10px",
+     "borderColor": "rgba(255, 255, 255, 0.9)",
+     "borderWidth": "1px",
+     "x": 244,
+     "y": 171,
+     "w": 112,
+     "h": 34
+    }
+   }
+  },
+  {
+   "t": "CM",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.claro > section[aria-label=\"Fila de atendimento\"] > div > a > span",
+   "x": 143,
+   "y": 240,
+   "w": 22,
+   "h": 16,
+   "style": {
+    "color": "rgb(11, 122, 67)",
+    "fontSize": "13px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "span",
+     "path": "div.rf.claro > section[aria-label=\"Fila de atendimento\"] > div > a > span",
+     "backgroundColor": "rgba(22, 163, 74, 0.16)",
+     "borderRadius": "50%",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 133,
+     "y": 227,
+     "w": 42,
+     "h": 42
+    }
+   }
+  },
+  {
+   "t": "Carla Mendes",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > a > span > span > span",
+   "x": 187,
+   "y": 227,
+   "w": 96,
+   "h": 17,
+   "style": {
+    "color": "rgb(16, 21, 19)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.claro > section[aria-label=\"Fila de atendimento\"] > div > a",
+     "backgroundColor": "rgba(255, 255, 255, 0.78)",
+     "borderRadius": "16px",
+     "padding": "10px 10px 10px 10px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 123,
+     "y": 217,
+     "w": 320,
+     "h": 75
+    }
+   }
+  },
+  {
+   "t": "2 min",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > a > span > span > span",
+   "x": 404,
+   "y": 227,
+   "w": 29,
+   "h": 14,
+   "style": {
+    "color": "rgb(74, 84, 80)",
+    "fontSize": "11px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.claro > section[aria-label=\"Fila de atendimento\"] > div > a",
+     "backgroundColor": "rgba(255, 255, 255, 0.78)",
+     "borderRadius": "16px",
+     "padding": "10px 10px 10px 10px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 123,
+     "y": 217,
+     "w": 320,
+     "h": 75
+    }
+   }
+  },
+  {
+   "t": "Fechado! Manda o pix que já pago",
+   "kind": "text",
+   "tag": "span",
+   "path": "section[aria-label=\"Fila de atendimento\"] > div > a > span > span",
+   "x": 187,
+   "y": 247,
+   "w": 211,
+   "h": 16,
+   "style": {
+    "color": "rgb(74, 84, 80)",
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.claro > section[aria-label=\"Fila de atendimento\"] > div > a",
+     "backgroundColor": "rgba(255, 255, 255, 0.78)",
+     "borderRadius": "16px",
+     "padding": "10px 10px 10px 10px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 123,
+     "y": 217,
+     "w": 320,
+     "h": 75
+    }
+   }
+  },
+  {
+   "t": "Em recuperação",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > a > span > span > span",
+   "x": 194,
+   "y": 268,
+   "w": 79,
+   "h": 12,
+   "style": {
+    "color": "rgb(138, 83, 0)",
+    "fontSize": "10px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "span",
+     "path": "div > a > span > span > span",
+     "backgroundColor": "rgba(245, 165, 36, 0.22)",
+     "borderRadius": "999px",
+     "padding": "2px 7px 2px 7px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 187,
+     "y": 266,
+     "w": 93,
+     "h": 16
+    }
+   }
+  },
+  {
+   "t": "Venda recuperada",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > a > span > span > span",
+   "x": 293,
+   "y": 268,
+   "w": 91,
+   "h": 12,
+   "style": {
+    "color": "rgb(4, 20, 10)",
+    "fontSize": "10px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "span",
+     "path": "div > a > span > span > span",
+     "backgroundColor": "rgb(43, 217, 124)",
+     "borderRadius": "999px",
+     "padding": "2px 7px 2px 7px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 286,
+     "y": 266,
+     "w": 105,
+     "h": 16
+    }
+   }
+  },
+  {
+   "t": "RS",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.claro > section[aria-label=\"Fila de atendimento\"] > div > a > span",
+   "x": 145,
+   "y": 319,
+   "w": 17,
+   "h": 16,
+   "style": {
+    "color": "rgb(31, 95, 175)",
+    "fontSize": "13px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "span",
+     "path": "div.rf.claro > section[aria-label=\"Fila de atendimento\"] > div > a > span",
+     "backgroundColor": "rgba(90, 169, 255, 0.22)",
+     "borderRadius": "50%",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 133,
+     "y": 306,
+     "w": 42,
+     "h": 42
+    }
+   }
+  },
+  {
+   "t": "Rafael Souza",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > a > span > span > span",
+   "x": 187,
+   "y": 306,
+   "w": 90,
+   "h": 17,
+   "style": {
+    "color": "rgb(16, 21, 19)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.claro > section[aria-label=\"Fila de atendimento\"] > div > a",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "16px",
+     "padding": "10px 10px 10px 10px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 123,
+     "y": 296,
+     "w": 320,
+     "h": 75
+    }
+   }
+  },
+  {
+   "t": "agora",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > a > span > span > span",
+   "x": 403,
+   "y": 306,
+   "w": 30,
+   "h": 14,
+   "style": {
+    "color": "rgb(74, 84, 80)",
+    "fontSize": "11px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.claro > section[aria-label=\"Fila de atendimento\"] > div > a",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "16px",
+     "padding": "10px 10px 10px 10px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 123,
+     "y": 296,
+     "w": 320,
+     "h": 75
+    }
+   }
+  },
+  {
+   "t": "Tem o Runner Pro azul no 42?",
+   "kind": "text",
+   "tag": "span",
+   "path": "section[aria-label=\"Fila de atendimento\"] > div > a > span > span",
+   "x": 187,
+   "y": 326,
+   "w": 185,
+   "h": 16,
+   "style": {
+    "color": "rgb(74, 84, 80)",
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.claro > section[aria-label=\"Fila de atendimento\"] > div > a",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "16px",
+     "padding": "10px 10px 10px 10px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 123,
+     "y": 296,
+     "w": 320,
+     "h": 75
+    }
+   }
+  },
+  {
+   "t": "Novo",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > a > span > span > span",
+   "x": 194,
+   "y": 347,
+   "w": 26,
+   "h": 12,
+   "style": {
+    "color": "rgb(31, 95, 175)",
+    "fontSize": "10px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "span",
+     "path": "div > a > span > span > span",
+     "backgroundColor": "rgba(90, 169, 255, 0.22)",
+     "borderRadius": "999px",
+     "padding": "2px 7px 2px 7px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 187,
+     "y": 345,
+     "w": 40,
+     "h": 16
+    }
+   }
+  },
+  {
+   "t": "JP",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.claro > section[aria-label=\"Fila de atendimento\"] > div > a > span",
+   "x": 146,
+   "y": 398,
+   "w": 16,
+   "h": 16,
+   "style": {
+    "color": "rgb(138, 83, 0)",
+    "fontSize": "13px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "span",
+     "path": "div.rf.claro > section[aria-label=\"Fila de atendimento\"] > div > a > span",
+     "backgroundColor": "rgba(245, 165, 36, 0.22)",
+     "borderRadius": "50%",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 133,
+     "y": 385,
+     "w": 42,
+     "h": 42
+    }
+   }
+  },
+  {
+   "t": "Juliana Prado",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > a > span > span > span",
+   "x": 187,
+   "y": 385,
+   "w": 94,
+   "h": 17,
+   "style": {
+    "color": "rgb(16, 21, 19)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.claro > section[aria-label=\"Fila de atendimento\"] > div > a",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "16px",
+     "padding": "10px 10px 10px 10px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 123,
+     "y": 375,
+     "w": 320,
+     "h": 75
+    }
+   }
+  },
+  {
+   "t": "18 min",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > a > span > span > span",
+   "x": 399,
+   "y": 385,
+   "w": 34,
+   "h": 14,
+   "style": {
+    "color": "rgb(74, 84, 80)",
+    "fontSize": "11px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.claro > section[aria-label=\"Fila de atendimento\"] > div > a",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "16px",
+     "padding": "10px 10px 10px 10px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 123,
+     "y": 375,
+     "w": 320,
+     "h": 75
+    }
+   }
+  },
+  {
+   "t": "Vou pensar e te aviso",
+   "kind": "text",
+   "tag": "span",
+   "path": "section[aria-label=\"Fila de atendimento\"] > div > a > span > span",
+   "x": 187,
+   "y": 405,
+   "w": 132,
+   "h": 16,
+   "style": {
+    "color": "rgb(74, 84, 80)",
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.claro > section[aria-label=\"Fila de atendimento\"] > div > a",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "16px",
+     "padding": "10px 10px 10px 10px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 123,
+     "y": 375,
+     "w": 320,
+     "h": 75
+    }
+   }
+  },
+  {
+   "t": "Em recuperação",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > a > span > span > span",
+   "x": 194,
+   "y": 426,
+   "w": 79,
+   "h": 12,
+   "style": {
+    "color": "rgb(138, 83, 0)",
+    "fontSize": "10px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "span",
+     "path": "div > a > span > span > span",
+     "backgroundColor": "rgba(245, 165, 36, 0.22)",
+     "borderRadius": "999px",
+     "padding": "2px 7px 2px 7px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 187,
+     "y": 424,
+     "w": 93,
+     "h": 16
+    }
+   }
+  },
+  {
+   "t": "ML",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.claro > section[aria-label=\"Fila de atendimento\"] > div > a > span",
+   "x": 144,
+   "y": 477,
+   "w": 20,
+   "h": 16,
+   "style": {
+    "color": "rgb(31, 95, 175)",
+    "fontSize": "13px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "span",
+     "path": "div.rf.claro > section[aria-label=\"Fila de atendimento\"] > div > a > span",
+     "backgroundColor": "rgba(90, 169, 255, 0.22)",
+     "borderRadius": "50%",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 133,
+     "y": 464,
+     "w": 42,
+     "h": 42
+    }
+   }
+  },
+  {
+   "t": "Marcos Lima",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > a > span > span > span",
+   "x": 187,
+   "y": 464,
+   "w": 88,
+   "h": 17,
+   "style": {
+    "color": "rgb(16, 21, 19)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.claro > section[aria-label=\"Fila de atendimento\"] > div > a",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "16px",
+     "padding": "10px 10px 10px 10px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 123,
+     "y": 454,
+     "w": 320,
+     "h": 75
+    }
+   }
+  },
+  {
+   "t": "32 min",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > a > span > span > span",
+   "x": 397,
+   "y": 464,
+   "w": 36,
+   "h": 14,
+   "style": {
+    "color": "rgb(74, 84, 80)",
+    "fontSize": "11px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.claro > section[aria-label=\"Fila de atendimento\"] > div > a",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "16px",
+     "padding": "10px 10px 10px 10px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 123,
+     "y": 454,
+     "w": 320,
+     "h": 75
+    }
+   }
+  },
+  {
+   "t": "Qual o prazo de entrega para Fortaleza?",
+   "kind": "text",
+   "tag": "span",
+   "path": "section[aria-label=\"Fila de atendimento\"] > div > a > span > span",
+   "x": 187,
+   "y": 484,
+   "w": 246,
+   "h": 16,
+   "style": {
+    "color": "rgb(74, 84, 80)",
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.claro > section[aria-label=\"Fila de atendimento\"] > div > a",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "16px",
+     "padding": "10px 10px 10px 10px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 123,
+     "y": 454,
+     "w": 320,
+     "h": 75
+    }
+   }
+  },
+  {
+   "t": "Novo",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > a > span > span > span",
+   "x": 194,
+   "y": 505,
+   "w": 26,
+   "h": 12,
+   "style": {
+    "color": "rgb(31, 95, 175)",
+    "fontSize": "10px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "span",
+     "path": "div > a > span > span > span",
+     "backgroundColor": "rgba(90, 169, 255, 0.22)",
+     "borderRadius": "999px",
+     "padding": "2px 7px 2px 7px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 187,
+     "y": 503,
+     "w": 40,
+     "h": 16
+    }
+   }
+  },
+  {
+   "t": "DA",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.claro > section[aria-label=\"Fila de atendimento\"] > div > a > span",
+   "x": 145,
+   "y": 556,
+   "w": 19,
+   "h": 16,
+   "style": {
+    "color": "rgb(11, 122, 67)",
+    "fontSize": "13px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "span",
+     "path": "div.rf.claro > section[aria-label=\"Fila de atendimento\"] > div > a > span",
+     "backgroundColor": "rgba(22, 163, 74, 0.16)",
+     "borderRadius": "50%",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 133,
+     "y": 543,
+     "w": 42,
+     "h": 42
+    }
+   }
+  },
+  {
+   "t": "Diego Alves",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > a > span > span > span",
+   "x": 187,
+   "y": 543,
+   "w": 83,
+   "h": 17,
+   "style": {
+    "color": "rgb(16, 21, 19)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.claro > section[aria-label=\"Fila de atendimento\"] > div > a",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "16px",
+     "padding": "10px 10px 10px 10px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 123,
+     "y": 533,
+     "w": 320,
+     "h": 75
+    }
+   }
+  },
+  {
+   "t": "1 h",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > a > span > span > span",
+   "x": 419,
+   "y": 543,
+   "w": 14,
+   "h": 14,
+   "style": {
+    "color": "rgb(74, 84, 80)",
+    "fontSize": "11px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.claro > section[aria-label=\"Fila de atendimento\"] > div > a",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "16px",
+     "padding": "10px 10px 10px 10px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 123,
+     "y": 533,
+     "w": 320,
+     "h": 75
+    }
+   }
+  },
+  {
+   "t": "Pode ser no cartão em 3x",
+   "kind": "text",
+   "tag": "span",
+   "path": "section[aria-label=\"Fila de atendimento\"] > div > a > span > span",
+   "x": 187,
+   "y": 563,
+   "w": 158,
+   "h": 16,
+   "style": {
+    "color": "rgb(74, 84, 80)",
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.claro > section[aria-label=\"Fila de atendimento\"] > div > a",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "16px",
+     "padding": "10px 10px 10px 10px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 123,
+     "y": 533,
+     "w": 320,
+     "h": 75
+    }
+   }
+  },
+  {
+   "t": "Em recuperação",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > a > span > span > span",
+   "x": 194,
+   "y": 584,
+   "w": 79,
+   "h": 12,
+   "style": {
+    "color": "rgb(138, 83, 0)",
+    "fontSize": "10px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "span",
+     "path": "div > a > span > span > span",
+     "backgroundColor": "rgba(245, 165, 36, 0.22)",
+     "borderRadius": "999px",
+     "padding": "2px 7px 2px 7px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 187,
+     "y": 582,
+     "w": 93,
+     "h": 16
+    }
+   }
+  },
+  {
+   "t": "Venda recuperada",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > a > span > span > span",
+   "x": 293,
+   "y": 584,
+   "w": 91,
+   "h": 12,
+   "style": {
+    "color": "rgb(4, 20, 10)",
+    "fontSize": "10px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "span",
+     "path": "div > a > span > span > span",
+     "backgroundColor": "rgb(43, 217, 124)",
+     "borderRadius": "999px",
+     "padding": "2px 7px 2px 7px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 286,
+     "y": 582,
+     "w": 105,
+     "h": 16
+    }
+   }
+  },
+  {
+   "t": "PG",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.claro > section[aria-label=\"Fila de atendimento\"] > div > a > span",
+   "x": 145,
+   "y": 635,
+   "w": 18,
+   "h": 16,
+   "style": {
+    "color": "rgb(74, 84, 80)",
+    "fontSize": "13px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "span",
+     "path": "div.rf.claro > section[aria-label=\"Fila de atendimento\"] > div > a > span",
+     "backgroundColor": "rgba(16, 21, 19, 0.09)",
+     "borderRadius": "50%",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 133,
+     "y": 622,
+     "w": 42,
+     "h": 42
+    }
+   }
+  },
+  {
+   "t": "Patrícia Gomes",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > a > span > span > span",
+   "x": 187,
+   "y": 622,
+   "w": 105,
+   "h": 17,
+   "style": {
+    "color": "rgb(16, 21, 19)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.claro > section[aria-label=\"Fila de atendimento\"] > div > a",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "16px",
+     "padding": "10px 10px 10px 10px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 123,
+     "y": 612,
+     "w": 320,
+     "h": 75
+    }
+   }
+  },
+  {
+   "t": "34 d",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > a > span > span > span",
+   "x": 409,
+   "y": 622,
+   "w": 24,
+   "h": 14,
+   "style": {
+    "color": "rgb(74, 84, 80)",
+    "fontSize": "11px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.claro > section[aria-label=\"Fila de atendimento\"] > div > a",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "16px",
+     "padding": "10px 10px 10px 10px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 123,
+     "y": 612,
+     "w": 320,
+     "h": 75
+    }
+   }
+  },
+  {
+   "t": "Ok, obrigada",
+   "kind": "text",
+   "tag": "span",
+   "path": "section[aria-label=\"Fila de atendimento\"] > div > a > span > span",
+   "x": 187,
+   "y": 642,
+   "w": 79,
+   "h": 16,
+   "style": {
+    "color": "rgb(74, 84, 80)",
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.claro > section[aria-label=\"Fila de atendimento\"] > div > a",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "16px",
+     "padding": "10px 10px 10px 10px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 123,
+     "y": 612,
+     "w": 320,
+     "h": 75
+    }
+   }
+  },
+  {
+   "t": "Antigo sem resposta",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > a > span > span > span",
+   "x": 194,
+   "y": 663,
+   "w": 101,
+   "h": 12,
+   "style": {
+    "color": "rgb(74, 84, 80)",
+    "fontSize": "10px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "span",
+     "path": "div > a > span > span > span",
+     "backgroundColor": "rgba(16, 21, 19, 0.09)",
+     "borderRadius": "999px",
+     "padding": "2px 7px 2px 7px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 187,
+     "y": 661,
+     "w": 115,
+     "h": 16
+    }
+   }
+  },
+  {
+   "t": "AR",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.claro > section[aria-label=\"Fila de atendimento\"] > div > a > span",
+   "x": 145,
+   "y": 714,
+   "w": 19,
+   "h": 16,
+   "style": {
+    "color": "rgb(74, 84, 80)",
+    "fontSize": "13px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "span",
+     "path": "div.rf.claro > section[aria-label=\"Fila de atendimento\"] > div > a > span",
+     "backgroundColor": "rgba(16, 21, 19, 0.09)",
+     "borderRadius": "50%",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 133,
+     "y": 701,
+     "w": 42,
+     "h": 42
+    }
+   }
+  },
+  {
+   "t": "Ana Ribeiro",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > a > span > span > span",
+   "x": 187,
+   "y": 701,
+   "w": 80,
+   "h": 17,
+   "style": {
+    "color": "rgb(16, 21, 19)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.claro > section[aria-label=\"Fila de atendimento\"] > div > a",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "16px",
+     "padding": "10px 10px 10px 10px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 123,
+     "y": 691,
+     "w": 320,
+     "h": 75
+    }
+   }
+  },
+  {
+   "t": "41 d",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > a > span > span > span",
+   "x": 412,
+   "y": 701,
+   "w": 21,
+   "h": 14,
+   "style": {
+    "color": "rgb(74, 84, 80)",
+    "fontSize": "11px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.claro > section[aria-label=\"Fila de atendimento\"] > div > a",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "16px",
+     "padding": "10px 10px 10px 10px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 123,
+     "y": 691,
+     "w": 320,
+     "h": 75
+    }
+   }
+  },
+  {
+   "t": "Ainda tem o kit presente?",
+   "kind": "text",
+   "tag": "span",
+   "path": "section[aria-label=\"Fila de atendimento\"] > div > a > span > span",
+   "x": 187,
+   "y": 721,
+   "w": 156,
+   "h": 16,
+   "style": {
+    "color": "rgb(74, 84, 80)",
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.claro > section[aria-label=\"Fila de atendimento\"] > div > a",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "16px",
+     "padding": "10px 10px 10px 10px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 123,
+     "y": 691,
+     "w": 320,
+     "h": 75
+    }
+   }
+  },
+  {
+   "t": "Antigo sem resposta",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > a > span > span > span",
+   "x": 194,
+   "y": 742,
+   "w": 101,
+   "h": 12,
+   "style": {
+    "color": "rgb(74, 84, 80)",
+    "fontSize": "10px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "span",
+     "path": "div > a > span > span > span",
+     "backgroundColor": "rgba(16, 21, 19, 0.09)",
+     "borderRadius": "999px",
+     "padding": "2px 7px 2px 7px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 187,
+     "y": 740,
+     "w": 115,
+     "h": 16
+    }
+   }
+  },
+  {
+   "t": "CM",
+   "kind": "text",
+   "tag": "span",
+   "path": "x-dc > div.rf.claro > section[aria-label=\"Conversa com Carla Mendes\"] > header > span",
+   "x": 504,
+   "y": 54,
+   "w": 24,
+   "h": 17,
+   "style": {
+    "color": "rgb(11, 122, 67)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "span",
+     "path": "x-dc > div.rf.claro > section[aria-label=\"Conversa com Carla Mendes\"] > header > span",
+     "backgroundColor": "rgba(22, 163, 74, 0.16)",
+     "borderRadius": "50%",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 495,
+     "y": 41,
+     "w": 42,
+     "h": 42
+    }
+   }
+  },
+  {
+   "t": "Carla Mendes",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.claro > section[aria-label=\"Conversa com Carla Mendes\"] > header > span > span",
+   "x": 549,
+   "y": 37,
+   "w": 110,
+   "h": 20,
+   "style": {
+    "color": "rgb(16, 21, 19)",
+    "fontSize": "16px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "section",
+     "path": "x-dc > div.rf.claro > section[aria-label=\"Conversa com Carla Mendes\"]",
+     "backgroundColor": "rgba(255, 255, 255, 0.55)",
+     "borderRadius": "24px",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "rgba(255, 255, 255, 0.9)",
+     "borderWidth": "1px",
+     "x": 474,
+     "y": 20,
+     "w": 670,
+     "h": 860
+    }
+   }
+  },
+  {
+   "t": "+55 85 98812-4471 · IA atendendo",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.claro > section[aria-label=\"Conversa com Carla Mendes\"] > header > span > span.num",
+   "x": 549,
+   "y": 57,
+   "w": 140,
+   "h": 30,
+   "style": {
+    "color": "rgb(74, 84, 80)",
+    "fontSize": "12px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "section",
+     "path": "x-dc > div.rf.claro > section[aria-label=\"Conversa com Carla Mendes\"]",
+     "backgroundColor": "rgba(255, 255, 255, 0.55)",
+     "borderRadius": "24px",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "rgba(255, 255, 255, 0.9)",
+     "borderWidth": "1px",
+     "x": 474,
+     "y": 20,
+     "w": 670,
+     "h": 860
+    }
+   }
+  },
+  {
+   "t": "Venda recuperada · R$ 349,90",
+   "kind": "text",
+   "tag": "span",
+   "path": "x-dc > div.rf.claro > section[aria-label=\"Conversa com Carla Mendes\"] > header > span",
+   "x": 773,
+   "y": 55,
+   "w": 181,
+   "h": 15,
+   "style": {
+    "color": "rgb(4, 20, 10)",
+    "fontSize": "12px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "span",
+     "path": "x-dc > div.rf.claro > section[aria-label=\"Conversa com Carla Mendes\"] > header > span",
+     "backgroundColor": "rgb(43, 217, 124)",
+     "borderRadius": "999px",
+     "padding": "6px 10px 6px 10px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 744,
+     "y": 49,
+     "w": 220,
+     "h": 27
+    }
+   }
+  },
+  {
+   "t": "Assumir conversa",
+   "kind": "text",
+   "tag": "button",
+   "path": "x-dc > div.rf.claro > section[aria-label=\"Conversa com Carla Mendes\"] > header > button",
+   "x": 991,
+   "y": 54,
+   "w": 117,
+   "h": 16,
+   "style": {
+    "color": "rgb(16, 21, 19)",
+    "fontSize": "13px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.claro > section[aria-label=\"Conversa com Carla Mendes\"] > header > button",
+     "backgroundColor": "rgba(255, 255, 255, 0.78)",
+     "borderRadius": "12px",
+     "padding": "0px 14px 0px 14px",
+     "borderColor": "rgba(255, 255, 255, 0.9)",
+     "borderWidth": "1px",
+     "x": 976,
+     "y": 43,
+     "w": 147,
+     "h": 38
+    }
+   }
+  },
+  {
+   "t": "Ontem",
+   "kind": "text",
+   "tag": "span",
+   "path": "x-dc > div.rf.claro > section[aria-label=\"Conversa com Carla Mendes\"] > div > span",
+   "x": 791,
+   "y": 128,
+   "w": 36,
+   "h": 14,
+   "style": {
+    "color": "rgb(74, 84, 80)",
+    "fontSize": "11px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "span",
+     "path": "x-dc > div.rf.claro > section[aria-label=\"Conversa com Carla Mendes\"] > div > span",
+     "backgroundColor": "rgba(16, 21, 19, 0.09)",
+     "borderRadius": "999px",
+     "padding": "4px 10px 4px 10px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 781,
+     "y": 124,
+     "w": 56,
+     "h": 22
+    }
+   }
+  },
+  {
+   "t": "Oi! Vi o Runner Pro no Instagram, tem no 38?",
+   "kind": "text",
+   "tag": "div",
+   "path": "x-dc > div.rf.claro > section[aria-label=\"Conversa com Carla Mendes\"] > div > div.g",
+   "x": 510,
+   "y": 168,
+   "w": 297,
+   "h": 17,
+   "style": {
+    "color": "rgb(16, 21, 19)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.claro > section[aria-label=\"Conversa com Carla Mendes\"] > div > div.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.55)",
+     "borderRadius": "18px 18px 18px 6px",
+     "padding": "10px 14px 10px 14px",
+     "borderColor": "rgba(255, 255, 255, 0.9)",
+     "borderWidth": "1px",
+     "x": 495,
+     "y": 156,
+     "w": 327,
+     "h": 62
+    }
+   }
+  },
+  {
+   "t": "19:42",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.claro > section[aria-label=\"Conversa com Carla Mendes\"] > div > div.g > span",
+   "x": 779,
+   "y": 190,
+   "w": 28,
+   "h": 14,
+   "style": {
+    "color": "rgb(74, 84, 80)",
+    "fontSize": "11px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.claro > section[aria-label=\"Conversa com Carla Mendes\"] > div > div.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.55)",
+     "borderRadius": "18px 18px 18px 6px",
+     "padding": "10px 14px 10px 14px",
+     "borderColor": "rgba(255, 255, 255, 0.9)",
+     "borderWidth": "1px",
+     "x": 495,
+     "y": 156,
+     "w": 327,
+     "h": 62
+    }
+   }
+  },
+  {
+   "t": "Oi, Carla! Tem sim: Runner Pro preto no 38, 3 unidades em estoque. Quer que eu separe um pra você?",
+   "kind": "text",
+   "tag": "div",
+   "path": "x-dc > div.rf.claro > section[aria-label=\"Conversa com Carla Mendes\"] > div > div",
+   "x": 731,
+   "y": 240,
+   "w": 363,
+   "h": 37,
+   "style": {
+    "color": "rgb(16, 21, 19)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.claro > section[aria-label=\"Conversa com Carla Mendes\"] > div > div",
+     "backgroundColor": "rgba(22, 163, 74, 0.16)",
+     "borderRadius": "18px 18px 6px",
+     "padding": "10px 14px 10px 14px",
+     "borderColor": "rgba(255, 255, 255, 0.9)",
+     "borderWidth": "1px",
+     "x": 716,
+     "y": 228,
+     "w": 407,
+     "h": 82
+    }
+   }
+  },
+  {
+   "t": "IA",
+   "kind": "text",
+   "tag": "span",
+   "path": "section[aria-label=\"Conversa com Carla Mendes\"] > div > div > span > span",
+   "x": 1062,
+   "y": 282,
+   "w": 12,
+   "h": 14,
+   "style": {
+    "color": "rgb(11, 122, 67)",
+    "fontSize": "11px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.claro > section[aria-label=\"Conversa com Carla Mendes\"] > div > div",
+     "backgroundColor": "rgba(22, 163, 74, 0.16)",
+     "borderRadius": "18px 18px 6px",
+     "padding": "10px 14px 10px 14px",
+     "borderColor": "rgba(255, 255, 255, 0.9)",
+     "borderWidth": "1px",
+     "x": 716,
+     "y": 228,
+     "w": 407,
+     "h": 82
+    }
+   }
+  },
+  {
+   "t": "19:42",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.claro > section[aria-label=\"Conversa com Carla Mendes\"] > div > div > span",
+   "x": 1079,
+   "y": 282,
+   "w": 28,
+   "h": 14,
+   "style": {
+    "color": "rgb(74, 84, 80)",
+    "fontSize": "11px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.claro > section[aria-label=\"Conversa com Carla Mendes\"] > div > div",
+     "backgroundColor": "rgba(22, 163, 74, 0.16)",
+     "borderRadius": "18px 18px 6px",
+     "padding": "10px 14px 10px 14px",
+     "borderColor": "rgba(255, 255, 255, 0.9)",
+     "borderWidth": "1px",
+     "x": 716,
+     "y": 228,
+     "w": 407,
+     "h": 82
+    }
+   }
+  },
+  {
+   "t": "Sem resposta há 24h · movida para Em recuperação",
+   "kind": "text",
+   "tag": "span",
+   "path": "x-dc > div.rf.claro > section[aria-label=\"Conversa com Carla Mendes\"] > div > span",
+   "x": 670,
+   "y": 325,
+   "w": 278,
+   "h": 14,
+   "style": {
+    "color": "rgb(138, 83, 0)",
+    "fontSize": "11px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "span",
+     "path": "x-dc > div.rf.claro > section[aria-label=\"Conversa com Carla Mendes\"] > div > span",
+     "backgroundColor": "rgba(245, 165, 36, 0.22)",
+     "borderRadius": "999px",
+     "padding": "5px 10px 5px 10px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 660,
+     "y": 320,
+     "w": 298,
+     "h": 24
+    }
+   }
+  },
+  {
+   "t": "Carla, seu Runner Pro 38 continua separado. Fechando até as 18h, o frete sai grátis.",
+   "kind": "text",
+   "tag": "div",
+   "path": "x-dc > div.rf.claro > section[aria-label=\"Conversa com Carla Mendes\"] > div > div",
+   "x": 731,
+   "y": 366,
+   "w": 366,
+   "h": 37,
+   "style": {
+    "color": "rgb(16, 21, 19)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.claro > section[aria-label=\"Conversa com Carla Mendes\"] > div > div",
+     "backgroundColor": "rgba(22, 163, 74, 0.16)",
+     "borderRadius": "18px 18px 6px",
+     "padding": "10px 14px 10px 14px",
+     "borderColor": "rgba(255, 255, 255, 0.9)",
+     "borderWidth": "1px",
+     "x": 716,
+     "y": 354,
+     "w": 407,
+     "h": 82
+    }
+   }
+  },
+  {
+   "t": "IA · Follow-up 1",
+   "kind": "text",
+   "tag": "span",
+   "path": "section[aria-label=\"Conversa com Carla Mendes\"] > div > div > span > span",
+   "x": 994,
+   "y": 408,
+   "w": 82,
+   "h": 14,
+   "style": {
+    "color": "rgb(11, 122, 67)",
+    "fontSize": "11px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.claro > section[aria-label=\"Conversa com Carla Mendes\"] > div > div",
+     "backgroundColor": "rgba(22, 163, 74, 0.16)",
+     "borderRadius": "18px 18px 6px",
+     "padding": "10px 14px 10px 14px",
+     "borderColor": "rgba(255, 255, 255, 0.9)",
+     "borderWidth": "1px",
+     "x": 716,
+     "y": 354,
+     "w": 407,
+     "h": 82
+    }
+   }
+  },
+  {
+   "t": "10:15",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.claro > section[aria-label=\"Conversa com Carla Mendes\"] > div > div > span",
+   "x": 1082,
+   "y": 408,
+   "w": 26,
+   "h": 14,
+   "style": {
+    "color": "rgb(74, 84, 80)",
+    "fontSize": "11px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.claro > section[aria-label=\"Conversa com Carla Mendes\"] > div > div",
+     "backgroundColor": "rgba(22, 163, 74, 0.16)",
+     "borderRadius": "18px 18px 6px",
+     "padding": "10px 14px 10px 14px",
+     "borderColor": "rgba(255, 255, 255, 0.9)",
+     "borderWidth": "1px",
+     "x": 716,
+     "y": 354,
+     "w": 407,
+     "h": 82
+    }
+   }
+  },
+  {
+   "t": "Hoje",
+   "kind": "text",
+   "tag": "span",
+   "path": "x-dc > div.rf.claro > section[aria-label=\"Conversa com Carla Mendes\"] > div > span",
+   "x": 797,
+   "y": 450,
+   "w": 25,
+   "h": 14,
+   "style": {
+    "color": "rgb(74, 84, 80)",
+    "fontSize": "11px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "span",
+     "path": "x-dc > div.rf.claro > section[aria-label=\"Conversa com Carla Mendes\"] > div > span",
+     "backgroundColor": "rgba(16, 21, 19, 0.09)",
+     "borderRadius": "999px",
+     "padding": "4px 10px 4px 10px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 787,
+     "y": 446,
+     "w": 45,
+     "h": 22
+    }
+   }
+  },
+  {
+   "t": "Fechado! Manda o pix que já pago",
+   "kind": "text",
+   "tag": "div",
+   "path": "x-dc > div.rf.claro > section[aria-label=\"Conversa com Carla Mendes\"] > div > div.g",
+   "x": 510,
+   "y": 490,
+   "w": 228,
+   "h": 17,
+   "style": {
+    "color": "rgb(16, 21, 19)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.claro > section[aria-label=\"Conversa com Carla Mendes\"] > div > div.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.55)",
+     "borderRadius": "18px 18px 18px 6px",
+     "padding": "10px 14px 10px 14px",
+     "borderColor": "rgba(255, 255, 255, 0.9)",
+     "borderWidth": "1px",
+     "x": 495,
+     "y": 478,
+     "w": 258,
+     "h": 62
+    }
+   }
+  },
+  {
+   "t": "11:03",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.claro > section[aria-label=\"Conversa com Carla Mendes\"] > div > div.g > span",
+   "x": 712,
+   "y": 512,
+   "w": 26,
+   "h": 14,
+   "style": {
+    "color": "rgb(74, 84, 80)",
+    "fontSize": "11px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.claro > section[aria-label=\"Conversa com Carla Mendes\"] > div > div.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.55)",
+     "borderRadius": "18px 18px 18px 6px",
+     "padding": "10px 14px 10px 14px",
+     "borderColor": "rgba(255, 255, 255, 0.9)",
+     "borderWidth": "1px",
+     "x": 495,
+     "y": 478,
+     "w": 258,
+     "h": 62
+    }
+   }
+  },
+  {
+   "t": "Perfeito! Total de R$ 349,90. Te enviei a chave pix logo abaixo.",
+   "kind": "text",
+   "tag": "div",
+   "path": "x-dc > div.rf.claro > section[aria-label=\"Conversa com Carla Mendes\"] > div > div",
+   "x": 731,
+   "y": 562,
+   "w": 364,
+   "h": 37,
+   "style": {
+    "color": "rgb(16, 21, 19)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.claro > section[aria-label=\"Conversa com Carla Mendes\"] > div > div",
+     "backgroundColor": "rgba(22, 163, 74, 0.16)",
+     "borderRadius": "18px 18px 6px",
+     "padding": "10px 14px 10px 14px",
+     "borderColor": "rgba(255, 255, 255, 0.9)",
+     "borderWidth": "1px",
+     "x": 716,
+     "y": 550,
+     "w": 407,
+     "h": 82
+    }
+   }
+  },
+  {
+   "t": "IA",
+   "kind": "text",
+   "tag": "span",
+   "path": "section[aria-label=\"Conversa com Carla Mendes\"] > div > div > span > span",
+   "x": 1064,
+   "y": 604,
+   "w": 12,
+   "h": 14,
+   "style": {
+    "color": "rgb(11, 122, 67)",
+    "fontSize": "11px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.claro > section[aria-label=\"Conversa com Carla Mendes\"] > div > div",
+     "backgroundColor": "rgba(22, 163, 74, 0.16)",
+     "borderRadius": "18px 18px 6px",
+     "padding": "10px 14px 10px 14px",
+     "borderColor": "rgba(255, 255, 255, 0.9)",
+     "borderWidth": "1px",
+     "x": 716,
+     "y": 550,
+     "w": 407,
+     "h": 82
+    }
+   }
+  },
+  {
+   "t": "11:03",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.claro > section[aria-label=\"Conversa com Carla Mendes\"] > div > div > span",
+   "x": 1082,
+   "y": 604,
+   "w": 26,
+   "h": 14,
+   "style": {
+    "color": "rgb(74, 84, 80)",
+    "fontSize": "11px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.claro > section[aria-label=\"Conversa com Carla Mendes\"] > div > div",
+     "backgroundColor": "rgba(22, 163, 74, 0.16)",
+     "borderRadius": "18px 18px 6px",
+     "padding": "10px 14px 10px 14px",
+     "borderColor": "rgba(255, 255, 255, 0.9)",
+     "borderWidth": "1px",
+     "x": 716,
+     "y": 550,
+     "w": 407,
+     "h": 82
+    }
+   }
+  },
+  {
+   "t": "Pagamento confirmado · estoque atualizado (−1)",
+   "kind": "text",
+   "tag": "span",
+   "path": "x-dc > div.rf.claro > section[aria-label=\"Conversa com Carla Mendes\"] > div > span",
+   "x": 677,
+   "y": 647,
+   "w": 263,
+   "h": 14,
+   "style": {
+    "color": "rgb(4, 20, 10)",
+    "fontSize": "11px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "span",
+     "path": "x-dc > div.rf.claro > section[aria-label=\"Conversa com Carla Mendes\"] > div > span",
+     "backgroundColor": "rgb(43, 217, 124)",
+     "borderRadius": "999px",
+     "padding": "5px 10px 5px 10px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 667,
+     "y": 642,
+     "w": 283,
+     "h": 24
+    }
+   }
+  },
+  {
+   "t": "CM",
+   "kind": "text",
+   "tag": "span",
+   "path": "x-dc > div.rf.claro > aside[aria-label=\"Ficha do cliente\"] > div > span",
+   "x": 1273,
+   "y": 61,
+   "w": 34,
+   "h": 24,
+   "style": {
+    "color": "rgb(11, 122, 67)",
+    "fontSize": "20px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "span",
+     "path": "x-dc > div.rf.claro > aside[aria-label=\"Ficha do cliente\"] > div > span",
+     "backgroundColor": "rgba(22, 163, 74, 0.16)",
+     "borderRadius": "50%",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 1258,
+     "y": 41,
+     "w": 64,
+     "h": 64
+    }
+   }
+  },
+  {
+   "t": "Carla Mendes",
+   "kind": "text",
+   "tag": "span",
+   "path": "x-dc > div.rf.claro > aside[aria-label=\"Ficha do cliente\"] > div > span",
+   "x": 1232,
+   "y": 111,
+   "w": 116,
+   "h": 20,
+   "style": {
+    "color": "rgb(16, 21, 19)",
+    "fontSize": "17px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "aside",
+     "path": "x-dc > div.rf.claro > aside[aria-label=\"Ficha do cliente\"]",
+     "backgroundColor": "rgba(255, 255, 255, 0.55)",
+     "borderRadius": "24px",
+     "padding": "20px 20px 20px 20px",
+     "borderColor": "rgba(255, 255, 255, 0.9)",
+     "borderWidth": "1px",
+     "x": 1160,
+     "y": 20,
+     "w": 260,
+     "h": 860
+    }
+   }
+  },
+  {
+   "t": "Cliente desde 12/03/2026",
+   "kind": "text",
+   "tag": "span",
+   "path": "x-dc > div.rf.claro > aside[aria-label=\"Ficha do cliente\"] > div > span",
+   "x": 1215,
+   "y": 137,
+   "w": 150,
+   "h": 15,
+   "style": {
+    "color": "rgb(74, 84, 80)",
+    "fontSize": "12px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "aside",
+     "path": "x-dc > div.rf.claro > aside[aria-label=\"Ficha do cliente\"]",
+     "backgroundColor": "rgba(255, 255, 255, 0.55)",
+     "borderRadius": "24px",
+     "padding": "20px 20px 20px 20px",
+     "borderColor": "rgba(255, 255, 255, 0.9)",
+     "borderWidth": "1px",
+     "x": 1160,
+     "y": 20,
+     "w": 260,
+     "h": 860
+    }
+   }
+  },
+  {
+   "t": "Pedidos",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.claro > aside[aria-label=\"Ficha do cliente\"] > div > span > span",
+   "x": 1193,
+   "y": 180,
+   "w": 43,
+   "h": 14,
+   "style": {
+    "color": "rgb(74, 84, 80)",
+    "fontSize": "11px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "span",
+     "path": "x-dc > div.rf.claro > aside[aria-label=\"Ficha do cliente\"] > div > span",
+     "backgroundColor": "rgba(16, 21, 19, 0.09)",
+     "borderRadius": "14px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 1181,
+     "y": 168,
+     "w": 105,
+     "h": 80
+    }
+   }
+  },
+  {
+   "t": "3",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.claro > aside[aria-label=\"Ficha do cliente\"] > div > span > span.num",
+   "x": 1193,
+   "y": 194,
+   "w": 11,
+   "h": 21,
+   "style": {
+    "color": "rgb(16, 21, 19)",
+    "fontSize": "18px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "span",
+     "path": "x-dc > div.rf.claro > aside[aria-label=\"Ficha do cliente\"] > div > span",
+     "backgroundColor": "rgba(16, 21, 19, 0.09)",
+     "borderRadius": "14px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 1181,
+     "y": 168,
+     "w": 105,
+     "h": 80
+    }
+   }
+  },
+  {
+   "t": "Total gasto",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.claro > aside[aria-label=\"Ficha do cliente\"] > div > span > span",
+   "x": 1306,
+   "y": 180,
+   "w": 59,
+   "h": 14,
+   "style": {
+    "color": "rgb(74, 84, 80)",
+    "fontSize": "11px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "span",
+     "path": "x-dc > div.rf.claro > aside[aria-label=\"Ficha do cliente\"] > div > span",
+     "backgroundColor": "rgba(16, 21, 19, 0.09)",
+     "borderRadius": "14px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 1294,
+     "y": 168,
+     "w": 105,
+     "h": 80
+    }
+   }
+  },
+  {
+   "t": "R$ 829,70",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.claro > aside[aria-label=\"Ficha do cliente\"] > div > span > span.num",
+   "x": 1306,
+   "y": 194,
+   "w": 61,
+   "h": 42,
+   "style": {
+    "color": "rgb(16, 21, 19)",
+    "fontSize": "18px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "span",
+     "path": "x-dc > div.rf.claro > aside[aria-label=\"Ficha do cliente\"] > div > span",
+     "backgroundColor": "rgba(16, 21, 19, 0.09)",
+     "borderRadius": "14px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 1294,
+     "y": 168,
+     "w": 105,
+     "h": 80
+    }
+   }
+  },
+  {
+   "t": "Resumo da IA",
+   "kind": "text",
+   "tag": "span",
+   "path": "x-dc > div.rf.claro > aside[aria-label=\"Ficha do cliente\"] > div > span",
+   "x": 1181,
+   "y": 264,
+   "w": 81,
+   "h": 15,
+   "style": {
+    "color": "rgb(74, 84, 80)",
+    "fontSize": "12px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "aside",
+     "path": "x-dc > div.rf.claro > aside[aria-label=\"Ficha do cliente\"]",
+     "backgroundColor": "rgba(255, 255, 255, 0.55)",
+     "borderRadius": "24px",
+     "padding": "20px 20px 20px 20px",
+     "borderColor": "rgba(255, 255, 255, 0.9)",
+     "borderWidth": "1px",
+     "x": 1160,
+     "y": 20,
+     "w": 260,
+     "h": 860
+    }
+   }
+  },
+  {
+   "t": "Responde melhor após 19h. Hesita pelo frete; fechou com frete grátis. Interesse em tênis de corrida, numeração 38.",
+   "kind": "text",
+   "tag": "p",
+   "path": "x-dc > div.rf.claro > aside[aria-label=\"Ficha do cliente\"] > div > p",
+   "x": 1181,
+   "y": 286,
+   "w": 214,
+   "h": 73,
+   "style": {
+    "color": "rgb(16, 21, 19)",
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "aside",
+     "path": "x-dc > div.rf.claro > aside[aria-label=\"Ficha do cliente\"]",
+     "backgroundColor": "rgba(255, 255, 255, 0.55)",
+     "borderRadius": "24px",
+     "padding": "20px 20px 20px 20px",
+     "borderColor": "rgba(255, 255, 255, 0.9)",
+     "borderWidth": "1px",
+     "x": 1160,
+     "y": 20,
+     "w": 260,
+     "h": 860
+    }
+   }
+  },
+  {
+   "t": "Histórico",
+   "kind": "text",
+   "tag": "span",
+   "path": "x-dc > div.rf.claro > aside[aria-label=\"Ficha do cliente\"] > div > span",
+   "x": 1181,
+   "y": 377,
+   "w": 54,
+   "h": 15,
+   "style": {
+    "color": "rgb(74, 84, 80)",
+    "fontSize": "12px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "aside",
+     "path": "x-dc > div.rf.claro > aside[aria-label=\"Ficha do cliente\"]",
+     "backgroundColor": "rgba(255, 255, 255, 0.55)",
+     "borderRadius": "24px",
+     "padding": "20px 20px 20px 20px",
+     "borderColor": "rgba(255, 255, 255, 0.9)",
+     "borderWidth": "1px",
+     "x": 1160,
+     "y": 20,
+     "w": 260,
+     "h": 860
+    }
+   }
+  },
+  {
+   "t": "20/11 · Runner Pro",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.claro > aside[aria-label=\"Ficha do cliente\"] > div > span > span",
+   "x": 1181,
+   "y": 400,
+   "w": 114,
+   "h": 16,
+   "style": {
+    "color": "rgb(16, 21, 19)",
+    "fontSize": "13px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "aside",
+     "path": "x-dc > div.rf.claro > aside[aria-label=\"Ficha do cliente\"]",
+     "backgroundColor": "rgba(255, 255, 255, 0.55)",
+     "borderRadius": "24px",
+     "padding": "20px 20px 20px 20px",
+     "borderColor": "rgba(255, 255, 255, 0.9)",
+     "borderWidth": "1px",
+     "x": 1160,
+     "y": 20,
+     "w": 260,
+     "h": 860
+    }
+   }
+  },
+  {
+   "t": "Recuperada",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.claro > aside[aria-label=\"Ficha do cliente\"] > div > span > span",
+   "x": 1322,
+   "y": 400,
+   "w": 77,
+   "h": 16,
+   "style": {
+    "color": "rgb(11, 122, 67)",
+    "fontSize": "13px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "aside",
+     "path": "x-dc > div.rf.claro > aside[aria-label=\"Ficha do cliente\"]",
+     "backgroundColor": "rgba(255, 255, 255, 0.55)",
+     "borderRadius": "24px",
+     "padding": "20px 20px 20px 20px",
+     "borderColor": "rgba(255, 255, 255, 0.9)",
+     "borderWidth": "1px",
+     "x": 1160,
+     "y": 20,
+     "w": 260,
+     "h": 860
+    }
+   }
+  },
+  {
+   "t": "02/09 · Troca",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.claro > aside[aria-label=\"Ficha do cliente\"] > div > span > span",
+   "x": 1181,
+   "y": 424,
+   "w": 86,
+   "h": 16,
+   "style": {
+    "color": "rgb(16, 21, 19)",
+    "fontSize": "13px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "aside",
+     "path": "x-dc > div.rf.claro > aside[aria-label=\"Ficha do cliente\"]",
+     "backgroundColor": "rgba(255, 255, 255, 0.55)",
+     "borderRadius": "24px",
+     "padding": "20px 20px 20px 20px",
+     "borderColor": "rgba(255, 255, 255, 0.9)",
+     "borderWidth": "1px",
+     "x": 1160,
+     "y": 20,
+     "w": 260,
+     "h": 860
+    }
+   }
+  },
+  {
+   "t": "Resolvido",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.claro > aside[aria-label=\"Ficha do cliente\"] > div > span > span",
+   "x": 1336,
+   "y": 424,
+   "w": 63,
+   "h": 16,
+   "style": {
+    "color": "rgb(74, 84, 80)",
+    "fontSize": "13px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "aside",
+     "path": "x-dc > div.rf.claro > aside[aria-label=\"Ficha do cliente\"]",
+     "backgroundColor": "rgba(255, 255, 255, 0.55)",
+     "borderRadius": "24px",
+     "padding": "20px 20px 20px 20px",
+     "borderColor": "rgba(255, 255, 255, 0.9)",
+     "borderWidth": "1px",
+     "x": 1160,
+     "y": 20,
+     "w": 260,
+     "h": 860
+    }
+   }
+  },
+  {
+   "t": "14/05 · Kit meias",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.claro > aside[aria-label=\"Ficha do cliente\"] > div > span > span",
+   "x": 1181,
+   "y": 448,
+   "w": 106,
+   "h": 16,
+   "style": {
+    "color": "rgb(16, 21, 19)",
+    "fontSize": "13px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "aside",
+     "path": "x-dc > div.rf.claro > aside[aria-label=\"Ficha do cliente\"]",
+     "backgroundColor": "rgba(255, 255, 255, 0.55)",
+     "borderRadius": "24px",
+     "padding": "20px 20px 20px 20px",
+     "borderColor": "rgba(255, 255, 255, 0.9)",
+     "borderWidth": "1px",
+     "x": 1160,
+     "y": 20,
+     "w": 260,
+     "h": 860
+    }
+   }
+  },
+  {
+   "t": "Compra",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.claro > aside[aria-label=\"Ficha do cliente\"] > div > span > span",
+   "x": 1349,
+   "y": 448,
+   "w": 50,
+   "h": 16,
+   "style": {
+    "color": "rgb(74, 84, 80)",
+    "fontSize": "13px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "aside",
+     "path": "x-dc > div.rf.claro > aside[aria-label=\"Ficha do cliente\"]",
+     "backgroundColor": "rgba(255, 255, 255, 0.55)",
+     "borderRadius": "24px",
+     "padding": "20px 20px 20px 20px",
+     "borderColor": "rgba(255, 255, 255, 0.9)",
+     "borderWidth": "1px",
+     "x": 1160,
+     "y": 20,
+     "w": 260,
+     "h": 860
+    }
+   }
+  },
+  {
+   "t": "Produto da conversa",
+   "kind": "text",
+   "tag": "span",
+   "path": "x-dc > div.rf.claro > aside[aria-label=\"Ficha do cliente\"] > div > span",
+   "x": 1181,
+   "y": 480,
+   "w": 122,
+   "h": 15,
+   "style": {
+    "color": "rgb(74, 84, 80)",
+    "fontSize": "12px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "aside",
+     "path": "x-dc > div.rf.claro > aside[aria-label=\"Ficha do cliente\"]",
+     "backgroundColor": "rgba(255, 255, 255, 0.55)",
+     "borderRadius": "24px",
+     "padding": "20px 20px 20px 20px",
+     "borderColor": "rgba(255, 255, 255, 0.9)",
+     "borderWidth": "1px",
+     "x": 1160,
+     "y": 20,
+     "w": 260,
+     "h": 860
+    }
+   }
+  },
+  {
+   "t": "Runner Pro 38 preto",
+   "kind": "text",
+   "tag": "span",
+   "path": "aside[aria-label=\"Ficha do cliente\"] > div > span > span > span",
+   "x": 1191,
+   "y": 513,
+   "w": 128,
+   "h": 16,
+   "style": {
+    "color": "rgb(16, 21, 19)",
+    "fontSize": "13px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "span",
+     "path": "x-dc > div.rf.claro > aside[aria-label=\"Ficha do cliente\"] > div > span",
+     "backgroundColor": "rgba(16, 21, 19, 0.09)",
+     "borderRadius": "14px",
+     "padding": "10px 10px 10px 10px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 1181,
+     "y": 503,
+     "w": 218,
+     "h": 66
+    }
+   }
+  },
+  {
+   "t": "Estoque: 2 un. · R$ 349,90",
+   "kind": "text",
+   "tag": "span",
+   "path": "aside[aria-label=\"Ficha do cliente\"] > div > span > span > span.num",
+   "x": 1191,
+   "y": 529,
+   "w": 104,
+   "h": 30,
+   "style": {
+    "color": "rgb(74, 84, 80)",
+    "fontSize": "12px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "span",
+     "path": "x-dc > div.rf.claro > aside[aria-label=\"Ficha do cliente\"] > div > span",
+     "backgroundColor": "rgba(16, 21, 19, 0.09)",
+     "borderRadius": "14px",
+     "padding": "10px 10px 10px 10px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 1181,
+     "y": 503,
+     "w": 218,
+     "h": 66
+    }
+   }
+  },
+  {
+   "t": "Em baixa",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.claro > aside[aria-label=\"Ficha do cliente\"] > div > span > span",
+   "x": 1340,
+   "y": 529,
+   "w": 49,
+   "h": 14,
+   "style": {
+    "color": "rgb(138, 83, 0)",
+    "fontSize": "11px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "span",
+     "path": "x-dc > div.rf.claro > aside[aria-label=\"Ficha do cliente\"] > div > span",
+     "backgroundColor": "rgba(16, 21, 19, 0.09)",
+     "borderRadius": "14px",
+     "padding": "10px 10px 10px 10px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 1181,
+     "y": 503,
+     "w": 218,
+     "h": 66
+    }
+   }
+  },
+  {
+   "t": "Buscar nome, telefone, produto",
+   "kind": "placeholder",
+   "tag": "input",
+   "path": "x-dc > div.rf.claro > section[aria-label=\"Fila de atendimento\"] > label > input",
+   "x": 162,
+   "y": 89,
+   "w": 269,
+   "h": 19,
+   "style": {
+    "color": "rgb(16, 21, 19)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "input",
+     "path": "x-dc > div.rf.claro > section[aria-label=\"Fila de atendimento\"] > label > input",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "1px 2px 1px 2px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 162,
+     "y": 89,
+     "w": 269,
+     "h": 19
+    }
+   }
+  },
+  {
+   "t": "Escreva para intervir… ( / para respostas rápidas)",
+   "kind": "placeholder",
+   "tag": "input",
+   "path": "div.rf.claro > section[aria-label=\"Conversa com Carla Mendes\"] > div > label > input",
+   "x": 509,
+   "y": 828,
+   "w": 542,
+   "h": 19,
+   "style": {
+    "color": "rgb(16, 21, 19)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "input",
+     "path": "div.rf.claro > section[aria-label=\"Conversa com Carla Mendes\"] > div > label > input",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "1px 2px 1px 2px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 509,
+     "y": 828,
+     "w": 542,
+     "h": 19
+    }
+   }
+  }
+ ],
+ "title": "Recuperafone — Conversas web",
+ "shim": {
+  "errors": [],
+  "warnings": []
+ },
+ "console": [],
+ "url": "http://127.0.0.1:38655/Web-Conversas.dc.html?tema=claro",
+ "sanity": {
+  "leftovers": [],
+  "scTags": 0,
+  "inlineHandlers": 0,
+  "rootSize": [
+   1440,
+   900
+  ],
+  "elements": 189,
+  "stats": {
+   "loops": [
+    {
+     "list": "{{queues}}",
+     "as": "q",
+     "hint": "5",
+     "count": 5
+    },
+    {
+     "list": "{{items}}",
+     "as": "c",
+     "hint": "6",
+     "count": 7
+    }
+   ],
+   "ifs": [
+    {
+     "value": "{{c.sold}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{c.sold}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.sold}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.sold}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.sold}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{c.sold}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.sold}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    }
+   ],
+   "renders": 1
+  },
+  "preview": {
+   "width": 1440,
+   "height": 900
+  },
+  "props": {
+   "tema": "claro"
+  }
+ },
+ "screen": {
+  "name": "Web-Conversas",
+  "route": "/#/conversas/c_carla",
+  "width": 1440,
+  "height": 900,
+  "tema": "claro",
+  "login": "owner"
+ }
+}

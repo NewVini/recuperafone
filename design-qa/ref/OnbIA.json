@@ -1,0 +1,566 @@
+{
+ "size": {
+  "w": 390,
+  "h": 844
+ },
+ "viewport": {
+  "w": 390,
+  "h": 844
+ },
+ "texts": [
+  {
+   "t": "ETAPA 4 DE 5",
+   "kind": "text",
+   "tag": "span",
+   "path": "x-dc > div.rf.escuro > main > div > span",
+   "x": 24,
+   "y": 82,
+   "w": 88,
+   "h": 15,
+   "style": {
+    "color": "rgb(43, 217, 124)",
+    "fontSize": "12px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro",
+     "backgroundColor": "rgb(7, 9, 8)",
+     "borderRadius": "0px",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    }
+   }
+  },
+  {
+   "t": "Ensine a IA sobre sua loja",
+   "kind": "text",
+   "tag": "h1",
+   "path": "x-dc > div.rf.escuro > main > div > h1",
+   "x": 24,
+   "y": 103,
+   "w": 311,
+   "h": 31,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "26px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro",
+     "backgroundColor": "rgb(7, 9, 8)",
+     "borderRadius": "0px",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    }
+   }
+  },
+  {
+   "t": "Nome do assistente",
+   "kind": "text",
+   "tag": "label",
+   "path": "x-dc > div.rf.escuro > main > label",
+   "x": 24,
+   "y": 149,
+   "w": 126,
+   "h": 16,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "13px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro",
+     "backgroundColor": "rgb(7, 9, 8)",
+     "borderRadius": "0px",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    }
+   }
+  },
+  {
+   "t": "Tom de voz",
+   "kind": "text",
+   "tag": "span",
+   "path": "x-dc > div.rf.escuro > main > div > span",
+   "x": 24,
+   "y": 228,
+   "w": 72,
+   "h": 16,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "13px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro",
+     "backgroundColor": "rgb(7, 9, 8)",
+     "borderRadius": "0px",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    }
+   }
+  },
+  {
+   "t": "Amigável",
+   "kind": "text",
+   "tag": "button",
+   "path": "div.rf.escuro > main > div > div[aria-label=\"Tom de voz\"] > button",
+   "x": 49,
+   "y": 262,
+   "w": 61,
+   "h": 16,
+   "style": {
+    "color": "rgb(4, 20, 10)",
+    "fontSize": "13px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "div.rf.escuro > main > div > div[aria-label=\"Tom de voz\"] > button",
+     "backgroundColor": "rgb(43, 217, 124)",
+     "borderRadius": "12px",
+     "padding": "1px 6px 1px 6px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 24,
+     "y": 250,
+     "w": 110,
+     "h": 40
+    }
+   }
+  },
+  {
+   "t": "Formal",
+   "kind": "text",
+   "tag": "button",
+   "path": "div.rf.escuro > main > div > div[aria-label=\"Tom de voz\"] > button",
+   "x": 173,
+   "y": 262,
+   "w": 44,
+   "h": 16,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "13px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "div.rf.escuro > main > div > div[aria-label=\"Tom de voz\"] > button",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "12px",
+     "padding": "1px 6px 1px 6px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 140,
+     "y": 250,
+     "w": 110,
+     "h": 40
+    }
+   }
+  },
+  {
+   "t": "Direto",
+   "kind": "text",
+   "tag": "button",
+   "path": "div.rf.escuro > main > div > div[aria-label=\"Tom de voz\"] > button",
+   "x": 292,
+   "y": 262,
+   "w": 39,
+   "h": 16,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "13px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "div.rf.escuro > main > div > div[aria-label=\"Tom de voz\"] > button",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "12px",
+     "padding": "1px 6px 1px 6px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 256,
+     "y": 250,
+     "w": 110,
+     "h": 40
+    }
+   }
+  },
+  {
+   "t": "O que a IA precisa saber",
+   "kind": "text",
+   "tag": "label",
+   "path": "x-dc > div.rf.escuro > main > label",
+   "x": 24,
+   "y": 304,
+   "w": 153,
+   "h": 16,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "13px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro",
+     "backgroundColor": "rgb(7, 9, 8)",
+     "borderRadius": "0px",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    }
+   }
+  },
+  {
+   "t": "A IA pode",
+   "kind": "text",
+   "tag": "span",
+   "path": "x-dc > div.rf.escuro > main > div > span",
+   "x": 24,
+   "y": 446,
+   "w": 61,
+   "h": 16,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "13px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro",
+     "backgroundColor": "rgb(7, 9, 8)",
+     "borderRadius": "0px",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    }
+   }
+  },
+  {
+   "t": "Negociar frete",
+   "kind": "text",
+   "tag": "button",
+   "path": "div.rf.escuro > main > div > div > button",
+   "x": 37,
+   "y": 478,
+   "w": 85,
+   "h": 15,
+   "style": {
+    "color": "rgb(43, 217, 124)",
+    "fontSize": "12px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "div.rf.escuro > main > div > div > button",
+     "backgroundColor": "rgba(43, 217, 124, 0.14)",
+     "borderRadius": "999px",
+     "padding": "0px 12px 0px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 24,
+     "y": 468,
+     "w": 111,
+     "h": 34
+    }
+   }
+  },
+  {
+   "t": "Reservar produto",
+   "kind": "text",
+   "tag": "button",
+   "path": "div.rf.escuro > main > div > div > button",
+   "x": 154,
+   "y": 478,
+   "w": 103,
+   "h": 15,
+   "style": {
+    "color": "rgb(43, 217, 124)",
+    "fontSize": "12px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "div.rf.escuro > main > div > div > button",
+     "backgroundColor": "rgba(43, 217, 124, 0.14)",
+     "borderRadius": "999px",
+     "padding": "0px 12px 0px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 141,
+     "y": 468,
+     "w": 129,
+     "h": 34
+    }
+   }
+  },
+  {
+   "t": "Oferecer cupom",
+   "kind": "text",
+   "tag": "button",
+   "path": "div.rf.escuro > main > div > div > button",
+   "x": 37,
+   "y": 518,
+   "w": 96,
+   "h": 15,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "12px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "div.rf.escuro > main > div > div > button",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "999px",
+     "padding": "0px 12px 0px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 24,
+     "y": 508,
+     "w": 122,
+     "h": 34
+    }
+   }
+  },
+  {
+   "t": "Enviar chave pix",
+   "kind": "text",
+   "tag": "button",
+   "path": "div.rf.escuro > main > div > div > button",
+   "x": 165,
+   "y": 518,
+   "w": 97,
+   "h": 15,
+   "style": {
+    "color": "rgb(43, 217, 124)",
+    "fontSize": "12px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "div.rf.escuro > main > div > div > button",
+     "backgroundColor": "rgba(43, 217, 124, 0.14)",
+     "borderRadius": "999px",
+     "padding": "0px 12px 0px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 152,
+     "y": 508,
+     "w": 123,
+     "h": 34
+    }
+   }
+  },
+  {
+   "t": "PRÉVIA DA PRIMEIRA RESPOSTA",
+   "kind": "text",
+   "tag": "span",
+   "path": "x-dc > div.rf.escuro > main > section.g > span",
+   "x": 39,
+   "y": 571,
+   "w": 195,
+   "h": 14,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "11px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "section",
+     "path": "x-dc > div.rf.escuro > main > section.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "20px",
+     "padding": "14px 14px 14px 14px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 24,
+     "y": 556,
+     "w": 342,
+     "h": 134
+    }
+   }
+  },
+  {
+   "t": "Oi! Aqui é a Rê, da Loja Aurora. Vi que você se interessou pelo Runner Pro. Quer que eu veja seu número?",
+   "kind": "text",
+   "tag": "div",
+   "path": "x-dc > div.rf.escuro > main > section.g > div",
+   "x": 52,
+   "y": 605,
+   "w": 275,
+   "h": 57,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro > main > section.g > div",
+     "backgroundColor": "rgba(43, 217, 124, 0.14)",
+     "borderRadius": "16px 16px 6px",
+     "padding": "10px 12px 10px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 39,
+     "y": 593,
+     "w": 312,
+     "h": 82
+    }
+   }
+  },
+  {
+   "t": "Continuar",
+   "kind": "text",
+   "tag": "a",
+   "path": "x-dc > div.rf.escuro > div > a",
+   "x": 155,
+   "y": 771,
+   "w": 79,
+   "h": 20,
+   "style": {
+    "color": "rgb(4, 20, 10)",
+    "fontSize": "16px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.escuro > div > a",
+     "backgroundColor": "rgb(43, 217, 124)",
+     "borderRadius": "16px",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 24,
+     "y": 754,
+     "w": 342,
+     "h": 54
+    }
+   }
+  },
+  {
+   "t": "Rê",
+   "kind": "value",
+   "tag": "input",
+   "path": "x-dc > div.rf.escuro > main > label > input.fld",
+   "x": 24,
+   "y": 171,
+   "w": 342,
+   "h": 43,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "input",
+     "path": "x-dc > div.rf.escuro > main > label > input.fld",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "14px",
+     "padding": "12px 14px 12px 14px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 24,
+     "y": 171,
+     "w": 342,
+     "h": 43
+    }
+   }
+  },
+  {
+   "t": "Vendemos calçados esportivos. Entrega em 24h em Fortaleza. Pix, cartão em até 3x. Desconto máximo de 10%.",
+   "kind": "value",
+   "tag": "textarea",
+   "path": "x-dc > div.rf.escuro > main > label > textarea.fld",
+   "x": 24,
+   "y": 326,
+   "w": 342,
+   "h": 106,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "box": {
+     "tag": "textarea",
+     "path": "x-dc > div.rf.escuro > main > label > textarea.fld",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "14px",
+     "padding": "12px 14px 12px 14px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 24,
+     "y": 326,
+     "w": 342,
+     "h": 106
+    }
+   }
+  }
+ ],
+ "title": "Recuperafone — Contexto da IA",
+ "shim": {
+  "errors": [],
+  "warnings": []
+ },
+ "console": [],
+ "url": "http://127.0.0.1:38655/OnbIA.dc.html?tema=escuro",
+ "sanity": {
+  "leftovers": [],
+  "scTags": 0,
+  "inlineHandlers": 0,
+  "rootSize": [
+   390,
+   844
+  ],
+  "elements": 39,
+  "stats": {
+   "loops": [
+    {
+     "list": "{{tons}}",
+     "as": "t",
+     "hint": "3",
+     "count": 3
+    },
+    {
+     "list": "{{perms}}",
+     "as": "p",
+     "hint": "4",
+     "count": 4
+    }
+   ],
+   "ifs": [],
+   "renders": 1
+  },
+  "preview": {
+   "width": 390,
+   "height": 844
+  },
+  "props": {
+   "tema": "escuro"
+  }
+ },
+ "screen": {
+  "name": "OnbIA",
+  "route": "/#/onboarding/ia",
+  "width": 390,
+  "height": 844,
+  "tema": "escuro",
+  "login": "owner"
+ }
+}

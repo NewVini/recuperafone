@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Recuperafone — Configuração</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.rf{--bg:#070908;--glass:rgba(255,255,255,.055);--gb:rgba(255,255,255,.11);--glass2:rgba(255,255,255,.09);--tx:#F2F5F3;--mu:#9AA5A0;--ac:#2BD97C;--act:#2BD97C;--acs:rgba(43,217,124,.14);--onac:#04140A;--or:#F5B544;--ors:rgba(245,181,68,.14);--bl:#7AB8FF;--bls:rgba(122,184,255,.14);--rd:#FF8A8A;--rds:rgba(255,122,122,.14);--glow:rgba(43,217,124,.30);--glow2:rgba(43,217,124,.12);--line:rgba(255,255,255,.08);font-family:Manrope,system-ui,sans-serif;color:var(--tx);background:var(--bg)}
+.rf.claro{--bg:#DCE0DE;--glass:rgba(255,255,255,.55);--gb:rgba(255,255,255,.9);--glass2:rgba(255,255,255,.78);--tx:#101513;--mu:#4A5450;--act:#0B7A43;--acs:rgba(22,163,74,.16);--or:#8A5300;--ors:rgba(245,165,36,.22);--bl:#1F5FAF;--bls:rgba(90,169,255,.22);--rd:#B42318;--rds:rgba(220,60,40,.14);--glow:rgba(43,217,124,.38);--glow2:rgba(120,130,125,.30);--line:rgba(16,21,19,.09)}
+.g{background:var(--glass);border:1px solid var(--gb);backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%)}
+.glow{position:absolute;border-radius:50%;filter:blur(64px);pointer-events:none}
+.num{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.fld{border-radius:12px;border:1px solid var(--gb);background:var(--glass2);color:var(--tx);font:600 14px Manrope,system-ui,sans-serif;padding:10px 12px;outline:none;box-sizing:border-box;width:100%}
+.sel{height:40px;border-radius:12px;border:1px solid var(--gb);background:var(--glass2);color:var(--tx);font:700 13px Manrope,system-ui,sans-serif;padding:0 10px}
+.sel option{color:#101513}
+button,input,select,textarea{font-family:inherit}
+a{color:var(--act)}a:hover{color:var(--tx)}
+</style>
+</helmet>
+<div class="rf {{tema}}" style="position: relative; width: 390px; height: 1300px; overflow: hidden; box-sizing: border-box">
+<div class="glow" style="width: 320px; height: 320px; left: 140px; top: -140px; background: var(--glow)"></div>
+<div class="glow" style="width: 300px; height: 300px; left: -160px; top: 560px; background: var(--glow2)"></div>
+
+<main style="position: relative; padding: 24px 20px 0; display: flex; flex-direction: column; gap: 14px">
+<header style="display: flex; align-items: center; justify-content: space-between; height: 44px">
+<h1 style="margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -.02em">Configuração</h1>
+<span style="font-size: 12px; font-weight: 800; color: var(--act); background: var(--acs); padding: 5px 10px; border-radius: 999px">4 de 5 etapas</span>
+</header>
+
+<section class="g" style="border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="flex: none; width: 44px; height: 44px; border-radius: 14px; background: var(--ac); color: var(--onac); display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 800; font-size: 15px">Chip do WhatsApp</span><span class="num" style="font-size: 13px; color: var(--mu); font-weight: 600">+55 85 99104-2280</span></span>
+<span style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; color: var(--act)"><span style="width: 8px; height: 8px; border-radius: 50%; background: var(--ac)"></span>Conectado</span>
+</div>
+<div style="display: flex; gap: 8px">
+<button style="flex: 1; height: 40px; border-radius: 12px; border: 1px solid var(--gb); background: var(--glass2); color: var(--tx); font-size: 13px; font-weight: 800; cursor: pointer">Ver QR code</button>
+<button style="flex: 1; height: 40px; border-radius: 12px; border: 1px solid var(--gb); background: var(--glass2); color: var(--tx); font-size: 13px; font-weight: 800; cursor: pointer">Trocar chip</button>
+</div>
+</section>
+
+<section class="g" style="border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px"><span style="font-size: 10px; font-weight: 800; padding: 3px 7px; border-radius: 6px; background: var(--acs); color: var(--act)">IA</span>Assistente de atendimento</h2>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 700; color: var(--mu)">Nome do assistente
+<input class="fld" type="text" value="Rê, da Loja Aurora">
+</label>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; font-weight: 700; color: var(--mu)">Tom de voz</span>
+<div role="radiogroup" aria-label="Tom de voz" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{tons}}" as="t" hint-placeholder-count="3">
+<button role="radio" aria-checked="{{t.on}}" onClick="{{t.pick}}" style="height: 38px; border-radius: 12px; border: 1px solid var(--gb); cursor: pointer; font-size: 13px; font-weight: 800; background: {{t.bg}}; color: {{t.fg}}">{{t.label}}</button>
+</sc-for>
+</div>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 700; color: var(--mu)">Contexto do negócio
+<textarea class="fld" rows="4" style="resize: none; line-height: 20px; font-weight: 500">Loja de calçados esportivos em Fortaleza. Entrega em 24h na capital, 3 a 7 dias no resto do Brasil. Trocas em até 30 dias. Parcelamos em até 3x sem juros. Nunca prometa desconto acima de 10%.</textarea>
+</label>
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 12px; color: var(--mu); font-weight: 600">Anexar catálogo, FAQ ou políticas</span><button style="height: 32px; padding: 0 10px; border-radius: 10px; border: 1px dashed var(--gb); background: transparent; color: var(--act); font-size: 12px; font-weight: 800; cursor: pointer">+ Arquivo</button></div>
+<sc-for list="{{iaToggles}}" as="s" hint-placeholder-count="2">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 10px; border-top: 1px solid var(--line)">
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 700">{{s.label}}</span><span style="font-size: 12px; color: var(--mu); font-weight: 600">{{s.hint}}</span></span>
+<button role="switch" aria-checked="{{s.aria}}" aria-label="{{s.label}}" onClick="{{s.toggle}}" style="flex: none; position: relative; width: 44px; height: 26px; border-radius: 13px; border: 0; cursor: pointer; padding: 0; background: {{s.swBg}}"><span style="position: absolute; top: 3px; left: {{s.knob}}; width: 20px; height: 20px; border-radius: 50%; background: #FFFFFF"></span></button>
+</div>
+</sc-for>
+</section>
+
+<section class="g" style="border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 800">Recuperação automática</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 700; color: var(--mu)">1º follow-up
+<select class="sel"><option>após 24 horas</option><option>após 6 horas</option><option>após 48 horas</option></select>
+</label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 700; color: var(--mu)">Máx. de tentativas
+<select class="sel"><option>3 tentativas</option><option>2 tentativas</option><option>5 tentativas</option></select>
+</label>
+</div>
+<sc-for list="{{recToggles}}" as="s" hint-placeholder-count="2">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 10px; border-top: 1px solid var(--line)">
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 700">{{s.label}}</span><span style="font-size: 12px; color: var(--mu); font-weight: 600">{{s.hint}}</span></span>
+<button role="switch" aria-checked="{{s.aria}}" aria-label="{{s.label}}" onClick="{{s.toggle}}" style="flex: none; position: relative; width: 44px; height: 26px; border-radius: 13px; border: 0; cursor: pointer; padding: 0; background: {{s.swBg}}"><span style="position: absolute; top: 3px; left: {{s.knob}}; width: 20px; height: 20px; border-radius: 50%; background: #FFFFFF"></span></button>
+</div>
+</sc-for>
+</section>
+
+<nav class="g" aria-label="Mais ajustes" style="border-radius: 22px; padding: 4px 16px; display: flex; flex-direction: column">
+<a href="Estoque.dc.html" style="display: flex; align-items: center; justify-content: space-between; height: 52px; text-decoration: none; color: var(--tx); font-size: 14px; font-weight: 700; border-bottom: 1px solid var(--line)">Estoque e catálogo<span style="color: var(--mu); font-size: 12px; font-weight: 700">128 itens ›</span></a>
+<a href="Filas.dc.html" style="display: flex; align-items: center; justify-content: space-between; height: 52px; text-decoration: none; color: var(--tx); font-size: 14px; font-weight: 700; border-bottom: 1px solid var(--line)">Filas e regras<span style="color: var(--mu); font-size: 12px; font-weight: 700">3 ativas ›</span></a>
+<a href="Perfil.dc.html" style="display: flex; align-items: center; justify-content: space-between; height: 52px; text-decoration: none; color: var(--tx); font-size: 14px; font-weight: 700; border-bottom: 1px solid var(--line)">Equipe e atendentes<span style="color: var(--mu); font-size: 12px; font-weight: 700">3 pessoas ›</span></a>
+<a href="Config.dc.html" style="display: flex; align-items: center; justify-content: space-between; height: 52px; text-decoration: none; color: var(--tx); font-size: 14px; font-weight: 700">Pagamentos (pix e link)<span style="color: var(--or); font-size: 12px; font-weight: 800">Pendente ›</span></a>
+</nav>
+</main>
+
+<nav class="g" aria-label="Navegação principal" style="position: absolute; left: 12px; right: 12px; bottom: 20px; height: 68px; border-radius: 24px; display: flex; align-items: center; padding: 0 6px; box-sizing: border-box">
+<a href="Main.dc.html" style="flex: 1; height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: var(--mu); font-size: 11px; font-weight: 700"><span style="display: flex; align-items: center; justify-content: center; width: 46px; height: 30px; border-radius: 12px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>Painel</a>
+<a href="Conversas.dc.html" style="flex: 1; height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: var(--mu); font-size: 11px; font-weight: 700"><span style="display: flex; align-items: center; justify-content: center; width: 46px; height: 30px; border-radius: 12px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span>Conversas</a>
+<a href="Estoque.dc.html" style="flex: 1; height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: var(--mu); font-size: 11px; font-weight: 700"><span style="display: flex; align-items: center; justify-content: center; width: 46px; height: 30px; border-radius: 12px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></span>Estoque</a>
+<a href="Config.dc.html" aria-current="page" style="flex: 1; height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: var(--act); font-size: 11px; font-weight: 700"><span style="display: flex; align-items: center; justify-content: center; width: 46px; height: 30px; border-radius: 12px; background: var(--acs)"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></span>Config.</a>
+<a href="Perfil.dc.html" style="flex: 1; height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: var(--mu); font-size: 11px; font-weight: 700"><span style="display: flex; align-items: center; justify-content: center; width: 46px; height: 30px; border-radius: 12px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>Perfil</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["escuro","claro"],"default":"claro","section":"Tema"},"$preview":{"width":390,"height":1300}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tom: 'amigavel', sw: { auto: true, neg: true, cupom: true, humano: false } }; }
+  renderVals() {
+    var self = this;
+    function mk(list) {
+      return list.map(function (s) {
+        var on = !!self.state.sw[s.id];
+        return Object.assign({}, s, { aria: on ? 'true' : 'false', swBg: on ? 'var(--ac)' : 'var(--line)', knob: on ? '21px' : '3px',
+          toggle: function () { var o = Object.assign({}, self.state.sw); o[s.id] = !on; self.setState({ sw: o }); } });
+      });
+    }
+    return {
+      tema: this.props.tema === 'escuro' ? 'escuro' : 'claro',
+      tons: [['amigavel', 'Amigável'], ['formal', 'Formal'], ['direto', 'Direto']].map(function (t) {
+        var on = self.state.tom === t[0];
+        return { label: t[1], on: on ? 'true' : 'false', bg: on ? 'var(--ac)' : 'var(--glass2)', fg: on ? 'var(--onac)' : 'var(--tx)', pick: function () { self.setState({ tom: t[0] }); } };
+      }),
+      iaToggles: mk([
+        { id: 'auto', label: 'Responder automaticamente', hint: '24h por dia, inclusive fora do horário' },
+        { id: 'neg', label: 'Pode negociar frete', hint: 'Dentro do limite definido no contexto' }
+      ]),
+      recToggles: mk([
+        { id: 'cupom', label: 'Cupom na 2ª tentativa', hint: 'Oferece 5% se o cliente não responder' },
+        { id: 'humano', label: 'Chamar atendente após 3ª', hint: 'Passa a conversa para a equipe' }
+      ])
+    };
+  }
+}
+</script>
+</body>
+</html>

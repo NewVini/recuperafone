@@ -1,0 +1,1736 @@
+{
+ "size": {
+  "w": 390,
+  "h": 844
+ },
+ "viewport": {
+  "w": 390,
+  "h": 844
+ },
+ "texts": [
+  {
+   "t": "Conversas",
+   "kind": "text",
+   "tag": "h1",
+   "path": "div.rf.escuro > main > header > div > h1",
+   "x": 20,
+   "y": 32,
+   "w": 124,
+   "h": 29,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "24px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro",
+     "backgroundColor": "rgb(7, 9, 8)",
+     "borderRadius": "0px",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844
+    }
+   }
+  },
+  {
+   "t": "Ao vivo",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > main > header > div > span",
+   "x": 177,
+   "y": 39,
+   "w": 44,
+   "h": 15,
+   "style": {
+    "color": "rgb(43, 217, 124)",
+    "fontSize": "12px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "span",
+     "path": "div.rf.escuro > main > header > div > span",
+     "backgroundColor": "rgba(43, 217, 124, 0.14)",
+     "borderRadius": "999px",
+     "padding": "5px 10px 5px 10px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 154,
+     "y": 34,
+     "w": 77,
+     "h": 25
+    }
+   }
+  },
+  {
+   "t": "Todas",
+   "kind": "text",
+   "tag": "button",
+   "path": "x-dc > div.rf.escuro > main > div[aria-label=\"Filas de atendimento\"] > button",
+   "x": 33,
+   "y": 153,
+   "w": 39,
+   "h": 16,
+   "style": {
+    "color": "rgb(4, 20, 10)",
+    "fontSize": "13px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.escuro > main > div[aria-label=\"Filas de atendimento\"] > button",
+     "backgroundColor": "rgb(43, 217, 124)",
+     "borderRadius": "12px",
+     "padding": "0px 12px 0px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 20,
+     "y": 142,
+     "w": 96,
+     "h": 38
+    }
+   }
+  },
+  {
+   "t": "48",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > main > div[aria-label=\"Filas de atendimento\"] > button > span.num",
+   "x": 84,
+   "y": 154,
+   "w": 14,
+   "h": 14,
+   "style": {
+    "color": "rgb(4, 20, 10)",
+    "fontSize": "11px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "span",
+     "path": "div.rf.escuro > main > div[aria-label=\"Filas de atendimento\"] > button > span.num",
+     "backgroundColor": "rgba(255, 255, 255, 0.08)",
+     "borderRadius": "999px",
+     "padding": "2px 6px 2px 6px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 78,
+     "y": 152,
+     "w": 26,
+     "h": 18
+    }
+   }
+  },
+  {
+   "t": "Novos",
+   "kind": "text",
+   "tag": "button",
+   "path": "x-dc > div.rf.escuro > main > div[aria-label=\"Filas de atendimento\"] > button",
+   "x": 137,
+   "y": 153,
+   "w": 40,
+   "h": 16,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "13px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.escuro > main > div[aria-label=\"Filas de atendimento\"] > button",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "12px",
+     "padding": "0px 12px 0px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 124,
+     "y": 142,
+     "w": 98,
+     "h": 38
+    }
+   }
+  },
+  {
+   "t": "12",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > main > div[aria-label=\"Filas de atendimento\"] > button > span.num",
+   "x": 190,
+   "y": 154,
+   "w": 14,
+   "h": 14,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "11px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "span",
+     "path": "div.rf.escuro > main > div[aria-label=\"Filas de atendimento\"] > button > span.num",
+     "backgroundColor": "rgba(255, 255, 255, 0.08)",
+     "borderRadius": "999px",
+     "padding": "2px 6px 2px 6px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 184,
+     "y": 152,
+     "w": 26,
+     "h": 18
+    }
+   }
+  },
+  {
+   "t": "Em recuperação",
+   "kind": "text",
+   "tag": "button",
+   "path": "x-dc > div.rf.escuro > main > div[aria-label=\"Filas de atendimento\"] > button",
+   "x": 244,
+   "y": 153,
+   "w": 103,
+   "h": 16,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "13px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.escuro > main > div[aria-label=\"Filas de atendimento\"] > button",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "12px",
+     "padding": "0px 12px 0px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 231,
+     "y": 142,
+     "w": 161,
+     "h": 38
+    }
+   }
+  },
+  {
+   "t": "21",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > main > div[aria-label=\"Filas de atendimento\"] > button > span.num",
+   "x": 359,
+   "y": 154,
+   "w": 14,
+   "h": 14,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "11px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "span",
+     "path": "div.rf.escuro > main > div[aria-label=\"Filas de atendimento\"] > button > span.num",
+     "backgroundColor": "rgba(255, 255, 255, 0.08)",
+     "borderRadius": "999px",
+     "padding": "2px 6px 2px 6px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 353,
+     "y": 152,
+     "w": 26,
+     "h": 18
+    }
+   }
+  },
+  {
+   "t": "CM",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > main > div > a.g > span",
+   "x": 43,
+   "y": 221,
+   "w": 24,
+   "h": 17,
+   "style": {
+    "color": "rgb(43, 217, 124)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "span",
+     "path": "div.rf.escuro > main > div > a.g > span",
+     "backgroundColor": "rgba(43, 217, 124, 0.14)",
+     "borderRadius": "50%",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 33,
+     "y": 207,
+     "w": 44,
+     "h": 44
+    }
+   }
+  },
+  {
+   "t": "Carla Mendes",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > a.g > span > span > span",
+   "x": 89,
+   "y": 207,
+   "w": 103,
+   "h": 19,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "15px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.escuro > main > div > a.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "18px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 20,
+     "y": 194,
+     "w": 350,
+     "h": 89
+    }
+   }
+  },
+  {
+   "t": "2 min",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > a.g > span > span > span",
+   "x": 325,
+   "y": 210,
+   "w": 32,
+   "h": 15,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "12px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.escuro > main > div > a.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "18px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 20,
+     "y": 194,
+     "w": 350,
+     "h": 89
+    }
+   }
+  },
+  {
+   "t": "Fechado! Manda o pix que já pago",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > a.g > span > span > span",
+   "x": 89,
+   "y": 230,
+   "w": 211,
+   "h": 16,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.escuro > main > div > a.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "18px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 20,
+     "y": 194,
+     "w": 350,
+     "h": 89
+    }
+   }
+  },
+  {
+   "t": "Em recuperação",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > a.g > span > span > span",
+   "x": 97,
+   "y": 253,
+   "w": 87,
+   "h": 14,
+   "style": {
+    "color": "rgb(245, 181, 68)",
+    "fontSize": "11px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "span",
+     "path": "div > a.g > span > span > span",
+     "backgroundColor": "rgba(245, 181, 68, 0.14)",
+     "borderRadius": "999px",
+     "padding": "3px 8px 3px 8px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 89,
+     "y": 250,
+     "w": 103,
+     "h": 20
+    }
+   }
+  },
+  {
+   "t": "Venda recuperada",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > a.g > span > span > span",
+   "x": 222,
+   "y": 253,
+   "w": 100,
+   "h": 14,
+   "style": {
+    "color": "rgb(4, 20, 10)",
+    "fontSize": "11px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "span",
+     "path": "div > a.g > span > span > span",
+     "backgroundColor": "rgb(43, 217, 124)",
+     "borderRadius": "999px",
+     "padding": "3px 8px 3px 8px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 198,
+     "y": 250,
+     "w": 132,
+     "h": 20
+    }
+   }
+  },
+  {
+   "t": "RS",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > main > div > a.g > span",
+   "x": 46,
+   "y": 318,
+   "w": 19,
+   "h": 17,
+   "style": {
+    "color": "rgb(122, 184, 255)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "span",
+     "path": "div.rf.escuro > main > div > a.g > span",
+     "backgroundColor": "rgba(122, 184, 255, 0.14)",
+     "borderRadius": "50%",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 33,
+     "y": 304,
+     "w": 44,
+     "h": 44
+    }
+   }
+  },
+  {
+   "t": "Rafael Souza",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > a.g > span > span > span",
+   "x": 89,
+   "y": 304,
+   "w": 96,
+   "h": 19,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "15px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.escuro > main > div > a.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "18px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 20,
+     "y": 291,
+     "w": 350,
+     "h": 93
+    }
+   }
+  },
+  {
+   "t": "agora",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > a.g > span > span > span",
+   "x": 324,
+   "y": 307,
+   "w": 33,
+   "h": 15,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "12px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.escuro > main > div > a.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "18px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 20,
+     "y": 291,
+     "w": 350,
+     "h": 93
+    }
+   }
+  },
+  {
+   "t": "Tem o Runner Pro azul no 42?",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > a.g > span > span > span",
+   "x": 89,
+   "y": 327,
+   "w": 185,
+   "h": 16,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.escuro > main > div > a.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "18px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 20,
+     "y": 291,
+     "w": 350,
+     "h": 93
+    }
+   }
+  },
+  {
+   "t": "2",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > a.g > span > span > span.num",
+   "x": 344,
+   "y": 330,
+   "w": 7,
+   "h": 14,
+   "style": {
+    "color": "rgb(4, 20, 10)",
+    "fontSize": "11px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "span",
+     "path": "div > a.g > span > span > span.num",
+     "backgroundColor": "rgb(43, 217, 124)",
+     "borderRadius": "10px",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 337,
+     "y": 327,
+     "w": 20,
+     "h": 20
+    }
+   }
+  },
+  {
+   "t": "Novo",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > a.g > span > span > span",
+   "x": 97,
+   "y": 354,
+   "w": 28,
+   "h": 14,
+   "style": {
+    "color": "rgb(122, 184, 255)",
+    "fontSize": "11px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "span",
+     "path": "div > a.g > span > span > span",
+     "backgroundColor": "rgba(122, 184, 255, 0.14)",
+     "borderRadius": "999px",
+     "padding": "3px 8px 3px 8px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 89,
+     "y": 351,
+     "w": 44,
+     "h": 20
+    }
+   }
+  },
+  {
+   "t": "IA respondendo…",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > a.g > span > span > span",
+   "x": 147,
+   "y": 354,
+   "w": 96,
+   "h": 14,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "11px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "span",
+     "path": "div > a.g > span > span > span",
+     "backgroundColor": "rgba(255, 255, 255, 0.08)",
+     "borderRadius": "999px",
+     "padding": "3px 8px 3px 8px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 139,
+     "y": 351,
+     "w": 112,
+     "h": 20
+    }
+   }
+  },
+  {
+   "t": "JP",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > main > div > a.g > span",
+   "x": 46,
+   "y": 419,
+   "w": 17,
+   "h": 17,
+   "style": {
+    "color": "rgb(245, 181, 68)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "span",
+     "path": "div.rf.escuro > main > div > a.g > span",
+     "backgroundColor": "rgba(245, 181, 68, 0.14)",
+     "borderRadius": "50%",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 33,
+     "y": 405,
+     "w": 44,
+     "h": 44
+    }
+   }
+  },
+  {
+   "t": "Juliana Prado",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > a.g > span > span > span",
+   "x": 89,
+   "y": 405,
+   "w": 101,
+   "h": 19,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "15px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.escuro > main > div > a.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "18px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 20,
+     "y": 392,
+     "w": 350,
+     "h": 89
+    }
+   }
+  },
+  {
+   "t": "18 min",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > a.g > span > span > span",
+   "x": 320,
+   "y": 408,
+   "w": 37,
+   "h": 15,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "12px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.escuro > main > div > a.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "18px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 20,
+     "y": 392,
+     "w": 350,
+     "h": 89
+    }
+   }
+  },
+  {
+   "t": "Vou pensar e te aviso",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > a.g > span > span > span",
+   "x": 89,
+   "y": 428,
+   "w": 132,
+   "h": 16,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.escuro > main > div > a.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "18px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 20,
+     "y": 392,
+     "w": 350,
+     "h": 89
+    }
+   }
+  },
+  {
+   "t": "Em recuperação",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > a.g > span > span > span",
+   "x": 97,
+   "y": 451,
+   "w": 87,
+   "h": 14,
+   "style": {
+    "color": "rgb(245, 181, 68)",
+    "fontSize": "11px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "span",
+     "path": "div > a.g > span > span > span",
+     "backgroundColor": "rgba(245, 181, 68, 0.14)",
+     "borderRadius": "999px",
+     "padding": "3px 8px 3px 8px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 89,
+     "y": 448,
+     "w": 103,
+     "h": 20
+    }
+   }
+  },
+  {
+   "t": "Follow-up em 6h",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > a.g > span > span > span",
+   "x": 206,
+   "y": 451,
+   "w": 90,
+   "h": 14,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "11px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "span",
+     "path": "div > a.g > span > span > span",
+     "backgroundColor": "rgba(255, 255, 255, 0.08)",
+     "borderRadius": "999px",
+     "padding": "3px 8px 3px 8px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 198,
+     "y": 448,
+     "w": 106,
+     "h": 20
+    }
+   }
+  },
+  {
+   "t": "ML",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > main > div > a.g > span",
+   "x": 44,
+   "y": 516,
+   "w": 21,
+   "h": 17,
+   "style": {
+    "color": "rgb(122, 184, 255)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "span",
+     "path": "div.rf.escuro > main > div > a.g > span",
+     "backgroundColor": "rgba(122, 184, 255, 0.14)",
+     "borderRadius": "50%",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 33,
+     "y": 502,
+     "w": 44,
+     "h": 44
+    }
+   }
+  },
+  {
+   "t": "Marcos Lima",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > a.g > span > span > span",
+   "x": 89,
+   "y": 502,
+   "w": 94,
+   "h": 19,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "15px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.escuro > main > div > a.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "18px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 20,
+     "y": 489,
+     "w": 350,
+     "h": 93
+    }
+   }
+  },
+  {
+   "t": "32 min",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > a.g > span > span > span",
+   "x": 318,
+   "y": 505,
+   "w": 39,
+   "h": 15,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "12px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.escuro > main > div > a.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "18px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 20,
+     "y": 489,
+     "w": 350,
+     "h": 93
+    }
+   }
+  },
+  {
+   "t": "Qual o prazo de entrega para Fortaleza?",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > a.g > span > span > span",
+   "x": 89,
+   "y": 525,
+   "w": 240,
+   "h": 16,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.escuro > main > div > a.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "18px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 20,
+     "y": 489,
+     "w": 350,
+     "h": 93
+    }
+   }
+  },
+  {
+   "t": "1",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > a.g > span > span > span.num",
+   "x": 344,
+   "y": 528,
+   "w": 7,
+   "h": 14,
+   "style": {
+    "color": "rgb(4, 20, 10)",
+    "fontSize": "11px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "span",
+     "path": "div > a.g > span > span > span.num",
+     "backgroundColor": "rgb(43, 217, 124)",
+     "borderRadius": "10px",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 337,
+     "y": 525,
+     "w": 20,
+     "h": 20
+    }
+   }
+  },
+  {
+   "t": "Novo",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > a.g > span > span > span",
+   "x": 97,
+   "y": 552,
+   "w": 28,
+   "h": 14,
+   "style": {
+    "color": "rgb(122, 184, 255)",
+    "fontSize": "11px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "span",
+     "path": "div > a.g > span > span > span",
+     "backgroundColor": "rgba(122, 184, 255, 0.14)",
+     "borderRadius": "999px",
+     "padding": "3px 8px 3px 8px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 89,
+     "y": 549,
+     "w": 44,
+     "h": 20
+    }
+   }
+  },
+  {
+   "t": "Atendente: Bia",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > a.g > span > span > span",
+   "x": 147,
+   "y": 552,
+   "w": 79,
+   "h": 14,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "11px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "span",
+     "path": "div > a.g > span > span > span",
+     "backgroundColor": "rgba(255, 255, 255, 0.08)",
+     "borderRadius": "999px",
+     "padding": "3px 8px 3px 8px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 139,
+     "y": 549,
+     "w": 95,
+     "h": 20
+    }
+   }
+  },
+  {
+   "t": "DA",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > main > div > a.g > span",
+   "x": 45,
+   "y": 617,
+   "w": 20,
+   "h": 17,
+   "style": {
+    "color": "rgb(43, 217, 124)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "span",
+     "path": "div.rf.escuro > main > div > a.g > span",
+     "backgroundColor": "rgba(43, 217, 124, 0.14)",
+     "borderRadius": "50%",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 33,
+     "y": 603,
+     "w": 44,
+     "h": 44
+    }
+   }
+  },
+  {
+   "t": "Diego Alves",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > a.g > span > span > span",
+   "x": 89,
+   "y": 603,
+   "w": 89,
+   "h": 19,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "15px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.escuro > main > div > a.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "18px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 20,
+     "y": 590,
+     "w": 350,
+     "h": 89
+    }
+   }
+  },
+  {
+   "t": "1 h",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > a.g > span > span > span",
+   "x": 342,
+   "y": 606,
+   "w": 15,
+   "h": 15,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "12px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.escuro > main > div > a.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "18px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 20,
+     "y": 590,
+     "w": 350,
+     "h": 89
+    }
+   }
+  },
+  {
+   "t": "Pode ser no cartão em 3x",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > a.g > span > span > span",
+   "x": 89,
+   "y": 626,
+   "w": 158,
+   "h": 16,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.escuro > main > div > a.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "18px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 20,
+     "y": 590,
+     "w": 350,
+     "h": 89
+    }
+   }
+  },
+  {
+   "t": "Em recuperação",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > a.g > span > span > span",
+   "x": 97,
+   "y": 649,
+   "w": 87,
+   "h": 14,
+   "style": {
+    "color": "rgb(245, 181, 68)",
+    "fontSize": "11px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "span",
+     "path": "div > a.g > span > span > span",
+     "backgroundColor": "rgba(245, 181, 68, 0.14)",
+     "borderRadius": "999px",
+     "padding": "3px 8px 3px 8px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 89,
+     "y": 646,
+     "w": 103,
+     "h": 20
+    }
+   }
+  },
+  {
+   "t": "Venda recuperada",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > a.g > span > span > span",
+   "x": 222,
+   "y": 649,
+   "w": 100,
+   "h": 14,
+   "style": {
+    "color": "rgb(4, 20, 10)",
+    "fontSize": "11px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "span",
+     "path": "div > a.g > span > span > span",
+     "backgroundColor": "rgb(43, 217, 124)",
+     "borderRadius": "999px",
+     "padding": "3px 8px 3px 8px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 198,
+     "y": 646,
+     "w": 132,
+     "h": 20
+    }
+   }
+  },
+  {
+   "t": "PG",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > main > div > a.g > span",
+   "x": 45,
+   "y": 714,
+   "w": 20,
+   "h": 17,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "span",
+     "path": "div.rf.escuro > main > div > a.g > span",
+     "backgroundColor": "rgba(255, 255, 255, 0.08)",
+     "borderRadius": "50%",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 33,
+     "y": 700,
+     "w": 44,
+     "h": 44
+    }
+   }
+  },
+  {
+   "t": "Patrícia Gomes",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > a.g > span > span > span",
+   "x": 89,
+   "y": 700,
+   "w": 112,
+   "h": 19,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "15px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.escuro > main > div > a.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "18px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 20,
+     "y": 687,
+     "w": 350,
+     "h": 89
+    }
+   }
+  },
+  {
+   "t": "34 d",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > a.g > span > span > span",
+   "x": 331,
+   "y": 703,
+   "w": 26,
+   "h": 15,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "12px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.escuro > main > div > a.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "18px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 20,
+     "y": 687,
+     "w": 350,
+     "h": 89
+    }
+   }
+  },
+  {
+   "t": "Ok, obrigada",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > a.g > span > span > span",
+   "x": 89,
+   "y": 723,
+   "w": 79,
+   "h": 16,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.escuro > main > div > a.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "18px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 20,
+     "y": 687,
+     "w": 350,
+     "h": 89
+    }
+   }
+  },
+  {
+   "t": "Antigo sem resposta",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > a.g > span > span > span",
+   "x": 97,
+   "y": 746,
+   "w": 111,
+   "h": 14,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "11px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "span",
+     "path": "div > a.g > span > span > span",
+     "backgroundColor": "rgba(255, 255, 255, 0.08)",
+     "borderRadius": "999px",
+     "padding": "3px 8px 3px 8px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 89,
+     "y": 743,
+     "w": 127,
+     "h": 20
+    }
+   }
+  },
+  {
+   "t": "Reativação agendada",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > a.g > span > span > span",
+   "x": 230,
+   "y": 746,
+   "w": 116,
+   "h": 14,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "11px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "span",
+     "path": "div > a.g > span > span > span",
+     "backgroundColor": "rgba(255, 255, 255, 0.08)",
+     "borderRadius": "999px",
+     "padding": "3px 8px 3px 8px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 222,
+     "y": 743,
+     "w": 132,
+     "h": 20
+    }
+   }
+  },
+  {
+   "t": "AR",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > main > div > a.g > span",
+   "x": 45,
+   "y": 811,
+   "w": 20,
+   "h": 17,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "span",
+     "path": "div.rf.escuro > main > div > a.g > span",
+     "backgroundColor": "rgba(255, 255, 255, 0.08)",
+     "borderRadius": "50%",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 33,
+     "y": 797,
+     "w": 44,
+     "h": 44
+    }
+   }
+  },
+  {
+   "t": "Ana Ribeiro",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > a.g > span > span > span",
+   "x": 89,
+   "y": 797,
+   "w": 85,
+   "h": 19,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "15px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.escuro > main > div > a.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "18px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 20,
+     "y": 784,
+     "w": 350,
+     "h": 89
+    }
+   }
+  },
+  {
+   "t": "41 d",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > a.g > span > span > span",
+   "x": 334,
+   "y": 800,
+   "w": 23,
+   "h": 15,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "12px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.escuro > main > div > a.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "18px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 20,
+     "y": 784,
+     "w": 350,
+     "h": 89
+    }
+   }
+  },
+  {
+   "t": "Ainda tem o kit presente?",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > a.g > span > span > span",
+   "x": 89,
+   "y": 820,
+   "w": 156,
+   "h": 16,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.escuro > main > div > a.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "18px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 20,
+     "y": 784,
+     "w": 350,
+     "h": 89
+    }
+   }
+  },
+  {
+   "t": "Painel",
+   "kind": "text",
+   "tag": "a",
+   "path": "x-dc > div.rf.escuro > nav[aria-label=\"Navegação principal\"] > a",
+   "x": 38,
+   "y": 800,
+   "w": 33,
+   "h": 14,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "11px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "nav",
+     "path": "x-dc > div.rf.escuro > nav[aria-label=\"Navegação principal\"]",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "24px",
+     "padding": "0px 6px 0px 6px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 12,
+     "y": 756,
+     "w": 366,
+     "h": 68
+    }
+   }
+  },
+  {
+   "t": "Conversas",
+   "kind": "text",
+   "tag": "a",
+   "path": "x-dc > div.rf.escuro > nav[aria-label=\"Navegação principal\"] > a",
+   "x": 96,
+   "y": 800,
+   "w": 58,
+   "h": 14,
+   "style": {
+    "color": "rgb(43, 217, 124)",
+    "fontSize": "11px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "nav",
+     "path": "x-dc > div.rf.escuro > nav[aria-label=\"Navegação principal\"]",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "24px",
+     "padding": "0px 6px 0px 6px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 12,
+     "y": 756,
+     "w": 366,
+     "h": 68
+    }
+   }
+  },
+  {
+   "t": "Estoque",
+   "kind": "text",
+   "tag": "a",
+   "path": "x-dc > div.rf.escuro > nav[aria-label=\"Navegação principal\"] > a",
+   "x": 173,
+   "y": 800,
+   "w": 44,
+   "h": 14,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "11px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "nav",
+     "path": "x-dc > div.rf.escuro > nav[aria-label=\"Navegação principal\"]",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "24px",
+     "padding": "0px 6px 0px 6px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 12,
+     "y": 756,
+     "w": 366,
+     "h": 68
+    }
+   }
+  },
+  {
+   "t": "Config.",
+   "kind": "text",
+   "tag": "a",
+   "path": "x-dc > div.rf.escuro > nav[aria-label=\"Navegação principal\"] > a",
+   "x": 245,
+   "y": 800,
+   "w": 40,
+   "h": 14,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "11px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "nav",
+     "path": "x-dc > div.rf.escuro > nav[aria-label=\"Navegação principal\"]",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "24px",
+     "padding": "0px 6px 0px 6px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 12,
+     "y": 756,
+     "w": 366,
+     "h": 68
+    }
+   }
+  },
+  {
+   "t": "Perfil",
+   "kind": "text",
+   "tag": "a",
+   "path": "x-dc > div.rf.escuro > nav[aria-label=\"Navegação principal\"] > a",
+   "x": 321,
+   "y": 800,
+   "w": 29,
+   "h": 14,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "11px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "nav",
+     "path": "x-dc > div.rf.escuro > nav[aria-label=\"Navegação principal\"]",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "24px",
+     "padding": "0px 6px 0px 6px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 12,
+     "y": 756,
+     "w": 366,
+     "h": 68
+    }
+   }
+  },
+  {
+   "t": "Buscar por nome, telefone ou produto",
+   "kind": "placeholder",
+   "tag": "input",
+   "path": "x-dc > div.rf.escuro > main > label.g > input",
+   "x": 63,
+   "y": 96,
+   "w": 292,
+   "h": 19,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "input",
+     "path": "x-dc > div.rf.escuro > main > label.g > input",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "1px 2px 1px 2px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 63,
+     "y": 96,
+     "w": 292,
+     "h": 19
+    }
+   }
+  }
+ ],
+ "title": "Recuperafone — Conversas",
+ "shim": {
+  "errors": [],
+  "warnings": []
+ },
+ "console": [],
+ "url": "http://127.0.0.1:38655/Conversas.dc.html?tema=escuro",
+ "sanity": {
+  "leftovers": [],
+  "scTags": 0,
+  "inlineHandlers": 0,
+  "rootSize": [
+   390,
+   844
+  ],
+  "elements": 146,
+  "stats": {
+   "loops": [
+    {
+     "list": "{{queues}}",
+     "as": "q",
+     "hint": "5",
+     "count": 5
+    },
+    {
+     "list": "{{items}}",
+     "as": "c",
+     "hint": "5",
+     "count": 7
+    }
+   ],
+   "ifs": [
+    {
+     "value": "{{c.unread}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.sold}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{c.status}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.unread}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{c.sold}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.status}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{c.unread}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.sold}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.status}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{c.unread}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{c.sold}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.status}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{c.unread}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.sold}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{c.status}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.unread}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.sold}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.status}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{c.unread}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.sold}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.status}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    }
+   ],
+   "renders": 1
+  },
+  "preview": {
+   "width": 390,
+   "height": 844
+  },
+  "props": {
+   "tema": "escuro"
+  }
+ },
+ "screen": {
+  "name": "Conversas",
+  "route": "/#/conversas",
+  "width": 390,
+  "height": 844,
+  "tema": "escuro",
+  "login": "owner"
+ }
+}

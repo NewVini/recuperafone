@@ -1,0 +1,863 @@
+{
+ "size": {
+  "w": 1440,
+  "h": 900
+ },
+ "viewport": {
+  "w": 1440,
+  "h": 900
+ },
+ "texts": [
+  {
+   "t": "Recuperafone",
+   "kind": "text",
+   "tag": "span",
+   "path": "x-dc > div.rf.escuro > section.g > div > span",
+   "x": 117,
+   "y": 71,
+   "w": 134,
+   "h": 24,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "20px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "section",
+     "path": "x-dc > div.rf.escuro > section.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "28px",
+     "padding": "40px 40px 40px 40px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 20,
+     "y": 20,
+     "w": 820,
+     "h": 860
+    }
+   }
+  },
+  {
+   "t": "Cada conversa parada no WhatsApp é uma venda esperando.",
+   "kind": "text",
+   "tag": "h1",
+   "path": "x-dc > div.rf.escuro > section.g > div > h1",
+   "x": 61,
+   "y": 263,
+   "w": 539,
+   "h": 179,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "52px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "section",
+     "path": "x-dc > div.rf.escuro > section.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "28px",
+     "padding": "40px 40px 40px 40px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 20,
+     "y": 20,
+     "w": 820,
+     "h": 860
+    }
+   }
+  },
+  {
+   "t": "A IA atende na hora, organiza seus clientes em filas e volta a falar com quem sumiu, usando o estoque real da sua loja.",
+   "kind": "text",
+   "tag": "p",
+   "path": "x-dc > div.rf.escuro > section.g > div > p",
+   "x": 61,
+   "y": 461,
+   "w": 558,
+   "h": 49,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "18px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "section",
+     "path": "x-dc > div.rf.escuro > section.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "28px",
+     "padding": "40px 40px 40px 40px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 20,
+     "y": 20,
+     "w": 820,
+     "h": 860
+    }
+   }
+  },
+  {
+   "t": "Venda recuperada",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > section.g > div > div > span",
+   "x": 102,
+   "y": 694,
+   "w": 118,
+   "h": 16,
+   "style": {
+    "color": "rgb(43, 217, 124)",
+    "fontSize": "13px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro > section.g > div > div",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "22px",
+     "padding": "18px 18px 18px 18px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 61,
+     "y": 675,
+     "w": 362,
+     "h": 164
+    }
+   }
+  },
+  {
+   "t": "Carla M. · Runner Pro 38",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > section.g > div > div > span",
+   "x": 80,
+   "y": 720,
+   "w": 177,
+   "h": 19,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "15px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro > section.g > div > div",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "22px",
+     "padding": "18px 18px 18px 18px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 61,
+     "y": 675,
+     "w": 362,
+     "h": 164
+    }
+   }
+  },
+  {
+   "t": "R$ 349,90",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > section.g > div > div > span.num",
+   "x": 80,
+   "y": 749,
+   "w": 128,
+   "h": 31,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "26px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro > section.g > div > div",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "22px",
+     "padding": "18px 18px 18px 18px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 61,
+     "y": 675,
+     "w": 362,
+     "h": 164
+    }
+   }
+  },
+  {
+   "t": "Sem resposta há 1 dia → follow-up da IA → pix confirmado",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > section.g > div > div > span",
+   "x": 80,
+   "y": 790,
+   "w": 266,
+   "h": 30,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "12px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro > section.g > div > div",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "22px",
+     "padding": "18px 18px 18px 18px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 61,
+     "y": 675,
+     "w": 362,
+     "h": 164
+    }
+   }
+  },
+  {
+   "t": "Filas agora",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > section.g > div > div > span",
+   "x": 456,
+   "y": 694,
+   "w": 70,
+   "h": 16,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "13px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro > section.g > div > div",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "22px",
+     "padding": "18px 18px 18px 18px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 437,
+     "y": 675,
+     "w": 362,
+     "h": 164
+    }
+   }
+  },
+  {
+   "t": "Novos",
+   "kind": "text",
+   "tag": "span",
+   "path": "section.g > div > div > span > span",
+   "x": 472,
+   "y": 722,
+   "w": 44,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro > section.g > div > div",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "22px",
+     "padding": "18px 18px 18px 18px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 437,
+     "y": 675,
+     "w": 362,
+     "h": 164
+    }
+   }
+  },
+  {
+   "t": "12",
+   "kind": "text",
+   "tag": "span",
+   "path": "section.g > div > div > span > span.num",
+   "x": 762,
+   "y": 722,
+   "w": 18,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro > section.g > div > div",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "22px",
+     "padding": "18px 18px 18px 18px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 437,
+     "y": 675,
+     "w": 362,
+     "h": 164
+    }
+   }
+  },
+  {
+   "t": "Em recuperação",
+   "kind": "text",
+   "tag": "span",
+   "path": "section.g > div > div > span > span",
+   "x": 472,
+   "y": 751,
+   "w": 111,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro > section.g > div > div",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "22px",
+     "padding": "18px 18px 18px 18px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 437,
+     "y": 675,
+     "w": 362,
+     "h": 164
+    }
+   }
+  },
+  {
+   "t": "21",
+   "kind": "text",
+   "tag": "span",
+   "path": "section.g > div > div > span > span.num",
+   "x": 762,
+   "y": 751,
+   "w": 18,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro > section.g > div > div",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "22px",
+     "padding": "18px 18px 18px 18px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 437,
+     "y": 675,
+     "w": 362,
+     "h": 164
+    }
+   }
+  },
+  {
+   "t": "Sem resposta",
+   "kind": "text",
+   "tag": "span",
+   "path": "section.g > div > div > span > span",
+   "x": 472,
+   "y": 780,
+   "w": 94,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro > section.g > div > div",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "22px",
+     "padding": "18px 18px 18px 18px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 437,
+     "y": 675,
+     "w": 362,
+     "h": 164
+    }
+   }
+  },
+  {
+   "t": "9",
+   "kind": "text",
+   "tag": "span",
+   "path": "section.g > div > div > span > span.num",
+   "x": 771,
+   "y": 780,
+   "w": 9,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro > section.g > div > div",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "22px",
+     "padding": "18px 18px 18px 18px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 437,
+     "y": 675,
+     "w": 362,
+     "h": 164
+    }
+   }
+  },
+  {
+   "t": "Entrar",
+   "kind": "text",
+   "tag": "h2",
+   "path": "div.rf.escuro > section > div > div > h2",
+   "x": 940,
+   "y": 188,
+   "w": 87,
+   "h": 36,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "30px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro",
+     "backgroundColor": "rgb(7, 9, 8)",
+     "borderRadius": "0px",
+     "padding": "20px 20px 20px 20px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 0,
+     "y": 0,
+     "w": 1440,
+     "h": 900
+    }
+   }
+  },
+  {
+   "t": "Bem-vindo de volta. Sua IA não parou de atender.",
+   "kind": "text",
+   "tag": "p",
+   "path": "div.rf.escuro > section > div > div > p",
+   "x": 940,
+   "y": 230,
+   "w": 352,
+   "h": 19,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro",
+     "backgroundColor": "rgb(7, 9, 8)",
+     "borderRadius": "0px",
+     "padding": "20px 20px 20px 20px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 0,
+     "y": 0,
+     "w": 1440,
+     "h": 900
+    }
+   }
+  },
+  {
+   "t": "E-mail",
+   "kind": "text",
+   "tag": "label",
+   "path": "div.rf.escuro > section > div > form > label",
+   "x": 940,
+   "y": 271,
+   "w": 40,
+   "h": 16,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "13px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro",
+     "backgroundColor": "rgb(7, 9, 8)",
+     "borderRadius": "0px",
+     "padding": "20px 20px 20px 20px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 0,
+     "y": 0,
+     "w": 1440,
+     "h": 900
+    }
+   }
+  },
+  {
+   "t": "Senha",
+   "kind": "text",
+   "tag": "span",
+   "path": "section > div > form > label > span",
+   "x": 940,
+   "y": 357,
+   "w": 40,
+   "h": 16,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "13px",
+    "fontWeight": "700"
+   }
+  },
+  {
+   "t": "Esqueci a senha",
+   "kind": "text",
+   "tag": "a",
+   "path": "div > form > label > span > a",
+   "x": 1236,
+   "y": 357,
+   "w": 104,
+   "h": 16,
+   "style": {
+    "color": "rgb(43, 217, 124)",
+    "fontSize": "13px",
+    "fontWeight": "800"
+   }
+  },
+  {
+   "t": "Manter conectado neste computador",
+   "kind": "text",
+   "tag": "label",
+   "path": "div.rf.escuro > section > div > form > label",
+   "x": 968,
+   "y": 444,
+   "w": 251,
+   "h": 17,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "14px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro",
+     "backgroundColor": "rgb(7, 9, 8)",
+     "borderRadius": "0px",
+     "padding": "20px 20px 20px 20px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 0,
+     "y": 0,
+     "w": 1440,
+     "h": 900
+    }
+   }
+  },
+  {
+   "t": "Entrar",
+   "kind": "text",
+   "tag": "a",
+   "path": "div.rf.escuro > section > div > form > a.btn.pri",
+   "x": 1116,
+   "y": 491,
+   "w": 49,
+   "h": 20,
+   "style": {
+    "color": "rgb(4, 20, 10)",
+    "fontSize": "16px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "a",
+     "path": "div.rf.escuro > section > div > form > a.btn.pri",
+     "backgroundColor": "rgb(43, 217, 124)",
+     "borderRadius": "12px",
+     "padding": "0px 16px 0px 16px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 940,
+     "y": 475,
+     "w": 400,
+     "h": 52
+    }
+   }
+  },
+  {
+   "t": "ou",
+   "kind": "text",
+   "tag": "div",
+   "path": "x-dc > div.rf.escuro > section > div > div",
+   "x": 1133,
+   "y": 549,
+   "w": 15,
+   "h": 15,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "12px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro",
+     "backgroundColor": "rgb(7, 9, 8)",
+     "borderRadius": "0px",
+     "padding": "20px 20px 20px 20px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 0,
+     "y": 0,
+     "w": 1440,
+     "h": 900
+    }
+   }
+  },
+  {
+   "t": "Link por e-mail",
+   "kind": "text",
+   "tag": "a",
+   "path": "div.rf.escuro > section > div > div > a.btn",
+   "x": 990,
+   "y": 603,
+   "w": 95,
+   "h": 16,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "13px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "a",
+     "path": "div.rf.escuro > section > div > div > a.btn",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "12px",
+     "padding": "0px 16px 0px 16px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 940,
+     "y": 586,
+     "w": 195,
+     "h": 50
+    }
+   }
+  },
+  {
+   "t": "Código no WhatsApp",
+   "kind": "text",
+   "tag": "a",
+   "path": "div.rf.escuro > section > div > div > a.btn",
+   "x": 1174,
+   "y": 603,
+   "w": 137,
+   "h": 16,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "13px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "a",
+     "path": "div.rf.escuro > section > div > div > a.btn",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "12px",
+     "padding": "0px 16px 0px 16px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 1145,
+     "y": 586,
+     "w": 195,
+     "h": 50
+    }
+   }
+  },
+  {
+   "t": "Ainda não tem conta?",
+   "kind": "text",
+   "tag": "p",
+   "path": "x-dc > div.rf.escuro > section > div > p",
+   "x": 1026,
+   "y": 658,
+   "w": 150,
+   "h": 17,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "14px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro",
+     "backgroundColor": "rgb(7, 9, 8)",
+     "borderRadius": "0px",
+     "padding": "20px 20px 20px 20px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 0,
+     "y": 0,
+     "w": 1440,
+     "h": 900
+    }
+   }
+  },
+  {
+   "t": "Criar conta",
+   "kind": "text",
+   "tag": "a",
+   "path": "div.rf.escuro > section > div > p > a",
+   "x": 1177,
+   "y": 658,
+   "w": 77,
+   "h": 17,
+   "style": {
+    "color": "rgb(43, 217, 124)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro",
+     "backgroundColor": "rgb(7, 9, 8)",
+     "borderRadius": "0px",
+     "padding": "20px 20px 20px 20px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 0,
+     "y": 0,
+     "w": 1440,
+     "h": 900
+    }
+   }
+  },
+  {
+   "t": "Acesso da equipe Recuperafone:",
+   "kind": "text",
+   "tag": "p",
+   "path": "x-dc > div.rf.escuro > section > div > p",
+   "x": 1007,
+   "y": 697,
+   "w": 191,
+   "h": 15,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "12px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro",
+     "backgroundColor": "rgb(7, 9, 8)",
+     "borderRadius": "0px",
+     "padding": "20px 20px 20px 20px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 0,
+     "y": 0,
+     "w": 1440,
+     "h": 900
+    }
+   }
+  },
+  {
+   "t": "painel admin",
+   "kind": "text",
+   "tag": "a",
+   "path": "div.rf.escuro > section > div > p > a",
+   "x": 1198,
+   "y": 697,
+   "w": 75,
+   "h": 15,
+   "style": {
+    "color": "rgb(43, 217, 124)",
+    "fontSize": "12px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro",
+     "backgroundColor": "rgb(7, 9, 8)",
+     "borderRadius": "0px",
+     "padding": "20px 20px 20px 20px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 0,
+     "y": 0,
+     "w": 1440,
+     "h": 900
+    }
+   }
+  },
+  {
+   "t": "voce@sualoja.com.br",
+   "kind": "placeholder",
+   "tag": "input",
+   "path": "section > div > form > label > input.fld",
+   "x": 940,
+   "y": 293,
+   "w": 400,
+   "h": 50,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "input",
+     "path": "section > div > form > label > input.fld",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "12px",
+     "padding": "0px 12px 0px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 940,
+     "y": 293,
+     "w": 400,
+     "h": 50
+    }
+   }
+  },
+  {
+   "t": "•••••••••••",
+   "kind": "value",
+   "tag": "input",
+   "path": "section > div > form > label > input.fld",
+   "x": 940,
+   "y": 379,
+   "w": 400,
+   "h": 50,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "input",
+     "path": "section > div > form > label > input.fld",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "12px",
+     "padding": "0px 12px 0px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 940,
+     "y": 379,
+     "w": 400,
+     "h": 50
+    }
+   }
+  }
+ ],
+ "title": "Recuperafone — Entrar",
+ "shim": {
+  "errors": [],
+  "warnings": []
+ },
+ "console": [],
+ "url": "http://127.0.0.1:38655/Web-Login.dc.html?tema=escuro",
+ "sanity": {
+  "leftovers": [],
+  "scTags": 0,
+  "inlineHandlers": 0,
+  "rootSize": [
+   1440,
+   900
+  ],
+  "elements": 61,
+  "stats": {
+   "loops": [],
+   "ifs": [],
+   "renders": 1
+  },
+  "preview": {
+   "width": 1440,
+   "height": 900
+  },
+  "props": {
+   "tema": "escuro"
+  }
+ },
+ "screen": {
+  "name": "Web-Login",
+  "route": "/#/login",
+  "width": 1440,
+  "height": 900,
+  "tema": "escuro",
+  "login": null
+ }
+}

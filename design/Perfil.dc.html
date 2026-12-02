@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Recuperafone — Meu perfil</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.rf{--bg:#070908;--glass:rgba(255,255,255,.055);--gb:rgba(255,255,255,.11);--glass2:rgba(255,255,255,.09);--tx:#F2F5F3;--mu:#9AA5A0;--ac:#2BD97C;--act:#2BD97C;--acs:rgba(43,217,124,.14);--onac:#04140A;--or:#F5B544;--ors:rgba(245,181,68,.14);--bl:#7AB8FF;--bls:rgba(122,184,255,.14);--rd:#FF8A8A;--rds:rgba(255,122,122,.14);--glow:rgba(43,217,124,.30);--glow2:rgba(43,217,124,.12);--line:rgba(255,255,255,.08);font-family:Manrope,system-ui,sans-serif;color:var(--tx);background:var(--bg)}
+.rf.claro{--bg:#DCE0DE;--glass:rgba(255,255,255,.55);--gb:rgba(255,255,255,.9);--glass2:rgba(255,255,255,.78);--tx:#101513;--mu:#4A5450;--act:#0B7A43;--acs:rgba(22,163,74,.16);--or:#8A5300;--ors:rgba(245,165,36,.22);--bl:#1F5FAF;--bls:rgba(90,169,255,.22);--rd:#B42318;--rds:rgba(220,60,40,.14);--glow:rgba(43,217,124,.38);--glow2:rgba(120,130,125,.30);--line:rgba(16,21,19,.09)}
+.g{background:var(--glass);border:1px solid var(--gb);backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%)}
+.glow{position:absolute;border-radius:50%;filter:blur(64px);pointer-events:none}
+.num{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+button{font-family:inherit}
+a{color:var(--act)}a:hover{color:var(--tx)}
+</style>
+</helmet>
+<div class="rf {{tema}}" style="position: relative; width: 390px; height: 844px; overflow: hidden; box-sizing: border-box; transition: background .3s">
+<div class="glow" style="width: 340px; height: 340px; left: 30px; top: -160px; background: var(--glow)"></div>
+<div class="glow" style="width: 280px; height: 280px; left: 220px; top: 520px; background: var(--glow2)"></div>
+
+<main style="position: relative; padding: 24px 20px 0; display: flex; flex-direction: column; gap: 14px">
+<header style="display: flex; align-items: center; height: 44px">
+<h1 style="margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -.02em">Meu perfil</h1>
+</header>
+
+<section class="g" style="border-radius: 24px; padding: 18px; display: flex; align-items: center; gap: 14px">
+<span style="flex: none; width: 60px; height: 60px; border-radius: 20px; background: var(--ac); color: var(--onac); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px">LA</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<span style="font-weight: 800; font-size: 18px">Larissa Andrade</span>
+<span style="font-size: 13px; color: var(--mu); font-weight: 600">Proprietária · Loja Aurora</span>
+<span style="font-size: 12px; color: var(--mu); font-weight: 600">larissa@lojaaurora.com.br</span>
+</span>
+<button aria-label="Editar perfil" style="flex: none; width: 44px; height: 44px; border-radius: 14px; border: 1px solid var(--gb); background: var(--glass2); color: var(--tx); display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg></button>
+</section>
+
+<section class="g" style="border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 14px; font-weight: 800">Aparência</h2>
+<div role="radiogroup" aria-label="Tema" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{temas}}" as="t" hint-placeholder-count="2">
+<button role="radio" aria-checked="{{t.on}}" onClick="{{t.pick}}" style="height: 44px; border-radius: 14px; border: 1px solid var(--gb); cursor: pointer; font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 8px; background: {{t.bg}}; color: {{t.fg}}"><span style="width: 16px; height: 16px; border-radius: 50%; border: 1px solid var(--gb); background: {{t.sw}}"></span>{{t.label}}</button>
+</sc-for>
+</div>
+</section>
+
+<nav class="g" aria-label="Conta" style="border-radius: 22px; padding: 4px 16px; display: flex; flex-direction: column">
+<a href="Assinatura.dc.html" style="display: flex; align-items: center; justify-content: space-between; height: 56px; text-decoration: none; color: var(--tx); border-bottom: 1px solid var(--line)"><span style="display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 700">Assinatura e pagamento</span><span class="num" style="font-size: 12px; color: var(--mu); font-weight: 600">Crescimento · 742 de 1.000 leads</span></span><span style="color: var(--mu); font-weight: 800" aria-hidden="true">›</span></a>
+<a href="Config.dc.html" style="display: flex; align-items: center; justify-content: space-between; height: 56px; text-decoration: none; color: var(--tx); border-bottom: 1px solid var(--line)"><span style="display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 700">Dados da empresa</span><span style="font-size: 12px; color: var(--mu); font-weight: 600">CNPJ, endereço, horário</span></span><span style="color: var(--mu); font-weight: 800" aria-hidden="true">›</span></a>
+<a href="Perfil.dc.html" style="display: flex; align-items: center; justify-content: space-between; height: 56px; text-decoration: none; color: var(--tx)"><span style="display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 700">Equipe e segurança</span><span style="font-size: 12px; color: var(--mu); font-weight: 600">3 atendentes · verificação em 2 etapas</span></span><span style="color: var(--mu); font-weight: 800" aria-hidden="true">›</span></a>
+</nav>
+
+<section class="g" style="border-radius: 22px; padding: 6px 16px; display: flex; flex-direction: column">
+<sc-for list="{{notifs}}" as="s" hint-placeholder-count="2">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 52px; border-bottom: 1px solid var(--line)">
+<span style="font-size: 14px; font-weight: 700">{{s.label}}</span>
+<button role="switch" aria-checked="{{s.aria}}" aria-label="{{s.label}}" onClick="{{s.toggle}}" style="flex: none; position: relative; width: 44px; height: 26px; border-radius: 13px; border: 0; cursor: pointer; padding: 0; background: {{s.swBg}}"><span style="position: absolute; top: 3px; left: {{s.knob}}; width: 20px; height: 20px; border-radius: 50%; background: #FFFFFF"></span></button>
+</div>
+</sc-for>
+<a href="Login.dc.html" style="display: flex; align-items: center; height: 48px; color: var(--rd); font-size: 14px; font-weight: 800; text-decoration: none">Sair da conta</a>
+</section>
+</main>
+
+<nav class="g" aria-label="Navegação principal" style="position: absolute; left: 12px; right: 12px; bottom: 20px; height: 68px; border-radius: 24px; display: flex; align-items: center; padding: 0 6px; box-sizing: border-box">
+<a href="Main.dc.html" style="flex: 1; height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: var(--mu); font-size: 11px; font-weight: 700"><span style="display: flex; align-items: center; justify-content: center; width: 46px; height: 30px; border-radius: 12px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>Painel</a>
+<a href="Conversas.dc.html" style="flex: 1; height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: var(--mu); font-size: 11px; font-weight: 700"><span style="display: flex; align-items: center; justify-content: center; width: 46px; height: 30px; border-radius: 12px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span>Conversas</a>
+<a href="Estoque.dc.html" style="flex: 1; height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: var(--mu); font-size: 11px; font-weight: 700"><span style="display: flex; align-items: center; justify-content: center; width: 46px; height: 30px; border-radius: 12px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></span>Estoque</a>
+<a href="Config.dc.html" style="flex: 1; height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: var(--mu); font-size: 11px; font-weight: 700"><span style="display: flex; align-items: center; justify-content: center; width: 46px; height: 30px; border-radius: 12px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></span>Config.</a>
+<a href="Perfil.dc.html" aria-current="page" style="flex: 1; height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: var(--act); font-size: 11px; font-weight: 700"><span style="display: flex; align-items: center; justify-content: center; width: 46px; height: 30px; border-radius: 12px; background: var(--acs)"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>Perfil</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["escuro","claro"],"default":"claro","section":"Tema"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tema: null, sw: { venda: true, chip: true, limite: false } }; }
+  renderVals() {
+    var self = this;
+    var tema = this.state.tema || (this.props.tema === 'escuro' ? 'escuro' : 'claro');
+    return {
+      tema: tema,
+      temas: [['escuro', 'Escuro', '#070908'], ['claro', 'Claro', '#DCE0DE']].map(function (t) {
+        var on = tema === t[0];
+        return { label: t[1], sw: t[2], on: on ? 'true' : 'false', bg: on ? 'var(--ac)' : 'var(--glass2)', fg: on ? 'var(--onac)' : 'var(--tx)', pick: function () { self.setState({ tema: t[0] }); } };
+      }),
+      notifs: [
+        { id: 'venda', label: 'Avisar a cada venda recuperada' },
+        { id: 'chip', label: 'Avisar se o chip desconectar' },
+        { id: 'limite', label: 'Avisar aos 90% dos leads' }
+      ].map(function (s) {
+        var on = !!self.state.sw[s.id];
+        return Object.assign({}, s, { aria: on ? 'true' : 'false', swBg: on ? 'var(--ac)' : 'var(--line)', knob: on ? '21px' : '3px',
+          toggle: function () { var o = Object.assign({}, self.state.sw); o[s.id] = !on; self.setState({ sw: o }); } });
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

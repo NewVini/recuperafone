@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Recuperafone — Meu perfil</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.rf{--bg:#070908;--glass:rgba(255,255,255,.055);--gb:rgba(255,255,255,.11);--glass2:rgba(255,255,255,.09);--tx:#F2F5F3;--mu:#9AA5A0;--ac:#2BD97C;--act:#2BD97C;--acs:rgba(43,217,124,.14);--onac:#04140A;--or:#F5B544;--ors:rgba(245,181,68,.14);--bl:#7AB8FF;--bls:rgba(122,184,255,.14);--rd:#FF8A8A;--rds:rgba(255,122,122,.14);--glow:rgba(43,217,124,.24);--glow2:rgba(43,217,124,.10);--line:rgba(255,255,255,.08);--bar:rgba(255,255,255,.22);font-family:Manrope,system-ui,sans-serif;color:var(--tx);background:var(--bg)}
+.rf.claro{--bg:#DCE0DE;--glass:rgba(255,255,255,.55);--gb:rgba(255,255,255,.9);--glass2:rgba(255,255,255,.78);--tx:#101513;--mu:#4A5450;--act:#0B7A43;--acs:rgba(22,163,74,.16);--or:#8A5300;--ors:rgba(245,165,36,.22);--bl:#1F5FAF;--bls:rgba(90,169,255,.22);--rd:#B42318;--rds:rgba(220,60,40,.14);--glow:rgba(43,217,124,.34);--glow2:rgba(120,130,125,.30);--line:rgba(16,21,19,.09);--bar:rgba(16,21,19,.18)}
+.g{background:var(--glass);border:1px solid var(--gb);backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%)}
+.glow{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none}
+.num{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.nav a{display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:12px;text-decoration:none;color:var(--mu);font-size:14px;font-weight:700}
+.nav a:hover{background:var(--line);color:var(--tx)}
+.nav a.on{background:var(--acs);color:var(--act)}
+table{border-collapse:collapse;width:100%}
+th{font-size:12px;color:var(--mu);font-weight:700;text-align:left;padding:0 12px 10px;white-space:nowrap}
+td{font-size:14px;padding:12px;border-top:1px solid var(--line);white-space:nowrap}
+.fld{height:42px;border-radius:12px;border:1px solid var(--gb);background:var(--glass2);color:var(--tx);font:600 14px Manrope,system-ui,sans-serif;padding:0 12px;outline:none;width:100%;box-sizing:border-box}
+textarea.fld{height:auto;padding:12px;line-height:20px;resize:vertical;font-weight:500}
+.fld option{color:#101513}
+.fld::placeholder{color:var(--mu)}
+.btn{height:42px;padding:0 16px;border-radius:12px;border:1px solid var(--gb);background:var(--glass2);color:var(--tx);font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn.pri{background:var(--ac);color:var(--onac);border:0}
+.pill{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+button,input,select,textarea{font-family:inherit}
+a{color:var(--act)}a:hover{color:var(--tx)}
+</style>
+</helmet>
+<div class="rf {{tema}}" style="position: relative; min-height: 100vh; overflow: hidden; box-sizing: border-box; padding: 20px; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<div class="glow" style="width: 520px; height: 520px; left: -160px; top: -200px; background: var(--glow)"></div>
+<div class="glow" style="width: 520px; height: 520px; right: -200px; top: 460px; background: var(--glow2)"></div>
+
+<aside class="g" style="position: relative; flex: 1 1 220px; max-width: 260px; border-radius: 24px; padding: 20px 14px; display: flex; flex-direction: column; gap: 20px; box-sizing: border-box">
+<div style="display: flex; align-items: center; gap: 10px; padding: 0 6px">
+<span style="width: 38px; height: 38px; border-radius: 12px; background: var(--ac); color: var(--onac); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v5h-5"/><path d="M9 12l2 2 4-4"/></svg></span>
+<span style="font-size: 17px; font-weight: 800; letter-spacing: -.02em">Recuperafone</span>
+</div>
+<nav class="nav" aria-label="Navegação principal" style="display: flex; flex-direction: column; gap: 2px">
+<a href="Web-Painel.dc.html"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>Painel</a>
+<a href="Web-Conversas.dc.html"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Conversas<span class="num" style="margin-left: auto; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: var(--ac); color: var(--onac)">48</span></a>
+<a href="Web-Clientes.dc.html"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></svg>Clientes</a>
+<a href="Web-Estoque.dc.html"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>Estoque</a>
+<a href="Web-Filas.dc.html"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8L3 5z"/></svg>Filas e regras</a>
+<a href="Web-Config.dc.html"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg>Configuração</a>
+<a href="Web-Assinatura.dc.html"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Assinatura</a>
+<a href="Web-Perfil.dc.html" class="on" aria-current="page"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Meu perfil</a>
+</nav>
+<div style="padding: 14px; border-radius: 16px; background: var(--line); display: flex; flex-direction: column; gap: 8px">
+<span style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 700"><span style="color: var(--mu)">Leads do mês</span><span class="num">742 / 1.000</span></span>
+<span style="height: 6px; border-radius: 6px; background: var(--line)"><span style="display: block; height: 6px; border-radius: 6px; width: 74%; background: var(--ac)"></span></span>
+<span style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--act)"><span style="width: 7px; height: 7px; border-radius: 50%; background: var(--ac)"></span>Chip conectado</span>
+</div>
+</aside>
+
+<main style="position: relative; flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px">
+<div style="display: flex; flex-direction: column"><span style="font-size: 13px; color: var(--mu); font-weight: 600">Seus dados, aparência, equipe e segurança</span><h1 style="margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -.02em">Meu perfil</h1></div>
+<a href="Web-Login.dc.html" class="btn" style="color: var(--rd)">Sair da conta</a>
+</header>
+
+<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start">
+<section class="g" style="flex: 2 1 460px; min-width: 0; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; gap: 16px">
+<span style="width: 72px; height: 72px; border-radius: 22px; background: var(--ac); color: var(--onac); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 24px">LA</span>
+<span style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 20px; font-weight: 800">Larissa Andrade</span><span style="font-size: 13px; color: var(--mu); font-weight: 600">Proprietária · Loja Aurora</span></span>
+<button class="btn" style="margin-left: auto">Trocar foto</button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 700; color: var(--mu)">Nome<input class="fld" value="Larissa Andrade"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 700; color: var(--mu)">E-mail<input class="fld" type="email" value="larissa@lojaaurora.com.br"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 700; color: var(--mu)">WhatsApp pessoal<input class="fld" value="(85) 98700-1122"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 700; color: var(--mu)">CNPJ da loja<input class="fld" value="12.345.678/0001-90"></label>
+</div>
+</section>
+
+<section class="g" style="flex: 1 1 280px; min-width: 0; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 800">Aparência</h2>
+<div role="radiogroup" aria-label="Tema" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{temas}}" as="t" hint-placeholder-count="2">
+<button role="radio" aria-checked="{{t.on}}" onClick="{{t.pick}}" style="display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: 16px; border: 2px solid {{t.border}}; background: var(--glass2); color: var(--tx); cursor: pointer; font-size: 13px; font-weight: 800"><span style="height: 56px; border-radius: 10px; background: {{t.sw}}; display: flex; align-items: flex-end; padding: 8px; box-sizing: border-box"><span style="width: 40%; height: 8px; border-radius: 4px; background: #2BD97C"></span></span>{{t.label}}</button>
+</sc-for>
+</div>
+<h2 style="margin: 4px 0 0; font-size: 16px; font-weight: 800">Segurança</h2>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px"><span style="display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 700">Verificação em 2 etapas</span><span style="font-size: 12px; color: var(--act); font-weight: 700">Ativa por WhatsApp</span></span><button class="btn" style="height: 34px">Gerenciar</button></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px"><span style="font-size: 14px; font-weight: 700">Senha</span><button class="btn" style="height: 34px">Alterar</button></div>
+</section>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start">
+<section class="g" style="flex: 2 1 460px; min-width: 0; border-radius: 24px; padding: 18px 8px 8px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 0 12px"><h2 style="margin: 0; font-size: 16px; font-weight: 800">Equipe</h2><button class="btn pri" style="height: 36px">Convidar atendente</button></div>
+<div style="overflow-x: auto"><table><thead><tr><th>Pessoa</th><th>Função</th><th>Conversas no mês</th><th>Vendas</th><th>Status</th></tr></thead><tbody>
+<tr><td style="font-weight: 800">Larissa Andrade</td><td>Proprietária</td><td class="num">38</td><td class="num">12</td><td><span class="pill" style="background: var(--acs); color: var(--act)">Online</span></td></tr>
+<tr><td style="font-weight: 800">Bia Castro</td><td>Atendente</td><td class="num">121</td><td class="num">29</td><td><span class="pill" style="background: var(--acs); color: var(--act)">Online</span></td></tr>
+<tr><td style="font-weight: 800">Tiago Nunes</td><td>Atendente</td><td class="num">64</td><td class="num">15</td><td><span class="pill" style="background: var(--line); color: var(--mu)">Ausente</span></td></tr>
+</tbody></table></div>
+</section>
+<section class="g" style="flex: 1 1 280px; min-width: 0; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 4px">
+<h2 style="margin: 0 0 8px; font-size: 16px; font-weight: 800">Notificações</h2>
+<sc-for list="{{notifs}}" as="s" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; border-top: 1px solid var(--line)">
+<span style="font-size: 14px; font-weight: 700">{{s.label}}</span>
+<button role="switch" aria-checked="{{s.aria}}" aria-label="{{s.label}}" onClick="{{s.toggle}}" style="flex: none; position: relative; width: 44px; height: 26px; border-radius: 13px; border: 0; cursor: pointer; padding: 0; background: {{s.swBg}}"><span style="position: absolute; top: 3px; left: {{s.knob}}; width: 20px; height: 20px; border-radius: 50%; background: #FFFFFF"></span></button>
+</div>
+</sc-for>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["escuro","claro"],"default":"claro","section":"Tema"},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tema: null, sw: { venda: true, chip: true, limite: true, resumo: false } }; }
+  renderVals() {
+    var self = this;
+    var tema = this.state.tema || (this.props.tema === 'escuro' ? 'escuro' : 'claro');
+    return {
+      tema: tema,
+      temas: [['escuro', 'Escuro', '#070908'], ['claro', 'Claro', '#DCE0DE']].map(function (t) {
+        var on = tema === t[0];
+        return { label: t[1], sw: t[2], on: on ? 'true' : 'false', border: on ? 'var(--ac)' : 'transparent', pick: function () { self.setState({ tema: t[0] }); } };
+      }),
+      notifs: [['venda', 'Venda recuperada'], ['chip', 'Chip desconectado'], ['limite', '90% dos leads do plano'], ['resumo', 'Resumo diário por e-mail']].map(function (s) {
+        var on = !!self.state.sw[s[0]];
+        return { label: s[1], aria: on ? 'true' : 'false', swBg: on ? 'var(--ac)' : 'var(--line)', knob: on ? '21px' : '3px',
+          toggle: function () { var o = Object.assign({}, self.state.sw); o[s[0]] = !on; self.setState({ sw: o }); } };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

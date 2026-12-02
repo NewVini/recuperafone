@@ -1,0 +1,1888 @@
+{
+ "size": {
+  "w": 1440,
+  "h": 1000
+ },
+ "viewport": {
+  "w": 1440,
+  "h": 1000
+ },
+ "texts": [
+  {
+   "t": "Recuperafone",
+   "kind": "text",
+   "tag": "span",
+   "path": "x-dc > div.rf.escuro > aside.g > div > span",
+   "x": 89,
+   "y": 50,
+   "w": 114,
+   "h": 20,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "17px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "aside",
+     "path": "x-dc > div.rf.escuro > aside.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "24px",
+     "padding": "20px 14px 20px 14px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 20,
+     "y": 20,
+     "w": 221,
+     "h": 566
+    }
+   }
+  },
+  {
+   "t": "Painel",
+   "kind": "text",
+   "tag": "a",
+   "path": "x-dc > div.rf.escuro > aside.g > nav[aria-label=\"Navegação principal\"] > a",
+   "x": 78,
+   "y": 113,
+   "w": 42,
+   "h": 17,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.escuro > aside.g > nav[aria-label=\"Navegação principal\"] > a",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "12px",
+     "padding": "0px 12px 0px 12px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 35,
+     "y": 99,
+     "w": 191,
+     "h": 44
+    }
+   }
+  },
+  {
+   "t": "Conversas",
+   "kind": "text",
+   "tag": "a",
+   "path": "x-dc > div.rf.escuro > aside.g > nav[aria-label=\"Navegação principal\"] > a",
+   "x": 78,
+   "y": 159,
+   "w": 73,
+   "h": 17,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.escuro > aside.g > nav[aria-label=\"Navegação principal\"] > a",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "12px",
+     "padding": "0px 12px 0px 12px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 35,
+     "y": 145,
+     "w": 191,
+     "h": 44
+    }
+   }
+  },
+  {
+   "t": "48",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > aside.g > nav[aria-label=\"Navegação principal\"] > a > span.num",
+   "x": 193,
+   "y": 160,
+   "w": 14,
+   "h": 14,
+   "style": {
+    "color": "rgb(4, 20, 10)",
+    "fontSize": "11px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "span",
+     "path": "div.rf.escuro > aside.g > nav[aria-label=\"Navegação principal\"] > a > span.num",
+     "backgroundColor": "rgb(43, 217, 124)",
+     "borderRadius": "999px",
+     "padding": "2px 7px 2px 7px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 186,
+     "y": 158,
+     "w": 28,
+     "h": 18
+    }
+   }
+  },
+  {
+   "t": "Clientes",
+   "kind": "text",
+   "tag": "a",
+   "path": "x-dc > div.rf.escuro > aside.g > nav[aria-label=\"Navegação principal\"] > a",
+   "x": 78,
+   "y": 205,
+   "w": 56,
+   "h": 17,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.escuro > aside.g > nav[aria-label=\"Navegação principal\"] > a",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "12px",
+     "padding": "0px 12px 0px 12px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 35,
+     "y": 191,
+     "w": 191,
+     "h": 44
+    }
+   }
+  },
+  {
+   "t": "Estoque",
+   "kind": "text",
+   "tag": "a",
+   "path": "x-dc > div.rf.escuro > aside.g > nav[aria-label=\"Navegação principal\"] > a",
+   "x": 78,
+   "y": 251,
+   "w": 56,
+   "h": 17,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.escuro > aside.g > nav[aria-label=\"Navegação principal\"] > a",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "12px",
+     "padding": "0px 12px 0px 12px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 35,
+     "y": 237,
+     "w": 191,
+     "h": 44
+    }
+   }
+  },
+  {
+   "t": "Filas e regras",
+   "kind": "text",
+   "tag": "a",
+   "path": "x-dc > div.rf.escuro > aside.g > nav[aria-label=\"Navegação principal\"] > a.on",
+   "x": 78,
+   "y": 297,
+   "w": 91,
+   "h": 17,
+   "style": {
+    "color": "rgb(43, 217, 124)",
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.escuro > aside.g > nav[aria-label=\"Navegação principal\"] > a.on",
+     "backgroundColor": "rgba(43, 217, 124, 0.14)",
+     "borderRadius": "12px",
+     "padding": "0px 12px 0px 12px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 35,
+     "y": 283,
+     "w": 191,
+     "h": 44
+    }
+   }
+  },
+  {
+   "t": "Configuração",
+   "kind": "text",
+   "tag": "a",
+   "path": "x-dc > div.rf.escuro > aside.g > nav[aria-label=\"Navegação principal\"] > a",
+   "x": 78,
+   "y": 343,
+   "w": 93,
+   "h": 17,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.escuro > aside.g > nav[aria-label=\"Navegação principal\"] > a",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "12px",
+     "padding": "0px 12px 0px 12px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 35,
+     "y": 329,
+     "w": 191,
+     "h": 44
+    }
+   }
+  },
+  {
+   "t": "Assinatura",
+   "kind": "text",
+   "tag": "a",
+   "path": "x-dc > div.rf.escuro > aside.g > nav[aria-label=\"Navegação principal\"] > a",
+   "x": 78,
+   "y": 389,
+   "w": 74,
+   "h": 17,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.escuro > aside.g > nav[aria-label=\"Navegação principal\"] > a",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "12px",
+     "padding": "0px 12px 0px 12px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 35,
+     "y": 375,
+     "w": 191,
+     "h": 44
+    }
+   }
+  },
+  {
+   "t": "Meu perfil",
+   "kind": "text",
+   "tag": "a",
+   "path": "x-dc > div.rf.escuro > aside.g > nav[aria-label=\"Navegação principal\"] > a",
+   "x": 78,
+   "y": 435,
+   "w": 70,
+   "h": 17,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.escuro > aside.g > nav[aria-label=\"Navegação principal\"] > a",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "12px",
+     "padding": "0px 12px 0px 12px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 35,
+     "y": 421,
+     "w": 191,
+     "h": 44
+    }
+   }
+  },
+  {
+   "t": "Leads do mês",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > aside.g > div > span > span",
+   "x": 49,
+   "y": 499,
+   "w": 81,
+   "h": 15,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "12px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro > aside.g > div",
+     "backgroundColor": "rgba(255, 255, 255, 0.08)",
+     "borderRadius": "16px",
+     "padding": "14px 14px 14px 14px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 35,
+     "y": 485,
+     "w": 191,
+     "h": 80
+    }
+   }
+  },
+  {
+   "t": "742 / 1.000",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > aside.g > div > span > span.num",
+   "x": 146,
+   "y": 499,
+   "w": 66,
+   "h": 15,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "12px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro > aside.g > div",
+     "backgroundColor": "rgba(255, 255, 255, 0.08)",
+     "borderRadius": "16px",
+     "padding": "14px 14px 14px 14px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 35,
+     "y": 485,
+     "w": 191,
+     "h": 80
+    }
+   }
+  },
+  {
+   "t": "Chip conectado",
+   "kind": "text",
+   "tag": "span",
+   "path": "x-dc > div.rf.escuro > aside.g > div > span",
+   "x": 62,
+   "y": 536,
+   "w": 92,
+   "h": 15,
+   "style": {
+    "color": "rgb(43, 217, 124)",
+    "fontSize": "12px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro > aside.g > div",
+     "backgroundColor": "rgba(255, 255, 255, 0.08)",
+     "borderRadius": "16px",
+     "padding": "14px 14px 14px 14px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 35,
+     "y": 485,
+     "w": 191,
+     "h": 80
+    }
+   }
+  },
+  {
+   "t": "Cada conversa entra na primeira fila cujas regras ela cumpre, de cima para baixo",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > main > header > div > span",
+   "x": 261,
+   "y": 21,
+   "w": 505,
+   "h": 16,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "13px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro",
+     "backgroundColor": "rgb(7, 9, 8)",
+     "borderRadius": "0px",
+     "padding": "20px 20px 20px 20px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 0,
+     "y": 0,
+     "w": 1440,
+     "h": 1000
+    }
+   }
+  },
+  {
+   "t": "Filas e regras",
+   "kind": "text",
+   "tag": "h1",
+   "path": "div.rf.escuro > main > header > div > h1",
+   "x": 261,
+   "y": 37,
+   "w": 175,
+   "h": 34,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "28px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro",
+     "backgroundColor": "rgb(7, 9, 8)",
+     "borderRadius": "0px",
+     "padding": "20px 20px 20px 20px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 0,
+     "y": 0,
+     "w": 1440,
+     "h": 1000
+    }
+   }
+  },
+  {
+   "t": "+ Nova fila",
+   "kind": "text",
+   "tag": "button",
+   "path": "x-dc > div.rf.escuro > main > header > button.btn.pri",
+   "x": 1336,
+   "y": 38,
+   "w": 68,
+   "h": 16,
+   "style": {
+    "color": "rgb(4, 20, 10)",
+    "fontSize": "13px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.escuro > main > header > button.btn.pri",
+     "backgroundColor": "rgb(43, 217, 124)",
+     "borderRadius": "12px",
+     "padding": "0px 16px 0px 16px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 1320,
+     "y": 25,
+     "w": 100,
+     "h": 42
+    }
+   }
+  },
+  {
+   "t": "ORDEM DE PRIORIDADE",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > main > div > section.g > span",
+   "x": 282,
+   "y": 111,
+   "w": 153,
+   "h": 15,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "12px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "section",
+     "path": "x-dc > div.rf.escuro > main > div > section.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "24px",
+     "padding": "14px 14px 14px 14px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 261,
+     "y": 92,
+     "w": 330,
+     "h": 355
+    }
+   }
+  },
+  {
+   "t": "1",
+   "kind": "text",
+   "tag": "span",
+   "path": "main > div > section.g > button > span.num",
+   "x": 289,
+   "y": 160,
+   "w": 8,
+   "h": 16,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "13px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "div.rf.escuro > main > div > section.g > button",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "16px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(0, 0, 0, 0)",
+     "borderWidth": "1px",
+     "x": 276,
+     "y": 138,
+     "w": 300,
+     "h": 60
+    }
+   }
+  },
+  {
+   "t": "Clientes VIP",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > section.g > button > span > span",
+   "x": 345,
+   "y": 151,
+   "w": 84,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "div.rf.escuro > main > div > section.g > button",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "16px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(0, 0, 0, 0)",
+     "borderWidth": "1px",
+     "x": 276,
+     "y": 138,
+     "w": 300,
+     "h": 60
+    }
+   }
+  },
+  {
+   "t": "Gastou mais de R$ 500",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > section.g > button > span > span",
+   "x": 345,
+   "y": 170,
+   "w": 134,
+   "h": 15,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "12px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "button",
+     "path": "div.rf.escuro > main > div > section.g > button",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "16px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(0, 0, 0, 0)",
+     "borderWidth": "1px",
+     "x": 276,
+     "y": 138,
+     "w": 300,
+     "h": 60
+    }
+   }
+  },
+  {
+   "t": "14",
+   "kind": "text",
+   "tag": "span",
+   "path": "main > div > section.g > button > span.num",
+   "x": 538,
+   "y": 160,
+   "w": 16,
+   "h": 16,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "13px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "span",
+     "path": "main > div > section.g > button > span.num",
+     "backgroundColor": "rgba(255, 255, 255, 0.08)",
+     "borderRadius": "999px",
+     "padding": "3px 9px 3px 9px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 529,
+     "y": 157,
+     "w": 34,
+     "h": 22
+    }
+   }
+  },
+  {
+   "t": "2",
+   "kind": "text",
+   "tag": "span",
+   "path": "main > div > section.g > button > span.num",
+   "x": 289,
+   "y": 228,
+   "w": 8,
+   "h": 16,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "13px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "div.rf.escuro > main > div > section.g > button",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "16px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(0, 0, 0, 0)",
+     "borderWidth": "1px",
+     "x": 276,
+     "y": 206,
+     "w": 300,
+     "h": 60
+    }
+   }
+  },
+  {
+   "t": "Clientes novos",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > section.g > button > span > span",
+   "x": 345,
+   "y": 219,
+   "w": 103,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "div.rf.escuro > main > div > section.g > button",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "16px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(0, 0, 0, 0)",
+     "borderWidth": "1px",
+     "x": 276,
+     "y": 206,
+     "w": 300,
+     "h": 60
+    }
+   }
+  },
+  {
+   "t": "Chegou nos últimos 7 dias",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > section.g > button > span > span",
+   "x": 345,
+   "y": 238,
+   "w": 153,
+   "h": 15,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "12px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "button",
+     "path": "div.rf.escuro > main > div > section.g > button",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "16px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(0, 0, 0, 0)",
+     "borderWidth": "1px",
+     "x": 276,
+     "y": 206,
+     "w": 300,
+     "h": 60
+    }
+   }
+  },
+  {
+   "t": "12",
+   "kind": "text",
+   "tag": "span",
+   "path": "main > div > section.g > button > span.num",
+   "x": 538,
+   "y": 228,
+   "w": 16,
+   "h": 16,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "13px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "span",
+     "path": "main > div > section.g > button > span.num",
+     "backgroundColor": "rgba(255, 255, 255, 0.08)",
+     "borderRadius": "999px",
+     "padding": "3px 9px 3px 9px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 529,
+     "y": 225,
+     "w": 34,
+     "h": 22
+    }
+   }
+  },
+  {
+   "t": "3",
+   "kind": "text",
+   "tag": "span",
+   "path": "main > div > section.g > button > span.num",
+   "x": 289,
+   "y": 304,
+   "w": 8,
+   "h": 16,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "13px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "div.rf.escuro > main > div > section.g > button",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "16px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgb(43, 217, 124)",
+     "borderWidth": "1px",
+     "x": 276,
+     "y": 274,
+     "w": 300,
+     "h": 75
+    }
+   }
+  },
+  {
+   "t": "Em recuperação",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > section.g > button > span > span",
+   "x": 345,
+   "y": 287,
+   "w": 112,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "div.rf.escuro > main > div > section.g > button",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "16px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgb(43, 217, 124)",
+     "borderWidth": "1px",
+     "x": 276,
+     "y": 274,
+     "w": 300,
+     "h": 75
+    }
+   }
+  },
+  {
+   "t": "Parou de responder com intenção de compra",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > section.g > button > span > span",
+   "x": 345,
+   "y": 306,
+   "w": 142,
+   "h": 30,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "12px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "button",
+     "path": "div.rf.escuro > main > div > section.g > button",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "16px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgb(43, 217, 124)",
+     "borderWidth": "1px",
+     "x": 276,
+     "y": 274,
+     "w": 300,
+     "h": 75
+    }
+   }
+  },
+  {
+   "t": "21",
+   "kind": "text",
+   "tag": "span",
+   "path": "main > div > section.g > button > span.num",
+   "x": 538,
+   "y": 304,
+   "w": 16,
+   "h": 16,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "13px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "span",
+     "path": "main > div > section.g > button > span.num",
+     "backgroundColor": "rgba(255, 255, 255, 0.08)",
+     "borderRadius": "999px",
+     "padding": "3px 9px 3px 9px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 529,
+     "y": 301,
+     "w": 34,
+     "h": 22
+    }
+   }
+  },
+  {
+   "t": "4",
+   "kind": "text",
+   "tag": "span",
+   "path": "main > div > section.g > button > span.num",
+   "x": 289,
+   "y": 387,
+   "w": 8,
+   "h": 16,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "13px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "div.rf.escuro > main > div > section.g > button",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "16px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(0, 0, 0, 0)",
+     "borderWidth": "1px",
+     "x": 276,
+     "y": 357,
+     "w": 300,
+     "h": 75
+    }
+   }
+  },
+  {
+   "t": "Antigos sem resposta",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > section.g > button > span > span",
+   "x": 345,
+   "y": 370,
+   "w": 151,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "div.rf.escuro > main > div > section.g > button",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "16px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(0, 0, 0, 0)",
+     "borderWidth": "1px",
+     "x": 276,
+     "y": 357,
+     "w": 300,
+     "h": 75
+    }
+   }
+  },
+  {
+   "t": "Última mensagem há mais de 30 dias",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > section.g > button > span > span",
+   "x": 345,
+   "y": 389,
+   "w": 170,
+   "h": 30,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "12px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "button",
+     "path": "div.rf.escuro > main > div > section.g > button",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "16px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(0, 0, 0, 0)",
+     "borderWidth": "1px",
+     "x": 276,
+     "y": 357,
+     "w": 300,
+     "h": 75
+    }
+   }
+  },
+  {
+   "t": "9",
+   "kind": "text",
+   "tag": "span",
+   "path": "main > div > section.g > button > span.num",
+   "x": 546,
+   "y": 387,
+   "w": 8,
+   "h": 16,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "13px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "span",
+     "path": "main > div > section.g > button > span.num",
+     "backgroundColor": "rgba(255, 255, 255, 0.08)",
+     "borderRadius": "999px",
+     "padding": "3px 9px 3px 9px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 537,
+     "y": 384,
+     "w": 26,
+     "h": 22
+    }
+   }
+  },
+  {
+   "t": "Nome da fila",
+   "kind": "text",
+   "tag": "label",
+   "path": "main > div > section.g > div > label",
+   "x": 628,
+   "y": 115,
+   "w": 73,
+   "h": 15,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "12px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "section",
+     "path": "x-dc > div.rf.escuro > main > div > section.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "24px",
+     "padding": "22px 22px 22px 22px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 605,
+     "y": 92,
+     "w": 815,
+     "h": 666
+    }
+   }
+  },
+  {
+   "t": "21",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > section.g > div > span > span.num",
+   "x": 1184,
+   "y": 149,
+   "w": 16,
+   "h": 16,
+   "style": {
+    "color": "rgb(43, 217, 124)",
+    "fontSize": "13px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "span",
+     "path": "main > div > section.g > div > span",
+     "backgroundColor": "rgba(43, 217, 124, 0.14)",
+     "borderRadius": "12px",
+     "padding": "0px 14px 0px 14px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 1170,
+     "y": 136,
+     "w": 227,
+     "h": 42
+    }
+   }
+  },
+  {
+   "t": "clientes se encaixam agora",
+   "kind": "text",
+   "tag": "span",
+   "path": "main > div > section.g > div > span",
+   "x": 1208,
+   "y": 149,
+   "w": 175,
+   "h": 16,
+   "style": {
+    "color": "rgb(43, 217, 124)",
+    "fontSize": "13px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "span",
+     "path": "main > div > section.g > div > span",
+     "backgroundColor": "rgba(43, 217, 124, 0.14)",
+     "borderRadius": "12px",
+     "padding": "0px 14px 0px 14px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 1170,
+     "y": 136,
+     "w": 227,
+     "h": 42
+    }
+   }
+  },
+  {
+   "t": "Entra nesta fila quando",
+   "kind": "text",
+   "tag": "h2",
+   "path": "main > div > section.g > div > h2",
+   "x": 628,
+   "y": 196,
+   "w": 171,
+   "h": 19,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "15px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "section",
+     "path": "x-dc > div.rf.escuro > main > div > section.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "24px",
+     "padding": "22px 22px 22px 22px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 605,
+     "y": 92,
+     "w": 815,
+     "h": 666
+    }
+   }
+  },
+  {
+   "t": "SE",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > section.g > div > div > span",
+   "x": 628,
+   "y": 239,
+   "w": 15,
+   "h": 15,
+   "style": {
+    "color": "rgb(43, 217, 124)",
+    "fontSize": "12px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "section",
+     "path": "x-dc > div.rf.escuro > main > div > section.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "24px",
+     "padding": "22px 22px 22px 22px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 605,
+     "y": 92,
+     "w": 815,
+     "h": 666
+    }
+   }
+  },
+  {
+   "t": "×",
+   "kind": "text",
+   "tag": "button",
+   "path": "div > section.g > div > div > button[aria-label=\"Remover condição\"]",
+   "x": 1372,
+   "y": 238,
+   "w": 9,
+   "h": 16,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "13px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "div > section.g > div > div > button[aria-label=\"Remover condição\"]",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "12px",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 1355,
+     "y": 225,
+     "w": 42,
+     "h": 42
+    }
+   }
+  },
+  {
+   "t": "E",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > section.g > div > div > span",
+   "x": 628,
+   "y": 291,
+   "w": 7,
+   "h": 15,
+   "style": {
+    "color": "rgb(43, 217, 124)",
+    "fontSize": "12px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "section",
+     "path": "x-dc > div.rf.escuro > main > div > section.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "24px",
+     "padding": "22px 22px 22px 22px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 605,
+     "y": 92,
+     "w": 815,
+     "h": 666
+    }
+   }
+  },
+  {
+   "t": "×",
+   "kind": "text",
+   "tag": "button",
+   "path": "div > section.g > div > div > button[aria-label=\"Remover condição\"]",
+   "x": 1372,
+   "y": 290,
+   "w": 9,
+   "h": 16,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "13px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "div > section.g > div > div > button[aria-label=\"Remover condição\"]",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "12px",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 1355,
+     "y": 277,
+     "w": 42,
+     "h": 42
+    }
+   }
+  },
+  {
+   "t": "+ Adicionar condição",
+   "kind": "text",
+   "tag": "button",
+   "path": "main > div > section.g > div > button.btn",
+   "x": 645,
+   "y": 342,
+   "w": 137,
+   "h": 16,
+   "style": {
+    "color": "rgb(43, 217, 124)",
+    "fontSize": "13px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "main > div > section.g > div > button.btn",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "12px",
+     "padding": "0px 16px 0px 16px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 628,
+     "y": 329,
+     "w": 171,
+     "h": 42
+    }
+   }
+  },
+  {
+   "t": "Sequência automática",
+   "kind": "text",
+   "tag": "h2",
+   "path": "main > div > section.g > div > h2",
+   "x": 628,
+   "y": 389,
+   "w": 166,
+   "h": 19,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "15px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "section",
+     "path": "x-dc > div.rf.escuro > main > div > section.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "24px",
+     "padding": "22px 22px 22px 22px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 605,
+     "y": 92,
+     "w": 815,
+     "h": 666
+    }
+   }
+  },
+  {
+   "t": "24 h",
+   "kind": "text",
+   "tag": "span",
+   "path": "section.g > div > div > div > span.num",
+   "x": 642,
+   "y": 439,
+   "w": 28,
+   "h": 16,
+   "style": {
+    "color": "rgb(43, 217, 124)",
+    "fontSize": "13px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "div",
+     "path": "div > section.g > div > div > div",
+     "backgroundColor": "rgba(255, 255, 255, 0.08)",
+     "borderRadius": "14px",
+     "padding": "12px 14px 12px 14px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 628,
+     "y": 418,
+     "w": 769,
+     "h": 58
+    }
+   }
+  },
+  {
+   "t": "Follow-up 1",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > div > div > span > span",
+   "x": 720,
+   "y": 430,
+   "w": 79,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "div",
+     "path": "div > section.g > div > div > div",
+     "backgroundColor": "rgba(255, 255, 255, 0.08)",
+     "borderRadius": "14px",
+     "padding": "12px 14px 12px 14px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 628,
+     "y": 418,
+     "w": 769,
+     "h": 58
+    }
+   }
+  },
+  {
+   "t": "Lembra que o produto continua reservado",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > div > div > span > span",
+   "x": 720,
+   "y": 449,
+   "w": 243,
+   "h": 15,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "12px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "div",
+     "path": "div > section.g > div > div > div",
+     "backgroundColor": "rgba(255, 255, 255, 0.08)",
+     "borderRadius": "14px",
+     "padding": "12px 14px 12px 14px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 628,
+     "y": 418,
+     "w": 769,
+     "h": 58
+    }
+   }
+  },
+  {
+   "t": "Editar",
+   "kind": "text",
+   "tag": "button",
+   "path": "section.g > div > div > div > button.btn",
+   "x": 1335,
+   "y": 440,
+   "w": 35,
+   "h": 15,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "12px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "section.g > div > div > div > button.btn",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "12px",
+     "padding": "0px 12px 0px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 1322,
+     "y": 431,
+     "w": 61,
+     "h": 32
+    }
+   }
+  },
+  {
+   "t": "48 h",
+   "kind": "text",
+   "tag": "span",
+   "path": "section.g > div > div > div > span.num",
+   "x": 642,
+   "y": 505,
+   "w": 28,
+   "h": 16,
+   "style": {
+    "color": "rgb(43, 217, 124)",
+    "fontSize": "13px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "div",
+     "path": "div > section.g > div > div > div",
+     "backgroundColor": "rgba(255, 255, 255, 0.08)",
+     "borderRadius": "14px",
+     "padding": "12px 14px 12px 14px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 628,
+     "y": 484,
+     "w": 769,
+     "h": 58
+    }
+   }
+  },
+  {
+   "t": "Follow-up 2 com cupom",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > div > div > span > span",
+   "x": 720,
+   "y": 496,
+   "w": 165,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "div",
+     "path": "div > section.g > div > div > div",
+     "backgroundColor": "rgba(255, 255, 255, 0.08)",
+     "borderRadius": "14px",
+     "padding": "12px 14px 12px 14px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 628,
+     "y": 484,
+     "w": 769,
+     "h": 58
+    }
+   }
+  },
+  {
+   "t": "Oferece 5% ou frete grátis",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > div > div > span > span",
+   "x": 720,
+   "y": 515,
+   "w": 153,
+   "h": 15,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "12px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "div",
+     "path": "div > section.g > div > div > div",
+     "backgroundColor": "rgba(255, 255, 255, 0.08)",
+     "borderRadius": "14px",
+     "padding": "12px 14px 12px 14px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 628,
+     "y": 484,
+     "w": 769,
+     "h": 58
+    }
+   }
+  },
+  {
+   "t": "Editar",
+   "kind": "text",
+   "tag": "button",
+   "path": "section.g > div > div > div > button.btn",
+   "x": 1335,
+   "y": 506,
+   "w": 35,
+   "h": 15,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "12px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "section.g > div > div > div > button.btn",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "12px",
+     "padding": "0px 12px 0px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 1322,
+     "y": 497,
+     "w": 61,
+     "h": 32
+    }
+   }
+  },
+  {
+   "t": "72 h",
+   "kind": "text",
+   "tag": "span",
+   "path": "section.g > div > div > div > span.num",
+   "x": 642,
+   "y": 571,
+   "w": 28,
+   "h": 16,
+   "style": {
+    "color": "rgb(43, 217, 124)",
+    "fontSize": "13px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "div",
+     "path": "div > section.g > div > div > div",
+     "backgroundColor": "rgba(255, 255, 255, 0.08)",
+     "borderRadius": "14px",
+     "padding": "12px 14px 12px 14px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 628,
+     "y": 550,
+     "w": 769,
+     "h": 58
+    }
+   }
+  },
+  {
+   "t": "Passar para a equipe",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > div > div > span > span",
+   "x": 720,
+   "y": 562,
+   "w": 143,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "div",
+     "path": "div > section.g > div > div > div",
+     "backgroundColor": "rgba(255, 255, 255, 0.08)",
+     "borderRadius": "14px",
+     "padding": "12px 14px 12px 14px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 628,
+     "y": 550,
+     "w": 769,
+     "h": 58
+    }
+   }
+  },
+  {
+   "t": "Atendente decide o próximo passo",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > div > div > span > span",
+   "x": 720,
+   "y": 581,
+   "w": 201,
+   "h": 15,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "12px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "div",
+     "path": "div > section.g > div > div > div",
+     "backgroundColor": "rgba(255, 255, 255, 0.08)",
+     "borderRadius": "14px",
+     "padding": "12px 14px 12px 14px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 628,
+     "y": 550,
+     "w": 769,
+     "h": 58
+    }
+   }
+  },
+  {
+   "t": "Editar",
+   "kind": "text",
+   "tag": "button",
+   "path": "section.g > div > div > div > button.btn",
+   "x": 1335,
+   "y": 572,
+   "w": 35,
+   "h": 15,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "12px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "section.g > div > div > div > button.btn",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "12px",
+     "padding": "0px 12px 0px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 1322,
+     "y": 563,
+     "w": 61,
+     "h": 32
+    }
+   }
+  },
+  {
+   "t": "+ Adicionar etapa",
+   "kind": "text",
+   "tag": "button",
+   "path": "main > div > section.g > div > button.btn",
+   "x": 645,
+   "y": 631,
+   "w": 114,
+   "h": 16,
+   "style": {
+    "color": "rgb(43, 217, 124)",
+    "fontSize": "13px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "main > div > section.g > div > button.btn",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "12px",
+     "padding": "0px 16px 0px 16px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 628,
+     "y": 618,
+     "w": 148,
+     "h": 42
+    }
+   }
+  },
+  {
+   "t": "Pausar fila",
+   "kind": "text",
+   "tag": "button",
+   "path": "main > div > section.g > div > button.btn",
+   "x": 1185,
+   "y": 706,
+   "w": 68,
+   "h": 16,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "13px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "main > div > section.g > div > button.btn",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "12px",
+     "padding": "0px 16px 0px 16px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 1168,
+     "y": 693,
+     "w": 102,
+     "h": 42
+    }
+   }
+  },
+  {
+   "t": "Salvar regras",
+   "kind": "text",
+   "tag": "button",
+   "path": "main > div > section.g > div > button.btn.pri",
+   "x": 1296,
+   "y": 706,
+   "w": 85,
+   "h": 16,
+   "style": {
+    "color": "rgb(4, 20, 10)",
+    "fontSize": "13px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "main > div > section.g > div > button.btn.pri",
+     "backgroundColor": "rgb(43, 217, 124)",
+     "borderRadius": "12px",
+     "padding": "0px 16px 0px 16px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 1280,
+     "y": 693,
+     "w": 117,
+     "h": 42
+    }
+   }
+  },
+  {
+   "t": "Em recuperação",
+   "kind": "value",
+   "tag": "input",
+   "path": "div > section.g > div > label > input.fld",
+   "x": 628,
+   "y": 136,
+   "w": 530,
+   "h": 42,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "input",
+     "path": "div > section.g > div > label > input.fld",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "12px",
+     "padding": "0px 12px 0px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 628,
+     "y": 136,
+     "w": 530,
+     "h": 42
+    }
+   }
+  },
+  {
+   "t": "Última resposta do cliente",
+   "kind": "select",
+   "tag": "select",
+   "path": "section.g > div > div > label > select.fld",
+   "x": 680,
+   "y": 225,
+   "w": 268,
+   "h": 42,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "select",
+     "path": "section.g > div > div > label > select.fld",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "12px",
+     "padding": "0px 12px 0px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 680,
+     "y": 225,
+     "w": 268,
+     "h": 42
+    }
+   }
+  },
+  {
+   "t": "há mais de",
+   "kind": "select",
+   "tag": "select",
+   "path": "section.g > div > div > label > select.fld",
+   "x": 956,
+   "y": 225,
+   "w": 192,
+   "h": 42,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "select",
+     "path": "section.g > div > div > label > select.fld",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "12px",
+     "padding": "0px 12px 0px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 956,
+     "y": 225,
+     "w": 192,
+     "h": 42
+    }
+   }
+  },
+  {
+   "t": "24 horas",
+   "kind": "value",
+   "tag": "input",
+   "path": "section.g > div > div > label > input.fld",
+   "x": 1156,
+   "y": 225,
+   "w": 191,
+   "h": 42,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "input",
+     "path": "section.g > div > div > label > input.fld",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "12px",
+     "padding": "0px 12px 0px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 1156,
+     "y": 225,
+     "w": 191,
+     "h": 42
+    }
+   }
+  },
+  {
+   "t": "Produto citado",
+   "kind": "select",
+   "tag": "select",
+   "path": "section.g > div > div > label > select.fld",
+   "x": 680,
+   "y": 277,
+   "w": 268,
+   "h": 42,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "select",
+     "path": "section.g > div > div > label > select.fld",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "12px",
+     "padding": "0px 12px 0px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 680,
+     "y": 277,
+     "w": 268,
+     "h": 42
+    }
+   }
+  },
+  {
+   "t": "existe",
+   "kind": "select",
+   "tag": "select",
+   "path": "section.g > div > div > label > select.fld",
+   "x": 956,
+   "y": 277,
+   "w": 192,
+   "h": 42,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "select",
+     "path": "section.g > div > div > label > select.fld",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "12px",
+     "padding": "0px 12px 0px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 956,
+     "y": 277,
+     "w": 192,
+     "h": 42
+    }
+   }
+  },
+  {
+   "t": "em estoque",
+   "kind": "value",
+   "tag": "input",
+   "path": "section.g > div > div > label > input.fld",
+   "x": 1156,
+   "y": 277,
+   "w": 191,
+   "h": 42,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "input",
+     "path": "section.g > div > div > label > input.fld",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "12px",
+     "padding": "0px 12px 0px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 1156,
+     "y": 277,
+     "w": 191,
+     "h": 42
+    }
+   }
+  }
+ ],
+ "title": "Recuperafone — Filas e regras",
+ "shim": {
+  "errors": [],
+  "warnings": []
+ },
+ "console": [],
+ "url": "http://127.0.0.1:38655/Web-Filas.dc.html?tema=escuro",
+ "sanity": {
+  "leftovers": [],
+  "scTags": 0,
+  "inlineHandlers": 0,
+  "rootSize": [
+   1440,
+   1000
+  ],
+  "elements": 170,
+  "stats": {
+   "loops": [
+    {
+     "list": "{{queues}}",
+     "as": "q",
+     "hint": "4",
+     "count": 4
+    },
+    {
+     "list": "{{sel.conds}}",
+     "as": "c",
+     "hint": "2",
+     "count": 2
+    },
+    {
+     "list": "{{sel.steps}}",
+     "as": "s",
+     "hint": "3",
+     "count": 3
+    }
+   ],
+   "ifs": [],
+   "renders": 1
+  },
+  "preview": {
+   "width": 1440,
+   "height": 1000
+  },
+  "props": {
+   "tema": "escuro"
+  }
+ },
+ "screen": {
+  "name": "Web-Filas",
+  "route": "/#/filas",
+  "width": 1440,
+  "height": 1000,
+  "tema": "escuro",
+  "login": "owner"
+ }
+}

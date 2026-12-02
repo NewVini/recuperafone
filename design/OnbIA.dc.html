@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Recuperafone — Contexto da IA</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.rf{--bg:#070908;--glass:rgba(255,255,255,.055);--gb:rgba(255,255,255,.11);--glass2:rgba(255,255,255,.09);--tx:#F2F5F3;--mu:#9AA5A0;--ac:#2BD97C;--act:#2BD97C;--acs:rgba(43,217,124,.14);--onac:#04140A;--or:#F5B544;--ors:rgba(245,181,68,.14);--bl:#7AB8FF;--bls:rgba(122,184,255,.14);--rd:#FF8A8A;--rds:rgba(255,122,122,.14);--glow:rgba(43,217,124,.30);--glow2:rgba(43,217,124,.12);--line:rgba(255,255,255,.08);font-family:Manrope,system-ui,sans-serif;color:var(--tx);background:var(--bg)}
+.rf.claro{--bg:#DCE0DE;--glass:rgba(255,255,255,.55);--gb:rgba(255,255,255,.9);--glass2:rgba(255,255,255,.78);--tx:#101513;--mu:#4A5450;--act:#0B7A43;--acs:rgba(22,163,74,.16);--or:#8A5300;--ors:rgba(245,165,36,.22);--bl:#1F5FAF;--bls:rgba(90,169,255,.22);--rd:#B42318;--rds:rgba(220,60,40,.14);--glow:rgba(43,217,124,.38);--glow2:rgba(120,130,125,.30);--line:rgba(16,21,19,.09)}
+.g{background:var(--glass);border:1px solid var(--gb);backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%)}
+.glow{position:absolute;border-radius:50%;filter:blur(64px);pointer-events:none}
+.fld{border-radius:14px;border:1px solid var(--gb);background:var(--glass2);color:var(--tx);font:600 14px Manrope,system-ui,sans-serif;padding:12px 14px;outline:none;width:100%;box-sizing:border-box}
+button,input,textarea{font-family:inherit}
+a{color:var(--act)}a:hover{color:var(--tx)}
+</style>
+</helmet>
+<div class="rf {{tema}}" style="position: relative; width: 390px; height: 844px; overflow: hidden; box-sizing: border-box">
+<div class="glow" style="width: 340px; height: 340px; left: 160px; top: -160px; background: var(--glow)"></div>
+<div class="glow" style="width: 300px; height: 300px; left: -160px; top: 560px; background: var(--glow2)"></div>
+
+<main style="position: relative; padding: 24px 24px 0; display: flex; flex-direction: column; gap: 14px">
+<header style="display: flex; align-items: center; gap: 12px; height: 44px">
+<a href="OnbChip.dc.html" aria-label="Voltar" class="g" style="width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: var(--tx)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
+<div style="flex: 1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px" aria-label="Etapa 4 de 5"><span style="height: 4px; border-radius: 4px; background: var(--ac)"></span><span style="height: 4px; border-radius: 4px; background: var(--ac)"></span><span style="height: 4px; border-radius: 4px; background: var(--ac)"></span><span style="height: 4px; border-radius: 4px; background: var(--ac)"></span><span style="height: 4px; border-radius: 4px; background: var(--line)"></span></div>
+</header>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; font-weight: 800; color: var(--act); letter-spacing: .06em">ETAPA 4 DE 5</span>
+<h1 style="margin: 0; font-size: 26px; line-height: 32px; font-weight: 800; letter-spacing: -.02em">Ensine a IA sobre sua loja</h1>
+</div>
+
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700; color: var(--mu)">Nome do assistente<input class="fld" type="text" value="Rê"></label>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; font-weight: 700; color: var(--mu)">Tom de voz</span>
+<div role="radiogroup" aria-label="Tom de voz" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{tons}}" as="t" hint-placeholder-count="3">
+<button role="radio" aria-checked="{{t.on}}" onClick="{{t.pick}}" style="height: 40px; border-radius: 12px; border: 1px solid var(--gb); cursor: pointer; font-size: 13px; font-weight: 800; background: {{t.bg}}; color: {{t.fg}}">{{t.label}}</button>
+</sc-for>
+</div>
+</div>
+
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700; color: var(--mu)">O que a IA precisa saber
+<textarea class="fld" rows="4" style="resize: none; line-height: 20px; font-weight: 500" placeholder="O que você vende, prazos, formas de pagamento, regras de desconto…">Vendemos calçados esportivos. Entrega em 24h em Fortaleza. Pix, cartão em até 3x. Desconto máximo de 10%.</textarea>
+</label>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; font-weight: 700; color: var(--mu)">A IA pode</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{perms}}" as="p" hint-placeholder-count="4">
+<button aria-pressed="{{p.on}}" onClick="{{p.toggle}}" style="height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--gb); cursor: pointer; font-size: 12px; font-weight: 800; background: {{p.bg}}; color: {{p.fg}}">{{p.label}}</button>
+</sc-for>
+</div>
+</div>
+
+<section class="g" style="border-radius: 20px; padding: 14px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 11px; font-weight: 800; color: var(--mu); letter-spacing: .06em">PRÉVIA DA PRIMEIRA RESPOSTA</span>
+<div style="align-self: flex-end; max-width: 290px; padding: 10px 12px; border-radius: 16px 16px 6px 16px; font-size: 14px; line-height: 20px; background: var(--acs); border: 1px solid var(--gb)">{{preview}}</div>
+</section>
+</main>
+
+<div style="position: absolute; left: 24px; right: 24px; bottom: 36px">
+<a href="OnbEstoque.dc.html" style="height: 54px; border-radius: 16px; background: var(--ac); color: var(--onac); font-size: 16px; font-weight: 800; text-decoration: none; display: flex; align-items: center; justify-content: center">Continuar</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["escuro","claro"],"default":"escuro","section":"Tema"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tom: 'amigavel', p: { frete: true, reserva: true, cupom: false, pix: true } }; }
+  renderVals() {
+    var self = this;
+    var prev = {
+      amigavel: 'Oi! Aqui é a Rê, da Loja Aurora. Vi que você se interessou pelo Runner Pro. Quer que eu veja seu número?',
+      formal: 'Olá, tudo bem? Sou a Rê, assistente da Loja Aurora. Posso ajudar com o Runner Pro? Qual numeração deseja?',
+      direto: 'Oi! Runner Pro disponível do 36 ao 43. Qual número você usa?'
+    };
+    return {
+      tema: this.props.tema === 'claro' ? 'claro' : 'escuro',
+      preview: prev[this.state.tom],
+      tons: [['amigavel', 'Amigável'], ['formal', 'Formal'], ['direto', 'Direto']].map(function (t) {
+        var on = self.state.tom === t[0];
+        return { label: t[1], on: on ? 'true' : 'false', bg: on ? 'var(--ac)' : 'var(--glass2)', fg: on ? 'var(--onac)' : 'var(--tx)', pick: function () { self.setState({ tom: t[0] }); } };
+      }),
+      perms: [['frete', 'Negociar frete'], ['reserva', 'Reservar produto'], ['cupom', 'Oferecer cupom'], ['pix', 'Enviar chave pix']].map(function (t) {
+        var on = !!self.state.p[t[0]];
+        return { label: t[1], on: on ? 'true' : 'false', bg: on ? 'var(--acs)' : 'transparent', fg: on ? 'var(--act)' : 'var(--mu)', toggle: function () { var o = Object.assign({}, self.state.p); o[t[0]] = !on; self.setState({ p: o }); } };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

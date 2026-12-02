@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Recuperafone — Conectar chip</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.rf{--bg:#070908;--glass:rgba(255,255,255,.055);--gb:rgba(255,255,255,.11);--glass2:rgba(255,255,255,.09);--tx:#F2F5F3;--mu:#9AA5A0;--ac:#2BD97C;--act:#2BD97C;--acs:rgba(43,217,124,.14);--onac:#04140A;--or:#F5B544;--ors:rgba(245,181,68,.14);--bl:#7AB8FF;--bls:rgba(122,184,255,.14);--rd:#FF8A8A;--rds:rgba(255,122,122,.14);--glow:rgba(43,217,124,.30);--glow2:rgba(43,217,124,.12);--line:rgba(255,255,255,.08);font-family:Manrope,system-ui,sans-serif;color:var(--tx);background:var(--bg)}
+.rf.claro{--bg:#DCE0DE;--glass:rgba(255,255,255,.55);--gb:rgba(255,255,255,.9);--glass2:rgba(255,255,255,.78);--tx:#101513;--mu:#4A5450;--act:#0B7A43;--acs:rgba(22,163,74,.16);--or:#8A5300;--ors:rgba(245,165,36,.22);--bl:#1F5FAF;--bls:rgba(90,169,255,.22);--rd:#B42318;--rds:rgba(220,60,40,.14);--glow:rgba(43,217,124,.38);--glow2:rgba(120,130,125,.30);--line:rgba(16,21,19,.09)}
+.g{background:var(--glass);border:1px solid var(--gb);backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%)}
+.glow{position:absolute;border-radius:50%;filter:blur(64px);pointer-events:none}
+.scan{animation:scan 2.4s ease-in-out infinite}
+@keyframes scan{0%,100%{top:14px}50%{top:196px}}
+button{font-family:inherit}
+a{color:var(--act)}a:hover{color:var(--tx)}
+</style>
+</helmet>
+<div class="rf {{tema}}" style="position: relative; width: 390px; height: 844px; overflow: hidden; box-sizing: border-box">
+<div class="glow" style="width: 380px; height: 380px; left: 0px; top: 160px; background: var(--glow)"></div>
+
+<main style="position: relative; padding: 24px 24px 0; display: flex; flex-direction: column; gap: 18px">
+<header style="display: flex; align-items: center; gap: 12px; height: 44px">
+<a href="OnbPlano.dc.html" aria-label="Voltar" class="g" style="width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: var(--tx)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
+<div style="flex: 1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px" aria-label="Etapa 3 de 5"><span style="height: 4px; border-radius: 4px; background: var(--ac)"></span><span style="height: 4px; border-radius: 4px; background: var(--ac)"></span><span style="height: 4px; border-radius: 4px; background: var(--ac)"></span><span style="height: 4px; border-radius: 4px; background: var(--line)"></span><span style="height: 4px; border-radius: 4px; background: var(--line)"></span></div>
+</header>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; font-weight: 800; color: var(--act); letter-spacing: .06em">ETAPA 3 DE 5</span>
+<h1 style="margin: 0; font-size: 26px; line-height: 32px; font-weight: 800; letter-spacing: -.02em">Conecte o chip da loja</h1>
+<p style="margin: 0; font-size: 14px; line-height: 20px; color: var(--mu)">Use o número que seus clientes já conhecem. Ele continua funcionando no seu celular.</p>
+</div>
+
+<sc-if value="{{waiting}}" hint-placeholder-val="{{ true }}">
+<section class="g" style="border-radius: 26px; padding: 20px; display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div style="position: relative; width: 224px; height: 224px; border-radius: 18px; background: #FFFFFF; padding: 12px; box-sizing: border-box; overflow: hidden">
+<svg role="img" aria-label="QR code para conectar o WhatsApp" width="200" height="200" viewBox="0 0 25 25" shape-rendering="crispEdges" style="display: block"><path d="{{qr}}" fill="#070908" fill-rule="evenodd"></path></svg>
+<span class="scan" style="position: absolute; left: 12px; right: 12px; height: 3px; border-radius: 3px; background: #2BD97C; box-shadow: 0 0 12px #2BD97C"></span>
+</div>
+<span style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--mu)"><span style="width: 8px; height: 8px; border-radius: 50%; background: var(--or)"></span>Aguardando leitura · novo código em 0:45</span>
+</section>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 20px">
+<li style="display: flex; gap: 12px; align-items: flex-start"><span style="flex: none; width: 24px; height: 24px; border-radius: 8px; background: var(--acs); color: var(--act); font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center">1</span>Abra o WhatsApp no celular do chip</li>
+<li style="display: flex; gap: 12px; align-items: flex-start"><span style="flex: none; width: 24px; height: 24px; border-radius: 8px; background: var(--acs); color: var(--act); font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center">2</span>Toque em Aparelhos conectados › Conectar aparelho</li>
+<li style="display: flex; gap: 12px; align-items: flex-start"><span style="flex: none; width: 24px; height: 24px; border-radius: 8px; background: var(--acs); color: var(--act); font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center">3</span>Aponte a câmera para o código acima</li>
+</ol>
+</sc-if>
+
+<sc-if value="{{connected}}" hint-placeholder-val="{{ false }}">
+<section class="g" style="border-radius: 26px; padding: 28px 20px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center">
+<span style="width: 84px; height: 84px; border-radius: 50%; background: var(--ac); color: var(--onac); display: flex; align-items: center; justify-content: center"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span>
+<span style="font-size: 20px; font-weight: 800">Chip conectado</span>
+<span style="font-size: 15px; font-weight: 700">+55 85 99104-2280</span>
+<span style="font-size: 13px; line-height: 19px; color: var(--mu)">Importamos 312 contatos e 1.208 conversas dos últimos 90 dias para o histórico.</span>
+</section>
+</sc-if>
+</main>
+
+<div style="position: absolute; left: 24px; right: 24px; bottom: 36px; display: flex; flex-direction: column; gap: 10px">
+<sc-if value="{{waiting}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{simulate}}" style="height: 54px; border-radius: 16px; border: 1px solid var(--gb); background: var(--glass2); color: var(--tx); font-size: 15px; font-weight: 800; cursor: pointer">Simular leitura do QR code</button>
+</sc-if>
+<sc-if value="{{connected}}" hint-placeholder-val="{{ false }}">
+<a href="OnbIA.dc.html" style="height: 54px; border-radius: 16px; background: var(--ac); color: var(--onac); font-size: 16px; font-weight: 800; text-decoration: none; display: flex; align-items: center; justify-content: center">Continuar</a>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["escuro","claro"],"default":"escuro","section":"Tema"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { ok: false }; }
+  qrPath() {
+    var n = 25, d = '', seed = 7;
+    function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+    function finder(x, y) {
+      return 'M' + x + ' ' + y + 'h7v7h-7z M' + (x + 1) + ' ' + (y + 1) + 'v5h5v-5z M' + (x + 2) + ' ' + (y + 2) + 'h3v3h-3z ';
+    }
+    function inFinder(x, y) { return (x < 8 && y < 8) || (x > n - 9 && y < 8) || (x < 8 && y > n - 9); }
+    for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) {
+      if (inFinder(x, y)) continue;
+      if (rnd() > 0.52) d += 'M' + x + ' ' + y + 'h1v1h-1z';
+    }
+    return finder(0, 0) + finder(n - 7, 0) + finder(0, n - 7) + d;
+  }
+  renderVals() {
+    var self = this;
+    if (!this._qr) this._qr = this.qrPath();
+    return {
+      tema: this.props.tema === 'claro' ? 'claro' : 'escuro',
+      waiting: !this.state.ok,
+      connected: this.state.ok,
+      qr: this._qr,
+      simulate: function () { self.setState({ ok: true }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

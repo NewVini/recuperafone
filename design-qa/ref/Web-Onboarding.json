@@ -1,0 +1,1273 @@
+{
+ "size": {
+  "w": 1440,
+  "h": 900
+ },
+ "viewport": {
+  "w": 1440,
+  "h": 900
+ },
+ "texts": [
+  {
+   "t": "Recuperafone",
+   "kind": "text",
+   "tag": "span",
+   "path": "x-dc > div.rf.escuro > aside.g > div > span",
+   "x": 93,
+   "y": 58,
+   "w": 114,
+   "h": 20,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "17px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "aside",
+     "path": "x-dc > div.rf.escuro > aside.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "28px",
+     "padding": "28px 20px 28px 20px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 20,
+     "y": 20,
+     "w": 261,
+     "h": 860
+    }
+   }
+  },
+  {
+   "t": "✓",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > aside.g > nav[aria-label=\"Etapas\"] > button > span",
+   "x": 61,
+   "y": 129,
+   "w": 11,
+   "h": 16,
+   "style": {
+    "color": "rgb(4, 20, 10)",
+    "fontSize": "13px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "span",
+     "path": "div.rf.escuro > aside.g > nav[aria-label=\"Etapas\"] > button > span",
+     "backgroundColor": "rgb(43, 217, 124)",
+     "borderRadius": "10px",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 51,
+     "y": 121,
+     "w": 32,
+     "h": 32
+    }
+   }
+  },
+  {
+   "t": "Conta",
+   "kind": "text",
+   "tag": "span",
+   "path": "aside.g > nav[aria-label=\"Etapas\"] > button > span > span",
+   "x": 95,
+   "y": 121,
+   "w": 42,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.escuro > aside.g > nav[aria-label=\"Etapas\"] > button",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "14px",
+     "padding": "10px 10px 10px 10px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 41,
+     "y": 111,
+     "w": 219,
+     "h": 52
+    }
+   }
+  },
+  {
+   "t": "Criada",
+   "kind": "text",
+   "tag": "span",
+   "path": "aside.g > nav[aria-label=\"Etapas\"] > button > span > span",
+   "x": 95,
+   "y": 138,
+   "w": 38,
+   "h": 15,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "12px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.escuro > aside.g > nav[aria-label=\"Etapas\"] > button",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "14px",
+     "padding": "10px 10px 10px 10px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 41,
+     "y": 111,
+     "w": 219,
+     "h": 52
+    }
+   }
+  },
+  {
+   "t": "2",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > aside.g > nav[aria-label=\"Etapas\"] > button > span",
+   "x": 63,
+   "y": 185,
+   "w": 8,
+   "h": 16,
+   "style": {
+    "color": "rgb(4, 20, 10)",
+    "fontSize": "13px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "span",
+     "path": "div.rf.escuro > aside.g > nav[aria-label=\"Etapas\"] > button > span",
+     "backgroundColor": "rgb(43, 217, 124)",
+     "borderRadius": "10px",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 51,
+     "y": 177,
+     "w": 32,
+     "h": 32
+    }
+   }
+  },
+  {
+   "t": "Plano",
+   "kind": "text",
+   "tag": "span",
+   "path": "aside.g > nav[aria-label=\"Etapas\"] > button > span > span",
+   "x": 95,
+   "y": 177,
+   "w": 39,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.escuro > aside.g > nav[aria-label=\"Etapas\"] > button",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "14px",
+     "padding": "10px 10px 10px 10px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 41,
+     "y": 167,
+     "w": 219,
+     "h": 52
+    }
+   }
+  },
+  {
+   "t": "Leads por mês",
+   "kind": "text",
+   "tag": "span",
+   "path": "aside.g > nav[aria-label=\"Etapas\"] > button > span > span",
+   "x": 95,
+   "y": 194,
+   "w": 85,
+   "h": 15,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "12px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.escuro > aside.g > nav[aria-label=\"Etapas\"] > button",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "14px",
+     "padding": "10px 10px 10px 10px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 41,
+     "y": 167,
+     "w": 219,
+     "h": 52
+    }
+   }
+  },
+  {
+   "t": "3",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > aside.g > nav[aria-label=\"Etapas\"] > button > span",
+   "x": 63,
+   "y": 241,
+   "w": 9,
+   "h": 16,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "13px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "span",
+     "path": "div.rf.escuro > aside.g > nav[aria-label=\"Etapas\"] > button > span",
+     "backgroundColor": "rgba(255, 255, 255, 0.08)",
+     "borderRadius": "10px",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 51,
+     "y": 233,
+     "w": 32,
+     "h": 32
+    }
+   }
+  },
+  {
+   "t": "Chip",
+   "kind": "text",
+   "tag": "span",
+   "path": "aside.g > nav[aria-label=\"Etapas\"] > button > span > span",
+   "x": 95,
+   "y": 233,
+   "w": 32,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.escuro > aside.g > nav[aria-label=\"Etapas\"] > button",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "14px",
+     "padding": "10px 10px 10px 10px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 41,
+     "y": 223,
+     "w": 219,
+     "h": 52
+    }
+   }
+  },
+  {
+   "t": "Conexão por QR code",
+   "kind": "text",
+   "tag": "span",
+   "path": "aside.g > nav[aria-label=\"Etapas\"] > button > span > span",
+   "x": 95,
+   "y": 250,
+   "w": 126,
+   "h": 15,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "12px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.escuro > aside.g > nav[aria-label=\"Etapas\"] > button",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "14px",
+     "padding": "10px 10px 10px 10px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 41,
+     "y": 223,
+     "w": 219,
+     "h": 52
+    }
+   }
+  },
+  {
+   "t": "4",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > aside.g > nav[aria-label=\"Etapas\"] > button > span",
+   "x": 63,
+   "y": 297,
+   "w": 9,
+   "h": 16,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "13px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "span",
+     "path": "div.rf.escuro > aside.g > nav[aria-label=\"Etapas\"] > button > span",
+     "backgroundColor": "rgba(255, 255, 255, 0.08)",
+     "borderRadius": "10px",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 51,
+     "y": 289,
+     "w": 32,
+     "h": 32
+    }
+   }
+  },
+  {
+   "t": "Inteligência",
+   "kind": "text",
+   "tag": "span",
+   "path": "aside.g > nav[aria-label=\"Etapas\"] > button > span > span",
+   "x": 95,
+   "y": 289,
+   "w": 81,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.escuro > aside.g > nav[aria-label=\"Etapas\"] > button",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "14px",
+     "padding": "10px 10px 10px 10px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 41,
+     "y": 279,
+     "w": 219,
+     "h": 52
+    }
+   }
+  },
+  {
+   "t": "Tom e contexto",
+   "kind": "text",
+   "tag": "span",
+   "path": "aside.g > nav[aria-label=\"Etapas\"] > button > span > span",
+   "x": 95,
+   "y": 306,
+   "w": 89,
+   "h": 15,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "12px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.escuro > aside.g > nav[aria-label=\"Etapas\"] > button",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "14px",
+     "padding": "10px 10px 10px 10px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 41,
+     "y": 279,
+     "w": 219,
+     "h": 52
+    }
+   }
+  },
+  {
+   "t": "5",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > aside.g > nav[aria-label=\"Etapas\"] > button > span",
+   "x": 63,
+   "y": 353,
+   "w": 8,
+   "h": 16,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "13px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "span",
+     "path": "div.rf.escuro > aside.g > nav[aria-label=\"Etapas\"] > button > span",
+     "backgroundColor": "rgba(255, 255, 255, 0.08)",
+     "borderRadius": "10px",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 51,
+     "y": 345,
+     "w": 32,
+     "h": 32
+    }
+   }
+  },
+  {
+   "t": "Estoque",
+   "kind": "text",
+   "tag": "span",
+   "path": "aside.g > nav[aria-label=\"Etapas\"] > button > span > span",
+   "x": 95,
+   "y": 345,
+   "w": 57,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.escuro > aside.g > nav[aria-label=\"Etapas\"] > button",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "14px",
+     "padding": "10px 10px 10px 10px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 41,
+     "y": 335,
+     "w": 219,
+     "h": 52
+    }
+   }
+  },
+  {
+   "t": "Planilha ou manual",
+   "kind": "text",
+   "tag": "span",
+   "path": "aside.g > nav[aria-label=\"Etapas\"] > button > span > span",
+   "x": 95,
+   "y": 362,
+   "w": 109,
+   "h": 15,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "12px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.escuro > aside.g > nav[aria-label=\"Etapas\"] > button",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "14px",
+     "padding": "10px 10px 10px 10px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 41,
+     "y": 335,
+     "w": 219,
+     "h": 52
+    }
+   }
+  },
+  {
+   "t": "★",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > aside.g > nav[aria-label=\"Etapas\"] > button > span",
+   "x": 60,
+   "y": 409,
+   "w": 14,
+   "h": 16,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "13px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "span",
+     "path": "div.rf.escuro > aside.g > nav[aria-label=\"Etapas\"] > button > span",
+     "backgroundColor": "rgba(255, 255, 255, 0.08)",
+     "borderRadius": "10px",
+     "padding": "0px 0px 0px 0px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 51,
+     "y": 401,
+     "w": 32,
+     "h": 32
+    }
+   }
+  },
+  {
+   "t": "Pronto",
+   "kind": "text",
+   "tag": "span",
+   "path": "aside.g > nav[aria-label=\"Etapas\"] > button > span > span",
+   "x": 95,
+   "y": 401,
+   "w": 46,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.escuro > aside.g > nav[aria-label=\"Etapas\"] > button",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "14px",
+     "padding": "10px 10px 10px 10px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 41,
+     "y": 391,
+     "w": 219,
+     "h": 52
+    }
+   }
+  },
+  {
+   "t": "Primeira recuperação",
+   "kind": "text",
+   "tag": "span",
+   "path": "aside.g > nav[aria-label=\"Etapas\"] > button > span > span",
+   "x": 95,
+   "y": 418,
+   "w": 125,
+   "h": 15,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "12px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.escuro > aside.g > nav[aria-label=\"Etapas\"] > button",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "14px",
+     "padding": "10px 10px 10px 10px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 41,
+     "y": 391,
+     "w": 219,
+     "h": 52
+    }
+   }
+  },
+  {
+   "t": "Precisa de ajuda? Nossa equipe configura com você por vídeo, sem custo.",
+   "kind": "text",
+   "tag": "div",
+   "path": "x-dc > div.rf.escuro > aside.g > div",
+   "x": 55,
+   "y": 781,
+   "w": 168,
+   "h": 54,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro > aside.g > div",
+     "backgroundColor": "rgba(255, 255, 255, 0.08)",
+     "borderRadius": "16px",
+     "padding": "14px 14px 14px 14px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 41,
+     "y": 766,
+     "w": 219,
+     "h": 85
+    }
+   }
+  },
+  {
+   "t": "ETAPA 2 DE 5",
+   "kind": "text",
+   "tag": "span",
+   "path": "x-dc > div.rf.escuro > section.g > div > span",
+   "x": 338,
+   "y": 57,
+   "w": 88,
+   "h": 15,
+   "style": {
+    "color": "rgb(43, 217, 124)",
+    "fontSize": "12px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "section",
+     "path": "x-dc > div.rf.escuro > section.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "28px",
+     "padding": "36px 36px 36px 36px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 301,
+     "y": 20,
+     "w": 1119,
+     "h": 860
+    }
+   }
+  },
+  {
+   "t": "Escolha seu plano por leads",
+   "kind": "text",
+   "tag": "h1",
+   "path": "x-dc > div.rf.escuro > section.g > div > h1",
+   "x": 338,
+   "y": 79,
+   "w": 444,
+   "h": 41,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "34px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "section",
+     "path": "x-dc > div.rf.escuro > section.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "28px",
+     "padding": "36px 36px 36px 36px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 301,
+     "y": 20,
+     "w": 1119,
+     "h": 860
+    }
+   }
+  },
+  {
+   "t": "Lead é cada número novo que conversa com a loja no mês. Troque de plano quando quiser.",
+   "kind": "text",
+   "tag": "p",
+   "path": "x-dc > div.rf.escuro > section.g > div > p",
+   "x": 338,
+   "y": 130,
+   "w": 694,
+   "h": 20,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "section",
+     "path": "x-dc > div.rf.escuro > section.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "28px",
+     "padding": "36px 36px 36px 36px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 301,
+     "y": 20,
+     "w": 1119,
+     "h": 860
+    }
+   }
+  },
+  {
+   "t": "Start",
+   "kind": "text",
+   "tag": "span",
+   "path": "section.g > div[aria-label=\"Planos\"] > button > span > span",
+   "x": 362,
+   "y": 200,
+   "w": 44,
+   "h": 21,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "18px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.escuro > section.g > div[aria-label=\"Planos\"] > button",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "22px",
+     "padding": "22px 22px 22px 22px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "2px",
+     "x": 338,
+     "y": 176,
+     "w": 339,
+     "h": 193
+    }
+   }
+  },
+  {
+   "t": "R$ 97",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > section.g > div[aria-label=\"Planos\"] > button > span.num",
+   "x": 362,
+   "y": 231,
+   "w": 89,
+   "h": 39,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "32px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.escuro > section.g > div[aria-label=\"Planos\"] > button",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "22px",
+     "padding": "22px 22px 22px 22px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "2px",
+     "x": 338,
+     "y": 176,
+     "w": 339,
+     "h": 193
+    }
+   }
+  },
+  {
+   "t": "/mês",
+   "kind": "text",
+   "tag": "span",
+   "path": "section.g > div[aria-label=\"Planos\"] > button > span.num > span",
+   "x": 451,
+   "y": 248,
+   "w": 32,
+   "h": 17,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.escuro > section.g > div[aria-label=\"Planos\"] > button",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "22px",
+     "padding": "22px 22px 22px 22px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "2px",
+     "x": 338,
+     "y": 176,
+     "w": 339,
+     "h": 193
+    }
+   }
+  },
+  {
+   "t": "até 300 leads/mês",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > section.g > div[aria-label=\"Planos\"] > button > span.num",
+   "x": 362,
+   "y": 280,
+   "w": 123,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.escuro > section.g > div[aria-label=\"Planos\"] > button",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "22px",
+     "padding": "22px 22px 22px 22px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "2px",
+     "x": 338,
+     "y": 176,
+     "w": 339,
+     "h": 193
+    }
+   }
+  },
+  {
+   "t": "Para quem está começando a vender pelo WhatsApp.",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > section.g > div[aria-label=\"Planos\"] > button > span",
+   "x": 362,
+   "y": 308,
+   "w": 259,
+   "h": 35,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.escuro > section.g > div[aria-label=\"Planos\"] > button",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "22px",
+     "padding": "22px 22px 22px 22px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "2px",
+     "x": 338,
+     "y": 176,
+     "w": 339,
+     "h": 193
+    }
+   }
+  },
+  {
+   "t": "Crescimento",
+   "kind": "text",
+   "tag": "span",
+   "path": "section.g > div[aria-label=\"Planos\"] > button > span > span",
+   "x": 715,
+   "y": 200,
+   "w": 114,
+   "h": 21,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "18px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.escuro > section.g > div[aria-label=\"Planos\"] > button",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "22px",
+     "padding": "22px 22px 22px 22px",
+     "borderColor": "rgb(43, 217, 124)",
+     "borderWidth": "2px",
+     "x": 691,
+     "y": 176,
+     "w": 339,
+     "h": 193
+    }
+   }
+  },
+  {
+   "t": "Recomendado",
+   "kind": "text",
+   "tag": "span",
+   "path": "section.g > div[aria-label=\"Planos\"] > button > span > span.pill",
+   "x": 913,
+   "y": 203,
+   "w": 84,
+   "h": 15,
+   "style": {
+    "color": "rgb(4, 20, 10)",
+    "fontSize": "12px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "span",
+     "path": "section.g > div[aria-label=\"Planos\"] > button > span > span.pill",
+     "backgroundColor": "rgb(43, 217, 124)",
+     "borderRadius": "999px",
+     "padding": "3px 9px 3px 9px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 904,
+     "y": 200,
+     "w": 102,
+     "h": 21
+    }
+   }
+  },
+  {
+   "t": "R$ 247",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > section.g > div[aria-label=\"Planos\"] > button > span.num",
+   "x": 715,
+   "y": 231,
+   "w": 109,
+   "h": 39,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "32px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.escuro > section.g > div[aria-label=\"Planos\"] > button",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "22px",
+     "padding": "22px 22px 22px 22px",
+     "borderColor": "rgb(43, 217, 124)",
+     "borderWidth": "2px",
+     "x": 691,
+     "y": 176,
+     "w": 339,
+     "h": 193
+    }
+   }
+  },
+  {
+   "t": "/mês",
+   "kind": "text",
+   "tag": "span",
+   "path": "section.g > div[aria-label=\"Planos\"] > button > span.num > span",
+   "x": 824,
+   "y": 248,
+   "w": 32,
+   "h": 17,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.escuro > section.g > div[aria-label=\"Planos\"] > button",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "22px",
+     "padding": "22px 22px 22px 22px",
+     "borderColor": "rgb(43, 217, 124)",
+     "borderWidth": "2px",
+     "x": 691,
+     "y": 176,
+     "w": 339,
+     "h": 193
+    }
+   }
+  },
+  {
+   "t": "até 1.000 leads/mês",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > section.g > div[aria-label=\"Planos\"] > button > span.num",
+   "x": 715,
+   "y": 280,
+   "w": 135,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.escuro > section.g > div[aria-label=\"Planos\"] > button",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "22px",
+     "padding": "22px 22px 22px 22px",
+     "borderColor": "rgb(43, 217, 124)",
+     "borderWidth": "2px",
+     "x": 691,
+     "y": 176,
+     "w": 339,
+     "h": 193
+    }
+   }
+  },
+  {
+   "t": "Filas personalizadas, cupons automáticos e 3 atendentes.",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > section.g > div[aria-label=\"Planos\"] > button > span",
+   "x": 715,
+   "y": 308,
+   "w": 279,
+   "h": 35,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.escuro > section.g > div[aria-label=\"Planos\"] > button",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "22px",
+     "padding": "22px 22px 22px 22px",
+     "borderColor": "rgb(43, 217, 124)",
+     "borderWidth": "2px",
+     "x": 691,
+     "y": 176,
+     "w": 339,
+     "h": 193
+    }
+   }
+  },
+  {
+   "t": "Escala",
+   "kind": "text",
+   "tag": "span",
+   "path": "section.g > div[aria-label=\"Planos\"] > button > span > span",
+   "x": 1068,
+   "y": 200,
+   "w": 58,
+   "h": 21,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "18px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.escuro > section.g > div[aria-label=\"Planos\"] > button",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "22px",
+     "padding": "22px 22px 22px 22px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "2px",
+     "x": 1044,
+     "y": 176,
+     "w": 339,
+     "h": 193
+    }
+   }
+  },
+  {
+   "t": "R$ 597",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > section.g > div[aria-label=\"Planos\"] > button > span.num",
+   "x": 1068,
+   "y": 231,
+   "w": 109,
+   "h": 39,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "32px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.escuro > section.g > div[aria-label=\"Planos\"] > button",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "22px",
+     "padding": "22px 22px 22px 22px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "2px",
+     "x": 1044,
+     "y": 176,
+     "w": 339,
+     "h": 193
+    }
+   }
+  },
+  {
+   "t": "/mês",
+   "kind": "text",
+   "tag": "span",
+   "path": "section.g > div[aria-label=\"Planos\"] > button > span.num > span",
+   "x": 1177,
+   "y": 248,
+   "w": 32,
+   "h": 17,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.escuro > section.g > div[aria-label=\"Planos\"] > button",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "22px",
+     "padding": "22px 22px 22px 22px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "2px",
+     "x": 1044,
+     "y": 176,
+     "w": 339,
+     "h": 193
+    }
+   }
+  },
+  {
+   "t": "até 3.000 leads/mês",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > section.g > div[aria-label=\"Planos\"] > button > span.num",
+   "x": 1068,
+   "y": 280,
+   "w": 135,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.escuro > section.g > div[aria-label=\"Planos\"] > button",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "22px",
+     "padding": "22px 22px 22px 22px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "2px",
+     "x": 1044,
+     "y": 176,
+     "w": 339,
+     "h": 193
+    }
+   }
+  },
+  {
+   "t": "Até 3 chips, API e atendentes ilimitados.",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > section.g > div[aria-label=\"Planos\"] > button > span",
+   "x": 1068,
+   "y": 308,
+   "w": 246,
+   "h": 16,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.escuro > section.g > div[aria-label=\"Planos\"] > button",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "22px",
+     "padding": "22px 22px 22px 22px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "2px",
+     "x": 1044,
+     "y": 176,
+     "w": 339,
+     "h": 193
+    }
+   }
+  },
+  {
+   "t": "Voltar",
+   "kind": "text",
+   "tag": "a",
+   "path": "x-dc > div.rf.escuro > section.g > div > a.btn",
+   "x": 355,
+   "y": 813,
+   "w": 39,
+   "h": 16,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "13px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.escuro > section.g > div > a.btn",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "12px",
+     "padding": "0px 16px 0px 16px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 338,
+     "y": 799,
+     "w": 73,
+     "h": 44
+    }
+   }
+  },
+  {
+   "t": "Continuar",
+   "kind": "text",
+   "tag": "button",
+   "path": "x-dc > div.rf.escuro > section.g > div > button.btn.pri",
+   "x": 1271,
+   "y": 812,
+   "w": 64,
+   "h": 16,
+   "style": {
+    "color": "rgb(4, 20, 10)",
+    "fontSize": "13px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.escuro > section.g > div > button.btn.pri",
+     "backgroundColor": "rgb(43, 217, 124)",
+     "borderRadius": "12px",
+     "padding": "0px 16px 0px 16px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 1223,
+     "y": 799,
+     "w": 160,
+     "h": 42
+    }
+   }
+  }
+ ],
+ "title": "Recuperafone — Onboarding",
+ "shim": {
+  "errors": [],
+  "warnings": []
+ },
+ "console": [
+  "console.error: Error: <path> attribute d: Expected moveto path command ('M' or 'm'), \"{{qr}}\"."
+ ],
+ "url": "http://127.0.0.1:38655/Web-Onboarding.dc.html?tema=escuro",
+ "sanity": {
+  "leftovers": [],
+  "scTags": 0,
+  "inlineHandlers": 0,
+  "rootSize": [
+   1440,
+   900
+  ],
+  "elements": 74,
+  "stats": {
+   "loops": [
+    {
+     "list": "{{steps}}",
+     "as": "s",
+     "hint": "5",
+     "count": 6
+    },
+    {
+     "list": "{{plans}}",
+     "as": "p",
+     "hint": "3",
+     "count": 3
+    }
+   ],
+   "ifs": [
+    {
+     "value": "{{is2}}",
+     "hint": "{{ true }}",
+     "truthy": true
+    },
+    {
+     "value": "{{p.tag}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{p.tag}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{p.tag}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{is3}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{is4}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{is5}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{is6}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{canBack}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{atStart}}",
+     "hint": "{{ true }}",
+     "truthy": true
+    },
+    {
+     "value": "{{notLast}}",
+     "hint": "{{ true }}",
+     "truthy": true
+    },
+    {
+     "value": "{{is6}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    }
+   ],
+   "renders": 1
+  },
+  "preview": {
+   "width": 1440,
+   "height": 900
+  },
+  "props": {
+   "tema": "escuro"
+  }
+ },
+ "screen": {
+  "name": "Web-Onboarding",
+  "route": "/#/onboarding/plano",
+  "width": 1440,
+  "height": 900,
+  "tema": "escuro",
+  "login": "owner"
+ }
+}

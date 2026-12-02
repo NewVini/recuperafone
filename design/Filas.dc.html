@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Recuperafone — Filas e regras</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.rf{--bg:#070908;--glass:rgba(255,255,255,.055);--gb:rgba(255,255,255,.11);--glass2:rgba(255,255,255,.09);--tx:#F2F5F3;--mu:#9AA5A0;--ac:#2BD97C;--act:#2BD97C;--acs:rgba(43,217,124,.14);--onac:#04140A;--or:#F5B544;--ors:rgba(245,181,68,.14);--bl:#7AB8FF;--bls:rgba(122,184,255,.14);--rd:#FF8A8A;--rds:rgba(255,122,122,.14);--glow:rgba(43,217,124,.30);--glow2:rgba(43,217,124,.12);--line:rgba(255,255,255,.08);font-family:Manrope,system-ui,sans-serif;color:var(--tx);background:var(--bg)}
+.rf.claro{--bg:#DCE0DE;--glass:rgba(255,255,255,.55);--gb:rgba(255,255,255,.9);--glass2:rgba(255,255,255,.78);--tx:#101513;--mu:#4A5450;--act:#0B7A43;--acs:rgba(22,163,74,.16);--or:#8A5300;--ors:rgba(245,165,36,.22);--bl:#1F5FAF;--bls:rgba(90,169,255,.22);--rd:#B42318;--rds:rgba(220,60,40,.14);--glow:rgba(43,217,124,.38);--glow2:rgba(120,130,125,.30);--line:rgba(16,21,19,.09)}
+.g{background:var(--glass);border:1px solid var(--gb);backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%)}
+.glow{position:absolute;border-radius:50%;filter:blur(64px);pointer-events:none}
+.num{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sel{height:36px;border-radius:10px;border:1px solid var(--gb);background:var(--glass2);color:var(--tx);font:700 12px Manrope,system-ui,sans-serif;padding:0 8px;min-width:0}
+.sel option{color:#101513}
+button,input,select{font-family:inherit}
+a{color:var(--act)}a:hover{color:var(--tx)}
+</style>
+</helmet>
+<div class="rf {{tema}}" style="position: relative; width: 390px; height: 844px; overflow: hidden; box-sizing: border-box">
+<div class="glow" style="width: 300px; height: 300px; left: -120px; top: -100px; background: var(--glow)"></div>
+<div class="glow" style="width: 300px; height: 300px; left: 220px; top: 420px; background: var(--glow2)"></div>
+
+<main style="position: relative; padding: 24px 20px 0; display: flex; flex-direction: column; gap: 12px">
+<header style="display: flex; align-items: center; justify-content: space-between; height: 44px">
+<a href="Conversas.dc.html" aria-label="Voltar para conversas" class="g" style="width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: var(--tx)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
+<h1 style="margin: 0; font-size: 17px; font-weight: 800">Filas e regras</h1>
+<button aria-label="Nova fila" style="width: 44px; height: 44px; border-radius: 14px; border: 0; background: var(--ac); color: var(--onac); display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+</header>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{queues}}" as="q" hint-placeholder-count="3">
+<div class="g" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 18px; opacity: {{q.op}}">
+<span style="flex: none; width: 10px; height: 10px; border-radius: 50%; background: {{q.color}}"></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<span style="display: flex; align-items: center; gap: 8px"><span style="font-weight: 800; font-size: 14px">{{q.name}}</span><span class="num" style="font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: var(--line)">{{q.count}}</span></span>
+<span style="font-size: 12px; line-height: 16px; color: var(--mu); font-weight: 600">{{q.rule}}</span>
+</span>
+<button role="switch" aria-checked="{{q.aria}}" aria-label="{{q.aLabel}}" onClick="{{q.toggle}}" style="flex: none; position: relative; width: 44px; height: 26px; border-radius: 13px; border: 0; cursor: pointer; padding: 0; background: {{q.swBg}}"><span style="position: absolute; top: 3px; left: {{q.knob}}; width: 20px; height: 20px; border-radius: 50%; background: #FFFFFF"></span></button>
+</div>
+</sc-for>
+</div>
+
+<section class="g" style="border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-size: 15px; font-weight: 800">Nova fila</h2><span style="font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: var(--acs); color: var(--act)">Rascunho</span></div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 700; color: var(--mu)">Nome da fila
+<input type="text" value="Clientes VIP" style="height: 40px; border-radius: 12px; border: 1px solid var(--gb); background: var(--glass2); color: var(--tx); font-size: 14px; font-weight: 700; padding: 0 12px; outline: none">
+</label>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; font-weight: 700; color: var(--mu)">Entra na fila quando</span>
+<div style="display: flex; align-items: center; gap: 6px">
+<span style="flex: none; width: 26px; font-size: 11px; font-weight: 800; color: var(--act)">SE</span>
+<label style="flex: 1.3; display: flex"><span class="sr">Campo</span><select class="sel" style="flex: 1"><option>Total gasto</option><option>Data de chegada</option><option>Última resposta</option></select></label>
+<label style="flex: 1; display: flex"><span class="sr">Operador</span><select class="sel" style="flex: 1"><option>maior que</option><option>menor que</option></select></label>
+<label style="flex: 1; display: flex"><span class="sr">Valor</span><input class="sel" value="R$ 500" style="flex: 1; width: 0; outline: none"></label>
+</div>
+<div style="display: flex; align-items: center; gap: 6px">
+<span style="flex: none; width: 26px; font-size: 11px; font-weight: 800; color: var(--act)">E</span>
+<label style="flex: 1.3; display: flex"><span class="sr">Campo</span><select class="sel" style="flex: 1"><option>Data de chegada</option><option>Total gasto</option><option>Última resposta</option></select></label>
+<label style="flex: 1; display: flex"><span class="sr">Operador</span><select class="sel" style="flex: 1"><option>nos últimos</option><option>antes de</option></select></label>
+<label style="flex: 1; display: flex"><span class="sr">Valor</span><input class="sel" value="90 dias" style="flex: 1; width: 0; outline: none"></label>
+</div>
+<button style="align-self: flex-start; height: 32px; padding: 0 10px; border-radius: 10px; border: 1px dashed var(--gb); background: transparent; color: var(--act); font-size: 12px; font-weight: 800; cursor: pointer">+ Adicionar condição</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; font-weight: 700; color: var(--mu)">Então</span>
+<div style="display: flex; align-items: center; gap: 6px">
+<label style="flex: 1.6; display: flex"><span class="sr">Ação</span><select class="sel" style="flex: 1"><option>IA envia follow-up</option><option>Atribuir a atendente</option><option>Oferecer cupom</option></select></label>
+<label style="flex: 1; display: flex"><span class="sr">Quando</span><select class="sel" style="flex: 1"><option>após 24h</option><option>após 6h</option><option>após 48h</option></select></label>
+</div>
+</div>
+<button style="height: 48px; border-radius: 14px; border: 0; background: var(--ac); color: var(--onac); font-size: 15px; font-weight: 800; cursor: pointer">Salvar fila</button>
+</section>
+</main>
+
+<nav class="g" aria-label="Navegação principal" style="position: absolute; left: 12px; right: 12px; bottom: 20px; height: 68px; border-radius: 24px; display: flex; align-items: center; padding: 0 6px; box-sizing: border-box">
+<a href="Main.dc.html" style="flex: 1; height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: var(--mu); font-size: 11px; font-weight: 700"><span style="display: flex; align-items: center; justify-content: center; width: 46px; height: 30px; border-radius: 12px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>Painel</a>
+<a href="Conversas.dc.html" aria-current="page" style="flex: 1; height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: var(--act); font-size: 11px; font-weight: 700"><span style="display: flex; align-items: center; justify-content: center; width: 46px; height: 30px; border-radius: 12px; background: var(--acs)"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span>Conversas</a>
+<a href="Estoque.dc.html" style="flex: 1; height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: var(--mu); font-size: 11px; font-weight: 700"><span style="display: flex; align-items: center; justify-content: center; width: 46px; height: 30px; border-radius: 12px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></span>Estoque</a>
+<a href="Config.dc.html" style="flex: 1; height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: var(--mu); font-size: 11px; font-weight: 700"><span style="display: flex; align-items: center; justify-content: center; width: 46px; height: 30px; border-radius: 12px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></span>Config.</a>
+<a href="Perfil.dc.html" style="flex: 1; height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: var(--mu); font-size: 11px; font-weight: 700"><span style="display: flex; align-items: center; justify-content: center; width: 46px; height: 30px; border-radius: 12px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>Perfil</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["escuro","claro"],"default":"escuro","section":"Tema"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { off: {} }; }
+  renderVals() {
+    var self = this;
+    var qs = [
+      { id: 'novos', name: 'Clientes novos', count: '12', rule: 'Chegou nos últimos 7 dias e ainda não comprou', color: 'var(--bl)' },
+      { id: 'rec', name: 'Em recuperação', count: '21', rule: 'Sem resposta há 1 a 3 dias com intenção de compra', color: 'var(--or)' },
+      { id: 'antigos', name: 'Antigos sem resposta', count: '9', rule: 'Última mensagem há mais de 30 dias', color: 'var(--mu)' }
+    ];
+    return {
+      tema: this.props.tema === 'claro' ? 'claro' : 'escuro',
+      queues: qs.map(function (q) {
+        var on = !self.state.off[q.id];
+        return Object.assign({}, q, {
+          aria: on ? 'true' : 'false', aLabel: 'Fila ' + q.name + ' ativa',
+          swBg: on ? 'var(--ac)' : 'var(--line)', knob: on ? '21px' : '3px', op: on ? '1' : '.55',
+          toggle: function () { var o = Object.assign({}, self.state.off); o[q.id] = on; self.setState({ off: o }); }
+        });
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

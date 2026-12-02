@@ -1,0 +1,4428 @@
+{
+ "Login": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    390,
+    844
+   ],
+   "elements": 33,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [],
+   "ifs": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Cadastro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    390,
+    844
+   ],
+   "elements": 43,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [],
+   "ifs": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "OnbPlano": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    390,
+    844
+   ],
+   "elements": 53,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{plans}}",
+     "as": "p",
+     "hint": "3",
+     "count": 3
+    }
+   ],
+   "ifs": [
+    {
+     "value": "{{p.rec}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{p.rec}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{p.rec}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    }
+   ]
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "OnbChip": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    390,
+    844
+   ],
+   "elements": 33,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [],
+   "ifs": [
+    {
+     "value": "{{waiting}}",
+     "hint": "{{ true }}",
+     "truthy": true
+    },
+    {
+     "value": "{{connected}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{waiting}}",
+     "hint": "{{ true }}",
+     "truthy": true
+    },
+    {
+     "value": "{{connected}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    }
+   ]
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": [
+   "console.error: Error: <path> attribute d: Expected moveto path command ('M' or 'm'), \"{{qr}}\"."
+  ]
+ },
+ "OnbIA": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    390,
+    844
+   ],
+   "elements": 39,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{tons}}",
+     "as": "t",
+     "hint": "3",
+     "count": 3
+    },
+    {
+     "list": "{{perms}}",
+     "as": "p",
+     "hint": "4",
+     "count": 4
+    }
+   ],
+   "ifs": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "OnbEstoque": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    390,
+    844
+   ],
+   "elements": 57,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{modes}}",
+     "as": "m",
+     "hint": "3",
+     "count": 3
+    }
+   ],
+   "ifs": [
+    {
+     "value": "{{isCsv}}",
+     "hint": "{{ true }}",
+     "truthy": true
+    },
+    {
+     "value": "{{isManual}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{isSkip}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    }
+   ]
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "OnbPronto": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    390,
+    844
+   ],
+   "elements": 30,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [],
+   "ifs": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Main": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    390,
+    844
+   ],
+   "elements": 99,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{periods}}",
+     "as": "p",
+     "hint": "3",
+     "count": 3
+    }
+   ],
+   "ifs": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Conversas": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    390,
+    844
+   ],
+   "elements": 146,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{queues}}",
+     "as": "q",
+     "hint": "5",
+     "count": 5
+    },
+    {
+     "list": "{{items}}",
+     "as": "c",
+     "hint": "5",
+     "count": 7
+    }
+   ],
+   "ifs": [
+    {
+     "value": "{{c.unread}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.sold}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{c.status}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.unread}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{c.sold}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.status}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{c.unread}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.sold}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.status}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{c.unread}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{c.sold}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.status}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{c.unread}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.sold}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{c.status}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.unread}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.sold}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.status}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{c.unread}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.sold}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.status}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    }
+   ]
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Chat": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    390,
+    844
+   ],
+   "elements": 59,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [],
+   "ifs": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Cliente": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    390,
+    844
+   ],
+   "elements": 92,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [],
+   "ifs": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Clientes": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    390,
+    844
+   ],
+   "elements": 113,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{segs}}",
+     "as": "s",
+     "hint": "4",
+     "count": 4
+    },
+    {
+     "list": "{{items}}",
+     "as": "c",
+     "hint": "6",
+     "count": 6
+    }
+   ],
+   "ifs": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Filas": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    390,
+    844
+   ],
+   "elements": 125,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{queues}}",
+     "as": "q",
+     "hint": "3",
+     "count": 3
+    }
+   ],
+   "ifs": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Config": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    390,
+    1300
+   ],
+   "elements": 111,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{tons}}",
+     "as": "t",
+     "hint": "3",
+     "count": 3
+    },
+    {
+     "list": "{{iaToggles}}",
+     "as": "s",
+     "hint": "2",
+     "count": 2
+    },
+    {
+     "list": "{{recToggles}}",
+     "as": "s",
+     "hint": "2",
+     "count": 2
+    }
+   ],
+   "ifs": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Estoque": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    390,
+    844
+   ],
+   "elements": 136,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{filters}}",
+     "as": "f",
+     "hint": "3",
+     "count": 3
+    },
+    {
+     "list": "{{items}}",
+     "as": "p",
+     "hint": "4",
+     "count": 5
+    }
+   ],
+   "ifs": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Assinatura": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    390,
+    1100
+   ],
+   "elements": 96,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{plans}}",
+     "as": "p",
+     "hint": "4",
+     "count": 4
+    }
+   ],
+   "ifs": [
+    {
+     "value": "{{p.tag}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{p.tag}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{p.tag}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{p.tag}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    }
+   ]
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Perfil": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    390,
+    844
+   ],
+   "elements": 81,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{temas}}",
+     "as": "t",
+     "hint": "2",
+     "count": 2
+    },
+    {
+     "list": "{{notifs}}",
+     "as": "s",
+     "hint": "2",
+     "count": 3
+    }
+   ],
+   "ifs": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Web-Login": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    1440,
+    900
+   ],
+   "elements": 61,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [],
+   "ifs": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Web-Cadastro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    1440,
+    900
+   ],
+   "elements": 69,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [],
+   "ifs": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Web-Onboarding": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    1440,
+    900
+   ],
+   "elements": 74,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{steps}}",
+     "as": "s",
+     "hint": "5",
+     "count": 6
+    },
+    {
+     "list": "{{plans}}",
+     "as": "p",
+     "hint": "3",
+     "count": 3
+    }
+   ],
+   "ifs": [
+    {
+     "value": "{{is2}}",
+     "hint": "{{ true }}",
+     "truthy": true
+    },
+    {
+     "value": "{{p.tag}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{p.tag}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{p.tag}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{is3}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{is4}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{is5}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{is6}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{canBack}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{atStart}}",
+     "hint": "{{ true }}",
+     "truthy": true
+    },
+    {
+     "value": "{{notLast}}",
+     "hint": "{{ true }}",
+     "truthy": true
+    },
+    {
+     "value": "{{is6}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    }
+   ]
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": [
+   "console.error: Error: <path> attribute d: Expected moveto path command ('M' or 'm'), \"{{qr}}\"."
+  ]
+ },
+ "Web-Painel": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    1440,
+    1100
+   ],
+   "elements": 222,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{periods}}",
+     "as": "p",
+     "hint": "4",
+     "count": 4
+    },
+    {
+     "list": "{{days}}",
+     "as": "d",
+     "hint": "7",
+     "count": 7
+    },
+    {
+     "list": "{{days}}",
+     "as": "d",
+     "hint": "7",
+     "count": 7
+    }
+   ],
+   "ifs": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Web-Conversas": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    1440,
+    900
+   ],
+   "elements": 189,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{queues}}",
+     "as": "q",
+     "hint": "5",
+     "count": 5
+    },
+    {
+     "list": "{{items}}",
+     "as": "c",
+     "hint": "6",
+     "count": 7
+    }
+   ],
+   "ifs": [
+    {
+     "value": "{{c.sold}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{c.sold}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.sold}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.sold}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.sold}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{c.sold}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.sold}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    }
+   ]
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Web-Clientes": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    1440,
+    1000
+   ],
+   "elements": 220,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{segs}}",
+     "as": "s",
+     "hint": "4",
+     "count": 4
+    },
+    {
+     "list": "{{rows}}",
+     "as": "c",
+     "hint": "8",
+     "count": 8
+    }
+   ],
+   "ifs": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Web-Cliente": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    1440,
+    1000
+   ],
+   "elements": 184,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [],
+   "ifs": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Web-Estoque": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    1440,
+    1000
+   ],
+   "elements": 235,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{filters}}",
+     "as": "f",
+     "hint": "3",
+     "count": 3
+    },
+    {
+     "list": "{{rows}}",
+     "as": "p",
+     "hint": "7",
+     "count": 7
+    }
+   ],
+   "ifs": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Web-Filas": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    1440,
+    1000
+   ],
+   "elements": 170,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{queues}}",
+     "as": "q",
+     "hint": "4",
+     "count": 4
+    },
+    {
+     "list": "{{sel.conds}}",
+     "as": "c",
+     "hint": "2",
+     "count": 2
+    },
+    {
+     "list": "{{sel.steps}}",
+     "as": "s",
+     "hint": "3",
+     "count": 3
+    }
+   ],
+   "ifs": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Web-Config": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    1440,
+    1000
+   ],
+   "elements": 103,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{tabs}}",
+     "as": "t",
+     "hint": "4",
+     "count": 4
+    }
+   ],
+   "ifs": [
+    {
+     "value": "{{isWa}}",
+     "hint": "{{ true }}",
+     "truthy": true
+    },
+    {
+     "value": "{{isIa}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{isResp}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{isInt}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    }
+   ]
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Web-Assinatura": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    1440,
+    1000
+   ],
+   "elements": 177,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{pols}}",
+     "as": "p",
+     "hint": "2",
+     "count": 2
+    },
+    {
+     "list": "{{plans}}",
+     "as": "p",
+     "hint": "4",
+     "count": 4
+    }
+   ],
+   "ifs": [
+    {
+     "value": "{{p.tag}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{p.tag}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{p.tag}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{p.tag}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    }
+   ]
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Web-Perfil": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    1440,
+    1000
+   ],
+   "elements": 150,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{temas}}",
+     "as": "t",
+     "hint": "2",
+     "count": 2
+    },
+    {
+     "list": "{{notifs}}",
+     "as": "s",
+     "hint": "4",
+     "count": 4
+    }
+   ],
+   "ifs": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Admin": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    1440,
+    1150
+   ],
+   "elements": 298,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{filters}}",
+     "as": "f",
+     "hint": "3",
+     "count": 3
+    },
+    {
+     "list": "{{rows}}",
+     "as": "r",
+     "hint": "6",
+     "count": 6
+    }
+   ],
+   "ifs": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Admin-Loja": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    1440,
+    1100
+   ],
+   "elements": 151,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [],
+   "ifs": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Admin-Chips": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    1440,
+    1000
+   ],
+   "elements": 155,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{filters}}",
+     "as": "f",
+     "hint": "2",
+     "count": 2
+    },
+    {
+     "list": "{{rows}}",
+     "as": "r",
+     "hint": "7",
+     "count": 4
+    }
+   ],
+   "ifs": [
+    {
+     "value": "{{r.off}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{r.off}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{r.off}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{r.off}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    }
+   ]
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Admin-Faturas": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    1440,
+    1000
+   ],
+   "elements": 178,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{filters}}",
+     "as": "f",
+     "hint": "4",
+     "count": 4
+    },
+    {
+     "list": "{{rows}}",
+     "as": "r",
+     "hint": "8",
+     "count": 8
+    }
+   ],
+   "ifs": [
+    {
+     "value": "{{r.late}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{r.late}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{r.late}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{r.late}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{r.late}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{r.late}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{r.late}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{r.late}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    }
+   ]
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Admin-Chips.escuro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    1440,
+    1000
+   ],
+   "elements": 155,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{filters}}",
+     "as": "f",
+     "hint": "2",
+     "count": 2
+    },
+    {
+     "list": "{{rows}}",
+     "as": "r",
+     "hint": "7",
+     "count": 4
+    }
+   ],
+   "ifs": [
+    {
+     "value": "{{r.off}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{r.off}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{r.off}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{r.off}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    }
+   ]
+  },
+  "interaction": {
+   "clicked": 7,
+   "renders": 4,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Admin-Chips.claro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    1440,
+    1000
+   ],
+   "elements": 155,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{filters}}",
+     "as": "f",
+     "hint": "2",
+     "count": 2
+    },
+    {
+     "list": "{{rows}}",
+     "as": "r",
+     "hint": "7",
+     "count": 4
+    }
+   ],
+   "ifs": [
+    {
+     "value": "{{r.off}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{r.off}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{r.off}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{r.off}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    }
+   ]
+  },
+  "interaction": {
+   "clicked": 7,
+   "renders": 4,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Admin-Faturas.escuro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    1440,
+    1000
+   ],
+   "elements": 178,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{filters}}",
+     "as": "f",
+     "hint": "4",
+     "count": 4
+    },
+    {
+     "list": "{{rows}}",
+     "as": "r",
+     "hint": "8",
+     "count": 8
+    }
+   ],
+   "ifs": [
+    {
+     "value": "{{r.late}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{r.late}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{r.late}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{r.late}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{r.late}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{r.late}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{r.late}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{r.late}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    }
+   ]
+  },
+  "interaction": {
+   "clicked": 10,
+   "renders": 6,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Admin-Faturas.claro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    1440,
+    1000
+   ],
+   "elements": 178,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{filters}}",
+     "as": "f",
+     "hint": "4",
+     "count": 4
+    },
+    {
+     "list": "{{rows}}",
+     "as": "r",
+     "hint": "8",
+     "count": 8
+    }
+   ],
+   "ifs": [
+    {
+     "value": "{{r.late}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{r.late}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{r.late}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{r.late}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{r.late}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{r.late}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{r.late}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{r.late}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    }
+   ]
+  },
+  "interaction": {
+   "clicked": 10,
+   "renders": 6,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Admin-Loja.escuro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    1440,
+    1100
+   ],
+   "elements": 151,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [],
+   "ifs": []
+  },
+  "interaction": {
+   "clicked": 4,
+   "renders": 0,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Admin-Loja.claro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    1440,
+    1100
+   ],
+   "elements": 151,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [],
+   "ifs": []
+  },
+  "interaction": {
+   "clicked": 4,
+   "renders": 0,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Admin.escuro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    1440,
+    1150
+   ],
+   "elements": 298,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{filters}}",
+     "as": "f",
+     "hint": "3",
+     "count": 3
+    },
+    {
+     "list": "{{rows}}",
+     "as": "r",
+     "hint": "6",
+     "count": 6
+    }
+   ],
+   "ifs": []
+  },
+  "interaction": {
+   "clicked": 4,
+   "renders": 3,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Admin.claro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    1440,
+    1150
+   ],
+   "elements": 298,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{filters}}",
+     "as": "f",
+     "hint": "3",
+     "count": 3
+    },
+    {
+     "list": "{{rows}}",
+     "as": "r",
+     "hint": "6",
+     "count": 6
+    }
+   ],
+   "ifs": []
+  },
+  "interaction": {
+   "clicked": 4,
+   "renders": 3,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Assinatura.escuro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    390,
+    1100
+   ],
+   "elements": 96,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{plans}}",
+     "as": "p",
+     "hint": "4",
+     "count": 4
+    }
+   ],
+   "ifs": [
+    {
+     "value": "{{p.tag}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{p.tag}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{p.tag}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{p.tag}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    }
+   ]
+  },
+  "interaction": {
+   "clicked": 6,
+   "renders": 4,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Assinatura.claro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    390,
+    1100
+   ],
+   "elements": 96,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{plans}}",
+     "as": "p",
+     "hint": "4",
+     "count": 4
+    }
+   ],
+   "ifs": [
+    {
+     "value": "{{p.tag}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{p.tag}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{p.tag}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{p.tag}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    }
+   ]
+  },
+  "interaction": {
+   "clicked": 6,
+   "renders": 4,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Cadastro.escuro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    390,
+    844
+   ],
+   "elements": 43,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [],
+   "ifs": []
+  },
+  "interaction": {
+   "clicked": 0,
+   "renders": 0,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Cadastro.claro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    390,
+    844
+   ],
+   "elements": 43,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [],
+   "ifs": []
+  },
+  "interaction": {
+   "clicked": 0,
+   "renders": 0,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Chat.escuro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    390,
+    844
+   ],
+   "elements": 59,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [],
+   "ifs": []
+  },
+  "interaction": {
+   "clicked": 3,
+   "renders": 2,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Chat.claro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    390,
+    844
+   ],
+   "elements": 59,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [],
+   "ifs": []
+  },
+  "interaction": {
+   "clicked": 3,
+   "renders": 2,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Cliente.escuro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    390,
+    844
+   ],
+   "elements": 92,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [],
+   "ifs": []
+  },
+  "interaction": {
+   "clicked": 1,
+   "renders": 0,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Cliente.claro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    390,
+    844
+   ],
+   "elements": 92,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [],
+   "ifs": []
+  },
+  "interaction": {
+   "clicked": 1,
+   "renders": 0,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Clientes.escuro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    390,
+    844
+   ],
+   "elements": 113,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{segs}}",
+     "as": "s",
+     "hint": "4",
+     "count": 4
+    },
+    {
+     "list": "{{items}}",
+     "as": "c",
+     "hint": "6",
+     "count": 6
+    }
+   ],
+   "ifs": []
+  },
+  "interaction": {
+   "clicked": 5,
+   "renders": 4,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Clientes.claro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    390,
+    844
+   ],
+   "elements": 113,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{segs}}",
+     "as": "s",
+     "hint": "4",
+     "count": 4
+    },
+    {
+     "list": "{{items}}",
+     "as": "c",
+     "hint": "6",
+     "count": 6
+    }
+   ],
+   "ifs": []
+  },
+  "interaction": {
+   "clicked": 5,
+   "renders": 4,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Config.escuro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    390,
+    1300
+   ],
+   "elements": 111,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{tons}}",
+     "as": "t",
+     "hint": "3",
+     "count": 3
+    },
+    {
+     "list": "{{iaToggles}}",
+     "as": "s",
+     "hint": "2",
+     "count": 2
+    },
+    {
+     "list": "{{recToggles}}",
+     "as": "s",
+     "hint": "2",
+     "count": 2
+    }
+   ],
+   "ifs": []
+  },
+  "interaction": {
+   "clicked": 10,
+   "renders": 7,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Config.claro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    390,
+    1300
+   ],
+   "elements": 111,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{tons}}",
+     "as": "t",
+     "hint": "3",
+     "count": 3
+    },
+    {
+     "list": "{{iaToggles}}",
+     "as": "s",
+     "hint": "2",
+     "count": 2
+    },
+    {
+     "list": "{{recToggles}}",
+     "as": "s",
+     "hint": "2",
+     "count": 2
+    }
+   ],
+   "ifs": []
+  },
+  "interaction": {
+   "clicked": 10,
+   "renders": 7,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Conversas.escuro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    390,
+    844
+   ],
+   "elements": 146,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{queues}}",
+     "as": "q",
+     "hint": "5",
+     "count": 5
+    },
+    {
+     "list": "{{items}}",
+     "as": "c",
+     "hint": "5",
+     "count": 7
+    }
+   ],
+   "ifs": [
+    {
+     "value": "{{c.unread}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.sold}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{c.status}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.unread}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{c.sold}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.status}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{c.unread}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.sold}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.status}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{c.unread}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{c.sold}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.status}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{c.unread}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.sold}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{c.status}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.unread}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.sold}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.status}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{c.unread}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.sold}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.status}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    }
+   ]
+  },
+  "interaction": {
+   "clicked": 5,
+   "renders": 5,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Conversas.claro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    390,
+    844
+   ],
+   "elements": 146,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{queues}}",
+     "as": "q",
+     "hint": "5",
+     "count": 5
+    },
+    {
+     "list": "{{items}}",
+     "as": "c",
+     "hint": "5",
+     "count": 7
+    }
+   ],
+   "ifs": [
+    {
+     "value": "{{c.unread}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.sold}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{c.status}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.unread}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{c.sold}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.status}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{c.unread}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.sold}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.status}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{c.unread}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{c.sold}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.status}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{c.unread}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.sold}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{c.status}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.unread}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.sold}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.status}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{c.unread}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.sold}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.status}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    }
+   ]
+  },
+  "interaction": {
+   "clicked": 5,
+   "renders": 5,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Estoque.escuro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    390,
+    844
+   ],
+   "elements": 136,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{filters}}",
+     "as": "f",
+     "hint": "3",
+     "count": 3
+    },
+    {
+     "list": "{{items}}",
+     "as": "p",
+     "hint": "4",
+     "count": 5
+    }
+   ],
+   "ifs": []
+  },
+  "interaction": {
+   "clicked": 5,
+   "renders": 3,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Estoque.claro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    390,
+    844
+   ],
+   "elements": 136,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{filters}}",
+     "as": "f",
+     "hint": "3",
+     "count": 3
+    },
+    {
+     "list": "{{items}}",
+     "as": "p",
+     "hint": "4",
+     "count": 5
+    }
+   ],
+   "ifs": []
+  },
+  "interaction": {
+   "clicked": 5,
+   "renders": 3,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Filas.escuro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    390,
+    844
+   ],
+   "elements": 125,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{queues}}",
+     "as": "q",
+     "hint": "3",
+     "count": 3
+    }
+   ],
+   "ifs": []
+  },
+  "interaction": {
+   "clicked": 6,
+   "renders": 3,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Filas.claro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    390,
+    844
+   ],
+   "elements": 125,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{queues}}",
+     "as": "q",
+     "hint": "3",
+     "count": 3
+    }
+   ],
+   "ifs": []
+  },
+  "interaction": {
+   "clicked": 6,
+   "renders": 3,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Fluxo.escuro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    2240,
+    1664
+   ],
+   "elements": 170,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [],
+   "ifs": []
+  },
+  "interaction": {
+   "clicked": 0,
+   "renders": 0,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Fluxo.claro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    2240,
+    1664
+   ],
+   "elements": 170,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [],
+   "ifs": []
+  },
+  "interaction": {
+   "clicked": 0,
+   "renders": 0,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Login.escuro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    390,
+    844
+   ],
+   "elements": 33,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [],
+   "ifs": []
+  },
+  "interaction": {
+   "clicked": 0,
+   "renders": 0,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Login.claro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    390,
+    844
+   ],
+   "elements": 33,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [],
+   "ifs": []
+  },
+  "interaction": {
+   "clicked": 0,
+   "renders": 0,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Main.escuro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    390,
+    844
+   ],
+   "elements": 99,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{periods}}",
+     "as": "p",
+     "hint": "3",
+     "count": 3
+    }
+   ],
+   "ifs": []
+  },
+  "interaction": {
+   "clicked": 3,
+   "renders": 3,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Main.claro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    390,
+    844
+   ],
+   "elements": 99,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{periods}}",
+     "as": "p",
+     "hint": "3",
+     "count": 3
+    }
+   ],
+   "ifs": []
+  },
+  "interaction": {
+   "clicked": 3,
+   "renders": 3,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "OnbChip.escuro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    390,
+    844
+   ],
+   "elements": 33,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [],
+   "ifs": [
+    {
+     "value": "{{waiting}}",
+     "hint": "{{ true }}",
+     "truthy": true
+    },
+    {
+     "value": "{{connected}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{waiting}}",
+     "hint": "{{ true }}",
+     "truthy": true
+    },
+    {
+     "value": "{{connected}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    }
+   ]
+  },
+  "interaction": {
+   "clicked": 1,
+   "renders": 1,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": [
+   "console.error: Error: <path> attribute d: Expected moveto path command ('M' or 'm'), \"{{qr}}\"."
+  ]
+ },
+ "OnbChip.claro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    390,
+    844
+   ],
+   "elements": 33,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [],
+   "ifs": [
+    {
+     "value": "{{waiting}}",
+     "hint": "{{ true }}",
+     "truthy": true
+    },
+    {
+     "value": "{{connected}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{waiting}}",
+     "hint": "{{ true }}",
+     "truthy": true
+    },
+    {
+     "value": "{{connected}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    }
+   ]
+  },
+  "interaction": {
+   "clicked": 1,
+   "renders": 1,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": [
+   "console.error: Error: <path> attribute d: Expected moveto path command ('M' or 'm'), \"{{qr}}\"."
+  ]
+ },
+ "OnbEstoque.escuro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    390,
+    844
+   ],
+   "elements": 57,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{modes}}",
+     "as": "m",
+     "hint": "3",
+     "count": 3
+    }
+   ],
+   "ifs": [
+    {
+     "value": "{{isCsv}}",
+     "hint": "{{ true }}",
+     "truthy": true
+    },
+    {
+     "value": "{{isManual}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{isSkip}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    }
+   ]
+  },
+  "interaction": {
+   "clicked": 4,
+   "renders": 4,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "OnbEstoque.claro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    390,
+    844
+   ],
+   "elements": 57,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{modes}}",
+     "as": "m",
+     "hint": "3",
+     "count": 3
+    }
+   ],
+   "ifs": [
+    {
+     "value": "{{isCsv}}",
+     "hint": "{{ true }}",
+     "truthy": true
+    },
+    {
+     "value": "{{isManual}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{isSkip}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    }
+   ]
+  },
+  "interaction": {
+   "clicked": 4,
+   "renders": 4,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "OnbIA.escuro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    390,
+    844
+   ],
+   "elements": 39,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{tons}}",
+     "as": "t",
+     "hint": "3",
+     "count": 3
+    },
+    {
+     "list": "{{perms}}",
+     "as": "p",
+     "hint": "4",
+     "count": 4
+    }
+   ],
+   "ifs": []
+  },
+  "interaction": {
+   "clicked": 7,
+   "renders": 7,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "OnbIA.claro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    390,
+    844
+   ],
+   "elements": 39,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{tons}}",
+     "as": "t",
+     "hint": "3",
+     "count": 3
+    },
+    {
+     "list": "{{perms}}",
+     "as": "p",
+     "hint": "4",
+     "count": 4
+    }
+   ],
+   "ifs": []
+  },
+  "interaction": {
+   "clicked": 7,
+   "renders": 7,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "OnbPlano.escuro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    390,
+    844
+   ],
+   "elements": 53,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{plans}}",
+     "as": "p",
+     "hint": "3",
+     "count": 3
+    }
+   ],
+   "ifs": [
+    {
+     "value": "{{p.rec}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{p.rec}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{p.rec}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    }
+   ]
+  },
+  "interaction": {
+   "clicked": 3,
+   "renders": 4,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "OnbPlano.claro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    390,
+    844
+   ],
+   "elements": 53,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{plans}}",
+     "as": "p",
+     "hint": "3",
+     "count": 3
+    }
+   ],
+   "ifs": [
+    {
+     "value": "{{p.rec}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{p.rec}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{p.rec}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    }
+   ]
+  },
+  "interaction": {
+   "clicked": 3,
+   "renders": 4,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "OnbPronto.escuro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    390,
+    844
+   ],
+   "elements": 30,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [],
+   "ifs": []
+  },
+  "interaction": {
+   "clicked": 1,
+   "renders": 1,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "OnbPronto.claro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    390,
+    844
+   ],
+   "elements": 30,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [],
+   "ifs": []
+  },
+  "interaction": {
+   "clicked": 1,
+   "renders": 1,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Perfil.escuro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    390,
+    844
+   ],
+   "elements": 81,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{temas}}",
+     "as": "t",
+     "hint": "2",
+     "count": 2
+    },
+    {
+     "list": "{{notifs}}",
+     "as": "s",
+     "hint": "2",
+     "count": 3
+    }
+   ],
+   "ifs": []
+  },
+  "interaction": {
+   "clicked": 6,
+   "renders": 5,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Perfil.claro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    390,
+    844
+   ],
+   "elements": 81,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{temas}}",
+     "as": "t",
+     "hint": "2",
+     "count": 2
+    },
+    {
+     "list": "{{notifs}}",
+     "as": "s",
+     "hint": "2",
+     "count": 3
+    }
+   ],
+   "ifs": []
+  },
+  "interaction": {
+   "clicked": 6,
+   "renders": 5,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Web-Assinatura.escuro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    1440,
+    1000
+   ],
+   "elements": 177,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{pols}}",
+     "as": "p",
+     "hint": "2",
+     "count": 2
+    },
+    {
+     "list": "{{plans}}",
+     "as": "p",
+     "hint": "4",
+     "count": 4
+    }
+   ],
+   "ifs": [
+    {
+     "value": "{{p.tag}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{p.tag}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{p.tag}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{p.tag}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    }
+   ]
+  },
+  "interaction": {
+   "clicked": 11,
+   "renders": 6,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Web-Assinatura.claro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    1440,
+    1000
+   ],
+   "elements": 177,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{pols}}",
+     "as": "p",
+     "hint": "2",
+     "count": 2
+    },
+    {
+     "list": "{{plans}}",
+     "as": "p",
+     "hint": "4",
+     "count": 4
+    }
+   ],
+   "ifs": [
+    {
+     "value": "{{p.tag}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{p.tag}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{p.tag}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{p.tag}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    }
+   ]
+  },
+  "interaction": {
+   "clicked": 11,
+   "renders": 6,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Web-Cadastro.escuro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    1440,
+    900
+   ],
+   "elements": 69,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [],
+   "ifs": []
+  },
+  "interaction": {
+   "clicked": 0,
+   "renders": 0,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Web-Cadastro.claro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    1440,
+    900
+   ],
+   "elements": 69,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [],
+   "ifs": []
+  },
+  "interaction": {
+   "clicked": 0,
+   "renders": 0,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Web-Cliente.escuro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    1440,
+    1000
+   ],
+   "elements": 184,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [],
+   "ifs": []
+  },
+  "interaction": {
+   "clicked": 2,
+   "renders": 0,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Web-Cliente.claro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    1440,
+    1000
+   ],
+   "elements": 184,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [],
+   "ifs": []
+  },
+  "interaction": {
+   "clicked": 2,
+   "renders": 0,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Web-Clientes.escuro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    1440,
+    1000
+   ],
+   "elements": 220,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{segs}}",
+     "as": "s",
+     "hint": "4",
+     "count": 4
+    },
+    {
+     "list": "{{rows}}",
+     "as": "c",
+     "hint": "8",
+     "count": 8
+    }
+   ],
+   "ifs": []
+  },
+  "interaction": {
+   "clicked": 8,
+   "renders": 5,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Web-Clientes.claro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    1440,
+    1000
+   ],
+   "elements": 220,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{segs}}",
+     "as": "s",
+     "hint": "4",
+     "count": 4
+    },
+    {
+     "list": "{{rows}}",
+     "as": "c",
+     "hint": "8",
+     "count": 8
+    }
+   ],
+   "ifs": []
+  },
+  "interaction": {
+   "clicked": 8,
+   "renders": 5,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Web-Config.escuro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    1440,
+    1000
+   ],
+   "elements": 103,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{tabs}}",
+     "as": "t",
+     "hint": "4",
+     "count": 4
+    }
+   ],
+   "ifs": [
+    {
+     "value": "{{isWa}}",
+     "hint": "{{ true }}",
+     "truthy": true
+    },
+    {
+     "value": "{{isIa}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{isResp}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{isInt}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    }
+   ]
+  },
+  "interaction": {
+   "clicked": 8,
+   "renders": 4,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Web-Config.claro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    1440,
+    1000
+   ],
+   "elements": 103,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{tabs}}",
+     "as": "t",
+     "hint": "4",
+     "count": 4
+    }
+   ],
+   "ifs": [
+    {
+     "value": "{{isWa}}",
+     "hint": "{{ true }}",
+     "truthy": true
+    },
+    {
+     "value": "{{isIa}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{isResp}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{isInt}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    }
+   ]
+  },
+  "interaction": {
+   "clicked": 8,
+   "renders": 4,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Web-Conversas.escuro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    1440,
+    900
+   ],
+   "elements": 189,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{queues}}",
+     "as": "q",
+     "hint": "5",
+     "count": 5
+    },
+    {
+     "list": "{{items}}",
+     "as": "c",
+     "hint": "6",
+     "count": 7
+    }
+   ],
+   "ifs": [
+    {
+     "value": "{{c.sold}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{c.sold}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.sold}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.sold}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.sold}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{c.sold}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.sold}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    }
+   ]
+  },
+  "interaction": {
+   "clicked": 7,
+   "renders": 5,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Web-Conversas.claro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    1440,
+    900
+   ],
+   "elements": 189,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{queues}}",
+     "as": "q",
+     "hint": "5",
+     "count": 5
+    },
+    {
+     "list": "{{items}}",
+     "as": "c",
+     "hint": "6",
+     "count": 7
+    }
+   ],
+   "ifs": [
+    {
+     "value": "{{c.sold}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{c.sold}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.sold}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.sold}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.sold}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{c.sold}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{c.sold}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    }
+   ]
+  },
+  "interaction": {
+   "clicked": 7,
+   "renders": 5,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Web-Estoque.escuro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    1440,
+    1000
+   ],
+   "elements": 235,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{filters}}",
+     "as": "f",
+     "hint": "3",
+     "count": 3
+    },
+    {
+     "list": "{{rows}}",
+     "as": "p",
+     "hint": "7",
+     "count": 7
+    }
+   ],
+   "ifs": []
+  },
+  "interaction": {
+   "clicked": 8,
+   "renders": 3,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Web-Estoque.claro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    1440,
+    1000
+   ],
+   "elements": 235,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{filters}}",
+     "as": "f",
+     "hint": "3",
+     "count": 3
+    },
+    {
+     "list": "{{rows}}",
+     "as": "p",
+     "hint": "7",
+     "count": 7
+    }
+   ],
+   "ifs": []
+  },
+  "interaction": {
+   "clicked": 8,
+   "renders": 3,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Web-Filas.escuro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    1440,
+    1000
+   ],
+   "elements": 170,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{queues}}",
+     "as": "q",
+     "hint": "4",
+     "count": 4
+    },
+    {
+     "list": "{{sel.conds}}",
+     "as": "c",
+     "hint": "2",
+     "count": 2
+    },
+    {
+     "list": "{{sel.steps}}",
+     "as": "s",
+     "hint": "3",
+     "count": 3
+    }
+   ],
+   "ifs": []
+  },
+  "interaction": {
+   "clicked": 11,
+   "renders": 4,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Web-Filas.claro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    1440,
+    1000
+   ],
+   "elements": 170,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{queues}}",
+     "as": "q",
+     "hint": "4",
+     "count": 4
+    },
+    {
+     "list": "{{sel.conds}}",
+     "as": "c",
+     "hint": "2",
+     "count": 2
+    },
+    {
+     "list": "{{sel.steps}}",
+     "as": "s",
+     "hint": "3",
+     "count": 3
+    }
+   ],
+   "ifs": []
+  },
+  "interaction": {
+   "clicked": 11,
+   "renders": 4,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Web-Login.escuro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    1440,
+    900
+   ],
+   "elements": 61,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [],
+   "ifs": []
+  },
+  "interaction": {
+   "clicked": 0,
+   "renders": 0,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Web-Login.claro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    1440,
+    900
+   ],
+   "elements": 61,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [],
+   "ifs": []
+  },
+  "interaction": {
+   "clicked": 0,
+   "renders": 0,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Web-Onboarding.escuro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    1440,
+    900
+   ],
+   "elements": 74,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{steps}}",
+     "as": "s",
+     "hint": "5",
+     "count": 6
+    },
+    {
+     "list": "{{plans}}",
+     "as": "p",
+     "hint": "3",
+     "count": 3
+    }
+   ],
+   "ifs": [
+    {
+     "value": "{{is2}}",
+     "hint": "{{ true }}",
+     "truthy": true
+    },
+    {
+     "value": "{{p.tag}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{p.tag}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{p.tag}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{is3}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{is4}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{is5}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{is6}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{canBack}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{atStart}}",
+     "hint": "{{ true }}",
+     "truthy": true
+    },
+    {
+     "value": "{{notLast}}",
+     "hint": "{{ true }}",
+     "truthy": true
+    },
+    {
+     "value": "{{is6}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    }
+   ]
+  },
+  "interaction": {
+   "clicked": 10,
+   "renders": 9,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": [
+   "console.error: Error: <path> attribute d: Expected moveto path command ('M' or 'm'), \"{{qr}}\"."
+  ]
+ },
+ "Web-Onboarding.claro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    1440,
+    900
+   ],
+   "elements": 74,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{steps}}",
+     "as": "s",
+     "hint": "5",
+     "count": 6
+    },
+    {
+     "list": "{{plans}}",
+     "as": "p",
+     "hint": "3",
+     "count": 3
+    }
+   ],
+   "ifs": [
+    {
+     "value": "{{is2}}",
+     "hint": "{{ true }}",
+     "truthy": true
+    },
+    {
+     "value": "{{p.tag}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{p.tag}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{p.tag}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{is3}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{is4}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{is5}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{is6}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{canBack}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{atStart}}",
+     "hint": "{{ true }}",
+     "truthy": true
+    },
+    {
+     "value": "{{notLast}}",
+     "hint": "{{ true }}",
+     "truthy": true
+    },
+    {
+     "value": "{{is6}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    }
+   ]
+  },
+  "interaction": {
+   "clicked": 10,
+   "renders": 9,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": [
+   "console.error: Error: <path> attribute d: Expected moveto path command ('M' or 'm'), \"{{qr}}\"."
+  ]
+ },
+ "Web-Painel.escuro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    1440,
+    1100
+   ],
+   "elements": 222,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{periods}}",
+     "as": "p",
+     "hint": "4",
+     "count": 4
+    },
+    {
+     "list": "{{days}}",
+     "as": "d",
+     "hint": "7",
+     "count": 7
+    },
+    {
+     "list": "{{days}}",
+     "as": "d",
+     "hint": "7",
+     "count": 7
+    }
+   ],
+   "ifs": []
+  },
+  "interaction": {
+   "clicked": 5,
+   "renders": 4,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Web-Painel.claro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    1440,
+    1100
+   ],
+   "elements": 222,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{periods}}",
+     "as": "p",
+     "hint": "4",
+     "count": 4
+    },
+    {
+     "list": "{{days}}",
+     "as": "d",
+     "hint": "7",
+     "count": 7
+    },
+    {
+     "list": "{{days}}",
+     "as": "d",
+     "hint": "7",
+     "count": 7
+    }
+   ],
+   "ifs": []
+  },
+  "interaction": {
+   "clicked": 5,
+   "renders": 4,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Web-Perfil.escuro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    1440,
+    1000
+   ],
+   "elements": 150,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{temas}}",
+     "as": "t",
+     "hint": "2",
+     "count": 2
+    },
+    {
+     "list": "{{notifs}}",
+     "as": "s",
+     "hint": "4",
+     "count": 4
+    }
+   ],
+   "ifs": []
+  },
+  "interaction": {
+   "clicked": 10,
+   "renders": 6,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ },
+ "Web-Perfil.claro": {
+  "ok": true,
+  "problems": [],
+  "sanity": {
+   "rootSize": [
+    1440,
+    1000
+   ],
+   "elements": 150,
+   "leftovers": [],
+   "scTags": 0,
+   "loops": [
+    {
+     "list": "{{temas}}",
+     "as": "t",
+     "hint": "2",
+     "count": 2
+    },
+    {
+     "list": "{{notifs}}",
+     "as": "s",
+     "hint": "4",
+     "count": 4
+    }
+   ],
+   "ifs": []
+  },
+  "interaction": {
+   "clicked": 10,
+   "renders": 6,
+   "newErrors": [],
+   "leftovers": []
+  },
+  "shim": {
+   "errors": [],
+   "warnings": []
+  },
+  "console": []
+ }
+}

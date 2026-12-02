@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Recuperafone — Tudo pronto</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.rf{--bg:#070908;--glass:rgba(255,255,255,.055);--gb:rgba(255,255,255,.11);--glass2:rgba(255,255,255,.09);--tx:#F2F5F3;--mu:#9AA5A0;--ac:#2BD97C;--act:#2BD97C;--acs:rgba(43,217,124,.14);--onac:#04140A;--or:#F5B544;--ors:rgba(245,181,68,.14);--bl:#7AB8FF;--bls:rgba(122,184,255,.14);--rd:#FF8A8A;--rds:rgba(255,122,122,.14);--glow:rgba(43,217,124,.30);--glow2:rgba(43,217,124,.12);--line:rgba(255,255,255,.08);font-family:Manrope,system-ui,sans-serif;color:var(--tx);background:var(--bg)}
+.rf.claro{--bg:#DCE0DE;--glass:rgba(255,255,255,.55);--gb:rgba(255,255,255,.9);--glass2:rgba(255,255,255,.78);--tx:#101513;--mu:#4A5450;--act:#0B7A43;--acs:rgba(22,163,74,.16);--or:#8A5300;--ors:rgba(245,165,36,.22);--bl:#1F5FAF;--bls:rgba(90,169,255,.22);--rd:#B42318;--rds:rgba(220,60,40,.14);--glow:rgba(43,217,124,.38);--glow2:rgba(120,130,125,.30);--line:rgba(16,21,19,.09)}
+.g{background:var(--glass);border:1px solid var(--gb);backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%)}
+.glow{position:absolute;border-radius:50%;filter:blur(64px);pointer-events:none}
+.num{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.ring{animation:ring 2.4s ease-out infinite}
+@keyframes ring{0%{transform:scale(.8);opacity:.7}100%{transform:scale(1.5);opacity:0}}
+button{font-family:inherit}
+a{color:var(--act)}a:hover{color:var(--tx)}
+</style>
+</helmet>
+<div class="rf {{tema}}" style="position: relative; width: 390px; height: 844px; overflow: hidden; box-sizing: border-box">
+<div class="glow" style="width: 420px; height: 420px; left: -15px; top: -120px; background: var(--glow)"></div>
+
+<main style="position: relative; padding: 56px 24px 0; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
+<span style="position: relative; width: 88px; height: 88px; display: flex; align-items: center; justify-content: center">
+<span class="ring" style="position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--ac)"></span>
+<span style="width: 88px; height: 88px; border-radius: 50%; background: var(--ac); color: var(--onac); display: flex; align-items: center; justify-content: center"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span>
+</span>
+<h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 800; letter-spacing: -.02em">Tudo pronto, Larissa!</h1>
+<p style="margin: 0; font-size: 14px; line-height: 20px; color: var(--mu)">A Rê já está atendendo no seu WhatsApp.</p>
+</div>
+
+<section class="g" style="border-radius: 22px; padding: 6px 16px; display: flex; flex-direction: column">
+<span style="display: flex; align-items: center; gap: 12px; height: 42px; font-size: 14px; font-weight: 700; border-bottom: 1px solid var(--line)"><span style="color: var(--act); font-weight: 800" aria-hidden="true">✓</span>Plano Crescimento · 1.000 leads</span>
+<span style="display: flex; align-items: center; gap: 12px; height: 42px; font-size: 14px; font-weight: 700; border-bottom: 1px solid var(--line)"><span style="color: var(--act); font-weight: 800" aria-hidden="true">✓</span>Chip +55 85 99104-2280 conectado</span>
+<span style="display: flex; align-items: center; gap: 12px; height: 42px; font-size: 14px; font-weight: 700; border-bottom: 1px solid var(--line)"><span style="color: var(--act); font-weight: 800" aria-hidden="true">✓</span>IA “Rê” com tom amigável</span>
+<span style="display: flex; align-items: center; gap: 12px; height: 42px; font-size: 14px; font-weight: 700; border-bottom: 1px solid var(--line)"><span style="color: var(--act); font-weight: 800" aria-hidden="true">✓</span>128 produtos no estoque</span>
+<span style="display: flex; align-items: center; gap: 12px; height: 42px; font-size: 14px; font-weight: 700"><span style="color: var(--act); font-weight: 800" aria-hidden="true">✓</span>3 filas padrão criadas</span>
+</section>
+
+<section style="border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 10px; background: var(--acs); border: 1px solid var(--ac)">
+<span style="font-size: 12px; font-weight: 800; color: var(--act); letter-spacing: .06em">PRIMEIRA RECUPERAÇÃO</span>
+<span style="font-size: 16px; line-height: 22px; font-weight: 800"><span class="num">46</span> conversas ficaram sem resposta nos últimos 30 dias</span>
+<span style="font-size: 13px; line-height: 19px; color: var(--mu)">A IA pode retomar essas conversas agora, com base no que cada cliente pediu.</span>
+<button onClick="{{start}}" aria-pressed="{{startedAria}}" style="height: 44px; border-radius: 12px; border: 0; background: {{btnBg}}; color: {{btnFg}}; font-size: 14px; font-weight: 800; cursor: pointer">{{btnTxt}}</button>
+</section>
+</main>
+
+<div style="position: absolute; left: 24px; right: 24px; bottom: 36px">
+<a href="Main.dc.html" style="height: 54px; border-radius: 16px; background: var(--ac); color: var(--onac); font-size: 16px; font-weight: 800; text-decoration: none; display: flex; align-items: center; justify-content: center">Ir para o painel</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["escuro","claro"],"default":"escuro","section":"Tema"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { started: false }; }
+  renderVals() {
+    var self = this;
+    var s = this.state.started;
+    return {
+      tema: this.props.tema === 'claro' ? 'claro' : 'escuro',
+      startedAria: s ? 'true' : 'false',
+      btnTxt: s ? 'Recuperação iniciada · 46 na fila' : 'Começar recuperação',
+      btnBg: s ? 'var(--glass2)' : 'var(--ac)',
+      btnFg: s ? 'var(--act)' : 'var(--onac)',
+      start: function () { self.setState({ started: true }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Recuperafone — Painel admin</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.rf{--bg:#070908;--glass:rgba(255,255,255,.055);--gb:rgba(255,255,255,.11);--glass2:rgba(255,255,255,.09);--tx:#F2F5F3;--mu:#9AA5A0;--ac:#2BD97C;--act:#2BD97C;--acs:rgba(43,217,124,.14);--onac:#04140A;--or:#F5B544;--ors:rgba(245,181,68,.14);--bl:#7AB8FF;--bls:rgba(122,184,255,.14);--rd:#FF8A8A;--rds:rgba(255,122,122,.14);--glow:rgba(43,217,124,.24);--glow2:rgba(43,217,124,.10);--line:rgba(255,255,255,.08);font-family:Manrope,system-ui,sans-serif;color:var(--tx);background:var(--bg)}
+.rf.claro{--bg:#DCE0DE;--glass:rgba(255,255,255,.55);--gb:rgba(255,255,255,.9);--glass2:rgba(255,255,255,.78);--tx:#101513;--mu:#4A5450;--act:#0B7A43;--acs:rgba(22,163,74,.16);--or:#8A5300;--ors:rgba(245,165,36,.22);--bl:#1F5FAF;--bls:rgba(90,169,255,.22);--rd:#B42318;--rds:rgba(220,60,40,.14);--glow:rgba(43,217,124,.34);--glow2:rgba(120,130,125,.30);--line:rgba(16,21,19,.09)}
+.g{background:var(--glass);border:1px solid var(--gb);backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%)}
+.glow{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none}
+.num{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.nav a{display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:12px;text-decoration:none;color:var(--mu);font-size:14px;font-weight:700}
+.nav a:hover{background:var(--line);color:var(--tx)}
+.nav a.on{background:var(--acs);color:var(--act)}
+table{border-collapse:collapse;width:100%}
+th{font-size:12px;color:var(--mu);font-weight:700;text-align:left;padding:0 12px 10px;white-space:nowrap}
+td{font-size:14px;padding:12px;border-top:1px solid var(--line);white-space:nowrap}
+.fld{height:38px;border-radius:10px;border:1px solid var(--gb);background:var(--glass2);color:var(--tx);font:700 13px Manrope,system-ui,sans-serif;padding:0 10px;outline:none;width:100%;box-sizing:border-box}
+button,input{font-family:inherit}
+input::placeholder{color:var(--mu)}
+a{color:var(--act)}a:hover{color:var(--tx)}
+</style>
+</helmet>
+<div class="rf {{tema}}" style="position: relative; min-height: 100vh; overflow: hidden; box-sizing: border-box; padding: 20px; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<div class="glow" style="width: 520px; height: 520px; left: 500px; top: -260px; background: var(--glow)"></div>
+<div class="glow" style="width: 480px; height: 480px; left: -200px; top: 600px; background: var(--glow2)"></div>
+
+<aside class="g" style="position: relative; flex: 1 1 220px; max-width: 260px; border-radius: 24px; padding: 20px 14px; display: flex; flex-direction: column; gap: 20px; box-sizing: border-box">
+<div style="display: flex; align-items: center; gap: 10px; padding: 0 6px">
+<span style="width: 38px; height: 38px; border-radius: 12px; background: var(--ac); color: var(--onac); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v5h-5"/><path d="M9 12l2 2 4-4"/></svg></span>
+<span style="display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 800; letter-spacing: -.02em">Recuperafone</span><span style="font-size: 11px; font-weight: 800; color: var(--act)">ADMIN</span></span>
+</div>
+<nav class="nav" aria-label="Navegação do admin" style="display: flex; flex-direction: column; gap: 2px">
+<a href="Admin.dc.html" class="on" aria-current="page"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>Visão geral</a>
+<a href="Admin-Loja.dc.html"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg>Lojas</a>
+<a href="#planos"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Planos e preços</a>
+<a href="Admin-Faturas.dc.html"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg>Faturas<span class="num" style="margin-left: auto; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: var(--rds); color: var(--rd)">4</span></a>
+<a href="Admin-Chips.dc.html"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>Chips e instâncias<span class="num" style="margin-left: auto; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: var(--ors); color: var(--or)">7</span></a>
+<a href="#ia"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5z"/></svg>Uso de IA</a>
+<a href="#suporte"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7"/><path d="M12 17v.01"/></svg>Suporte</a>
+<a href="#logs"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Logs e auditoria</a>
+</nav>
+</aside>
+
+<main style="position: relative; flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px">
+<div style="display: flex; flex-direction: column"><span style="font-size: 13px; color: var(--mu); font-weight: 600">Novembro de 2026</span><h1 style="margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -.02em">Visão geral da plataforma</h1></div>
+<label class="g" style="display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 14px; border-radius: 14px; color: var(--mu); min-width: 280px; box-sizing: border-box">
+<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Buscar loja</span>
+<input type="search" placeholder="Buscar loja, CNPJ ou telefone" style="flex: 1; border: 0; background: transparent; outline: none; font-size: 14px; color: var(--tx)">
+</label>
+</header>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px">
+<div style="border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 8px; background: var(--ac); color: var(--onac)"><span style="font-size: 13px; font-weight: 700">MRR</span><span class="num" style="font-size: 30px; font-weight: 800">R$ 48.620</span><span style="font-size: 12px; font-weight: 800">+8,4% no mês</span></div>
+<div class="g" style="border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; color: var(--mu); font-weight: 600">Lojas ativas</span><span class="num" style="font-size: 30px; font-weight: 800">214</span><span style="font-size: 12px; font-weight: 700; color: var(--mu)"><span style="color: var(--act)">+17</span> novas · 3 cancelaram</span></div>
+<div class="g" style="border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; color: var(--mu); font-weight: 600">Leads processados</span><span class="num" style="font-size: 30px; font-weight: 800">186.430</span><span style="font-size: 12px; font-weight: 700; color: var(--mu)">71% da capacidade vendida</span></div>
+<div class="g" style="border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; color: var(--mu); font-weight: 600">Chips conectados</span><span class="num" style="font-size: 30px; font-weight: 800">231 <span style="font-size: 16px; color: var(--mu)">/ 238</span></span><span style="font-size: 12px; font-weight: 800; color: var(--or)">7 desconectados</span></div>
+<div class="g" style="border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; color: var(--mu); font-weight: 600">Vendas recuperadas (todas as lojas)</span><span class="num" style="font-size: 30px; font-weight: 800">R$ 1,92 mi</span><span style="font-size: 12px; font-weight: 700; color: var(--mu)">9.104 vendas no mês</span></div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px">
+<div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 18px; background: var(--ors); border: 1px solid var(--gb)"><span style="flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--or)"></span><span style="flex: 1; font-size: 13px; font-weight: 700">7 chips desconectados há mais de 1h</span><a href="Admin-Chips.dc.html" style="font-size: 13px; font-weight: 800; color: var(--or); text-decoration: none">Ver</a></div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 18px; background: var(--acs); border: 1px solid var(--gb)"><span style="flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--ac)"></span><span style="flex: 1; font-size: 13px; font-weight: 700">12 lojas acima de 90% dos leads: oferecer upgrade</span><a href="Admin-Loja.dc.html" style="font-size: 13px; font-weight: 800; text-decoration: none">Ver</a></div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 18px; background: var(--rds); border: 1px solid var(--gb)"><span style="flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--rd)"></span><span style="flex: 1; font-size: 13px; font-weight: 700">4 faturas vencidas · R$ 1.235</span><a href="Admin-Faturas.dc.html" style="font-size: 13px; font-weight: 800; color: var(--rd); text-decoration: none">Ver</a></div>
+</div>
+
+<section class="g" style="border-radius: 24px; padding: 20px 8px 8px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 0 12px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 800">Lojas</h2>
+<div role="tablist" aria-label="Filtro de lojas" style="display: flex; gap: 6px">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="3">
+<button role="tab" aria-selected="{{f.on}}" onClick="{{f.pick}}" style="height: 34px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--gb); cursor: pointer; font-size: 12px; font-weight: 800; background: {{f.bg}}; color: {{f.fg}}">{{f.label}}</button>
+</sc-for>
+</div>
+</div>
+<div style="overflow-x: auto">
+<table>
+<thead><tr><th>Loja</th><th>Plano</th><th>Leads usados</th><th>Vendas recuperadas</th><th>Chip</th><th>Pagamento</th><th>MRR</th><th><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Ações</span></th></tr></thead>
+<tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+<tr>
+<td><span style="display: flex; flex-direction: column"><span style="font-weight: 800">{{r.loja}}</span><span style="font-size: 12px; color: var(--mu)">{{r.cidade}}</span></span></td>
+<td>{{r.plano}}</td>
+<td><span style="display: flex; align-items: center; gap: 10px"><span style="width: 90px; height: 6px; border-radius: 6px; background: var(--line)"><span style="display: block; height: 6px; border-radius: 6px; width: {{r.pct}}; background: {{r.barC}}"></span></span><span class="num" style="font-size: 13px; font-weight: 700">{{r.leads}}</span></span></td>
+<td class="num" style="font-weight: 800">{{r.vendas}}</td>
+<td><span style="display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: {{r.chipC}}"><span style="width: 7px; height: 7px; border-radius: 50%; background: {{r.chipC}}"></span>{{r.chip}}</span></td>
+<td><span style="font-size: 12px; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: {{r.payBg}}; color: {{r.payC}}">{{r.pay}}</span></td>
+<td class="num" style="font-weight: 800">{{r.mrr}}</td>
+<td><a href="Admin-Loja.dc.html" style="display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--gb); background: var(--glass2); color: var(--tx); font-size: 12px; font-weight: 800; text-decoration: none">Abrir</a></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<section class="g" style="flex: 2 1 460px; min-width: 0; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-size: 16px; font-weight: 800">Planos e preços</h2><button style="height: 36px; padding: 0 14px; border-radius: 12px; border: 0; background: var(--ac); color: var(--onac); font-size: 13px; font-weight: 800; cursor: pointer">Salvar alterações</button></div>
+<div style="display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr 0.8fr; gap: 10px; font-size: 12px; font-weight: 700; color: var(--mu)"><span>Plano</span><span>Leads/mês</span><span>Preço/mês</span><span>Lead extra</span><span>Lojas</span></div>
+<div style="display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr 0.8fr; gap: 10px; align-items: center"><span style="font-weight: 800">Start</span><label><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Leads do Start</span><input class="fld" value="300"></label><label><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Preço do Start</span><input class="fld" value="R$ 97"></label><label><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Lead extra do Start</span><input class="fld" value="R$ 0,40"></label><span class="num" style="font-weight: 800">92</span></div>
+<div style="display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr 0.8fr; gap: 10px; align-items: center"><span style="font-weight: 800">Crescimento</span><label><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Leads do Crescimento</span><input class="fld" value="1.000"></label><label><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Preço do Crescimento</span><input class="fld" value="R$ 247"></label><label><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Lead extra do Crescimento</span><input class="fld" value="R$ 0,35"></label><span class="num" style="font-weight: 800">88</span></div>
+<div style="display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr 0.8fr; gap: 10px; align-items: center"><span style="font-weight: 800">Escala</span><label><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Leads do Escala</span><input class="fld" value="3.000"></label><label><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Preço do Escala</span><input class="fld" value="R$ 597"></label><label><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Lead extra do Escala</span><input class="fld" value="R$ 0,30"></label><span class="num" style="font-weight: 800">30</span></div>
+</section>
+
+<section class="g" style="flex: 1 1 280px; min-width: 0; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 800">Uso de IA no mês</h2>
+<div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 700"><span style="color: var(--mu)">Mensagens geradas</span><span class="num">1,24 mi</span></div>
+<div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 700"><span style="color: var(--mu)">Custo estimado</span><span class="num">R$ 6.180</span></div>
+<div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 700"><span style="color: var(--mu)">Margem bruta</span><span class="num" style="color: var(--act)">87%</span></div>
+<div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 700"><span style="color: var(--mu)">Transferidas para humano</span><span class="num">6,1%</span></div>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["escuro","claro"],"default":"escuro","section":"Tema"},"$preview":{"width":1440,"height":1150}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { f: 'todas' }; }
+  renderVals() {
+    var self = this;
+    var data = [
+      { loja: 'Loja Aurora', cidade: 'Fortaleza, CE', plano: 'Crescimento', used: 742, cap: 1000, vendas: '87', chip: 'Conectado', chipOk: true, pay: 'Em dia', payS: 'ok', mrr: 'R$ 247' },
+      { loja: 'Bella Moda Íntima', cidade: 'Recife, PE', plano: 'Start', used: 291, cap: 300, vendas: '24', chip: 'Conectado', chipOk: true, pay: 'Em dia', payS: 'ok', mrr: 'R$ 97' },
+      { loja: 'Casa & Cozinha Prime', cidade: 'São Paulo, SP', plano: 'Escala', used: 2410, cap: 3000, vendas: '312', chip: 'Desconectado', chipOk: false, pay: 'Em dia', payS: 'ok', mrr: 'R$ 597' },
+      { loja: 'Pet Mais', cidade: 'Natal, RN', plano: 'Crescimento', used: 960, cap: 1000, vendas: '64', chip: 'Conectado', chipOk: true, pay: 'Vencida', payS: 'late', mrr: 'R$ 247' },
+      { loja: 'Ótica Visão Clara', cidade: 'Teresina, PI', plano: 'Start', used: 118, cap: 300, vendas: '9', chip: 'Conectado', chipOk: true, pay: 'Em dia', payS: 'ok', mrr: 'R$ 97' },
+      { loja: 'Suplementos Força', cidade: 'Goiânia, GO', plano: 'Crescimento', used: 512, cap: 1000, vendas: '41', chip: 'Desconectado', chipOk: false, pay: 'Vencida', payS: 'late', mrr: 'R$ 247' }
+    ];
+    var cur = this.state.f;
+    var list = data.filter(function (r) {
+      if (cur === 'atencao') return !r.chipOk || r.used / r.cap >= 0.9;
+      if (cur === 'inad') return r.payS === 'late';
+      return true;
+    });
+    function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+    return {
+      tema: this.props.tema === 'claro' ? 'claro' : 'escuro',
+      filters: [['todas', 'Todas'], ['atencao', 'Precisam de atenção'], ['inad', 'Inadimplentes']].map(function (f) {
+        var on = cur === f[0];
+        return { label: f[1], on: on ? 'true' : 'false', bg: on ? 'var(--ac)' : 'transparent', fg: on ? 'var(--onac)' : 'var(--tx)', pick: function () { self.setState({ f: f[0] }); } };
+      }),
+      rows: list.map(function (r) {
+        var p = r.used / r.cap;
+        return Object.assign({}, r, {
+          leads: fmt(r.used) + ' / ' + fmt(r.cap), pct: Math.round(p * 100) + '%', barC: p >= 0.9 ? 'var(--or)' : 'var(--ac)',
+          chipC: r.chipOk ? 'var(--act)' : 'var(--or)',
+          payBg: r.payS === 'ok' ? 'var(--acs)' : 'var(--rds)', payC: r.payS === 'ok' ? 'var(--act)' : 'var(--rd)'
+        });
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

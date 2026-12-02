@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Recuperafone — Escolha o plano</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.rf{--bg:#070908;--glass:rgba(255,255,255,.055);--gb:rgba(255,255,255,.11);--glass2:rgba(255,255,255,.09);--tx:#F2F5F3;--mu:#9AA5A0;--ac:#2BD97C;--act:#2BD97C;--acs:rgba(43,217,124,.14);--onac:#04140A;--or:#F5B544;--ors:rgba(245,181,68,.14);--bl:#7AB8FF;--bls:rgba(122,184,255,.14);--rd:#FF8A8A;--rds:rgba(255,122,122,.14);--glow:rgba(43,217,124,.30);--glow2:rgba(43,217,124,.12);--line:rgba(255,255,255,.08);font-family:Manrope,system-ui,sans-serif;color:var(--tx);background:var(--bg)}
+.rf.claro{--bg:#DCE0DE;--glass:rgba(255,255,255,.55);--gb:rgba(255,255,255,.9);--glass2:rgba(255,255,255,.78);--tx:#101513;--mu:#4A5450;--act:#0B7A43;--acs:rgba(22,163,74,.16);--or:#8A5300;--ors:rgba(245,165,36,.22);--bl:#1F5FAF;--bls:rgba(90,169,255,.22);--rd:#B42318;--rds:rgba(220,60,40,.14);--glow:rgba(43,217,124,.38);--glow2:rgba(120,130,125,.30);--line:rgba(16,21,19,.09)}
+.g{background:var(--glass);border:1px solid var(--gb);backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%)}
+.glow{position:absolute;border-radius:50%;filter:blur(64px);pointer-events:none}
+.num{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+input[type=range]{accent-color:#2BD97C}
+button,input{font-family:inherit}
+a{color:var(--act)}a:hover{color:var(--tx)}
+</style>
+</helmet>
+<div class="rf {{tema}}" style="position: relative; width: 390px; height: 844px; overflow: hidden; box-sizing: border-box">
+<div class="glow" style="width: 360px; height: 360px; left: -140px; top: -160px; background: var(--glow)"></div>
+<div class="glow" style="width: 300px; height: 300px; left: 220px; top: 520px; background: var(--glow2)"></div>
+
+<main style="position: relative; padding: 24px 24px 0; display: flex; flex-direction: column; gap: 18px">
+<header style="display: flex; align-items: center; gap: 12px; height: 44px">
+<a href="Cadastro.dc.html" aria-label="Voltar" class="g" style="width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: var(--tx)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
+<div style="flex: 1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px" aria-label="Etapa 2 de 5"><span style="height: 4px; border-radius: 4px; background: var(--ac)"></span><span style="height: 4px; border-radius: 4px; background: var(--ac)"></span><span style="height: 4px; border-radius: 4px; background: var(--line)"></span><span style="height: 4px; border-radius: 4px; background: var(--line)"></span><span style="height: 4px; border-radius: 4px; background: var(--line)"></span></div>
+</header>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; font-weight: 800; color: var(--act); letter-spacing: .06em">ETAPA 2 DE 5</span>
+<h1 style="margin: 0; font-size: 26px; line-height: 32px; font-weight: 800; letter-spacing: -.02em">Quantos clientes novos falam com você por mês?</h1>
+</div>
+
+<section class="g" style="border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 13px; font-weight: 700; color: var(--mu)">Leads por mês</span><span class="num" style="font-size: 30px; font-weight: 800">{{leadsTxt}}</span></div>
+<label style="display: flex; flex-direction: column"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Leads por mês</span><input type="range" min="100" max="4000" step="50" value="{{leads}}" onInput="{{onRange}}" style="width: 100%"></label>
+<div style="display: flex; justify-content: space-between; font-size: 11px; color: var(--mu); font-weight: 700"><span>100</span><span>4.000+</span></div>
+</section>
+
+<div role="radiogroup" aria-label="Planos" style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{plans}}" as="p" hint-placeholder-count="3">
+<button role="radio" aria-checked="{{p.on}}" onClick="{{p.pick}}" class="g" style="display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 18px; cursor: pointer; text-align: left; color: var(--tx); outline: {{p.ring}}; outline-offset: -2px">
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+<span style="display: flex; align-items: center; gap: 6px"><span style="font-size: 15px; font-weight: 800">{{p.name}}</span><sc-if value="{{p.rec}}" hint-placeholder-val="{{ false }}"><span style="font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: var(--ac); color: var(--onac)">Recomendado</span></sc-if></span>
+<span class="num" style="font-size: 12px; color: var(--mu); font-weight: 600">{{p.leads}}</span>
+</span>
+<span class="num" style="font-size: 17px; font-weight: 800">{{p.price}}<span style="font-size: 11px; color: var(--mu); font-weight: 600">/mês</span></span>
+</button>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 12px; line-height: 17px; color: var(--mu)">Você pode trocar de plano quando quiser. Lead é cada número novo que conversa com a loja no mês.</p>
+</main>
+
+<div style="position: absolute; left: 24px; right: 24px; bottom: 36px">
+<a href="OnbChip.dc.html" style="height: 54px; border-radius: 16px; background: var(--ac); color: var(--onac); font-size: 16px; font-weight: 800; text-decoration: none; display: flex; align-items: center; justify-content: center">Continuar com {{selName}}</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["escuro","claro"],"default":"escuro","section":"Tema"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { leads: 800, picked: null }; }
+  renderVals() {
+    var self = this;
+    var plans = [
+      { id: 'start', name: 'Start', cap: 300, leads: 'até 300 leads', price: 'R$ 97' },
+      { id: 'cresc', name: 'Crescimento', cap: 1000, leads: 'até 1.000 leads', price: 'R$ 247' },
+      { id: 'escala', name: 'Escala', cap: 3000, leads: 'até 3.000 leads', price: 'R$ 597' }
+    ];
+    var l = this.state.leads;
+    var rec = l <= 300 ? 'start' : (l <= 1000 ? 'cresc' : 'escala');
+    var cur = this.state.picked || rec;
+    var sel = plans.filter(function (p) { return p.id === cur; })[0];
+    return {
+      tema: this.props.tema === 'claro' ? 'claro' : 'escuro',
+      leads: l,
+      leadsTxt: (l >= 4000 ? '4.000+' : String(l).replace(/\B(?=(\d{3})+(?!\d))/g, '.')),
+      onRange: function (e) { self.setState({ leads: Number(e.target.value), picked: null }); },
+      selName: sel.name,
+      plans: plans.map(function (p) {
+        var on = p.id === cur;
+        return Object.assign({}, p, { rec: p.id === rec, on: on ? 'true' : 'false', ring: on ? '2px solid var(--ac)' : 'none', pick: function () { self.setState({ picked: p.id }); } });
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

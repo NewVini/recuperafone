@@ -1,0 +1,64 @@
+{
+  "_doc": "Exceções aprovadas ao design (SPEC.md §7). Coordenadas em px do design (x, y, w, h). 'masks': retângulos ignorados no SSIM/% de pixels (o texto do design dentro deles continua obrigatório). 'bands': faixas verticais [y0, y1] de largura total que podem mudar de altura no app; o conteúdo abaixo é realinhado verticalmente antes do SSIM, e textos do design dentro da faixa podem faltar se allow_missing_in_bands=true. 'allow_extra_text': regex de textos extras do app que não viram divergência. 'allow_missing_text': regex de textos do design que podem faltar. 'approved_elements': regex de textos de elementos aprovados que só existem no app; a caixa deles é localizada no app e comparada da forma mais favorável entre (A) máscara no lugar e (B) inserção que desloca o conteúdo abaixo (realinhamento elástico).",
+  "*": {
+    "allow_extra_text": [
+      "^Marcar venda recuperada( feita)?$",
+      "^Em recuperação$",
+      "^Recuperado com sucesso$",
+      "Imagem\\s*(→|->)\\s*texto",
+      "^(Identidade e tom|Contexto|Regras e limites|Transferência humana|Exemplos|Mensagens padrão|Provedor)$",
+      "^Recuperados?( com sucesso)?$"
+    ]
+  },
+  "Web-Conversas": {
+    "note": "(a) painel direito da conversa com 'Marcar venda recuperada feita' e status Em recuperação / Recuperado com sucesso",
+    "masks": [
+      [
+        1160,
+        20,
+        260,
+        860
+      ]
+    ]
+  },
+  "Config": {
+    "note": "(b) configuração da IA ampliada com abas; (c) toggle imagem → texto — o card 'Assistente de atendimento' pode crescer/mudar",
+    "bands": [
+      [
+        226,
+        715
+      ]
+    ],
+    "allow_missing_in_bands": true
+  },
+  "Web-Config": {
+    "note": "(b)/(c) — só afeta a aba da IA; a aba padrão (WhatsApp) é comparada normalmente"
+  },
+  "Chat": {
+    "note": "(a) mobile: botão 'Marcar venda recuperada feita' e status Em recuperação / Recuperado com sucesso no cabeçalho do chat (SPEC §7); podem deslocar a área onde estão",
+    "approved_elements": [
+      "^Marcar venda recuperada( feita)?$",
+      "^Em recuperação$",
+      "^Recuperado com sucesso$",
+      "^Recuperados?( com sucesso)?$"
+    ]
+  },
+  "Cliente": {
+    "note": "(a) mobile: botão 'Marcar venda recuperada feita' e status Em recuperação / Recuperado com sucesso na ficha do cliente (SPEC §7); podem deslocar a área onde estão",
+    "approved_elements": [
+      "^Marcar venda recuperada( feita)?$",
+      "^Em recuperação$",
+      "^Recuperado com sucesso$",
+      "^Recuperados?( com sucesso)?$"
+    ]
+  },
+  "Conversas": {
+    "note": "(a) mobile: abas/filtros dos status Em recuperação / Recuperado com sucesso na lista (SPEC §7); podem deslocar a área onde estão",
+    "approved_elements": [
+      "^Marcar venda recuperada( feita)?$",
+      "^Em recuperação$",
+      "^Recuperado com sucesso$",
+      "^Recuperados?( com sucesso)?$"
+    ]
+  }
+}

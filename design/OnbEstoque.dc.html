@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Recuperafone — Importar estoque</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.rf{--bg:#070908;--glass:rgba(255,255,255,.055);--gb:rgba(255,255,255,.11);--glass2:rgba(255,255,255,.09);--tx:#F2F5F3;--mu:#9AA5A0;--ac:#2BD97C;--act:#2BD97C;--acs:rgba(43,217,124,.14);--onac:#04140A;--or:#F5B544;--ors:rgba(245,181,68,.14);--bl:#7AB8FF;--bls:rgba(122,184,255,.14);--rd:#FF8A8A;--rds:rgba(255,122,122,.14);--glow:rgba(43,217,124,.30);--glow2:rgba(43,217,124,.12);--line:rgba(255,255,255,.08);font-family:Manrope,system-ui,sans-serif;color:var(--tx);background:var(--bg)}
+.rf.claro{--bg:#DCE0DE;--glass:rgba(255,255,255,.55);--gb:rgba(255,255,255,.9);--glass2:rgba(255,255,255,.78);--tx:#101513;--mu:#4A5450;--act:#0B7A43;--acs:rgba(22,163,74,.16);--or:#8A5300;--ors:rgba(245,165,36,.22);--bl:#1F5FAF;--bls:rgba(90,169,255,.22);--rd:#B42318;--rds:rgba(220,60,40,.14);--glow:rgba(43,217,124,.38);--glow2:rgba(120,130,125,.30);--line:rgba(16,21,19,.09)}
+.g{background:var(--glass);border:1px solid var(--gb);backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%)}
+.glow{position:absolute;border-radius:50%;filter:blur(64px);pointer-events:none}
+.num{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+button{font-family:inherit}
+a{color:var(--act)}a:hover{color:var(--tx)}
+</style>
+</helmet>
+<div class="rf {{tema}}" style="position: relative; width: 390px; height: 844px; overflow: hidden; box-sizing: border-box">
+<div class="glow" style="width: 340px; height: 340px; left: -140px; top: -140px; background: var(--glow)"></div>
+<div class="glow" style="width: 300px; height: 300px; left: 220px; top: 540px; background: var(--glow2)"></div>
+
+<main style="position: relative; padding: 24px 24px 0; display: flex; flex-direction: column; gap: 14px">
+<header style="display: flex; align-items: center; gap: 12px; height: 44px">
+<a href="OnbIA.dc.html" aria-label="Voltar" class="g" style="width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: var(--tx)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
+<div style="flex: 1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px" aria-label="Etapa 5 de 5"><span style="height: 4px; border-radius: 4px; background: var(--ac)"></span><span style="height: 4px; border-radius: 4px; background: var(--ac)"></span><span style="height: 4px; border-radius: 4px; background: var(--ac)"></span><span style="height: 4px; border-radius: 4px; background: var(--ac)"></span><span style="height: 4px; border-radius: 4px; background: var(--ac)"></span></div>
+</header>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; font-weight: 800; color: var(--act); letter-spacing: .06em">ETAPA 5 DE 5</span>
+<h1 style="margin: 0; font-size: 26px; line-height: 32px; font-weight: 800; letter-spacing: -.02em">Traga seu estoque</h1>
+<p style="margin: 0; font-size: 14px; line-height: 20px; color: var(--mu)">A IA só oferece o que tem em estoque e dá baixa sozinha quando vende.</p>
+</div>
+
+<div role="radiogroup" aria-label="Como importar" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{modes}}" as="m" hint-placeholder-count="3">
+<button role="radio" aria-checked="{{m.on}}" onClick="{{m.pick}}" style="height: 40px; border-radius: 12px; border: 1px solid var(--gb); cursor: pointer; font-size: 12px; font-weight: 800; background: {{m.bg}}; color: {{m.fg}}">{{m.label}}</button>
+</sc-for>
+</div>
+
+<sc-if value="{{isCsv}}" hint-placeholder-val="{{ true }}">
+<section class="g" style="border-radius: 20px; padding: 14px; display: flex; align-items: center; gap: 12px">
+<span style="flex: none; width: 44px; height: 44px; border-radius: 12px; background: var(--acs); color: var(--act); display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 800">estoque-aurora.csv</span><span class="num" style="font-size: 12px; color: var(--mu); font-weight: 600">128 produtos · 412 variações</span></span>
+<button style="height: 34px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--gb); background: var(--glass2); color: var(--tx); font-size: 12px; font-weight: 800; cursor: pointer">Trocar</button>
+</section>
+<section class="g" style="border-radius: 20px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 11px; font-weight: 800; color: var(--mu); letter-spacing: .06em">COLUNAS RECONHECIDAS</span>
+<span style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 700"><span style="color: var(--mu)">nome_produto</span><span style="color: var(--act)">Produto ✓</span></span>
+<span style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 700"><span style="color: var(--mu)">cod</span><span style="color: var(--act)">SKU ✓</span></span>
+<span style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 700"><span style="color: var(--mu)">valor_venda</span><span style="color: var(--act)">Preço ✓</span></span>
+<span style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 700"><span style="color: var(--mu)">qtd</span><span style="color: var(--act)">Quantidade ✓</span></span>
+<span style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 700"><span style="color: var(--mu)">tam_cor</span><span style="color: var(--or)">Variação · revisar</span></span>
+</section>
+</sc-if>
+
+<sc-if value="{{isManual}}" hint-placeholder-val="{{ false }}">
+<section class="g" style="border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 15px; font-weight: 800">Cadastro manual</span>
+<span style="font-size: 13px; line-height: 19px; color: var(--mu)">Você adiciona produto, preço, variações e quantidade na tela Estoque depois do onboarding. Ideal para até 30 itens.</span>
+</section>
+</sc-if>
+
+<sc-if value="{{isSkip}}" hint-placeholder-val="{{ false }}">
+<section style="border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 8px; background: var(--ors); border: 1px solid var(--gb)">
+<span style="font-size: 15px; font-weight: 800; color: var(--or)">Sem estoque, a IA não confirma disponibilidade</span>
+<span style="font-size: 13px; line-height: 19px; color: var(--mu)">Ela vai responder dúvidas e passar a conversa para você quando o cliente quiser comprar.</span>
+</section>
+</sc-if>
+
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 700">Baixa automática a cada venda</span><span style="font-size: 12px; color: var(--mu); font-weight: 600">Inclusive vendas recuperadas pela IA</span></span>
+<button role="switch" aria-checked="{{autoAria}}" aria-label="Baixa automática a cada venda" onClick="{{toggleAuto}}" style="flex: none; position: relative; width: 44px; height: 26px; border-radius: 13px; border: 0; cursor: pointer; padding: 0; background: {{autoBg}}"><span style="position: absolute; top: 3px; left: {{autoKnob}}; width: 20px; height: 20px; border-radius: 50%; background: #FFFFFF"></span></button>
+</div>
+</main>
+
+<div style="position: absolute; left: 24px; right: 24px; bottom: 36px">
+<a href="OnbPronto.dc.html" style="height: 54px; border-radius: 16px; background: var(--ac); color: var(--onac); font-size: 16px; font-weight: 800; text-decoration: none; display: flex; align-items: center; justify-content: center">{{cta}}</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["escuro","claro"],"default":"escuro","section":"Tema"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { mode: 'csv', auto: true }; }
+  renderVals() {
+    var self = this;
+    var m = this.state.mode;
+    return {
+      tema: this.props.tema === 'claro' ? 'claro' : 'escuro',
+      isCsv: m === 'csv', isManual: m === 'manual', isSkip: m === 'skip',
+      cta: m === 'csv' ? 'Importar 128 produtos' : (m === 'manual' ? 'Continuar' : 'Pular por agora'),
+      modes: [['csv', 'Planilha'], ['manual', 'Manual'], ['skip', 'Depois']].map(function (o) {
+        var on = m === o[0];
+        return { label: o[1], on: on ? 'true' : 'false', bg: on ? 'var(--ac)' : 'var(--glass2)', fg: on ? 'var(--onac)' : 'var(--tx)', pick: function () { self.setState({ mode: o[0] }); } };
+      }),
+      autoAria: this.state.auto ? 'true' : 'false',
+      autoBg: this.state.auto ? 'var(--ac)' : 'var(--line)',
+      autoKnob: this.state.auto ? '21px' : '3px',
+      toggleAuto: function () { self.setState({ auto: !self.state.auto }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

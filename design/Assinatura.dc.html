@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Recuperafone — Assinatura</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.rf{--bg:#070908;--glass:rgba(255,255,255,.055);--gb:rgba(255,255,255,.11);--glass2:rgba(255,255,255,.09);--tx:#F2F5F3;--mu:#9AA5A0;--ac:#2BD97C;--act:#2BD97C;--acs:rgba(43,217,124,.14);--onac:#04140A;--or:#F5B544;--ors:rgba(245,181,68,.14);--bl:#7AB8FF;--bls:rgba(122,184,255,.14);--rd:#FF8A8A;--rds:rgba(255,122,122,.14);--glow:rgba(43,217,124,.30);--glow2:rgba(43,217,124,.12);--line:rgba(255,255,255,.08);font-family:Manrope,system-ui,sans-serif;color:var(--tx);background:var(--bg)}
+.rf.claro{--bg:#DCE0DE;--glass:rgba(255,255,255,.55);--gb:rgba(255,255,255,.9);--glass2:rgba(255,255,255,.78);--tx:#101513;--mu:#4A5450;--act:#0B7A43;--acs:rgba(22,163,74,.16);--or:#8A5300;--ors:rgba(245,165,36,.22);--bl:#1F5FAF;--bls:rgba(90,169,255,.22);--rd:#B42318;--rds:rgba(220,60,40,.14);--glow:rgba(43,217,124,.38);--glow2:rgba(120,130,125,.30);--line:rgba(16,21,19,.09)}
+.g{background:var(--glass);border:1px solid var(--gb);backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%)}
+.glow{position:absolute;border-radius:50%;filter:blur(64px);pointer-events:none}
+.num{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+button{font-family:inherit}
+a{color:var(--act)}a:hover{color:var(--tx)}
+</style>
+</helmet>
+<div class="rf {{tema}}" style="position: relative; width: 390px; height: 1100px; overflow: hidden; box-sizing: border-box">
+<div class="glow" style="width: 340px; height: 340px; left: 120px; top: -140px; background: var(--glow)"></div>
+<div class="glow" style="width: 300px; height: 300px; left: -160px; top: 520px; background: var(--glow2)"></div>
+
+<main style="position: relative; padding: 24px 20px 0; display: flex; flex-direction: column; gap: 14px">
+<header style="display: flex; align-items: center; justify-content: space-between; height: 44px">
+<a href="Perfil.dc.html" aria-label="Voltar para o perfil" class="g" style="width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: var(--tx)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
+<h1 style="margin: 0; font-size: 17px; font-weight: 800">Assinatura</h1>
+<span style="width: 44px"></span>
+</header>
+
+<section class="g" style="border-radius: 24px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 13px; color: var(--mu); font-weight: 700">Uso deste mês</span><span style="font-size: 12px; font-weight: 800; color: var(--act); background: var(--acs); padding: 4px 8px; border-radius: 999px">Plano Crescimento</span></div>
+<div style="display: flex; align-items: baseline; gap: 6px"><span class="num" style="font-size: 34px; font-weight: 800">742</span><span class="num" style="font-size: 15px; color: var(--mu); font-weight: 700">de 1.000 leads</span></div>
+<div style="height: 10px; border-radius: 10px; background: var(--line)"><div style="height: 10px; border-radius: 10px; width: 74%; background: var(--ac)"></div></div>
+<div style="display: flex; justify-content: space-between; font-size: 12px; color: var(--mu); font-weight: 600"><span>258 leads restantes</span><span>Renova em 01/12</span></div>
+<p style="margin: 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12px; line-height: 17px; color: var(--mu)">Lead é cada número novo que conversa com sua loja no mês. Clientes que voltam no mesmo mês não contam de novo.</p>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 800">Planos por lead</h2>
+<div role="radiogroup" aria-label="Planos" style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{plans}}" as="p" hint-placeholder-count="4">
+<button role="radio" aria-checked="{{p.on}}" onClick="{{p.pick}}" class="g" style="display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 18px; cursor: pointer; text-align: left; color: var(--tx); outline: {{p.ring}}; outline-offset: -2px">
+<span style="flex: none; width: 20px; height: 20px; border-radius: 50%; border: 2px solid {{p.dotB}}; display: flex; align-items: center; justify-content: center; box-sizing: border-box"><span style="width: 10px; height: 10px; border-radius: 50%; background: {{p.dot}}"></span></span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+<span style="display: flex; align-items: center; gap: 6px"><span style="font-size: 15px; font-weight: 800">{{p.name}}</span><sc-if value="{{p.tag}}" hint-placeholder-val="{{ false }}"><span style="font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: var(--line); color: var(--mu)">{{p.tag}}</span></sc-if></span>
+<span class="num" style="font-size: 12px; color: var(--mu); font-weight: 600">{{p.leads}} · {{p.per}}</span>
+</span>
+<span style="flex: none; display: flex; flex-direction: column; align-items: flex-end"><span class="num" style="font-size: 17px; font-weight: 800">{{p.price}}</span><span style="font-size: 11px; color: var(--mu); font-weight: 600">{{p.unit}}</span></span>
+</button>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 12px; line-height: 17px; color: var(--mu)">Passou do limite? Cada lead extra custa R$ 0,35, ou a IA pausa novos atendimentos. Você escolhe em Pagamento.</p>
+</section>
+
+<section class="g" style="border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 800">Pagamento</h2>
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="flex: none; width: 44px; height: 30px; border-radius: 6px; background: var(--line); display: flex; align-items: center; justify-content: center; color: var(--mu)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span>
+<span style="flex: 1; display: flex; flex-direction: column"><span class="num" style="font-size: 14px; font-weight: 800">Cartão •••• 4821</span><span style="font-size: 12px; color: var(--mu); font-weight: 600">Cobrança automática todo dia 1º</span></span>
+<button style="height: 34px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--gb); background: var(--glass2); color: var(--tx); font-size: 12px; font-weight: 800; cursor: pointer">Trocar</button>
+</div>
+<div style="display: flex; flex-direction: column; border-top: 1px solid var(--line)">
+<div style="display: flex; justify-content: space-between; align-items: center; height: 44px; font-size: 13px; border-bottom: 1px solid var(--line)"><span style="font-weight: 700">Novembro/2026</span><span style="display: flex; gap: 10px; align-items: center"><span class="num" style="font-weight: 800">R$ 247,00</span><span style="font-size: 11px; font-weight: 800; color: var(--act)">Paga</span></span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; height: 44px; font-size: 13px"><span style="font-weight: 700">Outubro/2026</span><span style="display: flex; gap: 10px; align-items: center"><span class="num" style="font-weight: 800">R$ 247,00</span><span style="font-size: 11px; font-weight: 800; color: var(--act)">Paga</span></span></div>
+</div>
+</section>
+</main>
+
+<footer class="g" style="position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 20px 28px; border-radius: 24px 24px 0 0; border-bottom: 0; display: flex; align-items: center; gap: 12px; box-sizing: border-box">
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 12px; color: var(--mu); font-weight: 700">{{selLabel}}</span><span class="num" style="font-size: 18px; font-weight: 800">{{selPrice}}</span></span>
+<button style="height: 50px; padding: 0 20px; border-radius: 16px; border: 0; background: var(--ac); color: var(--onac); font-size: 15px; font-weight: 800; cursor: pointer">{{cta}}</button>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["escuro","claro"],"default":"claro","section":"Tema"},"$preview":{"width":390,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { plan: 'cresc' }; }
+  renderVals() {
+    var self = this;
+    var plans = [
+      { id: 'start', name: 'Start', leads: 'até 300 leads/mês', per: 'R$ 0,32 por lead', price: 'R$ 97', unit: '/mês', tag: '' },
+      { id: 'cresc', name: 'Crescimento', leads: 'até 1.000 leads/mês', per: 'R$ 0,25 por lead', price: 'R$ 247', unit: '/mês', tag: 'Atual' },
+      { id: 'escala', name: 'Escala', leads: 'até 3.000 leads/mês', per: 'R$ 0,20 por lead', price: 'R$ 597', unit: '/mês', tag: 'Mais vendido' },
+      { id: 'custom', name: 'Sob medida', leads: 'acima de 3.000 leads', per: 'várias lojas e chips', price: 'Consulte', unit: 'time comercial', tag: '' }
+    ];
+    var cur = this.state.plan;
+    var sel = plans.filter(function (p) { return p.id === cur; })[0];
+    return {
+      tema: this.props.tema === 'escuro' ? 'escuro' : 'claro',
+      plans: plans.map(function (p) {
+        var on = p.id === cur;
+        return Object.assign({}, p, { tag: p.tag || false, on: on ? 'true' : 'false', ring: on ? '2px solid var(--ac)' : 'none', dot: on ? 'var(--ac)' : 'transparent', dotB: on ? 'var(--ac)' : 'var(--mu)', pick: function () { self.setState({ plan: p.id }); } });
+      }),
+      selLabel: cur === 'cresc' ? 'Seu plano atual' : 'Novo plano: ' + sel.name,
+      selPrice: sel.id === 'custom' ? 'Sob consulta' : sel.price + '/mês',
+      cta: cur === 'cresc' ? 'Gerenciar' : (cur === 'custom' ? 'Falar com vendas' : 'Mudar plano')
+    };
+  }
+}
+</script>
+</body>
+</html>

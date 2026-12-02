@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Recuperafone — Estoque</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.rf{--bg:#070908;--glass:rgba(255,255,255,.055);--gb:rgba(255,255,255,.11);--glass2:rgba(255,255,255,.09);--tx:#F2F5F3;--mu:#9AA5A0;--ac:#2BD97C;--act:#2BD97C;--acs:rgba(43,217,124,.14);--onac:#04140A;--or:#F5B544;--ors:rgba(245,181,68,.14);--bl:#7AB8FF;--bls:rgba(122,184,255,.14);--rd:#FF8A8A;--rds:rgba(255,122,122,.14);--glow:rgba(43,217,124,.24);--glow2:rgba(43,217,124,.10);--line:rgba(255,255,255,.08);--bar:rgba(255,255,255,.22);font-family:Manrope,system-ui,sans-serif;color:var(--tx);background:var(--bg)}
+.rf.claro{--bg:#DCE0DE;--glass:rgba(255,255,255,.55);--gb:rgba(255,255,255,.9);--glass2:rgba(255,255,255,.78);--tx:#101513;--mu:#4A5450;--act:#0B7A43;--acs:rgba(22,163,74,.16);--or:#8A5300;--ors:rgba(245,165,36,.22);--bl:#1F5FAF;--bls:rgba(90,169,255,.22);--rd:#B42318;--rds:rgba(220,60,40,.14);--glow:rgba(43,217,124,.34);--glow2:rgba(120,130,125,.30);--line:rgba(16,21,19,.09);--bar:rgba(16,21,19,.18)}
+.g{background:var(--glass);border:1px solid var(--gb);backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%)}
+.glow{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none}
+.num{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.nav a{display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:12px;text-decoration:none;color:var(--mu);font-size:14px;font-weight:700}
+.nav a:hover{background:var(--line);color:var(--tx)}
+.nav a.on{background:var(--acs);color:var(--act)}
+table{border-collapse:collapse;width:100%}
+th{font-size:12px;color:var(--mu);font-weight:700;text-align:left;padding:0 12px 10px;white-space:nowrap}
+td{font-size:14px;padding:12px;border-top:1px solid var(--line);white-space:nowrap}
+.fld{height:42px;border-radius:12px;border:1px solid var(--gb);background:var(--glass2);color:var(--tx);font:600 14px Manrope,system-ui,sans-serif;padding:0 12px;outline:none;width:100%;box-sizing:border-box}
+textarea.fld{height:auto;padding:12px;line-height:20px;resize:vertical;font-weight:500}
+.fld option{color:#101513}
+.fld::placeholder{color:var(--mu)}
+.btn{height:42px;padding:0 16px;border-radius:12px;border:1px solid var(--gb);background:var(--glass2);color:var(--tx);font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn.pri{background:var(--ac);color:var(--onac);border:0}
+.pill{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+button,input,select,textarea{font-family:inherit}
+a{color:var(--act)}a:hover{color:var(--tx)}
+</style>
+</helmet>
+<div class="rf {{tema}}" style="position: relative; min-height: 100vh; overflow: hidden; box-sizing: border-box; padding: 20px; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<div class="glow" style="width: 520px; height: 520px; left: -160px; top: -200px; background: var(--glow)"></div>
+<div class="glow" style="width: 520px; height: 520px; right: -200px; top: 460px; background: var(--glow2)"></div>
+
+<aside class="g" style="position: relative; flex: 1 1 220px; max-width: 260px; border-radius: 24px; padding: 20px 14px; display: flex; flex-direction: column; gap: 20px; box-sizing: border-box">
+<div style="display: flex; align-items: center; gap: 10px; padding: 0 6px">
+<span style="width: 38px; height: 38px; border-radius: 12px; background: var(--ac); color: var(--onac); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v5h-5"/><path d="M9 12l2 2 4-4"/></svg></span>
+<span style="font-size: 17px; font-weight: 800; letter-spacing: -.02em">Recuperafone</span>
+</div>
+<nav class="nav" aria-label="Navegação principal" style="display: flex; flex-direction: column; gap: 2px">
+<a href="Web-Painel.dc.html"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>Painel</a>
+<a href="Web-Conversas.dc.html"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Conversas<span class="num" style="margin-left: auto; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: var(--ac); color: var(--onac)">48</span></a>
+<a href="Web-Clientes.dc.html"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></svg>Clientes</a>
+<a href="Web-Estoque.dc.html" class="on" aria-current="page"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>Estoque</a>
+<a href="Web-Filas.dc.html"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8L3 5z"/></svg>Filas e regras</a>
+<a href="Web-Config.dc.html"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg>Configuração</a>
+<a href="Web-Assinatura.dc.html"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Assinatura</a>
+<a href="Web-Perfil.dc.html"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Meu perfil</a>
+</nav>
+<div style="padding: 14px; border-radius: 16px; background: var(--line); display: flex; flex-direction: column; gap: 8px">
+<span style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 700"><span style="color: var(--mu)">Leads do mês</span><span class="num">742 / 1.000</span></span>
+<span style="height: 6px; border-radius: 6px; background: var(--line)"><span style="display: block; height: 6px; border-radius: 6px; width: 74%; background: var(--ac)"></span></span>
+<span style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--act)"><span style="width: 7px; height: 7px; border-radius: 50%; background: var(--ac)"></span>Chip conectado</span>
+</div>
+</aside>
+
+<main style="position: relative; flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px">
+<div style="display: flex; flex-direction: column"><span style="font-size: 13px; color: var(--mu); font-weight: 600">A IA consulta este estoque antes de oferecer qualquer produto</span><h1 style="margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -.02em">Estoque</h1></div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap"><button class="btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 21h14"/></svg>Importar CSV</button><button class="btn pri">+ Novo produto</button></div>
+</header>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px">
+<div class="g" style="border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: var(--mu); font-weight: 600">Produtos</span><span class="num" style="font-size: 30px; font-weight: 800">128</span><span style="font-size: 12px; color: var(--mu); font-weight: 700">412 variações</span></div>
+<div class="g" style="border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: var(--mu); font-weight: 600">Em baixa</span><span class="num" style="font-size: 30px; font-weight: 800; color: var(--or)">6</span><span style="font-size: 12px; color: var(--mu); font-weight: 700">5 unidades ou menos</span></div>
+<div class="g" style="border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: var(--mu); font-weight: 600">Esgotados</span><span class="num" style="font-size: 30px; font-weight: 800; color: var(--rd)">2</span><span style="font-size: 12px; color: var(--mu); font-weight: 700">IA oferece similar</span></div>
+<div class="g" style="border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: var(--mu); font-weight: 600">Saídas via IA (7 dias)</span><span class="num" style="font-size: 30px; font-weight: 800; color: var(--act)">87</span><span style="font-size: 12px; color: var(--mu); font-weight: 700">baixa automática</span></div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start">
+<section class="g" style="flex: 2 1 560px; min-width: 0; border-radius: 24px; padding: 18px 8px 8px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 0 12px">
+<label style="flex: 1 1 220px; max-width: 320px; display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 12px; border-radius: 12px; background: var(--line); color: var(--mu)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="sr">Buscar produto</span><input type="search" placeholder="Produto ou SKU" style="flex: 1; border: 0; background: transparent; outline: none; font-size: 14px; color: var(--tx)"></label>
+<div role="tablist" aria-label="Filtro" style="display: flex; gap: 6px">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="3">
+<button role="tab" aria-selected="{{f.on}}" onClick="{{f.pick}}" style="height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--gb); cursor: pointer; font-size: 12px; font-weight: 800; background: {{f.bg}}; color: {{f.fg}}">{{f.label}}</button>
+</sc-for>
+</div>
+</div>
+<div style="overflow-x: auto">
+<table>
+<thead><tr><th>Produto</th><th>SKU</th><th>Preço</th><th>Estoque</th><th>Situação</th><th>Saídas 7d</th><th><span class="sr">Ações</span></th></tr></thead>
+<tbody>
+<sc-for list="{{rows}}" as="p" hint-placeholder-count="7">
+<tr>
+<td style="font-weight: 800">{{p.name}}</td>
+<td class="num" style="color: var(--mu)">{{p.sku}}</td>
+<td class="num">{{p.price}}</td>
+<td><span style="display: flex; align-items: center; gap: 10px"><span style="width: 80px; height: 6px; border-radius: 6px; background: var(--line)"><span style="display: block; height: 6px; border-radius: 6px; width: {{p.w}}; background: {{p.color}}"></span></span><span class="num" style="font-weight: 800">{{p.qty}}</span></span></td>
+<td><span class="pill" style="background: {{p.sbg}}; color: {{p.sfg}}">{{p.st}}</span></td>
+<td class="num">{{p.out}}</td>
+<td><button class="btn" style="height: 32px; padding: 0 12px; font-size: 12px">Ajustar</button></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+
+<div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<section style="border-radius: 24px; padding: 18px; display: flex; flex-direction: column; gap: 10px; background: var(--ors); border: 1px solid var(--gb)">
+<span style="font-size: 12px; font-weight: 800; color: var(--or); letter-spacing: .06em">DEMANDA PERDIDA</span>
+<span style="font-size: 15px; line-height: 21px; font-weight: 800">Runner Pro azul 42 está esgotado e 3 clientes pediram esta semana</span>
+<button class="btn" style="align-self: flex-start">Avisar clientes quando chegar</button>
+</section>
+<section class="g" style="border-radius: 24px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 800">Movimentações recentes</h2>
+<div style="display: flex; gap: 12px; align-items: flex-start"><span class="num" style="flex: none; width: 40px; font-size: 14px; font-weight: 800; color: var(--rd)">−1</span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 700">Runner Pro 38 preto</span><span style="font-size: 12px; color: var(--mu); font-weight: 600">Venda recuperada pela IA · há 2 min</span></span></div>
+<div style="display: flex; gap: 12px; align-items: flex-start"><span class="num" style="flex: none; width: 40px; font-size: 14px; font-weight: 800; color: var(--rd)">−1</span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 700">Trail X cinza 40</span><span style="font-size: 12px; color: var(--mu); font-weight: 600">Venda recuperada pela IA · há 1 h</span></span></div>
+<div style="display: flex; gap: 12px; align-items: flex-start"><span class="num" style="flex: none; width: 40px; font-size: 14px; font-weight: 800; color: var(--rd)">−1</span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 700">Slide Comfort 41</span><span style="font-size: 12px; color: var(--mu); font-weight: 600">Venda por Bia (atendente) · há 5 h</span></span></div>
+<div style="display: flex; gap: 12px; align-items: flex-start"><span class="num" style="flex: none; width: 40px; font-size: 14px; font-weight: 800; color: var(--act)">+24</span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 700">Kit meias (3 pares)</span><span style="font-size: 12px; color: var(--mu); font-weight: 600">Importação CSV · ontem</span></span></div>
+</section>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["escuro","claro"],"default":"claro","section":"Tema"},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { f: 'todos' }; }
+  renderVals() {
+    var self = this;
+    var all = [
+      ['Runner Pro preto 38', 'RP-38-PT', 'R$ 349,90', 2, 20, 9],
+      ['Runner Pro azul 42', 'RP-42-AZ', 'R$ 349,90', 0, 20, 6],
+      ['Trail X cinza 40', 'TX-40-CZ', 'R$ 429,90', 14, 20, 7],
+      ['Slide Comfort preto 39', 'SC-39-PT', 'R$ 119,90', 4, 30, 11],
+      ['Slide Comfort preto 41', 'SC-41-PT', 'R$ 119,90', 0, 30, 8],
+      ['Kit meias (3 pares)', 'KM-U-MX', 'R$ 129,90', 56, 80, 21],
+      ['Runner Pro branco 37', 'RP-37-BR', 'R$ 349,90', 5, 20, 4]
+    ];
+    var cur = this.state.f;
+    return {
+      tema: this.props.tema === 'escuro' ? 'escuro' : 'claro',
+      filters: [['todos', 'Todos'], ['baixa', 'Em baixa'], ['esg', 'Esgotados']].map(function (o) {
+        var on = cur === o[0];
+        return { label: o[1], on: on ? 'true' : 'false', bg: on ? 'var(--ac)' : 'transparent', fg: on ? 'var(--onac)' : 'var(--tx)', pick: function () { self.setState({ f: o[0] }); } };
+      }),
+      rows: all.filter(function (p) { return cur === 'todos' || (cur === 'baixa' ? (p[3] > 0 && p[3] <= 5) : p[3] === 0); }).map(function (p) {
+        var s = p[3] === 0 ? ['Esgotado', 'var(--rd)', 'var(--rds)', 'var(--rd)'] : (p[3] <= 5 ? ['Em baixa', 'var(--or)', 'var(--ors)', 'var(--or)'] : ['Ok', 'var(--ac)', 'var(--acs)', 'var(--act)']);
+        return { name: p[0], sku: p[1], price: p[2], qty: p[3], w: Math.max(2, Math.round(p[3] / p[4] * 100)) + '%', color: s[1], st: s[0], sbg: s[2], sfg: s[3], out: p[5] };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

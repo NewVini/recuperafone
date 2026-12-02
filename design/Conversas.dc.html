@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Recuperafone — Conversas</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.rf{--bg:#070908;--glass:rgba(255,255,255,.055);--gb:rgba(255,255,255,.11);--glass2:rgba(255,255,255,.09);--tx:#F2F5F3;--mu:#9AA5A0;--ac:#2BD97C;--act:#2BD97C;--acs:rgba(43,217,124,.14);--onac:#04140A;--or:#F5B544;--ors:rgba(245,181,68,.14);--bl:#7AB8FF;--bls:rgba(122,184,255,.14);--rd:#FF8A8A;--rds:rgba(255,122,122,.14);--glow:rgba(43,217,124,.30);--glow2:rgba(43,217,124,.12);--line:rgba(255,255,255,.08);font-family:Manrope,system-ui,sans-serif;color:var(--tx);background:var(--bg)}
+.rf.claro{--bg:#DCE0DE;--glass:rgba(255,255,255,.55);--gb:rgba(255,255,255,.9);--glass2:rgba(255,255,255,.78);--tx:#101513;--mu:#4A5450;--act:#0B7A43;--acs:rgba(22,163,74,.16);--or:#8A5300;--ors:rgba(245,165,36,.22);--bl:#1F5FAF;--bls:rgba(90,169,255,.22);--rd:#B42318;--rds:rgba(220,60,40,.14);--glow:rgba(43,217,124,.38);--glow2:rgba(120,130,125,.30);--line:rgba(16,21,19,.09)}
+.g{background:var(--glass);border:1px solid var(--gb);backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%)}
+.glow{position:absolute;border-radius:50%;filter:blur(64px);pointer-events:none}
+.num{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.live{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.chips::-webkit-scrollbar{display:none}
+button,input{font-family:inherit}
+input::placeholder{color:var(--mu)}
+a{color:var(--act)}a:hover{color:var(--tx)}
+</style>
+</helmet>
+<div class="rf {{tema}}" style="position: relative; width: 390px; height: 844px; overflow: hidden; box-sizing: border-box">
+<div class="glow" style="width: 320px; height: 320px; left: 160px; top: -140px; background: var(--glow)"></div>
+<div class="glow" style="width: 280px; height: 280px; left: -160px; top: 460px; background: var(--glow2)"></div>
+
+<main style="position: relative; padding: 24px 20px 0; display: flex; flex-direction: column; gap: 14px">
+<header style="display: flex; align-items: center; justify-content: space-between; height: 44px">
+<div style="display: flex; align-items: center; gap: 10px">
+<h1 style="margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -.02em">Conversas</h1>
+<span style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--act); background: var(--acs); padding: 5px 10px; border-radius: 999px"><span class="live" style="width: 7px; height: 7px; border-radius: 50%; background: var(--ac)"></span>Ao vivo</span>
+</div>
+<div style="display: flex; gap: 8px"><a href="Clientes.dc.html" class="g" aria-label="Clientes" style="width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: var(--tx)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></svg></a>
+<a href="Filas.dc.html" class="g" aria-label="Filas e regras" style="width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: var(--tx)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8L3 5z"/></svg></a></div>
+</header>
+
+<label class="g" style="display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 14px; border-radius: 16px; box-sizing: border-box; color: var(--mu)">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Buscar conversa</span>
+<input type="search" placeholder="Buscar por nome, telefone ou produto" style="flex: 1; border: 0; background: transparent; outline: none; font-size: 14px; color: var(--tx)">
+</label>
+
+<div class="chips" role="tablist" aria-label="Filas de atendimento" style="display: flex; gap: 8px; overflow-x: auto; margin: 0 -20px; padding: 0 20px">
+<sc-for list="{{queues}}" as="q" hint-placeholder-count="5">
+<button role="tab" aria-selected="{{q.on}}" onClick="{{q.pick}}" style="flex: none; height: 38px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--gb); cursor: pointer; display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; background: {{q.bg}}; color: {{q.fg}}">{{q.label}}<span class="num" style="font-size: 11px; font-weight: 800; padding: 2px 6px; border-radius: 999px; background: var(--line)">{{q.count}}</span></button>
+</sc-for>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{items}}" as="c" hint-placeholder-count="5">
+<a href="Chat.dc.html" class="g" style="display: flex; gap: 12px; padding: 12px; border-radius: 18px; text-decoration: none; color: var(--tx)">
+<span style="flex: none; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; background: {{c.avBg}}; color: {{c.avFg}}">{{c.ini}}</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<span style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="font-weight: 800; font-size: 15px">{{c.name}}</span><span style="font-size: 12px; color: var(--mu); font-weight: 600; flex: none">{{c.time}}</span></span>
+<span style="display: flex; justify-content: space-between; gap: 8px"><span style="font-size: 13px; color: var(--mu); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{c.msg}}</span><sc-if value="{{c.unread}}" hint-placeholder-val="{{ false }}"><span class="num" style="flex: none; min-width: 20px; height: 20px; border-radius: 10px; background: var(--ac); color: var(--onac); font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center">{{c.unread}}</span></sc-if></span>
+<span style="display: flex; gap: 6px; flex-wrap: wrap">
+<span style="font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: {{c.qBg}}; color: {{c.qFg}}">{{c.qLabel}}</span>
+<sc-if value="{{c.sold}}" hint-placeholder-val="{{ false }}"><span style="display: flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: var(--ac); color: var(--onac)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Venda recuperada</span></sc-if>
+<sc-if value="{{c.status}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: var(--line); color: var(--mu)">{{c.status}}</span></sc-if>
+</span>
+</span>
+</a>
+</sc-for>
+</div>
+</main>
+
+<nav class="g" aria-label="Navegação principal" style="position: absolute; left: 12px; right: 12px; bottom: 20px; height: 68px; border-radius: 24px; display: flex; align-items: center; padding: 0 6px; box-sizing: border-box">
+<a href="Main.dc.html" style="flex: 1; height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: var(--mu); font-size: 11px; font-weight: 700"><span style="display: flex; align-items: center; justify-content: center; width: 46px; height: 30px; border-radius: 12px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>Painel</a>
+<a href="Conversas.dc.html" aria-current="page" style="flex: 1; height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: var(--act); font-size: 11px; font-weight: 700"><span style="display: flex; align-items: center; justify-content: center; width: 46px; height: 30px; border-radius: 12px; background: var(--acs)"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span>Conversas</a>
+<a href="Estoque.dc.html" style="flex: 1; height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: var(--mu); font-size: 11px; font-weight: 700"><span style="display: flex; align-items: center; justify-content: center; width: 46px; height: 30px; border-radius: 12px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></span>Estoque</a>
+<a href="Config.dc.html" style="flex: 1; height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: var(--mu); font-size: 11px; font-weight: 700"><span style="display: flex; align-items: center; justify-content: center; width: 46px; height: 30px; border-radius: 12px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></span>Config.</a>
+<a href="Perfil.dc.html" style="flex: 1; height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: var(--mu); font-size: 11px; font-weight: 700"><span style="display: flex; align-items: center; justify-content: center; width: 46px; height: 30px; border-radius: 12px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>Perfil</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["escuro","claro"],"default":"escuro","section":"Tema"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { q: 'todas' }; }
+  renderVals() {
+    var self = this;
+    var Q = {
+      novos: { label: 'Novo', bg: 'var(--bls)', fg: 'var(--bl)' },
+      rec: { label: 'Em recuperação', bg: 'var(--ors)', fg: 'var(--or)' },
+      antigos: { label: 'Antigo sem resposta', bg: 'var(--line)', fg: 'var(--mu)' }
+    };
+    var all = [
+      { ini: 'CM', name: 'Carla Mendes', time: '2 min', msg: 'Fechado! Manda o pix que já pago', q: 'rec', sold: true, status: '', unread: 0 },
+      { ini: 'RS', name: 'Rafael Souza', time: 'agora', msg: 'Tem o Runner Pro azul no 42?', q: 'novos', sold: false, status: 'IA respondendo…', unread: 2 },
+      { ini: 'JP', name: 'Juliana Prado', time: '18 min', msg: 'Vou pensar e te aviso', q: 'rec', sold: false, status: 'Follow-up em 6h', unread: 0 },
+      { ini: 'ML', name: 'Marcos Lima', time: '32 min', msg: 'Qual o prazo de entrega para Fortaleza?', q: 'novos', sold: false, status: 'Atendente: Bia', unread: 1 },
+      { ini: 'DA', name: 'Diego Alves', time: '1 h', msg: 'Pode ser no cartão em 3x', q: 'rec', sold: true, status: '', unread: 0 },
+      { ini: 'PG', name: 'Patrícia Gomes', time: '34 d', msg: 'Ok, obrigada', q: 'antigos', sold: false, status: 'Reativação agendada', unread: 0 },
+      { ini: 'AR', name: 'Ana Ribeiro', time: '41 d', msg: 'Ainda tem o kit presente?', q: 'antigos', sold: false, status: '', unread: 0 }
+    ];
+    var tabs = [['todas', 'Todas', '48'], ['novos', 'Novos', '12'], ['rec', 'Em recuperação', '21'], ['antigos', 'Sem resposta', '9'], ['vendas', 'Recuperadas', '6']];
+    var cur = this.state.q;
+    var list = all.filter(function (c) {
+      if (cur === 'todas') return true;
+      if (cur === 'vendas') return c.sold;
+      return c.q === cur;
+    });
+    return {
+      tema: this.props.tema === 'claro' ? 'claro' : 'escuro',
+      queues: tabs.map(function (t) {
+        var on = cur === t[0];
+        return { label: t[1], count: t[2], on: on ? 'true' : 'false', bg: on ? 'var(--ac)' : 'var(--glass)', fg: on ? 'var(--onac)' : 'var(--tx)', pick: function () { self.setState({ q: t[0] }); } };
+      }),
+      items: list.map(function (c) {
+        var s = Q[c.q];
+        return Object.assign({}, c, { qLabel: s.label, qBg: s.bg, qFg: s.fg, avBg: c.sold ? 'var(--acs)' : s.bg, avFg: c.sold ? 'var(--act)' : s.fg, unread: c.unread || false, status: c.status || false });
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

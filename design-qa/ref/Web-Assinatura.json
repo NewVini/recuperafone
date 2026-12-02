@@ -1,0 +1,2273 @@
+{
+ "size": {
+  "w": 1440,
+  "h": 1000
+ },
+ "viewport": {
+  "w": 1440,
+  "h": 1000
+ },
+ "texts": [
+  {
+   "t": "Recuperafone",
+   "kind": "text",
+   "tag": "span",
+   "path": "x-dc > div.rf.escuro > aside.g > div > span",
+   "x": 89,
+   "y": 50,
+   "w": 114,
+   "h": 20,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "17px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "aside",
+     "path": "x-dc > div.rf.escuro > aside.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "24px",
+     "padding": "20px 14px 20px 14px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 20,
+     "y": 20,
+     "w": 221,
+     "h": 566
+    }
+   }
+  },
+  {
+   "t": "Painel",
+   "kind": "text",
+   "tag": "a",
+   "path": "x-dc > div.rf.escuro > aside.g > nav[aria-label=\"Navegação principal\"] > a",
+   "x": 78,
+   "y": 113,
+   "w": 42,
+   "h": 17,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.escuro > aside.g > nav[aria-label=\"Navegação principal\"] > a",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "12px",
+     "padding": "0px 12px 0px 12px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 35,
+     "y": 99,
+     "w": 191,
+     "h": 44
+    }
+   }
+  },
+  {
+   "t": "Conversas",
+   "kind": "text",
+   "tag": "a",
+   "path": "x-dc > div.rf.escuro > aside.g > nav[aria-label=\"Navegação principal\"] > a",
+   "x": 78,
+   "y": 159,
+   "w": 73,
+   "h": 17,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.escuro > aside.g > nav[aria-label=\"Navegação principal\"] > a",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "12px",
+     "padding": "0px 12px 0px 12px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 35,
+     "y": 145,
+     "w": 191,
+     "h": 44
+    }
+   }
+  },
+  {
+   "t": "48",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > aside.g > nav[aria-label=\"Navegação principal\"] > a > span.num",
+   "x": 193,
+   "y": 160,
+   "w": 14,
+   "h": 14,
+   "style": {
+    "color": "rgb(4, 20, 10)",
+    "fontSize": "11px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "span",
+     "path": "div.rf.escuro > aside.g > nav[aria-label=\"Navegação principal\"] > a > span.num",
+     "backgroundColor": "rgb(43, 217, 124)",
+     "borderRadius": "999px",
+     "padding": "2px 7px 2px 7px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 186,
+     "y": 158,
+     "w": 28,
+     "h": 18
+    }
+   }
+  },
+  {
+   "t": "Clientes",
+   "kind": "text",
+   "tag": "a",
+   "path": "x-dc > div.rf.escuro > aside.g > nav[aria-label=\"Navegação principal\"] > a",
+   "x": 78,
+   "y": 205,
+   "w": 56,
+   "h": 17,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.escuro > aside.g > nav[aria-label=\"Navegação principal\"] > a",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "12px",
+     "padding": "0px 12px 0px 12px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 35,
+     "y": 191,
+     "w": 191,
+     "h": 44
+    }
+   }
+  },
+  {
+   "t": "Estoque",
+   "kind": "text",
+   "tag": "a",
+   "path": "x-dc > div.rf.escuro > aside.g > nav[aria-label=\"Navegação principal\"] > a",
+   "x": 78,
+   "y": 251,
+   "w": 56,
+   "h": 17,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.escuro > aside.g > nav[aria-label=\"Navegação principal\"] > a",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "12px",
+     "padding": "0px 12px 0px 12px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 35,
+     "y": 237,
+     "w": 191,
+     "h": 44
+    }
+   }
+  },
+  {
+   "t": "Filas e regras",
+   "kind": "text",
+   "tag": "a",
+   "path": "x-dc > div.rf.escuro > aside.g > nav[aria-label=\"Navegação principal\"] > a",
+   "x": 78,
+   "y": 297,
+   "w": 91,
+   "h": 17,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.escuro > aside.g > nav[aria-label=\"Navegação principal\"] > a",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "12px",
+     "padding": "0px 12px 0px 12px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 35,
+     "y": 283,
+     "w": 191,
+     "h": 44
+    }
+   }
+  },
+  {
+   "t": "Configuração",
+   "kind": "text",
+   "tag": "a",
+   "path": "x-dc > div.rf.escuro > aside.g > nav[aria-label=\"Navegação principal\"] > a",
+   "x": 78,
+   "y": 343,
+   "w": 93,
+   "h": 17,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.escuro > aside.g > nav[aria-label=\"Navegação principal\"] > a",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "12px",
+     "padding": "0px 12px 0px 12px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 35,
+     "y": 329,
+     "w": 191,
+     "h": 44
+    }
+   }
+  },
+  {
+   "t": "Assinatura",
+   "kind": "text",
+   "tag": "a",
+   "path": "x-dc > div.rf.escuro > aside.g > nav[aria-label=\"Navegação principal\"] > a.on",
+   "x": 78,
+   "y": 389,
+   "w": 74,
+   "h": 17,
+   "style": {
+    "color": "rgb(43, 217, 124)",
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.escuro > aside.g > nav[aria-label=\"Navegação principal\"] > a.on",
+     "backgroundColor": "rgba(43, 217, 124, 0.14)",
+     "borderRadius": "12px",
+     "padding": "0px 12px 0px 12px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 35,
+     "y": 375,
+     "w": 191,
+     "h": 44
+    }
+   }
+  },
+  {
+   "t": "Meu perfil",
+   "kind": "text",
+   "tag": "a",
+   "path": "x-dc > div.rf.escuro > aside.g > nav[aria-label=\"Navegação principal\"] > a",
+   "x": 78,
+   "y": 435,
+   "w": 70,
+   "h": 17,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "a",
+     "path": "x-dc > div.rf.escuro > aside.g > nav[aria-label=\"Navegação principal\"] > a",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "12px",
+     "padding": "0px 12px 0px 12px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 35,
+     "y": 421,
+     "w": 191,
+     "h": 44
+    }
+   }
+  },
+  {
+   "t": "Leads do mês",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > aside.g > div > span > span",
+   "x": 49,
+   "y": 499,
+   "w": 81,
+   "h": 15,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "12px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro > aside.g > div",
+     "backgroundColor": "rgba(255, 255, 255, 0.08)",
+     "borderRadius": "16px",
+     "padding": "14px 14px 14px 14px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 35,
+     "y": 485,
+     "w": 191,
+     "h": 80
+    }
+   }
+  },
+  {
+   "t": "742 / 1.000",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > aside.g > div > span > span.num",
+   "x": 146,
+   "y": 499,
+   "w": 66,
+   "h": 15,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "12px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro > aside.g > div",
+     "backgroundColor": "rgba(255, 255, 255, 0.08)",
+     "borderRadius": "16px",
+     "padding": "14px 14px 14px 14px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 35,
+     "y": 485,
+     "w": 191,
+     "h": 80
+    }
+   }
+  },
+  {
+   "t": "Chip conectado",
+   "kind": "text",
+   "tag": "span",
+   "path": "x-dc > div.rf.escuro > aside.g > div > span",
+   "x": 62,
+   "y": 536,
+   "w": 92,
+   "h": 15,
+   "style": {
+    "color": "rgb(43, 217, 124)",
+    "fontSize": "12px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro > aside.g > div",
+     "backgroundColor": "rgba(255, 255, 255, 0.08)",
+     "borderRadius": "16px",
+     "padding": "14px 14px 14px 14px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 35,
+     "y": 485,
+     "w": 191,
+     "h": 80
+    }
+   }
+  },
+  {
+   "t": "Você paga pelo número de leads atendidos no mês",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > main > header > div > span",
+   "x": 261,
+   "y": 21,
+   "w": 319,
+   "h": 16,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "13px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro",
+     "backgroundColor": "rgb(7, 9, 8)",
+     "borderRadius": "0px",
+     "padding": "20px 20px 20px 20px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 0,
+     "y": 0,
+     "w": 1440,
+     "h": 1000
+    }
+   }
+  },
+  {
+   "t": "Assinatura",
+   "kind": "text",
+   "tag": "h1",
+   "path": "div.rf.escuro > main > header > div > h1",
+   "x": 261,
+   "y": 37,
+   "w": 146,
+   "h": 34,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "28px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "div",
+     "path": "x-dc > div.rf.escuro",
+     "backgroundColor": "rgb(7, 9, 8)",
+     "borderRadius": "0px",
+     "padding": "20px 20px 20px 20px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 0,
+     "y": 0,
+     "w": 1440,
+     "h": 1000
+    }
+   }
+  },
+  {
+   "t": "Uso de novembro · Plano Crescimento",
+   "kind": "text",
+   "tag": "span",
+   "path": "main > div > section.g > div > span",
+   "x": 284,
+   "y": 115,
+   "w": 260,
+   "h": 17,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "section",
+     "path": "x-dc > div.rf.escuro > main > div > section.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "24px",
+     "padding": "22px 22px 22px 22px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 261,
+     "y": 92,
+     "w": 715,
+     "h": 221
+    }
+   }
+  },
+  {
+   "t": "Renova em 01/12/2026",
+   "kind": "text",
+   "tag": "span",
+   "path": "main > div > section.g > div > span",
+   "x": 808,
+   "y": 116,
+   "w": 145,
+   "h": 16,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "13px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "section",
+     "path": "x-dc > div.rf.escuro > main > div > section.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "24px",
+     "padding": "22px 22px 22px 22px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 261,
+     "y": 92,
+     "w": 715,
+     "h": 221
+    }
+   }
+  },
+  {
+   "t": "742",
+   "kind": "text",
+   "tag": "span",
+   "path": "main > div > section.g > div > span.num",
+   "x": 284,
+   "y": 144,
+   "w": 83,
+   "h": 54,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "44px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "section",
+     "path": "x-dc > div.rf.escuro > main > div > section.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "24px",
+     "padding": "22px 22px 22px 22px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 261,
+     "y": 92,
+     "w": 715,
+     "h": 221
+    }
+   }
+  },
+  {
+   "t": "de 1.000 leads",
+   "kind": "text",
+   "tag": "span",
+   "path": "main > div > section.g > div > span.num",
+   "x": 374,
+   "y": 171,
+   "w": 119,
+   "h": 20,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "17px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "section",
+     "path": "x-dc > div.rf.escuro > main > div > section.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "24px",
+     "padding": "22px 22px 22px 22px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 261,
+     "y": 92,
+     "w": 715,
+     "h": 221
+    }
+   }
+  },
+  {
+   "t": "Previsão para o fim do mês:",
+   "kind": "text",
+   "tag": "span",
+   "path": "main > div > section.g > div > span",
+   "x": 284,
+   "y": 234,
+   "w": 164,
+   "h": 15,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "12px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "section",
+     "path": "x-dc > div.rf.escuro > main > div > section.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "24px",
+     "padding": "22px 22px 22px 22px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 261,
+     "y": 92,
+     "w": 715,
+     "h": 221
+    }
+   }
+  },
+  {
+   "t": "≈ 1.110 leads",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > section.g > div > span > span.num",
+   "x": 448,
+   "y": 234,
+   "w": 77,
+   "h": 15,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "12px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "section",
+     "path": "x-dc > div.rf.escuro > main > div > section.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "24px",
+     "padding": "22px 22px 22px 22px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 261,
+     "y": 92,
+     "w": 715,
+     "h": 221
+    }
+   }
+  },
+  {
+   "t": "Aviso aos 90%",
+   "kind": "text",
+   "tag": "span",
+   "path": "main > div > section.g > div > span",
+   "x": 865,
+   "y": 234,
+   "w": 87,
+   "h": 15,
+   "style": {
+    "color": "rgb(245, 181, 68)",
+    "fontSize": "12px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "section",
+     "path": "x-dc > div.rf.escuro > main > div > section.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "24px",
+     "padding": "22px 22px 22px 22px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 261,
+     "y": 92,
+     "w": 715,
+     "h": 221
+    }
+   }
+  },
+  {
+   "t": "Se passar do limite",
+   "kind": "text",
+   "tag": "h2",
+   "path": "div.rf.escuro > main > div > section.g > h2",
+   "x": 1013,
+   "y": 115,
+   "w": 149,
+   "h": 20,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "16px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "section",
+     "path": "x-dc > div.rf.escuro > main > div > section.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "24px",
+     "padding": "22px 22px 22px 22px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 990,
+     "y": 92,
+     "w": 430,
+     "h": 221
+    }
+   }
+  },
+  {
+   "t": "Cobrar lead extra",
+   "kind": "text",
+   "tag": "span",
+   "path": "section.g > div[aria-label=\"Política de excedente\"] > button > span > span",
+   "x": 1052,
+   "y": 160,
+   "w": 119,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "main > div > section.g > div[aria-label=\"Política de excedente\"] > button",
+     "backgroundColor": "rgba(43, 217, 124, 0.14)",
+     "borderRadius": "14px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgb(43, 217, 124)",
+     "borderWidth": "1px",
+     "x": 1013,
+     "y": 147,
+     "w": 384,
+     "h": 75
+    }
+   }
+  },
+  {
+   "t": "A IA continua atendendo. Cada lead a mais custa o valor do plano.",
+   "kind": "text",
+   "tag": "span",
+   "path": "section.g > div[aria-label=\"Política de excedente\"] > button > span > span",
+   "x": 1052,
+   "y": 179,
+   "w": 325,
+   "h": 30,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "12px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "button",
+     "path": "main > div > section.g > div[aria-label=\"Política de excedente\"] > button",
+     "backgroundColor": "rgba(43, 217, 124, 0.14)",
+     "borderRadius": "14px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgb(43, 217, 124)",
+     "borderWidth": "1px",
+     "x": 1013,
+     "y": 147,
+     "w": 384,
+     "h": 75
+    }
+   }
+  },
+  {
+   "t": "Pausar a IA",
+   "kind": "text",
+   "tag": "span",
+   "path": "section.g > div[aria-label=\"Política de excedente\"] > button > span > span",
+   "x": 1052,
+   "y": 243,
+   "w": 77,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "main > div > section.g > div[aria-label=\"Política de excedente\"] > button",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "14px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 1013,
+     "y": 230,
+     "w": 384,
+     "h": 60
+    }
+   }
+  },
+  {
+   "t": "Novos leads vão direto para a equipe até a renovação.",
+   "kind": "text",
+   "tag": "span",
+   "path": "section.g > div[aria-label=\"Política de excedente\"] > button > span > span",
+   "x": 1052,
+   "y": 262,
+   "w": 313,
+   "h": 15,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "12px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "button",
+     "path": "main > div > section.g > div[aria-label=\"Política de excedente\"] > button",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "14px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 1013,
+     "y": 230,
+     "w": 384,
+     "h": 60
+    }
+   }
+  },
+  {
+   "t": "Start",
+   "kind": "text",
+   "tag": "span",
+   "path": "main > div[aria-label=\"Planos\"] > button.g > span > span",
+   "x": 282,
+   "y": 354,
+   "w": 42,
+   "h": 20,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "17px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.escuro > main > div[aria-label=\"Planos\"] > button.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "24px",
+     "padding": "20px 20px 20px 20px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 261,
+     "y": 333,
+     "w": 279,
+     "h": 181
+    }
+   }
+  },
+  {
+   "t": "R$ 97",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > main > div[aria-label=\"Planos\"] > button.g > span.num",
+   "x": 282,
+   "y": 384,
+   "w": 83,
+   "h": 36,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "30px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.escuro > main > div[aria-label=\"Planos\"] > button.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "24px",
+     "padding": "20px 20px 20px 20px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 261,
+     "y": 333,
+     "w": 279,
+     "h": 181
+    }
+   }
+  },
+  {
+   "t": "/mês",
+   "kind": "text",
+   "tag": "span",
+   "path": "main > div[aria-label=\"Planos\"] > button.g > span.num > span",
+   "x": 365,
+   "y": 400,
+   "w": 32,
+   "h": 16,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "13px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.escuro > main > div[aria-label=\"Planos\"] > button.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "24px",
+     "padding": "20px 20px 20px 20px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 261,
+     "y": 333,
+     "w": 279,
+     "h": 181
+    }
+   }
+  },
+  {
+   "t": "até 300 leads · R$ 0,40 extra",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > main > div[aria-label=\"Planos\"] > button.g > span.num",
+   "x": 282,
+   "y": 430,
+   "w": 176,
+   "h": 16,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "13px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.escuro > main > div[aria-label=\"Planos\"] > button.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "24px",
+     "padding": "20px 20px 20px 20px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 261,
+     "y": 333,
+     "w": 279,
+     "h": 181
+    }
+   }
+  },
+  {
+   "t": "Para quem está começando a vender pelo WhatsApp.",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > main > div[aria-label=\"Planos\"] > button.g > span",
+   "x": 282,
+   "y": 457,
+   "w": 215,
+   "h": 33,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "12px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.escuro > main > div[aria-label=\"Planos\"] > button.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "24px",
+     "padding": "20px 20px 20px 20px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 261,
+     "y": 333,
+     "w": 279,
+     "h": 181
+    }
+   }
+  },
+  {
+   "t": "Crescimento",
+   "kind": "text",
+   "tag": "span",
+   "path": "main > div[aria-label=\"Planos\"] > button.g > span > span",
+   "x": 575,
+   "y": 355,
+   "w": 108,
+   "h": 20,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "17px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.escuro > main > div[aria-label=\"Planos\"] > button.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "24px",
+     "padding": "20px 20px 20px 20px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 554,
+     "y": 333,
+     "w": 279,
+     "h": 181
+    }
+   }
+  },
+  {
+   "t": "Seu plano",
+   "kind": "text",
+   "tag": "span",
+   "path": "main > div[aria-label=\"Planos\"] > button.g > span > span.pill",
+   "x": 745,
+   "y": 357,
+   "w": 58,
+   "h": 15,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "12px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "span",
+     "path": "main > div[aria-label=\"Planos\"] > button.g > span > span.pill",
+     "backgroundColor": "rgba(255, 255, 255, 0.08)",
+     "borderRadius": "999px",
+     "padding": "3px 9px 3px 9px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 736,
+     "y": 354,
+     "w": 76,
+     "h": 21
+    }
+   }
+  },
+  {
+   "t": "R$ 247",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > main > div[aria-label=\"Planos\"] > button.g > span.num",
+   "x": 575,
+   "y": 385,
+   "w": 102,
+   "h": 36,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "30px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.escuro > main > div[aria-label=\"Planos\"] > button.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "24px",
+     "padding": "20px 20px 20px 20px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 554,
+     "y": 333,
+     "w": 279,
+     "h": 181
+    }
+   }
+  },
+  {
+   "t": "/mês",
+   "kind": "text",
+   "tag": "span",
+   "path": "main > div[aria-label=\"Planos\"] > button.g > span.num > span",
+   "x": 677,
+   "y": 401,
+   "w": 32,
+   "h": 16,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "13px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.escuro > main > div[aria-label=\"Planos\"] > button.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "24px",
+     "padding": "20px 20px 20px 20px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 554,
+     "y": 333,
+     "w": 279,
+     "h": 181
+    }
+   }
+  },
+  {
+   "t": "até 1.000 leads · R$ 0,35 extra",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > main > div[aria-label=\"Planos\"] > button.g > span.num",
+   "x": 575,
+   "y": 431,
+   "w": 187,
+   "h": 16,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "13px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.escuro > main > div[aria-label=\"Planos\"] > button.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "24px",
+     "padding": "20px 20px 20px 20px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 554,
+     "y": 333,
+     "w": 279,
+     "h": 181
+    }
+   }
+  },
+  {
+   "t": "Filas personalizadas, cupons automáticos e 3 atendentes.",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > main > div[aria-label=\"Planos\"] > button.g > span",
+   "x": 575,
+   "y": 458,
+   "w": 168,
+   "h": 33,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "12px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.escuro > main > div[aria-label=\"Planos\"] > button.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "24px",
+     "padding": "20px 20px 20px 20px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 554,
+     "y": 333,
+     "w": 279,
+     "h": 181
+    }
+   }
+  },
+  {
+   "t": "Escala",
+   "kind": "text",
+   "tag": "span",
+   "path": "main > div[aria-label=\"Planos\"] > button.g > span > span",
+   "x": 868,
+   "y": 355,
+   "w": 55,
+   "h": 20,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "17px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.escuro > main > div[aria-label=\"Planos\"] > button.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "24px",
+     "padding": "20px 20px 20px 20px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 847,
+     "y": 333,
+     "w": 279,
+     "h": 181
+    }
+   }
+  },
+  {
+   "t": "Recomendado",
+   "kind": "text",
+   "tag": "span",
+   "path": "main > div[aria-label=\"Planos\"] > button.g > span > span.pill",
+   "x": 1012,
+   "y": 357,
+   "w": 84,
+   "h": 15,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "12px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "span",
+     "path": "main > div[aria-label=\"Planos\"] > button.g > span > span.pill",
+     "backgroundColor": "rgba(255, 255, 255, 0.08)",
+     "borderRadius": "999px",
+     "padding": "3px 9px 3px 9px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 1003,
+     "y": 354,
+     "w": 102,
+     "h": 21
+    }
+   }
+  },
+  {
+   "t": "R$ 597",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > main > div[aria-label=\"Planos\"] > button.g > span.num",
+   "x": 868,
+   "y": 385,
+   "w": 102,
+   "h": 36,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "30px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.escuro > main > div[aria-label=\"Planos\"] > button.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "24px",
+     "padding": "20px 20px 20px 20px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 847,
+     "y": 333,
+     "w": 279,
+     "h": 181
+    }
+   }
+  },
+  {
+   "t": "/mês",
+   "kind": "text",
+   "tag": "span",
+   "path": "main > div[aria-label=\"Planos\"] > button.g > span.num > span",
+   "x": 971,
+   "y": 401,
+   "w": 32,
+   "h": 16,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "13px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.escuro > main > div[aria-label=\"Planos\"] > button.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "24px",
+     "padding": "20px 20px 20px 20px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 847,
+     "y": 333,
+     "w": 279,
+     "h": 181
+    }
+   }
+  },
+  {
+   "t": "até 3.000 leads · R$ 0,30 extra",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > main > div[aria-label=\"Planos\"] > button.g > span.num",
+   "x": 868,
+   "y": 431,
+   "w": 187,
+   "h": 16,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "13px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.escuro > main > div[aria-label=\"Planos\"] > button.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "24px",
+     "padding": "20px 20px 20px 20px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 847,
+     "y": 333,
+     "w": 279,
+     "h": 181
+    }
+   }
+  },
+  {
+   "t": "Até 3 chips, API e atendentes ilimitados.",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > main > div[aria-label=\"Planos\"] > button.g > span",
+   "x": 868,
+   "y": 458,
+   "w": 232,
+   "h": 15,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "12px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.escuro > main > div[aria-label=\"Planos\"] > button.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "24px",
+     "padding": "20px 20px 20px 20px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 847,
+     "y": 333,
+     "w": 279,
+     "h": 181
+    }
+   }
+  },
+  {
+   "t": "Sob medida",
+   "kind": "text",
+   "tag": "span",
+   "path": "main > div[aria-label=\"Planos\"] > button.g > span > span",
+   "x": 1162,
+   "y": 354,
+   "w": 99,
+   "h": 20,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "17px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.escuro > main > div[aria-label=\"Planos\"] > button.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "24px",
+     "padding": "20px 20px 20px 20px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 1141,
+     "y": 333,
+     "w": 279,
+     "h": 181
+    }
+   }
+  },
+  {
+   "t": "Consulte",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > main > div[aria-label=\"Planos\"] > button.g > span.num",
+   "x": 1162,
+   "y": 384,
+   "w": 130,
+   "h": 36,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "30px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.escuro > main > div[aria-label=\"Planos\"] > button.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "24px",
+     "padding": "20px 20px 20px 20px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 1141,
+     "y": 333,
+     "w": 279,
+     "h": 181
+    }
+   }
+  },
+  {
+   "t": "acima de 3.000 leads",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > main > div[aria-label=\"Planos\"] > button.g > span.num",
+   "x": 1162,
+   "y": 430,
+   "w": 131,
+   "h": 16,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "13px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.escuro > main > div[aria-label=\"Planos\"] > button.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "24px",
+     "padding": "20px 20px 20px 20px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 1141,
+     "y": 333,
+     "w": 279,
+     "h": 181
+    }
+   }
+  },
+  {
+   "t": "Várias lojas, SLA dedicado e implantação assistida.",
+   "kind": "text",
+   "tag": "span",
+   "path": "div.rf.escuro > main > div[aria-label=\"Planos\"] > button.g > span",
+   "x": 1162,
+   "y": 457,
+   "w": 164,
+   "h": 33,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "12px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "button",
+     "path": "x-dc > div.rf.escuro > main > div[aria-label=\"Planos\"] > button.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "24px",
+     "padding": "20px 20px 20px 20px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 1141,
+     "y": 333,
+     "w": 279,
+     "h": 181
+    }
+   }
+  },
+  {
+   "t": "Forma de pagamento",
+   "kind": "text",
+   "tag": "h2",
+   "path": "div.rf.escuro > main > div > section.g > h2",
+   "x": 284,
+   "y": 557,
+   "w": 167,
+   "h": 20,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "16px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "section",
+     "path": "x-dc > div.rf.escuro > main > div > section.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "24px",
+     "padding": "22px 22px 22px 22px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 261,
+     "y": 534,
+     "w": 453,
+     "h": 174
+    }
+   }
+  },
+  {
+   "t": "Cartão •••• 4821",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > section.g > div > span > span.num",
+   "x": 344,
+   "y": 593,
+   "w": 127,
+   "h": 20,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "16px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "section",
+     "path": "x-dc > div.rf.escuro > main > div > section.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "24px",
+     "padding": "22px 22px 22px 22px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 261,
+     "y": 534,
+     "w": 453,
+     "h": 174
+    }
+   }
+  },
+  {
+   "t": "Vence 08/2029 · cobrança todo dia 1º",
+   "kind": "text",
+   "tag": "span",
+   "path": "div > section.g > div > span > span",
+   "x": 344,
+   "y": 613,
+   "w": 218,
+   "h": 15,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "12px",
+    "fontWeight": "600",
+    "box": {
+     "tag": "section",
+     "path": "x-dc > div.rf.escuro > main > div > section.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "24px",
+     "padding": "22px 22px 22px 22px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 261,
+     "y": 534,
+     "w": 453,
+     "h": 174
+    }
+   }
+  },
+  {
+   "t": "Trocar",
+   "kind": "text",
+   "tag": "button",
+   "path": "main > div > section.g > div > button.btn",
+   "x": 632,
+   "y": 602,
+   "w": 42,
+   "h": 16,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "13px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "main > div > section.g > div > button.btn",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "12px",
+     "padding": "0px 16px 0px 16px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 615,
+     "y": 589,
+     "w": 76,
+     "h": 42
+    }
+   }
+  },
+  {
+   "t": "Pagar com pix ou boleto",
+   "kind": "text",
+   "tag": "button",
+   "path": "div.rf.escuro > main > div > section.g > button.btn",
+   "x": 301,
+   "y": 656,
+   "w": 153,
+   "h": 16,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "13px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "div.rf.escuro > main > div > section.g > button.btn",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "12px",
+     "padding": "0px 16px 0px 16px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 284,
+     "y": 643,
+     "w": 187,
+     "h": 42
+    }
+   }
+  },
+  {
+   "t": "Faturas",
+   "kind": "text",
+   "tag": "h2",
+   "path": "div.rf.escuro > main > div > section.g > h2",
+   "x": 749,
+   "y": 553,
+   "w": 60,
+   "h": 20,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "16px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "section",
+     "path": "x-dc > div.rf.escuro > main > div > section.g",
+     "backgroundColor": "rgba(255, 255, 255, 0.055)",
+     "borderRadius": "24px",
+     "padding": "18px 8px 8px 8px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 728,
+     "y": 534,
+     "w": 692,
+     "h": 254
+    }
+   }
+  },
+  {
+   "t": "Mês",
+   "kind": "text",
+   "tag": "th",
+   "path": "div > table > thead > tr > th",
+   "x": 749,
+   "y": 583,
+   "w": 25,
+   "h": 15,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "12px",
+    "fontWeight": "700"
+   }
+  },
+  {
+   "t": "Plano",
+   "kind": "text",
+   "tag": "th",
+   "path": "div > table > thead > tr > th",
+   "x": 881,
+   "y": 583,
+   "w": 33,
+   "h": 15,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "12px",
+    "fontWeight": "700"
+   }
+  },
+  {
+   "t": "Leads",
+   "kind": "text",
+   "tag": "th",
+   "path": "div > table > thead > tr > th",
+   "x": 989,
+   "y": 583,
+   "w": 35,
+   "h": 15,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "12px",
+    "fontWeight": "700"
+   }
+  },
+  {
+   "t": "Excedente",
+   "kind": "text",
+   "tag": "th",
+   "path": "div > table > thead > tr > th",
+   "x": 1095,
+   "y": 583,
+   "w": 62,
+   "h": 15,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "12px",
+    "fontWeight": "700"
+   }
+  },
+  {
+   "t": "Total",
+   "kind": "text",
+   "tag": "th",
+   "path": "div > table > thead > tr > th",
+   "x": 1204,
+   "y": 583,
+   "w": 29,
+   "h": 15,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "12px",
+    "fontWeight": "700"
+   }
+  },
+  {
+   "t": "Status",
+   "kind": "text",
+   "tag": "th",
+   "path": "div > table > thead > tr > th",
+   "x": 1296,
+   "y": 583,
+   "w": 38,
+   "h": 15,
+   "style": {
+    "color": "rgb(154, 165, 160)",
+    "fontSize": "12px",
+    "fontWeight": "700"
+   }
+  },
+  {
+   "t": "Novembro/2026",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td",
+   "x": 749,
+   "y": 629,
+   "w": 108,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 737,
+     "y": 609,
+     "w": 132,
+     "h": 57
+    }
+   }
+  },
+  {
+   "t": "Crescimento",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td",
+   "x": 881,
+   "y": 629,
+   "w": 84,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 869,
+     "y": 609,
+     "w": 108,
+     "h": 57
+    }
+   }
+  },
+  {
+   "t": "742 (parcial)",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td.num",
+   "x": 989,
+   "y": 629,
+   "w": 83,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td.num",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 977,
+     "y": 609,
+     "w": 107,
+     "h": 57
+    }
+   }
+  },
+  {
+   "t": "—",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td.num",
+   "x": 1095,
+   "y": 629,
+   "w": 14,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td.num",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 1083,
+     "y": 609,
+     "w": 108,
+     "h": 57
+    }
+   }
+  },
+  {
+   "t": "R$ 247,00",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td.num",
+   "x": 1204,
+   "y": 629,
+   "w": 69,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td.num",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 1192,
+     "y": 609,
+     "w": 93,
+     "h": 57
+    }
+   }
+  },
+  {
+   "t": "Paga",
+   "kind": "text",
+   "tag": "span",
+   "path": "table > tbody > tr > td > span.pill",
+   "x": 1305,
+   "y": 631,
+   "w": 29,
+   "h": 15,
+   "style": {
+    "color": "rgb(43, 217, 124)",
+    "fontSize": "12px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "span",
+     "path": "table > tbody > tr > td > span.pill",
+     "backgroundColor": "rgba(43, 217, 124, 0.14)",
+     "borderRadius": "999px",
+     "padding": "3px 9px 3px 9px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 1296,
+     "y": 628,
+     "w": 47,
+     "h": 21
+    }
+   }
+  },
+  {
+   "t": "Nota fiscal",
+   "kind": "text",
+   "tag": "button",
+   "path": "table > tbody > tr > td > button.btn",
+   "x": 1384,
+   "y": 630,
+   "w": 27,
+   "h": 15,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "12px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "table > tbody > tr > td > button.btn",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "12px",
+     "padding": "0px 16px 0px 16px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 1367,
+     "y": 621,
+     "w": 98,
+     "h": 32
+    }
+   }
+  },
+  {
+   "t": "Outubro/2026",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td",
+   "x": 749,
+   "y": 686,
+   "w": 93,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 737,
+     "y": 666,
+     "w": 132,
+     "h": 57
+    }
+   }
+  },
+  {
+   "t": "Crescimento",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td",
+   "x": 881,
+   "y": 686,
+   "w": 84,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 869,
+     "y": 666,
+     "w": 108,
+     "h": 57
+    }
+   }
+  },
+  {
+   "t": "1.046",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td.num",
+   "x": 989,
+   "y": 686,
+   "w": 39,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td.num",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 977,
+     "y": 666,
+     "w": 107,
+     "h": 57
+    }
+   }
+  },
+  {
+   "t": "46 × R$ 0,35",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td.num",
+   "x": 1095,
+   "y": 686,
+   "w": 84,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td.num",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 1083,
+     "y": 666,
+     "w": 108,
+     "h": 57
+    }
+   }
+  },
+  {
+   "t": "R$ 263,10",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td.num",
+   "x": 1204,
+   "y": 686,
+   "w": 69,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td.num",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 1192,
+     "y": 666,
+     "w": 93,
+     "h": 57
+    }
+   }
+  },
+  {
+   "t": "Paga",
+   "kind": "text",
+   "tag": "span",
+   "path": "table > tbody > tr > td > span.pill",
+   "x": 1305,
+   "y": 688,
+   "w": 29,
+   "h": 15,
+   "style": {
+    "color": "rgb(43, 217, 124)",
+    "fontSize": "12px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "span",
+     "path": "table > tbody > tr > td > span.pill",
+     "backgroundColor": "rgba(43, 217, 124, 0.14)",
+     "borderRadius": "999px",
+     "padding": "3px 9px 3px 9px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 1296,
+     "y": 685,
+     "w": 47,
+     "h": 21
+    }
+   }
+  },
+  {
+   "t": "Nota fiscal",
+   "kind": "text",
+   "tag": "button",
+   "path": "table > tbody > tr > td > button.btn",
+   "x": 1384,
+   "y": 687,
+   "w": 27,
+   "h": 15,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "12px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "table > tbody > tr > td > button.btn",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "12px",
+     "padding": "0px 16px 0px 16px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 1367,
+     "y": 678,
+     "w": 98,
+     "h": 32
+    }
+   }
+  },
+  {
+   "t": "Setembro/2026",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td",
+   "x": 749,
+   "y": 743,
+   "w": 104,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 737,
+     "y": 723,
+     "w": 132,
+     "h": 57
+    }
+   }
+  },
+  {
+   "t": "Start",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td",
+   "x": 881,
+   "y": 743,
+   "w": 32,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 869,
+     "y": 723,
+     "w": 108,
+     "h": 57
+    }
+   }
+  },
+  {
+   "t": "298",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td.num",
+   "x": 989,
+   "y": 743,
+   "w": 26,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td.num",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 977,
+     "y": 723,
+     "w": 107,
+     "h": 57
+    }
+   }
+  },
+  {
+   "t": "—",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td.num",
+   "x": 1095,
+   "y": 743,
+   "w": 14,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td.num",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 1083,
+     "y": 723,
+     "w": 108,
+     "h": 57
+    }
+   }
+  },
+  {
+   "t": "R$ 97,00",
+   "kind": "text",
+   "tag": "td",
+   "path": "div > table > tbody > tr > td.num",
+   "x": 1204,
+   "y": 743,
+   "w": 60,
+   "h": 17,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "14px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "td",
+     "path": "div > table > tbody > tr > td.num",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "borderRadius": "0px",
+     "padding": "12px 12px 12px 12px",
+     "borderColor": "rgba(255, 255, 255, 0.08)",
+     "borderWidth": "1px",
+     "x": 1192,
+     "y": 723,
+     "w": 93,
+     "h": 57
+    }
+   }
+  },
+  {
+   "t": "Paga",
+   "kind": "text",
+   "tag": "span",
+   "path": "table > tbody > tr > td > span.pill",
+   "x": 1305,
+   "y": 745,
+   "w": 29,
+   "h": 15,
+   "style": {
+    "color": "rgb(43, 217, 124)",
+    "fontSize": "12px",
+    "fontWeight": "700",
+    "box": {
+     "tag": "span",
+     "path": "table > tbody > tr > td > span.pill",
+     "backgroundColor": "rgba(43, 217, 124, 0.14)",
+     "borderRadius": "999px",
+     "padding": "3px 9px 3px 9px",
+     "borderColor": "none",
+     "borderWidth": "0px",
+     "x": 1296,
+     "y": 742,
+     "w": 47,
+     "h": 21
+    }
+   }
+  },
+  {
+   "t": "Nota fiscal",
+   "kind": "text",
+   "tag": "button",
+   "path": "table > tbody > tr > td > button.btn",
+   "x": 1384,
+   "y": 744,
+   "w": 27,
+   "h": 15,
+   "style": {
+    "color": "rgb(242, 245, 243)",
+    "fontSize": "12px",
+    "fontWeight": "800",
+    "box": {
+     "tag": "button",
+     "path": "table > tbody > tr > td > button.btn",
+     "backgroundColor": "rgba(255, 255, 255, 0.09)",
+     "borderRadius": "12px",
+     "padding": "0px 16px 0px 16px",
+     "borderColor": "rgba(255, 255, 255, 0.11)",
+     "borderWidth": "1px",
+     "x": 1367,
+     "y": 735,
+     "w": 98,
+     "h": 32
+    }
+   }
+  }
+ ],
+ "title": "Recuperafone — Assinatura",
+ "shim": {
+  "errors": [],
+  "warnings": []
+ },
+ "console": [],
+ "url": "http://127.0.0.1:38655/Web-Assinatura.dc.html?tema=escuro",
+ "sanity": {
+  "leftovers": [],
+  "scTags": 0,
+  "inlineHandlers": 0,
+  "rootSize": [
+   1440,
+   1000
+  ],
+  "elements": 177,
+  "stats": {
+   "loops": [
+    {
+     "list": "{{pols}}",
+     "as": "p",
+     "hint": "2",
+     "count": 2
+    },
+    {
+     "list": "{{plans}}",
+     "as": "p",
+     "hint": "4",
+     "count": 4
+    }
+   ],
+   "ifs": [
+    {
+     "value": "{{p.tag}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    },
+    {
+     "value": "{{p.tag}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{p.tag}}",
+     "hint": "{{ false }}",
+     "truthy": true
+    },
+    {
+     "value": "{{p.tag}}",
+     "hint": "{{ false }}",
+     "truthy": false
+    }
+   ],
+   "renders": 1
+  },
+  "preview": {
+   "width": 1440,
+   "height": 1000
+  },
+  "props": {
+   "tema": "escuro"
+  }
+ },
+ "screen": {
+  "name": "Web-Assinatura",
+  "route": "/#/assinatura",
+  "width": 1440,
+  "height": 1000,
+  "tema": "escuro",
+  "login": "owner"
+ }
+}

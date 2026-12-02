@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Recuperafone — Admin · Faturas</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.rf{--bg:#070908;--glass:rgba(255,255,255,.055);--gb:rgba(255,255,255,.11);--glass2:rgba(255,255,255,.09);--tx:#F2F5F3;--mu:#9AA5A0;--ac:#2BD97C;--act:#2BD97C;--acs:rgba(43,217,124,.14);--onac:#04140A;--or:#F5B544;--ors:rgba(245,181,68,.14);--bl:#7AB8FF;--bls:rgba(122,184,255,.14);--rd:#FF8A8A;--rds:rgba(255,122,122,.14);--glow:rgba(43,217,124,.24);--glow2:rgba(43,217,124,.10);--line:rgba(255,255,255,.08);--bar:rgba(255,255,255,.22);font-family:Manrope,system-ui,sans-serif;color:var(--tx);background:var(--bg)}
+.rf.claro{--bg:#DCE0DE;--glass:rgba(255,255,255,.55);--gb:rgba(255,255,255,.9);--glass2:rgba(255,255,255,.78);--tx:#101513;--mu:#4A5450;--act:#0B7A43;--acs:rgba(22,163,74,.16);--or:#8A5300;--ors:rgba(245,165,36,.22);--bl:#1F5FAF;--bls:rgba(90,169,255,.22);--rd:#B42318;--rds:rgba(220,60,40,.14);--glow:rgba(43,217,124,.34);--glow2:rgba(120,130,125,.30);--line:rgba(16,21,19,.09);--bar:rgba(16,21,19,.18)}
+.g{background:var(--glass);border:1px solid var(--gb);backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%)}
+.glow{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none}
+.num{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.nav a{display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:12px;text-decoration:none;color:var(--mu);font-size:14px;font-weight:700}
+.nav a:hover{background:var(--line);color:var(--tx)}
+.nav a.on{background:var(--acs);color:var(--act)}
+table{border-collapse:collapse;width:100%}
+th{font-size:12px;color:var(--mu);font-weight:700;text-align:left;padding:0 12px 10px;white-space:nowrap}
+td{font-size:14px;padding:12px;border-top:1px solid var(--line);white-space:nowrap}
+.fld{height:42px;border-radius:12px;border:1px solid var(--gb);background:var(--glass2);color:var(--tx);font:600 14px Manrope,system-ui,sans-serif;padding:0 12px;outline:none;width:100%;box-sizing:border-box}
+textarea.fld{height:auto;padding:12px;line-height:20px;resize:vertical;font-weight:500}
+.fld option{color:#101513}
+.fld::placeholder{color:var(--mu)}
+.btn{height:42px;padding:0 16px;border-radius:12px;border:1px solid var(--gb);background:var(--glass2);color:var(--tx);font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn.pri{background:var(--ac);color:var(--onac);border:0}
+.pill{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+button,input,select,textarea{font-family:inherit}
+a{color:var(--act)}a:hover{color:var(--tx)}
+</style>
+</helmet>
+<div class="rf {{tema}}" style="position: relative; min-height: 100vh; overflow: hidden; box-sizing: border-box; padding: 20px; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<div class="glow" style="width: 520px; height: 520px; left: -160px; top: -200px; background: var(--glow)"></div>
+<div class="glow" style="width: 520px; height: 520px; right: -200px; top: 460px; background: var(--glow2)"></div>
+
+<aside class="g" style="position: relative; flex: 1 1 220px; max-width: 260px; border-radius: 24px; padding: 20px 14px; display: flex; flex-direction: column; gap: 20px; box-sizing: border-box">
+<div style="display: flex; align-items: center; gap: 10px; padding: 0 6px">
+<span style="width: 38px; height: 38px; border-radius: 12px; background: var(--ac); color: var(--onac); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v5h-5"/><path d="M9 12l2 2 4-4"/></svg></span>
+<span style="display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 800; letter-spacing: -.02em">Recuperafone</span><span style="font-size: 11px; font-weight: 800; color: var(--act)">ADMIN</span></span>
+</div>
+<nav class="nav" aria-label="Navegação do admin" style="display: flex; flex-direction: column; gap: 2px">
+<a href="Admin.dc.html"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>Visão geral</a>
+<a href="Admin-Loja.dc.html"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg>Lojas</a>
+<a href="Admin-Faturas.dc.html" class="on" aria-current="page"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg>Faturas<span class="num" style="margin-left: auto; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: var(--rds); color: var(--rd)">4</span></a>
+<a href="Admin-Chips.dc.html"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>Chips e instâncias<span class="num" style="margin-left: auto; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: var(--ors); color: var(--or)">7</span></a>
+<a href="Admin.dc.html#ia"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5z"/></svg>Uso de IA</a>
+<a href="Admin.dc.html#logs"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Logs e auditoria</a>
+</nav>
+</aside>
+
+<main style="position: relative; flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px">
+<div style="display: flex; flex-direction: column"><span style="font-size: 13px; color: var(--mu); font-weight: 600">Cobranças de novembro de 2026</span><h1 style="margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -.02em">Faturas</h1></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><button class="btn">Exportar</button><button class="btn pri">Cobrar todas as vencidas</button></div>
+</header>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px">
+<div class="g" style="border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: var(--mu); font-weight: 600">Faturado no mês</span><span class="num" style="font-size: 28px; font-weight: 800">R$ 51.240</span><span style="font-size: 12px; color: var(--mu); font-weight: 700">inclui R$ 2.620 de excedente</span></div>
+<div class="g" style="border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: var(--mu); font-weight: 600">Recebido</span><span class="num" style="font-size: 28px; font-weight: 800; color: var(--act)">R$ 49.311</span></div>
+<div class="g" style="border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: var(--mu); font-weight: 600">Pendentes</span><span class="num" style="font-size: 28px; font-weight: 800">R$ 694</span><span style="font-size: 12px; color: var(--mu); font-weight: 700">vencem nos próximos 5 dias</span></div>
+<div class="g" style="border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: var(--mu); font-weight: 600">Vencidas</span><span class="num" style="font-size: 28px; font-weight: 800; color: var(--rd)">R$ 1.235</span><span style="font-size: 12px; color: var(--mu); font-weight: 700">4 lojas · inadimplência 2,4%</span></div>
+</div>
+
+<section class="g" style="border-radius: 24px; padding: 18px 8px 8px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 0 12px">
+<div role="tablist" aria-label="Status" style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="4">
+<button role="tab" aria-selected="{{f.on}}" onClick="{{f.pick}}" style="height: 34px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--gb); cursor: pointer; font-size: 12px; font-weight: 800; background: {{f.bg}}; color: {{f.fg}}">{{f.label}}</button>
+</sc-for>
+</div>
+<span style="font-size: 13px; color: var(--mu); font-weight: 700">Cobrança automática: cartão no dia 1º, pix e boleto com 5 dias de prazo</span>
+</div>
+<div style="overflow-x: auto"><table><thead><tr><th>Loja</th><th>Plano</th><th>Leads</th><th>Valor</th><th>Método</th><th>Vencimento</th><th>Status</th><th><span class="sr">Ações</span></th></tr></thead><tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
+<tr>
+<td style="font-weight: 800">{{r.loja}}</td>
+<td>{{r.plano}}</td>
+<td class="num">{{r.leads}}</td>
+<td class="num" style="font-weight: 800">{{r.valor}}</td>
+<td>{{r.met}}</td>
+<td class="num">{{r.venc}}</td>
+<td><span class="pill" style="background: {{r.bg}}; color: {{r.fg}}">{{r.st}}</span></td>
+<td><sc-if value="{{r.late}}" hint-placeholder-val="{{ false }}"><span style="display: flex; gap: 6px"><button onClick="{{r.pay}}" class="btn" style="height: 32px; padding: 0 12px; font-size: 12px">Marcar como paga</button><button class="btn" style="height: 32px; padding: 0 12px; font-size: 12px">Reenviar cobrança</button></span></sc-if></td>
+</tr>
+</sc-for>
+</tbody></table></div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["escuro","claro"],"default":"escuro","section":"Tema"},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { f: 'todas', paid: {} }; }
+  renderVals() {
+    var self = this;
+    var all = [
+      ['Pet Mais', 'Crescimento', '960', 'R$ 247,00', 'Boleto', '06/11', 'venc'],
+      ['Suplementos Força', 'Crescimento', '512', 'R$ 247,00', 'Pix', '06/11', 'venc'],
+      ['Casa Doce Confeitaria', 'Crescimento', '688', 'R$ 247,00', 'Boleto', '08/11', 'venc'],
+      ['Mega Tech Acessórios', 'Crescimento (2 meses)', '1.734', 'R$ 494,00', 'Boleto', '10/10', 'venc'],
+      ['Ótica Visão Clara', 'Start', '118', 'R$ 97,00', 'Pix', '24/11', 'pend'],
+      ['Mundo Kids', 'Escala', '1.920', 'R$ 597,00', 'Boleto', '25/11', 'pend'],
+      ['Loja Aurora', 'Crescimento', '742', 'R$ 247,00', 'Cartão', '01/11', 'paga'],
+      ['Casa & Cozinha Prime', 'Escala', '2.410', 'R$ 597,00', 'Cartão', '01/11', 'paga']
+    ];
+    var S = { venc: ['Vencida', 'var(--rds)', 'var(--rd)'], pend: ['Pendente', 'var(--ors)', 'var(--or)'], paga: ['Paga', 'var(--acs)', 'var(--act)'] };
+    var paid = this.state.paid, cur = this.state.f;
+    var rows = all.map(function (r) {
+      var st = paid[r[0]] ? 'paga' : r[6];
+      var s = S[st];
+      return { loja: r[0], plano: r[1], leads: r[2], valor: r[3], met: r[4], venc: r[5], key: st, st: s[0], bg: s[1], fg: s[2], late: st === 'venc',
+        pay: function () { var o = Object.assign({}, self.state.paid); o[r[0]] = true; self.setState({ paid: o }); } };
+    });
+    return {
+      tema: this.props.tema === 'claro' ? 'claro' : 'escuro',
+      rows: rows.filter(function (r) { return cur === 'todas' || r.key === cur; }),
+      filters: [['todas', 'Todas'], ['paga', 'Pagas'], ['pend', 'Pendentes'], ['venc', 'Vencidas']].map(function (o) {
+        var on = cur === o[0];
+        return { label: o[1], on: on ? 'true' : 'false', bg: on ? 'var(--ac)' : 'transparent', fg: on ? 'var(--onac)' : 'var(--tx)', pick: function () { self.setState({ f: o[0] }); } };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>
