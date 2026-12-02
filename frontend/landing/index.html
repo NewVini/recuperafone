@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070908">
+<title>Recuperafone · IA que vende e recupera clientes no WhatsApp</title>
+<meta name="description" content="A IA do Recuperafone responde seus clientes no WhatsApp em segundos, 24 horas, com o seu estoque real, e traz de volta quem parou de responder. Teste grátis por 7 dias, sem cartão.">
+<link rel="canonical" href="https://recuperafone.com/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Recuperafone">
+<meta property="og:title" content="Recuperafone · IA que vende e recupera clientes no WhatsApp">
+<meta property="og:description" content="Atendimento em segundos, 24h, com o seu estoque real, e follow-up automático para quem sumiu. 7 dias grátis.">
+<meta property="og:url" content="https://recuperafone.com/">
+<meta property="og:image" content="https://recuperafone.com/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="256x256">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/landing.css">
+<script src="/landing.js"></script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="top" id="topo">
+  <div class="wrap top-in">
+    <a class="brand" href="/" aria-label="Recuperafone, início"><img src="/logo-dark.png" alt="Recuperafone" width="154" height="56"></a>
+    <nav class="nav" aria-label="Seções">
+      <a href="#como">Como funciona</a>
+      <a href="#demo">Demo ao vivo</a>
+      <a href="#sistema">O sistema</a>
+      <a href="#precos">Preços</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <div class="top-act">
+      <button type="button" class="quest" id="questBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="questPop">
+        <span class="quest-ring" aria-hidden="true"><i id="questRing"></i></span>
+        <span class="quest-txt"><b id="questCount">0/3</b><small>missões</small></span>
+      </button>
+      <a class="btn ghost" href="/app#/login">Entrar</a>
+      <button type="button" class="btn pri" data-signup>Testar grátis</button>
+      <button type="button" class="menu" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileNav"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="xpbar" aria-hidden="true"><i id="xpFill"></i></div>
+  <div class="quest-pop" id="questPop" role="dialog" aria-label="Missões" hidden>
+    <div class="quest-head"><b>Missões da visita</b><span id="questXp">0 XP</span></div>
+    <ol class="quest-list">
+      <li data-q="demo"><i aria-hidden="true"></i><div><b>Veja a IA recuperar uma venda</b><span>Assista à demo até o Pix cair · +100 XP</span></div></li>
+      <li data-q="calc"><i aria-hidden="true"></i><div><b>Descubra seu dinheiro parado</b><span>Mexa na calculadora · +100 XP</span></div></li>
+      <li data-q="plan"><i aria-hidden="true"></i><div><b>Escolha o seu plano</b><span>Compare os preços · +100 XP</span></div></li>
+    </ol>
+    <p class="quest-reward" id="questReward">Complete as 3 e libere seu acesso: <b>7 dias grátis, sem cartão</b>.</p>
+    <button type="button" class="btn pri block" data-signup>Criar minha conta</button>
+  </div>
+  <nav class="mnav" id="mobileNav" aria-label="Menu" hidden>
+    <a href="#como">Como funciona</a><a href="#demo">Demo ao vivo</a><a href="#sistema">O sistema</a><a href="#precos">Preços</a><a href="#duvidas">Dúvidas</a>
+    <a href="/app#/login">Entrar</a>
+  </nav>
+</header>
+
+<main id="conteudo">
+  <!-- ============ Hero ============ -->
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <span class="kicker"><i class="pulse" aria-hidden="true"></i>IA vendedora no WhatsApp da sua loja</span>
+        <h1>Seu WhatsApp vende sozinho. E traz de volta quem sumiu.</h1>
+        <p class="lead">A IA do Recuperafone responde em segundos, 24 horas, com o seu estoque real. Quando o cliente para de responder, ela faz o follow-up no tempo certo, com áudio e Pix, até a venda fechar.</p>
+        <div class="hero-cta">
+          <button type="button" class="btn pri lg" data-signup>Criar conta grátis</button>
+          <a class="btn ghost lg" href="#demo">Ver a demo ao vivo</a>
+        </div>
+        <ul class="checks">
+          <li>7 dias grátis</li><li>Sem cartão de crédito</li><li>Conecta pelo QR code</li>
+        </ul>
+      </div>
+      <div class="hero-vis" aria-hidden="true">
+        <div class="browser">
+          <div class="browser-bar"><i></i><i></i><i></i><span>recuperafone.com/app</span></div>
+          <img src="/img/painel.jpg" alt="" width="1440" height="900" fetchpriority="high">
+        </div>
+        <div class="float f1" id="heroToast1"><b>+R$ 349,90</b><span>venda recuperada agora</span></div>
+        <div class="float f2" id="heroToast2"><i class="pulse"></i><span>IA respondeu em <b>4 s</b></span></div>
+        <div class="float f3" id="heroToast3"><span>Follow-up enviado</span><b>Marina · 24 h depois</b></div>
+      </div>
+    </div>
+    <div class="wrap"><div class="facts">
+      <div><b>&lt; 10 s</b><span>para responder, de dia ou de madrugada</span></div>
+      <div><b>24/7</b><span>atendimento sem fila e sem folga</span></div>
+      <div><b>Estoque real</b><span>preço, numeração e foto do seu cadastro</span></div>
+      <div><b>Ritmo humano</b><span>"digitando…", pausas e nada de disparo em massa</span></div>
+    </div></div>
+  </section>
+
+  <!-- ============ Como funciona ============ -->
+  <section class="sec" id="como">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Como funciona</span>
+        <h2>Três fases e a sua loja já está vendendo</h2>
+        <p>Do cadastro à primeira venda recuperada, sem instalar nada no celular.</p>
+      </div>
+      <ol class="phases">
+        <li>
+          <span class="phase-n">Fase 1</span>
+          <h3>Conecte o WhatsApp</h3>
+          <p>Leia o QR code como no WhatsApp Web. Pode rodar no navegador da própria loja, com o IP da loja.</p>
+          <span class="phase-xp">2 minutos</span>
+        </li>
+        <li>
+          <span class="phase-n">Fase 2</span>
+          <h3>Ensine a sua IA</h3>
+          <p>Suba o estoque por planilha, escolha o tom de voz e as regras: frete, trocas, formas de pagamento.</p>
+          <span class="phase-xp">10 minutos</span>
+        </li>
+        <li>
+          <span class="phase-n">Fase 3</span>
+          <h3>Veja as vendas voltarem</h3>
+          <p>A IA atende, monta as filas de recuperação e o painel mostra, ao vivo, quanto voltou para o caixa.</p>
+          <span class="phase-xp">desde o 1º dia</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ Demo ao vivo ============ -->
+  <section class="sec demo" id="demo">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker"><i class="pulse" aria-hidden="true"></i>Demo ao vivo</span>
+        <h2>Assista à IA recuperar uma venda, do começo ao Pix</h2>
+        <p>Uma conversa real, em ritmo acelerado. Do lado, o painel da loja reage a cada passo.</p>
+      </div>
+      <div class="demo-grid">
+        <div class="phone" aria-hidden="true">
+          <div class="phone-top"><span class="avatar">MA</span><div><b>Marina Alves</b><small id="demoStatus">online</small></div></div>
+          <div class="chat" id="chat"></div>
+          <div class="phone-input"><span>Mensagem</span><i></i></div>
+          <div class="timelapse" id="timelapse" hidden><b>24 horas depois…</b><span>a cliente sumiu e a fila de recuperação entrou em ação</span></div>
+        </div>
+        <div class="demo-side">
+          <div class="live-card">
+            <div class="live-head"><span><i class="pulse"></i>Painel da loja · ao vivo</span><em id="demoClock">23:47</em></div>
+            <div class="kpis">
+              <div><span>Conversas hoje</span><b id="kConv">47</b></div>
+              <div><span>Respondidas pela IA</span><b id="kAi">46</b></div>
+              <div><span>Vendas recuperadas</span><b id="kSales">12</b></div>
+              <div><span>Receita recuperada</span><b id="kRev">R$ 4.180,00</b></div>
+            </div>
+            <div class="queue" id="queue"><span>Fila de recuperação</span><b id="queueTxt">Nenhum cliente esperando</b></div>
+          </div>
+          <ol class="scenes" id="scenes">
+            <li data-s="0"><b>Cliente chega às 23:47</b><span>Pergunta por um tênis no 38</span></li>
+            <li data-s="1"><b>Resposta em 4 segundos</b><span>Preço, Pix, estoque e foto do cadastro</span></li>
+            <li data-s="2"><b>Cliente some</b><span>"Vou pensar" e não volta mais</span></li>
+            <li data-s="3"><b>Follow-up automático</b><span>Áudio + reserva, 24 h depois</span></li>
+            <li data-s="4"><b>Venda recuperada</b><span>Pix confirmado e baixa no estoque</span></li>
+          </ol>
+          <div class="demo-ctl">
+            <button type="button" class="btn ghost sm" id="demoPause">Pausar</button>
+            <button type="button" class="btn ghost sm" id="demoRestart">Recomeçar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ O sistema (carrossel) ============ -->
+  <section class="sec" id="sistema">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Por dentro do sistema</span>
+        <h2>Tudo o que a sua loja precisa num painel só</h2>
+      </div>
+      <div class="carousel" id="carousel" aria-roledescription="carrossel" aria-label="Telas do sistema">
+        <div class="car-tabs" role="tablist" aria-label="Escolha a tela">
+          <button type="button" role="tab" aria-selected="true" data-i="0">Painel ao vivo</button>
+          <button type="button" role="tab" aria-selected="false" data-i="1">Conversas</button>
+          <button type="button" role="tab" aria-selected="false" data-i="2">Filas e regras</button>
+          <button type="button" role="tab" aria-selected="false" data-i="3">Clientes</button>
+          <button type="button" role="tab" aria-selected="false" data-i="4">Assistente de IA</button>
+        </div>
+        <div class="car-stage">
+          <button type="button" class="car-nav prev" aria-label="Tela anterior">‹</button>
+          <div class="car-track" id="carTrack">
+            <figure class="slide" aria-roledescription="slide" aria-label="1 de 5"><div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>Painel</span></div><img src="/img/painel.jpg" alt="Painel com receita recuperada, funil de recuperação e gráficos da semana" width="1440" height="900" loading="lazy"></div><figcaption><b>Painel ao vivo.</b> Receita recuperada, funil, horários de pico e a meta de leads do mês, atualizando sozinho.</figcaption></figure>
+            <figure class="slide" aria-roledescription="slide" aria-label="2 de 5"><div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>Conversas</span></div><img src="/img/conversas.jpg" alt="Tela de conversas com a IA atendendo e a ficha da cliente" width="1440" height="900" loading="lazy"></div><figcaption><b>Conversas.</b> A IA atende; você acompanha tudo, assume a conversa com um clique e vê a ficha do cliente.</figcaption></figure>
+            <figure class="slide" aria-roledescription="slide" aria-label="3 de 5"><div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>Filas e regras</span></div><img src="/img/filas.jpg" alt="Editor visual de filas e regras de recuperação" width="1440" height="900" loading="lazy"></div><figcaption><b>Filas e regras.</b> Monte a recuperação arrastando blocos: quem entra, quanto esperar, que mensagem ou áudio mandar.</figcaption></figure>
+            <figure class="slide" aria-roledescription="slide" aria-label="4 de 5"><div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>Clientes</span></div><img src="/img/clientes.jpg" alt="Lista de clientes com situação e total gasto" width="1440" height="900" loading="lazy"></div><figcaption><b>Clientes.</b> Cada número vira um cliente com histórico, pedidos, etiquetas e o resumo feito pela IA.</figcaption></figure>
+            <figure class="slide" aria-roledescription="slide" aria-label="5 de 5"><div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>Assistente de IA</span></div><img src="/img/config.jpg" alt="Configuração do assistente de IA com persona, tom de voz e área de teste" width="1440" height="900" loading="lazy"></div><figcaption><b>Assistente de IA.</b> Dê nome, persona e tom de voz, defina regras e limites e teste no sandbox antes de ligar no WhatsApp.</figcaption></figure>
+          </div>
+          <button type="button" class="car-nav next" aria-label="Próxima tela">›</button>
+        </div>
+        <div class="car-dots" id="carDots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Calculadora ============ -->
+  <section class="sec calc" id="calculadora">
+    <div class="wrap calc-in">
+      <div class="calc-copy">
+        <span class="kicker">Calculadora</span>
+        <h2>Quanto dinheiro está escapando do seu WhatsApp?</h2>
+        <p>Todo dia alguém pergunta o preço, diz "vou pensar" e some. Ajuste os números da sua loja.</p>
+        <div class="calc-form">
+          <label for="cConv"><span>Conversas por mês no WhatsApp</span><b id="vConv">400</b></label>
+          <input type="range" id="cConv" min="50" max="3000" step="50" value="400">
+          <label for="cTicket"><span>Ticket médio</span><b id="vTicket">R$ 250</b></label>
+          <input type="range" id="cTicket" min="30" max="3000" step="10" value="250">
+          <label for="cLost"><span>Clientes que somem sem comprar</span><b id="vLost">45%</b></label>
+          <input type="range" id="cLost" min="10" max="80" step="5" value="45">
+        </div>
+      </div>
+      <div class="calc-out" aria-live="polite">
+        <div class="calc-row"><span>Clientes que somem por mês</span><b id="oLost">180</b></div>
+        <div class="calc-big"><span>Com o follow-up automático, voltam para o caixa</span><b id="oRev">R$ 4.500</b><small>por mês · <b id="oSales">18</b> vendas</small></div>
+        <div class="level">
+          <div class="level-top"><span id="oLevel">Nível Ouro</span><b id="oRoi">o plano se paga 18×</b></div>
+          <div class="level-bar"><i id="oBar"></i></div>
+          <small id="oPlan">Plano sugerido: Crescimento</small>
+        </div>
+        <p class="calc-note">Estimativa: 1 em cada 10 clientes que somem volta a comprar com o follow-up. O resultado da sua loja pode variar.</p>
+        <div class="coins" id="coins" aria-hidden="true"></div>
+        <button type="button" class="btn pri block" data-signup>Quero recuperar essas vendas</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Recursos ============ -->
+  <section class="sec" id="recursos">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Recursos</span>
+        <h2>Uma vendedora incansável, com o cuidado de uma pessoa</h2>
+      </div>
+      <div class="feats">
+        <article><h3>Responde com o estoque real</h3><p>Preço, numeração, cor e foto saem do seu cadastro. Se acabou, ela oferece um parecido.</p></article>
+        <article><h3>Recuperação automática</h3><p>Filas por situação: sem resposta, orçamento aberto, cliente antigo. Cada uma com seu tempo e sua mensagem.</p></article>
+        <article><h3>Áudios humanizados</h3><p>Áudios gravados pela loja entram na hora certa: "vou conferir no estoque", "separei pra você".</p></article>
+        <article><h3>Pix na conversa</h3><p>Fechou? A IA manda o Pix, confirma o pagamento e dá baixa no estoque.</p></article>
+        <article><h3>Equipe junto com a IA</h3><p>Atendentes assumem qualquer conversa com um clique, e a IA volta quando você quiser.</p></article>
+        <article><h3>Anti-banimento</h3><p>Ritmo humano, nada de disparo em massa e a opção de rodar no navegador da loja, com o IP dela.</p></article>
+        <article><h3>Painel em tempo real</h3><p>Receita recuperada, funil, horários de pico e o desempenho de cada fila, ao vivo.</p></article>
+        <article><h3>Segurança de verdade</h3><p>HTTPS, verificação em 2 etapas, dados criptografados e LGPD. Seu cliente fica seguro.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Preços ============ -->
+  <section class="sec" id="precos">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Preços</span>
+        <h2>Comece grátis. Pague pelo tamanho da sua loja.</h2>
+        <p id="priceSub">7 dias grátis em qualquer plano. Sem cartão para testar.</p>
+      </div>
+      <div class="cycle" id="cycle" role="radiogroup" aria-label="Ciclo de cobrança"></div>
+      <div class="plans" id="plans"><p class="plans-load">Carregando planos…</p></div>
+      <div class="included">
+        <b>Em todos os planos</b>
+        <ul><li>IA no WhatsApp 24 h com o seu estoque</li><li>Filas de recuperação automáticas</li><li>Áudios e fotos dos produtos</li><li>Painel ao vivo e CRM de clientes</li><li>Pix na conversa</li><li>Atendentes junto com a IA</li></ul>
+      </div>
+      <div class="custom" id="custom" hidden>
+        <div><b id="customName">Sob medida</b><span id="customDesc">Para redes com várias lojas e volume acima de 3.000 leads.</span></div>
+        <button type="button" class="btn ghost" data-signup>Começar pelo teste grátis</button>
+      </div>
+      <p class="pix-note" id="pixNote"></p>
+    </div>
+  </section>
+
+  <!-- ============ Dúvidas ============ -->
+  <section class="sec" id="duvidas">
+    <div class="wrap narrow">
+      <div class="sec-head">
+        <span class="kicker">Dúvidas</span>
+        <h2>Perguntas frequentes</h2>
+      </div>
+      <div class="faq">
+        <details><summary>Preciso de cartão para testar?</summary><p>Não. Você usa por 7 dias sem pagar nada e só escolhe o plano depois, no Pix (com desconto) ou no cartão.</p></details>
+        <details><summary>Meu WhatsApp pode ser banido?</summary><p>O Recuperafone foi feito para não parecer robô: lê a mensagem, mostra "digitando…", responde no ritmo de uma pessoa e nunca dispara mensagens em massa para listas antigas. Você ainda pode rodar o WhatsApp no navegador da própria loja, com o IP dela.</p></details>
+        <details><summary>De onde a IA tira as respostas?</summary><p>Do que você cadastra: estoque (planilha ou cadastro), preços, regras da loja e o tom de voz que você escolher. Ela não inventa produto nem preço.</p></details>
+        <details><summary>Funciona com o número que já uso?</summary><p>Sim. Você conecta o número atual lendo um QR code, como no WhatsApp Web, e continua usando o celular normalmente.</p></details>
+        <details><summary>Posso assumir uma conversa no meio?</summary><p>Pode. Qualquer atendente assume com um clique e a IA para naquela conversa até você devolver.</p></details>
+        <details><summary>O que acontece se eu passar do limite de leads?</summary><p>Você escolhe: continuar atendendo e pagar o lead extra, ou pausar a IA e mandar os novos leads para a equipe até virar o mês.</p></details>
+        <details><summary>Posso cancelar quando quiser?</summary><p>Sim, sem multa. O que já foi pago continua valendo até o fim do período.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA final ============ -->
+  <section class="final">
+    <div class="wrap final-in">
+      <h2>Hoje à noite, alguém vai perguntar o preço e sumir.</h2>
+      <p>Deixe a IA responder em segundos e trazer esse cliente de volta amanhã.</p>
+      <button type="button" class="btn pri lg" data-signup>Criar conta grátis</button>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <img src="/logo-dark.png" alt="Recuperafone" width="120" height="44" loading="lazy">
+    <nav aria-label="Rodapé"><a href="#precos">Preços</a><a href="#duvidas">Dúvidas</a><a href="/app#/login">Entrar</a><a href="/app#/cadastro">Criar conta</a></nav>
+    <small>© 2026 Recuperafone. Atendimento e recuperação de vendas no WhatsApp.</small>
+  </div>
+</footer>
+
+<!-- ============ Cadastro rápido ============ -->
+<div class="modal-back" id="signup" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="suTitle">
+    <button type="button" class="modal-x" id="suClose" aria-label="Fechar">×</button>
+    <div class="su-progress"><span id="suStep">Passo 1 de 2</span><div class="su-bar"><i id="suBar"></i></div><b id="suXp">+50 XP</b></div>
+    <h2 id="suTitle">Crie sua conta grátis</h2>
+    <p class="su-sub">7 dias para testar tudo. Sem cartão.</p>
+    <form id="suForm" novalidate>
+      <fieldset class="su-page" data-p="1">
+        <label>Seu nome<input name="ownerName" autocomplete="name" required minlength="2" maxlength="80" placeholder="Como você quer ser chamado"></label>
+        <label>Nome da loja<input name="storeName" autocomplete="organization" required minlength="2" maxlength="80" placeholder="Ex.: Loja Aurora"></label>
+        <label>Segmento<select name="segment"><option>Celulares e acessórios</option><option>Moda e calçados</option><option>Eletrônicos</option><option>Casa e decoração</option><option>Beleza e cosméticos</option><option>Outro</option></select></label>
+        <button type="button" class="btn pri block" id="suNext">Continuar</button>
+      </fieldset>
+      <fieldset class="su-page" data-p="2" hidden>
+        <label>WhatsApp da loja<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="(11) 99999-0000"></label>
+        <label>E-mail<input name="email" type="email" autocomplete="email" required placeholder="voce@sualoja.com.br"></label>
+        <label>Senha<input name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="128" placeholder="Mínimo de 8 caracteres"></label>
+        <div class="pw" aria-hidden="true"><i id="pwBar"></i><span id="pwTxt">Use maiúsculas, minúsculas e números</span></div>
+        <label class="terms"><input type="checkbox" name="acceptTerms" checked required> Li e aceito os termos de uso e a política de privacidade (LGPD).</label>
+        <p class="su-err" id="suErr" role="alert" hidden></p>
+        <div class="su-row"><button type="button" class="btn ghost" id="suBack">Voltar</button><button type="submit" class="btn pri grow" id="suSubmit">Criar conta grátis</button></div>
+        <p class="su-captcha" id="suCaptcha">Protegido contra robôs sem quebra-cabeça.</p>
+      </fieldset>
+    </form>
+    <p class="su-login">Já tem conta? <a href="/app#/login">Entrar</a></p>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+</body>
+</html>
