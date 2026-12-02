@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Recuperafone Conector</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header><img src="icons/icon48.png" alt="" width="28" height="28"><div><b>Recuperafone Conector</b><span id="ver"></span></div></header>
+  <section class="status" id="status" aria-live="polite">
+    <i id="dot"></i><div><b id="title">Verificando…</b><span id="detail"></span></div>
+  </section>
+  <dl id="facts"></dl>
+  <button id="openwa" type="button" class="pri">Abrir WhatsApp Web</button>
+  <details id="manual">
+    <summary>Conectar com código</summary>
+    <p>No painel do Recuperafone: Configuração → WhatsApp → "No navegador" → Copiar código.</p>
+    <label>Endereço do painel<input id="api" type="url" placeholder="https://app.recuperafone.com.br" autocomplete="off"></label>
+    <label>Código de conexão<input id="token" type="text" placeholder="rfc_…" autocomplete="off" spellcheck="false"></label>
+    <button id="save" type="button">Conectar</button>
+    <p id="err" class="err" role="alert"></p>
+  </details>
+  <button id="clear" type="button" class="link">Desconectar desta loja</button>
+  <script src="popup.js"></script>
+</body>
+</html>
