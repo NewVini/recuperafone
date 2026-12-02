@@ -1,0 +1,18 @@
+{
+  "name": "recuperafone",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Micro SaaS de atendimento e recuperação de vendas por WhatsApp com IA plugável",
+  "scripts": {
+    "test": "tsx --test --test-concurrency=1 'backend/tests/**/*.test.ts'",
+    "test:unit": "tsx --test 'backend/tests/unit/**/*.test.ts' 'backend/tests/security/**/*.test.ts'",
+    "test:integration": "tsx --test --test-concurrency=1 'backend/tests/integration/**/*.test.ts'",
+    "typecheck": "tsc -p backend/tsconfig.json && tsc -p frontend/tsconfig.json",
+    "build": "node frontend/build.mjs",
+    "start": "tsx backend/src/main.ts",
+    "seed": "tsx backend/src/infrastructure/persistence/sqlite/seedCli.ts",
+    "e2e": "node e2e/run.mjs",
+    "qa:serve": "node frontend/build.mjs && NODE_ENV=test FIXED_NOW=2026-11-20T14:05:00-03:00 PORT=8090 DB_PATH=:memory: SEED=1 tsx backend/src/main.ts"
+  }
+}

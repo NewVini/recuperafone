@@ -1,0 +1,32 @@
+# dependências e builds
+node_modules/
+frontend/dist/
+extension/dist/
+*.zip
+
+# dados locais (banco com clientes reais, uploads, backups)
+data/
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+
+# segredos
+.env
+.env.*
+!.env.example
+
+# saídas de teste e QA visual
+e2e/out/
+design-qa/out/
+design-qa/report/
+__pycache__/
+*.pyc
+*.log
+
+# editor e sistema
+.claude/settings.local.json
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

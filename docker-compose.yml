@@ -1,0 +1,65 @@
+# Produção: Evolution API (WhatsApp open source, Baileys) + Postgres + Redis (exigidos pela Evolution) + Recuperafone.
+# O Recuperafone persiste em SQLite (volume `app-data`); o adaptador Postgres é uma evolução prevista (ver ARCHITECTURE.md).
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: evolution
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-troque-esta-senha}
+      POSTGRES_DB: evolution
+    volumes: [pg-data:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U evolution"], interval: 10s, retries: 5 }
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes: [redis-data:/data]
+
+  evolution:
+    # a imagem atendai/evolution-api saiu do Docker Hub; o projeto agora publica em evoapicloud.
+    # A v2.3.8 oficial não consegue vincular chips novos (o WhatsApp exige tratar companion_reg_refresh);
+    # infra/evolution aplica o conserto (Baileys PR #2765 / Evolution PR #2727) até sair versão oficial com ele.
+    build: ./infra/evolution
+    image: recuperafone/evolution-api:v2.3.8-pairfix
+    restart: unless-stopped
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_started }
+    environment:
+      SERVER_URL: http://evolution:8080
+      AUTHENTICATION_API_KEY: ${EVOLUTION_API_KEY:?defina EVOLUTION_API_KEY}
+      DATABASE_ENABLED: "true"
+      DATABASE_PROVIDER: postgresql
+      DATABASE_CONNECTION_URI: postgresql://evolution:${POSTGRES_PASSWORD:-troque-esta-senha}@postgres:5432/evolution
+      CACHE_REDIS_ENABLED: "true"
+      CACHE_REDIS_URI: redis://redis:6379/1
+      WEBHOOK_GLOBAL_ENABLED: "false"
+      CONFIG_SESSION_PHONE_CLIENT: Recuperafone
+    volumes: [evolution-instances:/evolution/instances]
+    # sem porta pública: só o backend fala com a Evolution pela rede interna
+
+  backend:
+    build: .
+    restart: unless-stopped
+    depends_on: [evolution]
+    env_file: .env
+    environment:
+      EVOLUTION_URL: http://evolution:8080
+      DB_PATH: /data/recuperafone.db
+    volumes: [app-data:/data]
+    # API + frontend (SPA servida pelo próprio backend em /)
+    ports: ["8080:8080"]
+
+  # O frontend é um bundle estático servido pelo backend. Este serviço opcional publica o mesmo
+  # bundle atrás de um proxy reverso com TLS (HSTS só faz sentido sob HTTPS).
+  frontend:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on: [backend]
+    ports: ["80:80", "443:443"]
+    command: caddy reverse-proxy --from ${DOMAIN:-localhost} --to backend:8080
+    volumes: [caddy-data:/data]
+
+volumes: { pg-data: {}, redis-data: {}, evolution-instances: {}, app-data: {}, caddy-data: {} }
