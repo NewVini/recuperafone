@@ -9,7 +9,7 @@ import { deflateRawSync } from 'node:zlib';
 const here = dirname(fileURLToPath(import.meta.url));
 const out = join(here, 'dist');
 const root = join(here, '..');
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 const origins = (process.env.RF_APP_ORIGINS ?? 'http://localhost:*,http://127.0.0.1:*').split(',').map((s) => s.trim().replace(/\/+$/, '')).filter(Boolean).map((o) => `${o}/*`);
 
 const manifest = {

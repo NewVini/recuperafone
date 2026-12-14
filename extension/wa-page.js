@@ -6,7 +6,7 @@
   if (window.__rfBridge) return;
   window.__rfBridge = true;
   const SRC = 'rf-bridge';
-  const VERSION = '1.0.0';
+  const VERSION = '1.0.1';
   const post = (type, payload) => window.postMessage({ source: SRC, dir: 'out', type, payload }, window.location.origin);
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const jidOf = (w) => (w && (w._serialized || (typeof w === 'string' ? w : ''))) || '';
@@ -71,7 +71,16 @@
       if (withMedia && !info.fromMe) {
         try { const blob = await window.WPP.chat.downloadMedia(info.ser); if (blob && blob.size <= 4_500_000) ev.image.base64 = await blobToB64(blob); } catch { /* sem a imagem */ }
       }
-    } else ev.text = d.text;
+    } else {
+      ev.text = d.text;
+      if (m.type === 'ptt' || m.type === 'audio') {
+        // mensagem de voz vai junto: o servidor transcreve e a IA responde ao que foi falado
+        ev.audio = { mimeType: m.mimetype || 'audio/ogg; codecs=opus', seconds: Number(m.duration) || undefined, ptt: m.type === 'ptt' };
+        if (withMedia && !info.fromMe) {
+          try { const blob = await window.WPP.chat.downloadMedia(info.ser); if (blob && blob.size <= 2_000_000) ev.audio.base64 = await blobToB64(blob); } catch { /* segue como [Áudio] */ }
+        }
+      }
+    }
     return ev;
   }
 
