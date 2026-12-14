@@ -1,0 +1,106 @@
+/* Início do programa: mesmo padrão do painel (opaco, plano; verde só em ação e status). */
+@font-face{font-family:Manrope;src:url(manrope-latin.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{--bg:#070908;--panel:#101512;--raise:#161c18;--raise2:#1d241f;--line:#222a25;--line2:#2f3933;--tx:#f2f5f3;--mu:#9aa5a0;--ac:#2bd97c;--onac:#04140a;--or:#f5b544;--rd:#ff8a8a;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--tx);font:500 15px/1.55 Manrope,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;user-select:none;cursor:default}
+main{max-width:1000px;margin:0 auto;padding:28px 24px 40px;display:grid;gap:16px}
+h1,h2,p,dl,dd,ol{margin:0;padding:0}
+h1{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+h2{font-size:15px;font-weight:800;margin-bottom:14px}
+em{font-style:normal;font-weight:700;color:var(--tx)}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+
+.btn{font:700 14px Manrope,"Segoe UI",sans-serif;height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--line2);background:var(--raise);color:var(--tx);cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--raise2)}
+.btn.pri{background:var(--ac);border-color:transparent;color:var(--onac)}
+.btn.pri:hover{background:#4ce492}
+.btn.danger{color:var(--rd)}
+
+.card,.status,.update{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+.status{display:flex;align-items:center;gap:18px;padding:26px 24px}
+.status>div:not(.act){flex:1;min-width:0}
+.status p{color:var(--mu);margin-top:4px}
+.dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--mu)}
+[data-kind=ok] .dot{background:var(--ac)}
+[data-kind=warn] .dot{background:var(--or)}
+[data-kind=err] .dot{background:var(--rd)}
+.update{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px}
+
+.join form,.join>div{display:grid;gap:14px;max-width:440px}
+.join h2{margin:0}
+.join label{display:grid;gap:6px}
+.join label span{font-size:13px;font-weight:700;color:var(--mu)}
+.join .row{margin-top:2px}
+.join p,.ticks{color:var(--mu);font-size:14px}
+#cText{color:var(--tx);font-size:15px}
+#cStore{font-size:19px}
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ticks li{padding-left:16px;border-left:2px solid var(--line2)}
+.wait{display:flex;align-items:center;gap:12px;font-weight:700}
+.wait i{width:16px;height:16px;border-radius:50%;border:2px solid var(--line2);border-top-color:var(--ac);animation:gira 1s linear infinite}
+@keyframes gira{to{transform:rotate(1turn)}}
+.msg{color:var(--rd);font-size:14px}
+.join .msg{color:var(--rd)}
+.msg:empty{display:none}
+.msg.ok{color:var(--ac)}
+
+.qr{display:flex;align-items:center;gap:32px}
+.qr canvas{flex:none;width:288px;height:288px;border-radius:12px;background:#fff;image-rendering:pixelated}
+.qr ol{padding-left:20px;display:grid;gap:12px;font-size:16px}
+
+/* chips deste computador */
+.chips .head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.chips .head h2{margin:0}
+.chips ul{list-style:none;margin:0;padding:0}
+.chip{border-top:1px solid var(--line);padding:16px 0}
+.chip:first-child{border-top:0}
+.chip:last-child{padding-bottom:0}
+.chip .top{display:flex;align-items:center;gap:14px}
+.chip .dot{width:11px;height:11px}
+.chip[data-kind=ok] .dot{background:var(--ac)}
+.chip[data-kind=warn] .dot{background:var(--or)}
+.chip[data-kind=err] .dot{background:var(--rd)}
+.chip .who{flex:none;width:200px;display:grid;min-width:0}
+.chip .who b,.chip .who span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip .num{color:var(--mu);font-size:13px;font-variant-numeric:tabular-nums}
+.chip .st{flex:1;min-width:0;display:grid}
+.chip .st small{color:var(--mu);font-size:13px}
+.chip .acts{flex:none;display:flex;gap:8px}
+.chip .qr{margin-top:16px;padding:18px;border-radius:14px;background:var(--raise)}
+
+/* escolher os chips ao ligar o computador */
+.picks{border:0;margin:0;padding:0;display:grid;gap:8px}
+.picks legend{font-size:13px;font-weight:700;color:var(--mu);padding:0;margin-bottom:6px}
+#cList{display:grid;gap:8px}
+.join label.pick{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:1px solid var(--line2);border-radius:12px;background:var(--raise);cursor:pointer}
+.join label.pick span{display:grid;gap:2px;font-size:14px;color:var(--tx);font-weight:500}
+.join label.pick b{font-weight:700}
+.join label.pick small{color:var(--mu);font-size:13px}
+.pick input{appearance:none;flex:none;width:18px;height:18px;margin:2px 0 0;border-radius:5px;border:1px solid var(--line2);background:var(--bg);cursor:pointer;position:relative}
+.pick input:checked{background:var(--ac);border-color:transparent}
+.pick input:checked::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid var(--onac);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.join label.pick:has(input:checked){border-color:var(--ac)}
+
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+dl{display:grid;grid-template-columns:auto 1fr;gap:9px 18px;font-size:14px}
+dt{color:var(--mu)}
+dd{text-align:right;font-weight:700;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.sw:first-of-type{border-top:0;padding-top:0}
+.sw small{display:block;color:var(--mu);font-size:13px}
+.sw input{appearance:none;flex:none;width:42px;height:24px;margin:0;border-radius:12px;background:var(--raise2);border:1px solid var(--line2);position:relative;cursor:pointer}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--mu);transition:transform .15s}
+.sw input:checked{background:var(--ac);border-color:transparent}
+.sw input:checked::after{transform:translateX(18px);background:var(--onac)}
+details{border-top:1px solid var(--line);padding-top:12px;margin-top:2px}
+summary{cursor:pointer;font-weight:700;font-size:14px}
+details p{color:var(--mu);font-size:13px;margin:8px 0 10px}
+form.inline{display:flex;gap:10px}
+form.inline input{flex:1;min-width:0}
+input[type=email],input[type=password],input[type=text],#mfa{width:100%;height:42px;border-radius:10px;border:1px solid var(--line2);background:var(--bg);color:var(--tx);padding:0 12px;font:500 14px Manrope,"Segoe UI",sans-serif}
+details .msg{margin:8px 0 0;color:var(--rd)}
+details .msg.ok{color:var(--ac)}
+@media (max-width:760px){.cols{grid-template-columns:1fr}.status{flex-wrap:wrap}.status .act{width:100%}.qr{flex-direction:column;align-items:flex-start}.chip .top{flex-wrap:wrap}.chip .who{width:auto;flex:1}.chip .st{flex-basis:100%;order:3}}
+@media (prefers-reduced-motion:reduce){.sw input::after{transition:none}.wait i{animation:none}}

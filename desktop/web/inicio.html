@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'">
+<title>Recuperafone</title>
+<link rel="stylesheet" href="inicio.css">
+</head>
+<body>
+<main>
+  <p class="update" id="update" hidden><span>A versão <b id="updVer"></b> do programa está disponível.</span><button type="button" class="btn" id="updBtn">Baixar</button></p>
+
+  <section class="status" id="status" data-kind="load" aria-live="polite">
+    <i class="dot" aria-hidden="true"></i>
+    <div><h1 id="title">Abrindo</h1><p id="detail"></p></div>
+    <div class="act"><button type="button" class="btn pri" id="main" hidden></button></div>
+  </section>
+
+  <section class="card join" id="join" hidden>
+    <form id="loginForm">
+      <h2>Entrar</h2>
+      <label><span>E-mail</span><input id="email" type="email" autocomplete="username" spellcheck="false" required></label>
+      <label><span>Senha</span><input id="password" type="password" autocomplete="off" required></label>
+      <p class="msg" id="loginMsg" role="alert"></p>
+      <div class="row"><button class="btn pri" id="loginBtn">Continuar</button><button type="button" class="btn" id="site">Criar conta</button></div>
+      <p class="note">É a mesma conta do painel, a do dono da loja. A senha não fica guardada neste computador.</p>
+    </form>
+    <form id="mfaForm" hidden>
+      <h2>Código de verificação</h2>
+      <label><span>Código do app autenticador</span><input id="mfa" inputmode="numeric" autocomplete="one-time-code" maxlength="20" required></label>
+      <p class="msg" id="mfaMsg" role="alert"></p>
+      <div class="row"><button class="btn pri">Confirmar</button><button type="button" class="btn cancel">Voltar</button></div>
+    </form>
+    <div id="confirm" hidden>
+      <h2 id="cStore"></h2>
+      <p id="cText">Escolha quais chips do WhatsApp rodam neste computador. Dá para mudar depois no painel, em Configuração.</p>
+      <label><span>Nome deste computador</span><input id="devName" type="text" maxlength="60" autocomplete="off" spellcheck="false"></label>
+      <fieldset class="picks" id="cChips"><legend>Chips que rodam aqui</legend><div id="cList"></div>
+        <label class="pick"><input type="checkbox" value="novo"><span><b>Um chip novo</b><small>O QR code aparece aqui, para ler com o celular do chip</small></span></label>
+      </fieldset>
+      <ul class="ticks">
+        <li>A conexão sai da internet desta loja</li>
+        <li>Nada para instalar no navegador, nenhuma janela do WhatsApp aberta</li>
+        <li>O computador precisa ficar ligado: desligado, a IA não responde pelos chips dele</li>
+      </ul>
+      <p class="msg" id="cMsg" role="alert"></p>
+      <div class="row"><button type="button" class="btn pri" id="claim">Ligar este computador</button><button type="button" class="btn cancel">Voltar</button></div>
+    </div>
+    <p class="wait" id="busy" hidden><i aria-hidden="true"></i>Um momento</p>
+  </section>
+
+  <section class="card chips" id="chipsCard" aria-label="Chips neste computador" hidden>
+    <div class="head"><h2>Chips neste computador</h2><button type="button" class="btn" id="pickChips">Escolher chips no painel</button></div>
+    <ul id="chipList"></ul>
+  </section>
+  <template id="chipTpl">
+    <li class="chip">
+      <div class="top">
+        <i class="dot" aria-hidden="true"></i>
+        <div class="who"><b class="label"></b><span class="num"></span></div>
+        <div class="st"><b class="t"></b><small class="d"></small></div>
+        <div class="acts"><button type="button" class="btn act" hidden></button><button type="button" class="btn back" hidden>Devolver ao servidor</button></div>
+      </div>
+      <div class="qr" hidden>
+        <canvas width="288" height="288" role="img"></canvas>
+        <ol>
+          <li>Abra o WhatsApp no celular deste chip.</li>
+          <li>Toque em Mais opções (ou Configurações) e em <b>Aparelhos conectados</b>.</li>
+          <li>Toque em <b>Conectar um aparelho</b> e aponte para este código.</li>
+        </ol>
+      </div>
+    </li>
+  </template>
+
+  <div class="cols">
+    <section class="card">
+      <h2>Situação</h2>
+      <dl>
+        <dt>Loja</dt><dd id="fStore">Nenhuma</dd>
+        <dt>Este computador</dt><dd id="fDev">Fora da loja</dd>
+        <dt>Chips</dt><dd id="fNum">Nenhum</dd>
+        <dt>Último contato</dt><dd id="fLast">Nenhum</dd>
+        <dt>Versão</dt><dd id="fVer"></dd>
+      </dl>
+      <div class="row"><button type="button" class="btn" id="goPanel">Abrir o painel</button><button type="button" class="btn danger" id="unpair" hidden>Desligar da loja</button></div>
+    </section>
+    <section class="card">
+      <h2>Preferências</h2>
+      <label class="sw"><span><b>Iniciar com o Windows</b><small>Abre sozinho, escondido na bandeja.</small></span><input type="checkbox" id="auto" role="switch"></label>
+      <label class="sw"><span><b>Manter o computador acordado</b><small>Enquanto a IA estiver atendendo. A tela pode apagar.</small></span><input type="checkbox" id="awake" role="switch"></label>
+      <details id="codeBox">
+        <summary>Conectar com código</summary>
+        <p>Para quem gerou o código de conexão no painel (versão antiga, de um chip só).</p>
+        <form id="codeForm" class="inline"><input id="code" type="password" placeholder="rfc_…" autocomplete="off" spellcheck="false" aria-label="Código de conexão"><button class="btn">Conectar</button></form>
+        <p class="msg" id="codeMsg" role="alert"></p>
+      </details>
+    </section>
+  </div>
+</main>
+<script src="inicio.js"></script>
+</body>
+</html>

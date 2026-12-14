@@ -1,0 +1,12 @@
+Motor do WhatsApp do Recuperafone para Windows
+==============================================
+
+Este é o código-fonte do motor (motor.mjs), distribuído sob a GNU General Public License versão 3 (arquivo LICENSE),
+porque ele usa a biblioteca libsignal (GPL-3.0). O Baileys e as demais bibliotecas têm as licenças listadas em
+licencas/motor.txt, na pasta do programa.
+
+O motor é um programa separado: conversa com o Recuperafone.exe por linhas JSON na entrada e na saída padrão.
+recuperafone-motor.exe é o Node.js oficial (nodejs.org), sem alteração.
+
+Para montar de novo: Node.js 24, npm e o esbuild instalado globalmente (npm i -g esbuild); depois, nesta pasta,
+"node bundle.mjs". Para usar o resultado, troque o arquivo motor\motor.mjs da pasta do programa.

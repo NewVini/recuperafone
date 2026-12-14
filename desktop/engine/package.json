@@ -1,0 +1,12 @@
+{
+  "name": "recuperafone-motor",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "license": "GPL-3.0-or-later",
+  "description": "Motor do WhatsApp que roda no computador da loja (programa do Windows)",
+  "dependencies": {
+    "baileys": "7.0.0-rc14",
+    "qrcode": "1.5.4"
+  }
+}
