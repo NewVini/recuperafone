@@ -1,0 +1,35 @@
+import React from 'react';
+import { useSession } from '../lib/session';
+import { WebSidebar } from '../components/WebSidebar';
+import { MobileTabBar } from '../components/MobileTabBar';
+import { MediaGallery } from '../components/MediaLibrary';
+
+/** Galeria de mídia: vídeos, fotos e PDFs com nome e descrição, para o fluxograma e para a IA enviarem. */
+export function WebGaleriaScreen() {
+  const { theme, me } = useSession();
+  const owner = me?.user?.role === 'owner';
+  return (
+    <div className={`rf s-Web-Galeria ${theme}`} style={{ position: 'relative', minHeight: '100vh', boxSizing: 'border-box', padding: '20px', display: 'flex', gap: '20px', alignItems: 'flex-start' }}>
+      <WebSidebar active="galeria" />
+      <main style={{ position: 'relative', flex: '1 1 0', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '16px' }}>
+        <header style={{ display: 'flex', flexDirection: 'column' }}>
+          <span style={{ fontSize: '13px', color: 'var(--mu)', fontWeight: 600 }}>{'Vídeos, fotos e PDFs que o fluxograma e a IA enviam no WhatsApp'}</span>
+          <h1 style={{ margin: 0, fontSize: '28px', fontWeight: 800, letterSpacing: '-.02em' }}>Galeria de mídia</h1>
+        </header>
+        <section className="g" style={{ borderRadius: '24px', padding: '20px' }}><MediaGallery owner={owner} /></section>
+      </main>
+    </div>
+  );
+}
+
+export function GaleriaScreen() {
+  const { theme, me } = useSession();
+  const owner = me?.user?.role === 'owner';
+  return (
+    <div className={`rf s-Galeria ${theme}`} style={{ position: 'relative', minHeight: '100vh', boxSizing: 'border-box', padding: '16px 16px 110px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+      <h1 style={{ margin: 0, fontSize: '24px', fontWeight: 800, letterSpacing: '-.02em' }}>Galeria de mídia</h1>
+      <MediaGallery owner={owner} />
+      <MobileTabBar active="config" />
+    </div>
+  );
+}

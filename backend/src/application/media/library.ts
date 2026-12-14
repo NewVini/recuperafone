@@ -22,15 +22,25 @@ const KIND_LABEL: Record<LibraryItem['kind'], string> = { video: 'Vídeo', image
 const ext = (mime: string) => ({ 'video/mp4': 'mp4', 'video/3gpp': '3gp', 'video/quicktime': 'mov', 'video/webm': 'webm', 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'application/pdf': 'pdf' } as Record<string, string>)[mime] ?? 'bin';
 const fileName = (i: LibraryItem) => `${i.name.replace(/[^\p{L}\p{N} _-]+/gu, '').trim().slice(0, 60) || 'arquivo'}.${ext(i.mime)}`;
 
-export function libraryDto(d: Deps, i: LibraryItem) {
-  return { id: i.id, kind: i.kind, kindLabel: KIND_LABEL[i.kind], name: i.name, description: i.description, mime: i.mime, size: i.size, aiEnabled: i.aiEnabled, url: mediaUrl(d, 'library', i.tenantId, i.id, i.updatedAt), createdAt: i.createdAt };
+export function libraryDto(d: Deps, i: LibraryItem, usedIn: string[] = []) {
+  return { id: i.id, kind: i.kind, kindLabel: KIND_LABEL[i.kind], name: i.name, description: i.description, mime: i.mime, size: i.size, aiEnabled: i.aiEnabled, url: mediaUrl(d, 'library', i.tenantId, i.id, i.updatedAt), createdAt: i.createdAt, usedIn };
+}
+/** Onde cada mídia é usada no fluxograma ("Fila · quando"). */
+function usage(d: Deps, tenantId: string) {
+  const map = new Map<string, string[]>();
+  for (const q of d.repos.queues.list(tenantId)) for (const st of q.steps) {
+    if (st.action !== 'send_media' || !st.media) continue;
+    map.set(st.media, [...(map.get(st.media) ?? []), `${q.name} · ${st.when}`]);
+  }
+  return map;
 }
 
 /** GET /media-library */
 export function listLibrary(d: Deps, actor: Actor) {
   const tenantId = tenantOf(actor);
   const items = d.repos.media.listLibrary(tenantId);
-  return { items: items.map((i) => libraryDto(d, i)), limits: { video: LIBRARY_MAX_BYTES.video, image: LIBRARY_MAX_BYTES.image, document: LIBRARY_MAX_BYTES.document, items: LIBRARY_MAX_ITEMS }, mimes: Object.keys(LIBRARY_MIMES) };
+  const used = usage(d, tenantId);
+  return { items: items.map((i) => libraryDto(d, i, used.get(i.id) ?? [])), limits: { video: LIBRARY_MAX_BYTES.video, image: LIBRARY_MAX_BYTES.image, document: LIBRARY_MAX_BYTES.document, items: LIBRARY_MAX_ITEMS }, mimes: Object.keys(LIBRARY_MIMES) };
 }
 
 /** POST /media-library — sobe vídeo, foto ou PDF (base64) com nome e descrição. */

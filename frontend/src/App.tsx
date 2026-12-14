@@ -21,6 +21,7 @@ const ROUTES: R[] = [
   { path: '/clientes/:id', auth: 'tenant', mobile: S.ClienteScreen, web: S.WebClienteScreen },
   { path: '/estoque', auth: 'tenant', mobile: S.EstoqueScreen, web: S.WebEstoqueScreen },
   { path: '/filas', auth: 'tenant', mobile: S.FilasScreen, web: S.WebFilasScreen },
+  { path: '/galeria', auth: 'tenant', mobile: S.GaleriaScreen, web: S.WebGaleriaScreen },
   { path: '/config', auth: 'tenant', mobile: S.ConfigScreen, web: S.WebConfigScreen },
   { path: '/assinatura', auth: 'owner', mobile: S.AssinaturaScreen, web: S.WebAssinaturaScreen },
   { path: '/equipe', auth: 'tenant', mobile: S.EquipeScreen, web: S.WebEquipeScreen },

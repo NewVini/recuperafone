@@ -12,3 +12,4 @@ export { AdminCobrancaScreen, AdminPlanosScreen, AdminAssinaturasScreen, AdminCu
 export { AdminSegurancaScreen, AdminInfraScreen } from './adminSecurity';
 export { EquipeScreen, WebEquipeScreen } from './equipe';
 export { DisparosScreen, WebDisparosScreen } from './disparos';
+export { GaleriaScreen, WebGaleriaScreen } from './galeria';
