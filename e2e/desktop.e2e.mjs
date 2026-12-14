@@ -82,10 +82,10 @@ test('desktop: estoque por CSV, filas, configuração da IA + sandbox, assinatur
   await page.goto(`${srv.base}/#/config`);
   await page.getByRole('tab', { name: 'Assistente de IA' }).click();
   const ai = page.getByTestId('ai-config');
-  for (const t of ['Identidade e tom', 'Contexto', 'Regras e limites', 'Transferência humana', 'Exemplos', 'Mensagens padrão', 'Imagem → texto', 'Provedor']) await ai.getByRole('tab', { name: t }).waitFor();
+  for (const t of ['Identidade e tom', 'Contexto', 'Regras e limites', 'Transferência humana', 'Exemplos', 'Mensagens padrão', 'Imagem e áudio', 'Provedor']) await ai.getByRole('tab', { name: t }).waitFor();
   await ai.getByRole('radio', { name: 'Direto' }).click();
-  await ai.getByRole('tab', { name: 'Imagem → texto' }).click();
-  await ai.getByRole('switch', { name: 'Ler imagens enviadas pelo cliente' }).waitFor();
+  await ai.getByRole('tab', { name: 'Imagem e áudio' }).click();
+  await ai.getByRole('switch', { name: 'Entender imagens enviadas pelo cliente' }).waitFor();
   await ai.getByRole('tab', { name: 'Provedor' }).click();
   await ai.getByLabel(/Chave de API/).fill('AIzaSy-e2e-chave-9876');
   await ai.getByRole('button', { name: 'Salvar ajustes da IA' }).click();

@@ -8,11 +8,11 @@ export const { chromium } = await import(pathToFileURL(join(globalRoot, 'playwri
 let nextPort = 8300 + Math.floor(Math.random() * 500);
 
 /** Sobe o app real (NODE_ENV=test, FIXED_NOW, seed em memória, FakeEvolutionApiServer embutido). */
-export async function startServer() {
+export async function startServer(extraEnv = {}) {
   const port = nextPort++;
   // no Windows o tsx é um .cmd: precisa de shell (e o encerramento derruba a árvore de processos)
   const win = process.platform === 'win32';
-  const proc = spawn('tsx', ['backend/src/main.ts'], { shell: win, cwd: root, env: { ...process.env, NODE_ENV: 'test', FIXED_NOW: '2026-11-20T14:05:00-03:00', PORT: String(port), DB_PATH: ':memory:', SEED: '1', LOG_SILENT: '1', PUBLIC_URL: `http://127.0.0.1:${port}` }, stdio: ['ignore', 'pipe', 'pipe'] });
+  const proc = spawn('tsx', ['backend/src/main.ts'], { shell: win, cwd: root, env: { ...process.env, NODE_ENV: 'test', FIXED_NOW: '2026-11-20T14:05:00-03:00', PORT: String(port), DB_PATH: ':memory:', SEED: '1', LOG_SILENT: '1', PUBLIC_URL: `http://127.0.0.1:${port}`, ...extraEnv }, stdio: ['ignore', 'pipe', 'pipe'] });
   let err = ''; proc.stderr.on('data', (d) => (err += d));
   const base = `http://127.0.0.1:${port}`;
   for (let i = 0; i < 100; i++) { try { const r = await fetch(base + '/'); if (r.ok) break; } catch { /* ainda subindo */ } await new Promise((r) => setTimeout(r, 200)); if (i === 99) throw new Error('servidor não subiu: ' + err); }

@@ -87,8 +87,8 @@ test('mobile: tema por ?tema= e estoque', async () => {
   // configuração da IA no mobile: abas + imagem → texto + sandbox
   await page.getByRole('link', { name: 'Config.' }).click();
   const ai = page.getByTestId('ai-config');
-  await ai.getByRole('tab', { name: 'Imagem → texto' }).click();
-  const sw = ai.getByRole('switch', { name: 'Ler imagens enviadas pelo cliente' });
+  await ai.getByRole('tab', { name: 'Imagem e áudio' }).click();
+  const sw = ai.getByRole('switch', { name: 'Entender imagens enviadas pelo cliente' });
   assert.equal(await sw.getAttribute('aria-checked'), 'true');
   await sw.click();
   await ai.getByRole('button', { name: 'Salvar ajustes da IA' }).click();

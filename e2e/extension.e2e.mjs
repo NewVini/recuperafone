@@ -3,9 +3,12 @@
 // não carrega extensão por linha de comando). Chromium específico: CHROMIUM_PATH=/caminho/chrome.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+// versão da extensão que o build gerou
+const EXT_VERSION = /const VERSION = '([^']+)'/.exec(readFileSync(new URL('../extension/wa-page.js', import.meta.url), 'utf8'))[1];
 import { mkdtempSync, rmSync, existsSync, readdirSync } from 'node:fs';
 import { tmpdir, homedir } from 'node:os';
 import { startServer, chromium } from './helpers.mjs';
@@ -71,6 +74,8 @@ test('extensão: painel escolhe "no navegador", conecta a extensão e a IA atend
     await app.getByRole('button', { name: 'Entrar', exact: true }).click();
     await app.waitForURL(/#\/painel/);
     await app.goto(srv.base + '/#/config');
+    // com vários chips, a extensão é uma das "outras formas" de conectar o chip principal (fechada por padrão)
+    await app.getByText('Outras formas de conectar o chip principal').click();
     await app.getByRole('radio', { name: /No navegador da loja/ }).click();
     await until(async () => (await app.getByRole('radio', { name: /No navegador da loja/ }).getAttribute('aria-checked')) === 'true', 8000, 'modo navegador');
     assert.equal((await api('GET', '/whatsapp/status', null, tok)).body.mode, 'browser');
@@ -82,7 +87,7 @@ test('extensão: painel escolhe "no navegador", conecta a extensão e a IA atend
     const wa = await ctx.newPage();
     await wa.goto('https://web.whatsapp.com/');
     const st = await until(async () => { const s = (await api('GET', '/whatsapp/status', null, tok)).body; return s.status === 'connected' ? s : null; }, 20000, 'loja conectada pelo navegador');
-    assert.deepEqual({ online: st.connector.online, waState: st.connector.waState, version: st.connector.version }, { online: true, waState: 'connected', version: '1.0.0' });
+    assert.deepEqual({ online: st.connector.online, waState: st.connector.waState, version: st.connector.version }, { online: true, waState: 'connected', version: EXT_VERSION });
     assert.equal(st.number, '+55 14 99999-0000');
 
     // cliente escreve no WhatsApp Web → IA responde pela extensão (digita e envia pelo WhatsApp Web)
