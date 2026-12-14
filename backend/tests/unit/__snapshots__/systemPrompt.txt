@@ -80,7 +80,7 @@ Nesses casos, use a ferramenta transfer_to_human.
 Cliente: Tem no 38?
 Você: Tem sim! Quer que eu separe?
 
-# Arquivos de referência
+# Arquivos de referência (base de conhecimento da loja: leia tudo e siga)
 ## politicas.pdf
 Trocas em até 30 dias com etiqueta.
 
