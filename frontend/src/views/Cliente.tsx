@@ -2,6 +2,8 @@
 import React from 'react';
 import { Face } from '../components/Face';
 import { RecoveryControl } from '../components/Recovery';
+import { FlowSection } from '../components/Flow';
+import { MeetingSection } from '../components/Agenda';
 import { MobileTabBar } from '../components/MobileTabBar';
 
 export function ClienteView(v: any) {
@@ -149,6 +151,8 @@ export function ClienteView(v: any) {
           </a>
           ))}
           {v.conv ? <section className="g" style={{ borderRadius: "20px", padding: "14px 16px" }}><RecoveryControl conv={v.conv} onChanged={v.reload} /></section> : null}
+          {v.conv && (v.conv.agendaOn || v.conv.appointments?.length) ? <section className="g" aria-label="Reunião" style={{ borderRadius: "20px", padding: "14px 16px", display: "flex", flexDirection: "column", gap: "8px" }}><h3 style={{ margin: 0, fontSize: "11px", fontWeight: 800, letterSpacing: ".06em", textTransform: "uppercase", color: "var(--mu)" }}>{'Reunião'}</h3><MeetingSection conv={v.conv} onChanged={v.reload} /></section> : null}
+          {v.conv?.flow ? <section className="g" aria-label="Fluxo" style={{ borderRadius: "20px", padding: "14px 16px", display: "flex", flexDirection: "column", gap: "8px" }}><h3 style={{ margin: 0, fontSize: "11px", fontWeight: 800, letterSpacing: ".06em", textTransform: "uppercase", color: "var(--mu)" }}>{'Fluxo'}</h3><FlowSection conv={v.conv} onChanged={v.reload} /></section> : null}
           {' '}
         </section>
         {' '}

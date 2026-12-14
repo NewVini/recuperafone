@@ -363,8 +363,20 @@ if (/^#\//.test(location.hash)) location.replace('/app' + location.search + loca
     });
   }
 
+  // ---------- programa para Windows: versão e tamanho saem do arquivo publicado ----------
+  function initDesk() {
+    var btn = $('#deskBtn');
+    if (!btn) return;
+    if (!/Windows/i.test(navigator.userAgent)) { $('#deskPhone').hidden = false; btn.className = 'btn ghost lg'; }
+    fetch('/downloads/versao.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (v) {
+      if (!v || !/^\d+\.\d+\.\d+$/.test(v.versao) || !/^[0-9a-f]{64}$/.test(v.sha256)) return;
+      $('#deskMeta').textContent = 'Windows 10 e 11 (64 bits) · versão ' + v.versao + ' · ' + (v.bytes / 1048576).toFixed(1).replace('.', ',') + ' MB';
+      $('#deskSha').textContent = v.sha256; $('#deskShaRow').hidden = false;
+    }).catch(function () { /* fica o texto padrão */ });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
-    renderQuests(); initHeader(); initHero(); initDemo(); initCarousel(); initCalc(); initPricing(); initSignup();
+    initDesk(); renderQuests(); initHeader(); initHero(); initDemo(); initCarousel(); initCalc(); initPricing(); initSignup();
     // quem chega pelo link de afiliado ou com #cadastro já vê o formulário
     if (location.hash === '#cadastro' || /[?&]cadastro=1/.test(location.search)) openSignup();
   });

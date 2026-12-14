@@ -56,54 +56,6 @@ export function MarkRecoveredModal({ conv, onClose, onDone }: { conv: any; onClo
   );
 }
 
-/**
- * Confirmação de "Enviar para o fluxo de recuperação": a IA manda o 1º follow-up (no horário de atendimento, no ritmo
- * humano) e segue as etapas da fila de recuperação.
- */
-function RecoveryFlowModal({ conv, onClose, onDone }: { conv: any; onClose: () => void; onDone: (r: any) => void }) {
-  const [busy, setBusy] = useState(false); const [err, setErr] = useState('');
-  const go = async () => {
-    setBusy(true); setErr('');
-    try { onDone(await post(`/conversations/${conv.id}/recovery-flow`, {})); } catch (x: any) { setErr(x.message); setBusy(false); }
-  };
-  const first = conv.customer?.name?.split(' ')[0] ?? 'o cliente';
-  return (
-    <Modal title="Enviar para o fluxo de recuperação" onClose={onClose}>
-      <p style={{ margin: 0, fontSize: 13, lineHeight: '20px', color: 'var(--mu)' }}>
-        {`A conversa com ${first} entra na fila "${conv.recoveryFlow?.queue}". A IA retoma o assunto com o 1º follow-up e segue as próximas etapas da fila, sempre no horário de atendimento e no ritmo de uma pessoa. Se ${first} responder, os próximos follow-ups são cancelados.`}
-      </p>
-      {!conv.aiActive ? <p style={{ margin: 0, fontSize: 13, lineHeight: '20px' }}>{`A conversa volta da ${conv.assignedName ?? 'equipe'} para a IA.`}</p> : null}
-      {err ? <p className="merr" role="alert">{err}</p> : null}
-      <div className="row"><button type="button" className="mbtn" onClick={onClose}>Cancelar</button><button type="button" className="mbtn pri" disabled={busy} onClick={() => void go()}>{busy ? 'Enviando…' : 'Enviar para recuperação'}</button></div>
-    </Modal>
-  );
-}
-
-/** Botão da ficha: envia a conversa para o fluxo de recuperação, ou mostra que ela já está nele (e a próxima etapa). */
-function RecoveryFlowButton({ conv, onChanged }: { conv: any; onChanged: () => void }) {
-  const { toast } = useSession();
-  const [open, setOpen] = useState(false);
-  const f = conv.recoveryFlow;
-  if (!f || conv.recoveryStatus === 'recovered' || f.reason) return null;
-  if (f.inFlow) {
-    return (
-      <div className="rc-flow on" role="status">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7" /><path d="M3 4v5h5" /></svg>
-        <span><b>{'No fluxo de recuperação'}</b>{f.next ? <em>{`Próximo: ${f.next.label} · ${f.next.when}`}</em> : null}</span>
-      </div>
-    );
-  }
-  return (
-    <>
-      <button type="button" className="rc-flow" onClick={() => setOpen(true)} disabled={!f.queue} title={f.queue ? `Coloca a conversa na fila "${f.queue}" agora` : 'Crie uma fila de recuperação em Filas e regras'}>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7" /><path d="M3 4v5h5" /></svg>
-        {'Enviar para o fluxo de recuperação'}
-      </button>
-      {open ? <RecoveryFlowModal conv={conv} onClose={() => setOpen(false)} onDone={(r: any) => { setOpen(false); toast(`Enviada para ${r.queue}${r.next ? ` · ${r.next.label} ${r.next.when}` : ''}`); onChanged(); }} /> : null}
-    </>
-  );
-}
-
 /** Controle de status + botão, usado no painel direito da conversa (web) e no chat/ficha (mobile). */
 export function RecoveryControl({ conv, onChanged, compact = false }: { conv: any; onChanged: () => void; compact?: boolean }) {
   const { toast } = useSession();
@@ -134,7 +86,6 @@ export function RecoveryControl({ conv, onChanged, compact = false }: { conv: an
         style={{ height: 42, borderRadius: 12, border: 0, cursor: conv.canMarkRecovered ? 'pointer' : 'not-allowed', background: conv.canMarkRecovered ? 'var(--ac)' : 'var(--line)', color: conv.canMarkRecovered ? 'var(--onac)' : 'var(--mu)', fontSize: 13, fontWeight: 800, fontFamily: 'inherit' }}>
         {status === 'recovered' ? '✓ Venda confirmada' : 'Marcar venda recuperada feita'}
       </button>
-      <RecoveryFlowButton conv={conv} onChanged={onChanged} />
       {open ? <MarkRecoveredModal conv={conv} onClose={() => setOpen(false)} onDone={(r: any) => { setOpen(false); toast(conv.recoveryStatus === 'in_recovery' || conv.everInRecovery ? `Venda recuperada confirmada · ${r?.amount ?? ''}` : `Venda confirmada · ${r?.amount ?? ''}`); onChanged(); }} /> : null}
     </div>
   );

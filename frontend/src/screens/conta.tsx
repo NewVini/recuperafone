@@ -76,7 +76,7 @@ export function PerfilScreen() {
   const x = usePerfil(); const u = x.me.user; const t = x.me.tenant;
   const sw = (on: boolean) => ({ aria: on ? 'true' : 'false', swBg: on ? 'var(--ac)' : 'var(--line)', knob: on ? '21px' : '3px' });
   return <>{PerfilView({
-    tema: x.theme, u, storeName: t?.name ?? '', edit: () => navigate('/perfil'), logout: x.doLogout,
+    tema: x.theme, u, storeName: t?.name ?? '', edit: () => navigate('/perfil'), logout: x.doLogout, owner: u?.role === 'owner',
     planLine: t?.plan ? `${t.plan.name} · ${t.leads.used} de ${t.plan.cap ? fmtInt(t.plan.cap) : '∞'} leads` : '—',
     teamLine: `${x.team.data ? x.team.data.members.length : '—'} atendentes · verificação em 2 etapas`,
     temas: [['escuro', 'Escuro', '#070908'], ['claro', 'Claro', '#DCE0DE']].map(([k, label, swc]) => { const on = x.theme === k; return { label, sw: swc, on: on ? 'true' : 'false', bg: on ? 'var(--ac)' : 'var(--glass2)', fg: on ? 'var(--onac)' : 'var(--tx)', border: on ? 'var(--ac)' : 'transparent', pick: () => x.setTheme(k as any) }; }),
@@ -92,7 +92,7 @@ export function WebPerfilScreen() {
     saveName: async () => { if (x.name.trim() && x.name !== u.name) { try { await put('/me/preferences', { name: x.name }); await x.reloadMe(); x.toast('Nome atualizado'); } catch (e: any) { x.toast(e.message, true); } } },
     phone: u.phone ? formatPhone(u.phone).replace(/^\+55 (\d\d) /, '($1) ') : '', cnpj: x.settings.data?.cnpj ?? '12.345.678/0001-90',
     photo: () => x.toast('Fotos de perfil chegam em breve.'), twofa: () => x.toast('A verificação em 2 etapas usa o código enviado ao seu WhatsApp.'),
-    changePw: () => x.setModal('pw'), invite: () => x.setModal('invite'), team: x.team.data?.members ?? [],
+    changePw: () => x.setModal('pw'), invite: () => navigate('/equipe'), team: x.team.data?.members ?? [],
     temas: [['escuro', 'Escuro', '#070908'], ['claro', 'Claro', '#DCE0DE']].map(([k, label, swc]) => { const on = x.theme === k; return { label, sw: swc, on: on ? 'true' : 'false', border: on ? 'var(--ac)' : 'transparent', pick: () => x.setTheme(k as any) }; }),
     notifs: [['venda', 'Venda recuperada'], ['chip', 'Chip desconectado'], ['limite', '90% dos leads do plano'], ['resumo', 'Resumo diário por e-mail']].map(([k, label]) => ({ label, ...sw(!!x.notifs[k]), toggle: () => x.toggleNotif(k) })),
   })}{x.el}</>;

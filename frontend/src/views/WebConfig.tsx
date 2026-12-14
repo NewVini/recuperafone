@@ -52,7 +52,7 @@ export function WebConfigView(v: any) {
             {v.isWa ? (
               <>
                 {v.waModePanel}
-                <section className="g" style={{ borderRadius: "24px", padding: "22px", display: "flex", flexWrap: "wrap", gap: "20px", alignItems: "center" }}>
+                {v.multiChip ? null : <section className="g" style={{ borderRadius: "24px", padding: "22px", display: "flex", flexWrap: "wrap", gap: "20px", alignItems: "center" }}>
                   {' '}
                   <span style={{ flex: "none", width: "56px", height: "56px", borderRadius: "18px", background: "var(--ac)", color: "var(--onac)", display: "flex", alignItems: "center", justifyContent: "center" }}>
                     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -92,7 +92,7 @@ export function WebConfigView(v: any) {
                     )}
                   </span>
                   {' '}
-                </section>
+                </section>}
                 {' '}
                 <section className="g" style={{ borderRadius: "24px", padding: "22px", display: "flex", flexDirection: "column", gap: "14px" }}>
                   {' '}
@@ -183,6 +183,7 @@ export function WebConfigView(v: any) {
             ) : null}
             {' '}
             {v.isAud ? v.audioPanel : null}
+            {v.isLoja ? v.logoPanel : null}
             {v.isInt ? (
               <>
                 {' '}
@@ -238,6 +239,7 @@ export function WebConfigView(v: any) {
                   {' '}
                 </section>
                 {' '}
+                {v.agendaPanel}
               </>
             ) : null}
             {' '}

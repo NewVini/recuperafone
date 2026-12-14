@@ -32,6 +32,7 @@
       <a href="#como">Como funciona</a>
       <a href="#demo">Demo ao vivo</a>
       <a href="#sistema">O sistema</a>
+      <a href="#baixar">Baixar</a>
       <a href="#precos">Preços</a>
       <a href="#duvidas">Dúvidas</a>
     </nav>
@@ -57,7 +58,7 @@
     <button type="button" class="btn pri block" data-signup>Criar minha conta</button>
   </div>
   <nav class="mnav" id="mobileNav" aria-label="Menu" hidden>
-    <a href="#como">Como funciona</a><a href="#demo">Demo ao vivo</a><a href="#sistema">O sistema</a><a href="#precos">Preços</a><a href="#duvidas">Dúvidas</a>
+    <a href="#como">Como funciona</a><a href="#demo">Demo ao vivo</a><a href="#sistema">O sistema</a><a href="#baixar">Baixar para Windows</a><a href="#precos">Preços</a><a href="#duvidas">Dúvidas</a>
     <a href="/app#/login">Entrar</a>
   </nav>
 </header>
@@ -108,7 +109,7 @@
         <li>
           <span class="phase-n">Fase 1</span>
           <h3>Conecte o WhatsApp</h3>
-          <p>Leia o QR code como no WhatsApp Web. Pode rodar no navegador da própria loja, com o IP da loja.</p>
+          <p>Leia o QR code uma vez. Pode rodar no computador da própria loja, com o IP da loja.</p>
           <span class="phase-xp">2 minutos</span>
         </li>
         <li>
@@ -251,6 +252,34 @@
     </div>
   </section>
 
+  <!-- ============ Programa para Windows ============ -->
+  <section class="sec" id="baixar">
+    <div class="wrap desk">
+      <div class="desk-copy">
+        <span class="kicker">Programa para Windows</span>
+        <h2>O WhatsApp da loja no computador da loja</h2>
+        <p>Instale o Recuperafone e o WhatsApp passa a rodar no seu computador, com a sua internet e o seu IP. Sem WhatsApp Web aberto e sem extensão no navegador.</p>
+        <ul class="desk-list">
+          <li><b>Instala em um minuto</b><span>Só para o seu usuário, sem senha de administrador.</span></li>
+          <li><b>Abre com o Windows</b><span>Fica perto do relógio, atendendo com a janela fechada.</span></li>
+          <li><b>Já usa o Recuperafone? Sem QR code</b><span>Entre com a sua conta e a mesma conexão passa para o computador. Dá para devolver quando quiser.</span></li>
+        </ul>
+        <div class="desk-cta">
+          <a class="btn pri lg" id="deskBtn" href="/downloads/Recuperafone-Instalador.exe" download>Baixar para Windows</a>
+          <a class="btn ghost lg" href="/app#/login">Usar pela web</a>
+        </div>
+        <p class="desk-meta" id="deskMeta">Windows 10 e 11 (64 bits)</p>
+        <p class="desk-meta" id="deskPhone" hidden>O programa é para Windows. Abra recuperafone.com no computador da loja para baixar.</p>
+        <details class="desk-warn">
+          <summary>O Windows mostrou um aviso?</summary>
+          <p>O programa é novo e ainda não tem certificado de assinatura, então o Windows pode dizer que protegeu o computador. Clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>. Se o navegador segurar o arquivo, escolha <b>Manter</b>.</p>
+          <p id="deskShaRow" hidden>Para conferir o arquivo (SHA-256): <code id="deskSha"></code></p>
+        </details>
+      </div>
+      <div class="browser desk-shot"><div class="browser-bar"><i></i><i></i><i></i><span>Recuperafone para Windows</span></div><img src="/img/programa.jpg" alt="Programa do Recuperafone no Windows mostrando a loja conectada e a IA atendendo" width="1440" height="557" loading="lazy"></div>
+    </div>
+  </section>
+
   <!-- ============ Preços ============ -->
   <section class="sec" id="precos">
     <div class="wrap">
@@ -284,7 +313,8 @@
         <details><summary>Preciso de cartão para testar?</summary><p>Não. Você usa por 7 dias sem pagar nada e só escolhe o plano depois, no Pix (com desconto) ou no cartão.</p></details>
         <details><summary>Meu WhatsApp pode ser banido?</summary><p>O Recuperafone foi feito para não parecer robô: lê a mensagem, mostra "digitando…", responde no ritmo de uma pessoa e nunca dispara mensagens em massa para listas antigas. Você ainda pode rodar o WhatsApp no navegador da própria loja, com o IP dela.</p></details>
         <details><summary>De onde a IA tira as respostas?</summary><p>Do que você cadastra: estoque (planilha ou cadastro), preços, regras da loja e o tom de voz que você escolher. Ela não inventa produto nem preço.</p></details>
-        <details><summary>Funciona com o número que já uso?</summary><p>Sim. Você conecta o número atual lendo um QR code, como no WhatsApp Web, e continua usando o celular normalmente.</p></details>
+        <details><summary>Funciona com o número que já uso?</summary><p>Sim. Você conecta o número atual lendo um QR code em Aparelhos conectados e continua usando o celular normalmente.</p></details>
+        <details><summary>Preciso instalar alguma coisa?</summary><p>Não é obrigatório: dá para usar tudo pela web. O programa para Windows é para quem quer o WhatsApp rodando no computador da loja, com a internet e o IP dela. Nesse caso o computador precisa ficar ligado: desligado, a IA não responde.</p></details>
         <details><summary>Posso assumir uma conversa no meio?</summary><p>Pode. Qualquer atendente assume com um clique e a IA para naquela conversa até você devolver.</p></details>
         <details><summary>O que acontece se eu passar do limite de leads?</summary><p>Você escolhe: continuar atendendo e pagar o lead extra, ou pausar a IA e mandar os novos leads para a equipe até virar o mês.</p></details>
         <details><summary>Posso cancelar quando quiser?</summary><p>Sim, sem multa. O que já foi pago continua valendo até o fim do período.</p></details>
@@ -305,7 +335,7 @@
 <footer class="foot">
   <div class="wrap foot-in">
     <img src="/logo-dark.png" alt="Recuperafone" width="120" height="44" loading="lazy">
-    <nav aria-label="Rodapé"><a href="#precos">Preços</a><a href="#duvidas">Dúvidas</a><a href="/app#/login">Entrar</a><a href="/app#/cadastro">Criar conta</a></nav>
+    <nav aria-label="Rodapé"><a href="#baixar">Baixar para Windows</a><a href="#precos">Preços</a><a href="#duvidas">Dúvidas</a><a href="/app#/login">Entrar</a><a href="/app#/cadastro">Criar conta</a></nav>
     <small>© 2026 Recuperafone. Atendimento e recuperação de vendas no WhatsApp.</small>
   </div>
 </footer>

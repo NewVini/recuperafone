@@ -56,7 +56,7 @@ export const del = <T = any>(p: string) => api<T>(p, { method: 'DELETE' });
 /** Tempo real: SSE com o token na query (EventSource não envia headers). Reconecta após renovar o token. */
 export function connectEvents(onEvent: (type: string, data: any) => void): () => void {
   let es: EventSource | null = null; let closed = false; let timer: any = null;
-  const TYPES = ['MessageReceived', 'MessageSent', 'ConversationStatusChanged', 'ConversationAssigned', 'SaleRecovered', 'SaleRegistered', 'LeadCounted', 'StockChanged', 'InstanceStatusChanged', 'QrUpdated', 'HumanHandoffRequested', 'ConversationsSynced', 'CustomerAvatarUpdated'];
+  const TYPES = ['MessageReceived', 'MessageSent', 'ConversationStatusChanged', 'ConversationAssigned', 'SaleRecovered', 'SaleRegistered', 'LeadCounted', 'StockChanged', 'InstanceStatusChanged', 'QrUpdated', 'HumanHandoffRequested', 'ConversationsSynced', 'CustomerAvatarUpdated', 'CampaignUpdated', 'NotificationCreated'];
   const open = () => {
     if (closed || !accessToken) return;
     es = new EventSource(`/api/v1/events?access_token=${encodeURIComponent(accessToken)}`);

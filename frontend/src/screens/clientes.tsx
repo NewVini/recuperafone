@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { get, post, patch } from '../lib/api';
+import { get, post, patch, put } from '../lib/api';
 import { useSession, useEventReload } from '../lib/session';
 import { useAsync, useDebounced } from '../lib/hooks';
 import { Loading, ErrorState, Empty } from '../components/States';
@@ -59,7 +59,7 @@ export function WebClientesScreen() {
   const x = useCustomers(8, false);
   const rows = x.list.data?.items ?? [];
   return WebClientesView({
-    tema: theme, q: x.q, onSearch: (e: any) => x.setQ(e.target.value), count: rows.length, totalLabel: x.list.data?.totalLabel ?? '0',
+    tema: theme, mineOnly: !!x.list.data?.mineOnly, q: x.q, onSearch: (e: any) => x.setQ(e.target.value), count: rows.length, totalLabel: x.list.data?.totalLabel ?? '0',
     stats: x.list.data?.stats ?? { customers: '—', newThisMonth: '—', recoveredThisMonth: '—', repurchase: '—' },
     exportCsv: exportAll, importContacts: () => toast('Os clientes entram sozinhos quando falam com o seu WhatsApp. Importação de contatos chega em breve.'),
     segs: SEGS.map(([k, label]) => { const on = x.seg === k; return { label, on: on ? 'true' : 'false', bg: on ? 'var(--ac)' : 'transparent', fg: on ? 'var(--onac)' : 'var(--tx)', pick: () => x.setSeg(k) }; }),
@@ -70,11 +70,19 @@ export function WebClientesScreen() {
 }
 
 function EditCustomer({ c, onClose, onSaved }: { c: any; onClose: () => void; onSaved: () => void }) {
+  const { me } = useSession();
   const [f, setF] = useState({ name: c.name, email: c.email ?? '', city: c.city ?? '', tags: (c.tags ?? []).join(', ') });
+  const [blasts, setBlasts] = useState(!c.optOutAt);
+  // voltar a mandar para quem pediu para sair é só com a dona (consentimento do cliente)
+  const canTurnOn = me?.user?.role === 'owner' || !c.optOutAt;
   const [err, setErr] = useState('');
   const save = async (e: any) => {
     e.preventDefault();
-    try { await patch(`/customers/${c.id}`, { name: f.name, email: f.email || null, city: f.city || null, tags: f.tags.split(',').map((t: string) => t.trim()).filter(Boolean) }); onSaved(); }
+    try {
+      await patch(`/customers/${c.id}`, { name: f.name, email: f.email || null, city: f.city || null, tags: f.tags.split(',').map((t: string) => t.trim()).filter(Boolean) });
+      if (blasts !== !c.optOutAt) await put(`/customers/${c.id}/opt-out`, { out: !blasts });
+      onSaved();
+    }
     catch (x: any) { setErr(x.message); }
   };
   const fld = (k: keyof typeof f, label: string) => <label>{label}<input className="mfld" value={f[k]} onChange={(e: any) => setF({ ...f, [k]: e.target.value })} /></label>;
@@ -82,6 +90,10 @@ function EditCustomer({ c, onClose, onSaved }: { c: any; onClose: () => void; on
     <Modal title="Editar cliente" onClose={onClose}>
       <form onSubmit={save} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
         {fld('name', 'Nome')}{fld('email', 'E-mail')}{fld('city', 'Cidade')}{fld('tags', 'Etiquetas (separadas por vírgula)')}
+        <label className="cu-optin">
+          <button type="button" role="switch" aria-checked={blasts} aria-label="Recebe disparos" className={`cu-sw${blasts ? ' on' : ''}`} disabled={!blasts && !canTurnOn} onClick={() => setBlasts(!blasts)}><i /></button>
+          <span><b>Recebe disparos</b><small>{c.optOutAt ? 'Pediu para não receber (respondeu SAIR ou a loja tirou da lista).' : 'Mensagens que a loja manda pela tela Disparos.'}</small></span>
+        </label>
         {err ? <p className="merr">{err}</p> : null}
         <div className="row"><button type="button" className="mbtn" onClick={onClose}>Cancelar</button><button className="mbtn pri">Salvar</button></div>
       </form>

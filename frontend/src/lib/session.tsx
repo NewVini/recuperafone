@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useEffect, useState, useCallback, useRef, useMemo } from 'react';
 import { get, post, put, setToken, refreshSession, connectEvents, getToken } from './api';
 import { globalParam } from './router';
+import { NotificationAlerts } from '../components/Notifications';
 
 /** Sessão: usuário, loja, tema e eventos em tempo real. */
 export interface Me { user: any; tenant: any }
@@ -67,6 +68,7 @@ export function SessionProvider({ children }: { children: any }) {
   return (
     <SessionCtx.Provider value={value}>
       {children}
+      {me ? <NotificationAlerts /> : null}
       {toastMsg ? <div className={`rf toast${toastMsg.err ? ' err' : ''}`} role="status" aria-live="polite">{toastMsg.msg}</div> : null}
     </SessionCtx.Provider>
   );

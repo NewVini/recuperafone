@@ -1,0 +1,401 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { get, post, patch, del } from '../lib/api';
+import { useSession, useEventReload } from '../lib/session';
+import { useAsync, useDebounced } from '../lib/hooks';
+import { navigate } from '../lib/router';
+import { WebSidebar } from '../components/WebSidebar';
+
+/**
+ * Disparos: mensagens para os clientes da loja, uma de cada vez, no ritmo de uma pessoa. A dona escreve a mensagem
+ * (com versões e trechos sorteados), escolhe quem recebe e o ritmo; o servidor manda respeitando o limite do dia de
+ * cada chip, o horário e a loja aberta. Quem responde SAIR sai da lista.
+ */
+
+const back = <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>;
+const DAYS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+const TIMES = Array.from({ length: 35 }, (_, i) => 6 * 60 + i * 30); // 06:00 a 23:00
+const hhmm = (m: number) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+const CHIP: Record<string, string> = { draft: 'muted', running: 'ok', paused: 'warn', done: 'info', canceled: 'muted' };
+const fmt = (n: number) => n.toLocaleString('pt-BR');
+const mins = (s: number) => (s < 90 ? `${s} s` : `${Math.round(s / 60)} min`);
+const PRESETS: [string, string, string][] = [['calmo', 'Calmo', 'Para chip novo ou pouco usado'], ['devagar', 'Devagar', 'Recomendado para a maioria'], ['normal', 'Normal', 'Chip antigo, que já conversa muito']];
+const RECENT = [0, 3, 7, 15, 30];
+const SINCE = [7, 30, 90, 180, 365];
+
+/** "hoje às 14:32", "amanhã às 09:05", "seg., 23/11 às 09:05" */
+function when(ts: number) {
+  const d = new Date(ts); const now = new Date();
+  const t = d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  const day = (x: Date) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
+  const diff = Math.round((day(d) - day(now)) / 86_400_000);
+  if (diff === 0) return `hoje às ${t}`;
+  if (diff === 1) return `amanhã às ${t}`;
+  if (diff === -1) return `ontem às ${t}`;
+  return `${d.toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit', month: '2-digit' })} às ${t}`;
+}
+
+function Pills<T extends string | number>({ label, items, value, onToggle, all, onAll }: { label: string; items: { id: T; name: string }[]; value: T[]; onToggle: (id: T) => void; all?: string; onAll?: () => void }) {
+  return (
+    <div className="tm-pick" role="group" aria-label={label}>
+      <span className="sp-label">{label}</span>
+      <div className="tm-pills">
+        {all ? <button type="button" className={`tm-pill${value.length === 0 ? ' on' : ''}`} aria-pressed={value.length === 0} onClick={onAll}>{all}</button> : null}
+        {items.map((it) => { const on = value.includes(it.id); return <button key={String(it.id)} type="button" className={`tm-pill${on ? ' on' : ''}`} aria-pressed={on} onClick={() => onToggle(it.id)}>{it.name}</button>; })}
+      </div>
+    </div>
+  );
+}
+const toggleIn = <T,>(list: T[], v: T) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
+
+/** Como o chip fica protegido (aparece na lista e no editor). */
+function Shield() {
+  return (
+    <section className="sp-card dp-shield" aria-label="Como o chip fica protegido">
+      <div className="sp-card-head"><h2>Como o chip fica protegido</h2><span className="sp-muted">Nada de envio em massa: cada mensagem sai como se uma pessoa mandasse.</span></div>
+      <ul className="dp-rules">
+        <li><b>Uma por vez</b><span>Intervalo sorteado entre as mensagens e uma pausa maior a cada lote.</span></li>
+        <li><b>Limite por dia</b><span>Cada chip manda no máximo o limite escolhido. O resto fica para o dia seguinte.</span></li>
+        <li><b>No horário certo</b><span>Só na janela e nos dias escolhidos, e com a loja aberta.</span></li>
+        <li><b>Só quem já conversou</b><span>Quem nunca falou com a loja, ou só veio do histórico do celular, fica de fora.</span></li>
+        <li><b>Cada mensagem diferente</b><span>Versões e trechos sorteados, com o nome do cliente.</span></li>
+        <li><b>SAIR funciona</b><span>Quem responde SAIR não recebe mais e ganha uma confirmação.</span></li>
+      </ul>
+    </section>
+  );
+}
+
+function Progress({ c }: { c: any }) {
+  const s = c.stats; const done = s.sent + s.failed + s.skipped; const pct = s.total ? Math.round((done / s.total) * 100) : 0;
+  return <>
+    <div className="dp-bar" role="progressbar" aria-label="Andamento do disparo" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}><span style={{ width: `${pct}%` }} /></div>
+    <div className="dp-nums">
+      <span><b className="num">{fmt(s.sent)}</b> de {fmt(s.total)} enviadas</span>
+      <span><b className="num">{fmt(s.replied)}</b> {s.replied === 1 ? 'respondeu' : 'responderam'}</span>
+      {s.optedOut ? <span><b className="num">{fmt(s.optedOut)}</b> {s.optedOut === 1 ? 'pediu' : 'pediram'} para sair</span> : null}
+      {s.failed ? <span className="dp-bad"><b className="num">{fmt(s.failed)}</b> não {s.failed === 1 ? 'foi' : 'foram'}</span> : null}
+      {s.skipped ? <span><b className="num">{fmt(s.skipped)}</b> {s.skipped === 1 ? 'ficou' : 'ficaram'} de fora</span> : null}
+      {c.status === 'running' ? <span><b className="num">{fmt(s.sentToday)}</b> hoje · limite {c.pace.dailyLimit} por chip</span> : null}
+    </div>
+    {c.status === 'running' ? <p className="dp-next" data-next>{c.waitReason ? <><b>{c.waitReason}</b>{c.nextAt ? ` · volta ${when(c.nextAt)}` : ''}</> : c.nextAt ? <>Próxima mensagem <b>{when(c.nextAt)}</b></> : 'Mandando…'}</p> : null}
+  </>;
+}
+
+function useActions(c: any, onChanged: () => void) {
+  const { toast } = useSession();
+  const [busy, setBusy] = useState(false);
+  const run = async (fn: () => Promise<any>, ok: string, then?: (r: any) => void) => {
+    setBusy(true);
+    try { const r = await fn(); toast(ok); onChanged(); then?.(r); } catch (x: any) { toast(x.message, true); } finally { setBusy(false); }
+  };
+  return {
+    busy,
+    pause: () => run(() => post(`/campaigns/${c.id}/pause`), 'Disparo pausado'),
+    resume: () => run(() => post(`/campaigns/${c.id}/resume`), 'Disparo retomado: a próxima sai depois do intervalo'),
+    cancel: () => { if (confirm(`Cancelar "${c.name}"? Quem ainda não recebeu fica de fora. As mensagens já enviadas continuam nas conversas.`)) void run(() => post(`/campaigns/${c.id}/cancel`), 'Disparo cancelado'); },
+    duplicate: () => run(() => post(`/campaigns/${c.id}/duplicate`), 'Cópia criada como rascunho', (r) => navigate(`/disparos/${r.id}`)),
+    remove: () => { if (confirm(`Apagar "${c.name}"? O histórico deste disparo some (as mensagens continuam nas conversas).`)) void run(() => del(`/campaigns/${c.id}`), 'Disparo apagado', () => navigate('/disparos')); },
+  };
+}
+
+function Actions({ c, onChanged, onEdit }: { c: any; onChanged: () => void; onEdit?: () => void }) {
+  const a = useActions(c, onChanged);
+  return (
+    <div className="dp-acts">
+      {c.status === 'running' ? <button type="button" className="sp-btn sm" disabled={a.busy} onClick={a.pause}>Pausar</button> : null}
+      {c.status === 'paused' ? <button type="button" className="sp-btn sm pri" disabled={a.busy} onClick={a.resume}>Retomar</button> : null}
+      {c.status === 'paused' && onEdit ? <button type="button" className="sp-btn sm" onClick={onEdit}>Mudar mensagem e ritmo</button> : null}
+      {c.status === 'running' || c.status === 'paused' ? <button type="button" className="sp-link" disabled={a.busy} onClick={a.cancel}>Cancelar</button> : null}
+      {c.status !== 'draft' ? <button type="button" className="sp-link" disabled={a.busy} onClick={a.duplicate}>Duplicar</button> : null}
+      {c.status === 'draft' || c.status === 'done' || c.status === 'canceled' ? <button type="button" className="sp-link" disabled={a.busy} onClick={a.remove}>Apagar</button> : null}
+    </div>
+  );
+}
+
+// ---------- lista ----------
+function List({ data, reload }: { data: any; reload: () => void }) {
+  const { toast } = useSession();
+  const [busy, setBusy] = useState(false);
+  const create = async () => {
+    setBusy(true);
+    try { const c = await post('/campaigns', {}); navigate(`/disparos/${c.id}`); } catch (x: any) { toast(x.message, true); } finally { setBusy(false); }
+  };
+  const items: any[] = data.items;
+  const live = items.filter((c) => c.status === 'running' || c.status === 'paused');
+  return <>
+    <section className="sp-card dp-sum">
+      <div className="tm-stats">
+        <span><b className="num">{live.length}</b><small>{live.length === 1 ? 'disparo em andamento' : 'disparos em andamento'}</small></span>
+        <span><b className="num">{fmt(live.reduce((n, c) => n + c.stats.sentToday, 0))}</b><small>mensagens hoje</small></span>
+        <span><b className="num">{fmt(items.reduce((n, c) => n + c.stats.replied, 0))}</b><small>respostas</small></span>
+      </div>
+      <button type="button" className="sp-btn pri" disabled={busy} onClick={create}>+ Novo disparo</button>
+    </section>
+    {items.length ? (
+      <ul className="dp-list" aria-label="Disparos">
+        {items.map((c) => (
+          <li key={c.id} className="dp-item" data-campaign={c.name}>
+            <div className="dp-item-top">
+              <a className="dp-name" href={`#/disparos/${c.id}`}>{c.name}</a>
+              <span className={`sp-chip ${CHIP[c.status]}`}>{c.status === 'running' ? <i /> : null}{c.statusLabel}</span>
+            </div>
+            {c.status === 'draft'
+              ? <p className="sp-muted">{c.messages.length ? `${c.messages.length === 1 ? '1 versão' : `${c.messages.length} versões`} da mensagem · falta começar` : 'Rascunho sem mensagem'}</p>
+              : <Progress c={c} />}
+            <div className="dp-row"><a className="sp-btn sm" href={`#/disparos/${c.id}`}>{c.status === 'draft' ? 'Continuar' : 'Abrir'}</a><Actions c={c} onChanged={reload} /></div>
+          </li>
+        ))}
+      </ul>
+    ) : <p className="sp-note dp-empty">Nenhum disparo ainda. Comece com um aviso de novidade, promoção ou lembrete para quem já é cliente.</p>}
+    <Shield />
+  </>;
+}
+
+// ---------- editor ----------
+function Editor({ c, opts, onChanged, onDone }: { c: any; opts: any; onChanged: () => void; onDone?: () => void }) {
+  const { toast } = useSession();
+  const draft = c.status === 'draft';
+  const [name, setName] = useState<string>(c.name);
+  const [msgs, setMsgs] = useState<string[]>(c.messages.length ? c.messages : ['']);
+  const [hint, setHint] = useState<boolean>(c.optOutHint);
+  const [aud, setAud] = useState<any>(c.audience);
+  const [pace, setPace] = useState<any>(c.pace);
+  const [focus, setFocus] = useState(0);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState('');
+  const refs = useRef<(HTMLTextAreaElement | null)[]>([]);
+  const L = opts.limits;
+
+  const audKey = useDebounced(JSON.stringify({ audience: aud, pace }), 400);
+  const preview = useAsync(() => (draft ? post('/campaigns/audience', JSON.parse(audKey)) : Promise.resolve(null)), [audKey, draft]);
+  const [spin, setSpin] = useState(0);
+  const msgKey = useDebounced(JSON.stringify({ messages: msgs.map((m) => m.trim()).filter(Boolean), optOutHint: hint }), 500);
+  const samples = useAsync(() => { const b = JSON.parse(msgKey); return b.messages.length ? post('/campaigns/render', b) : Promise.resolve({ samples: [] }); }, [msgKey, spin]);
+
+  const setMsg = (i: number, v: string) => setMsgs(msgs.map((m, k) => (k === i ? v : m)));
+  const insert = (tok: string) => {
+    const i = Math.min(focus, msgs.length - 1); const el = refs.current[i]; const v = msgs[i] ?? '';
+    const a = el?.selectionStart ?? v.length; const b = el?.selectionEnd ?? v.length;
+    setMsg(i, v.slice(0, a) + tok + v.slice(b));
+    requestAnimationFrame(() => { el?.focus(); el?.setSelectionRange(a + tok.length, a + tok.length); });
+  };
+  const preset = Object.entries(opts.presets as Record<string, any>).find(([, p]) => p.dailyLimit === pace.dailyLimit && p.gapMinS === pace.gapMinS && p.gapMaxS === pace.gapMaxS)?.[0] ?? null;
+  const body = () => ({ name, messages: msgs.map((m) => m.trim()).filter(Boolean), optOutHint: hint, pace, ...(draft ? { audience: aud } : {}) });
+  // rascunho salva sozinho, um pouco depois de cada mudança (não se perde se a página recarregar)
+  const draftKey = useDebounced(draft ? JSON.stringify(body()) : '', 1500);
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) { first.current = false; return; }
+    if (!draftKey || busy) return;
+    patch(`/campaigns/${c.id}`, JSON.parse(draftKey)).catch(() => { /* o botão Salvar mostra o erro */ });
+  }, [draftKey]);
+  const save = async (quiet = false) => {
+    setBusy(true); setErr('');
+    try { await patch(`/campaigns/${c.id}`, body()); if (!quiet) toast('Disparo salvo'); onChanged(); return true; }
+    catch (x: any) { setErr(x.message); return false; } finally { setBusy(false); }
+  };
+  const start = async () => {
+    if (!(await save(true))) return;
+    const n = preview.data?.count ?? 0; const days = preview.data?.estimateDays ?? 0;
+    if (!confirm(`Começar o disparo para ${fmt(n)} ${n === 1 ? 'cliente' : 'clientes'}? As mensagens saem uma por vez, das ${hhmm(pace.windowStart)} às ${hhmm(pace.windowEnd)}, até ${pace.dailyLimit} por dia em cada chip${days > 1 ? ` (cerca de ${days} dias)` : ''}.`)) return;
+    setBusy(true);
+    try { await post(`/campaigns/${c.id}/start`); toast('Disparo começou: as mensagens saem uma por vez'); onChanged(); }
+    catch (x: any) { setErr(x.message); } finally { setBusy(false); }
+  };
+  const lc = aud.lastContact;
+
+  return (
+    <div className="dp-editor">
+      <section className="sp-card" aria-label="Nome do disparo">
+        <label className="tm-f"><span className="sp-label">Nome (só a loja vê)</span><input value={name} maxLength={80} onChange={(e: any) => setName(e.target.value)} /></label>
+      </section>
+
+      <section className="sp-card dp-msg" aria-label="Mensagem">
+        <div className="sp-card-head"><h2>Mensagem</h2><span className="sp-muted">Escreva como você mandaria para um cliente. Cada pessoa recebe uma das versões.</span></div>
+        <div className="dp-tokens" role="group" aria-label="Inserir na mensagem">
+          <span className="sp-label">Inserir</span>
+          <button type="button" className="tm-pill" onClick={() => insert('{nome}')}>Nome do cliente</button>
+          <button type="button" className="tm-pill" onClick={() => insert('{loja}')}>Nome da loja</button>
+          <button type="button" className="tm-pill" onClick={() => insert('{Oi|Olá|E aí}')}>Saudação sorteada</button>
+          <button type="button" className="tm-pill" onClick={() => insert('{|😊|🙂}')}>Emoji sorteado</button>
+        </div>
+        {msgs.map((m, i) => (
+          <div key={i} className="dp-ver">
+            <div className="dp-ver-head">
+              <span className="sp-label">{msgs.length > 1 ? `Versão ${i + 1}` : 'Texto'}</span>
+              <span className={`sp-muted${m.length > L.maxMessageChars ? ' dp-bad' : ''}`}>{m.length}/{L.maxMessageChars}</span>
+              {msgs.length > 1 ? <button type="button" className="sp-link" onClick={() => { setMsgs(msgs.filter((_, k) => k !== i)); setFocus(0); }}>Tirar</button> : null}
+            </div>
+            <textarea ref={(el) => { refs.current[i] = el; }} rows={4} value={m} aria-label={msgs.length > 1 ? `Versão ${i + 1} da mensagem` : 'Texto da mensagem'} placeholder={'{Oi|Olá} {nome}! Chegaram capinhas novas para o seu modelo, com 20% de desconto até sábado. Quer que eu separe uma?'} onFocus={() => setFocus(i)} onChange={(e: any) => setMsg(i, e.target.value)} />
+          </div>
+        ))}
+        {msgs.length < L.maxMessages ? <button type="button" className="sp-btn sm dp-addver" onClick={() => { setMsgs([...msgs, '']); setFocus(msgs.length); }}>+ Outra versão</button> : null}
+        <label className="tm-switch">
+          <button type="button" role="switch" aria-checked={hint} className={`tm-sw${hint ? ' on' : ''}`} onClick={() => setHint(!hint)}><i /></button>
+          <span><b>Dizer como sair da lista</b><small>Acrescenta "responda SAIR" no fim. Ajuda a evitar denúncia de spam, que é o que mais bloqueia chip.</small></span>
+        </label>
+        <div className="dp-samples" aria-live="polite">
+          <div className="dp-ver-head"><span className="sp-label">Como chega para os clientes</span>{samples.data?.samples?.length ? <button type="button" className="sp-link" onClick={() => setSpin(spin + 1)}>Sortear de novo</button> : null}</div>
+          {samples.data?.samples?.length
+            ? samples.data.samples.map((s: any, i: number) => <div key={i} className="dp-bubble"><span className="sp-muted">Para {s.name ?? 'cliente sem nome'}</span><p>{s.text}</p></div>)
+            : <p className="sp-note">Escreva a mensagem para ver como ela chega.</p>}
+        </div>
+      </section>
+
+      {draft ? (
+        <section className="sp-card dp-aud" aria-label="Quem recebe">
+          <div className="sp-card-head"><h2>Quem recebe</h2><span className="sp-muted">Só clientes que já conversaram com a loja por este WhatsApp.</span></div>
+          <Pills label="Clientes" all="Todos" onAll={() => setAud({ ...aud, segments: [] })} items={opts.segments.map((s: any) => ({ id: s.key, name: s.label }))} value={aud.segments} onToggle={(id) => setAud({ ...aud, segments: toggleIn(aud.segments, id) })} />
+          {opts.queues.length ? <Pills label="Fila" all="Qualquer fila" onAll={() => setAud({ ...aud, queues: [] })} items={opts.queues.map((q: any) => ({ id: q.key, name: q.name }))} value={aud.queues} onToggle={(id) => setAud({ ...aud, queues: toggleIn(aud.queues, id) })} /> : null}
+          {opts.tags.length ? <Pills label="Etiqueta" all="Qualquer etiqueta" onAll={() => setAud({ ...aud, tags: [] })} items={opts.tags.map((t: string) => ({ id: t, name: t }))} value={aud.tags} onToggle={(id) => setAud({ ...aud, tags: toggleIn(aud.tags, id) })} /> : null}
+          {opts.chips.length > 1 ? <Pills label="Chip da conversa" all="Todos os chips" onAll={() => setAud({ ...aud, chips: [] })} items={opts.chips.map((x: any) => ({ id: x.id, name: x.label }))} value={aud.chips} onToggle={(id) => setAud({ ...aud, chips: toggleIn(aud.chips, id) })} /> : null}
+          <div className="tm-pick" role="radiogroup" aria-label="Último contato">
+            <span className="sp-label">Último contato com a loja</span>
+            <div className="tm-pills">
+              {[['any', 'Qualquer data'], ['within', 'Falou nos últimos'], ['over', 'Sem falar há mais de']].map(([k, l]) => <button key={k} type="button" role="radio" aria-checked={lc.kind === k} className={`tm-pill${lc.kind === k ? ' on' : ''}`} onClick={() => setAud({ ...aud, lastContact: { ...lc, kind: k } })}>{l}</button>)}
+            </div>
+            {lc.kind !== 'any' ? <div className="tm-pills">{SINCE.map((n) => <button key={n} type="button" className={`tm-pill${lc.days === n ? ' on' : ''}`} aria-pressed={lc.days === n} onClick={() => setAud({ ...aud, lastContact: { ...lc, days: n } })}>{n} dias</button>)}</div> : null}
+          </div>
+          <div className="dp-count" aria-live="polite" data-count={preview.data?.count ?? ''}>
+            {preview.data ? <>
+              <span className="dp-big"><b className="num">{fmt(preview.data.count)}</b> {preview.data.count === 1 ? 'cliente recebe' : 'clientes recebem'}</span>
+              {preview.data.count ? <span className="sp-muted">{preview.data.sample.slice(0, 4).join(', ')}{preview.data.count > 4 ? ' e outros' : ''} · leva cerca de {preview.data.estimateDays} {preview.data.estimateDays === 1 ? 'dia' : 'dias'}</span> : null}
+              {preview.data.excluded.length ? <ul className="dp-out">{preview.data.excluded.map((e: any) => <li key={e.key}><b className="num">{fmt(e.count)}</b> {e.label.toLowerCase()}</li>)}</ul> : null}
+            </> : <span className="sp-muted">Contando…</span>}
+          </div>
+        </section>
+      ) : null}
+
+      <section className="sp-card dp-pace" aria-label="Ritmo">
+        <div className="sp-card-head"><h2>Ritmo</h2><span className="sp-muted">Quanto mais devagar, menor o risco de o WhatsApp bloquear o chip.</span></div>
+        <div className="dp-presets" role="radiogroup" aria-label="Ritmo pronto">
+          {PRESETS.map(([k, l, d]) => { const p = opts.presets[k]; const on = preset === k; return (
+            <button key={k} type="button" role="radio" aria-checked={on} className={`dp-preset${on ? ' on' : ''}`} onClick={() => setPace({ ...pace, ...p })}>
+              <b>{l}</b><span>até {p.dailyLimit} por dia em cada chip</span><span>uma a cada {mins(p.gapMinS)} a {mins(p.gapMaxS)}</span><small>{d}</small>
+            </button>
+          ); })}
+        </div>
+        <div className="dp-grid">
+          <div className="tm-pick"><span className="sp-label">Limite por dia em cada chip</span>
+            <div className="dp-step">
+              <button type="button" className="sp-btn sm" aria-label="Menos" onClick={() => setPace({ ...pace, dailyLimit: Math.max(L.minDaily, pace.dailyLimit - 5) })}>−</button>
+              <b className="num" aria-live="polite">{pace.dailyLimit}</b>
+              <button type="button" className="sp-btn sm" aria-label="Mais" onClick={() => setPace({ ...pace, dailyLimit: Math.min(L.maxDaily, pace.dailyLimit + 5) })}>+</button>
+            </div>
+            {pace.dailyLimit > 80 ? <span className="tm-warn">Acima de 80 por dia o risco de bloqueio sobe, principalmente em chip novo.</span> : null}
+          </div>
+          <div className="tm-pick"><span className="sp-label">Horário</span>
+            <div className="dp-time">
+              <select aria-label="Começa às" value={pace.windowStart} onChange={(e: any) => setPace({ ...pace, windowStart: Number(e.target.value) })}>{TIMES.filter((t) => t < pace.windowEnd).map((t) => <option key={t} value={t}>{hhmm(t)}</option>)}</select>
+              <span>às</span>
+              <select aria-label="Termina às" value={pace.windowEnd} onChange={(e: any) => setPace({ ...pace, windowEnd: Number(e.target.value) })}>{TIMES.filter((t) => t > pace.windowStart).map((t) => <option key={t} value={t}>{hhmm(t)}</option>)}</select>
+            </div>
+            <span className="sp-muted">Fora do horário de atendimento da loja também não sai.</span>
+          </div>
+        </div>
+        <Pills label="Dias" items={DAYS.map((n, i) => ({ id: i, name: n }))} value={pace.days} onToggle={(i) => { const d = toggleIn(pace.days, i); if (d.length) setPace({ ...pace, days: d.sort((a: number, b: number) => a - b) }); }} />
+        <div className="tm-pick" role="radiogroup" aria-label="Não repetir">
+          <span className="sp-label">Não mandar para quem recebeu outro disparo nos últimos</span>
+          <div className="tm-pills">{RECENT.map((n) => <button key={n} type="button" role="radio" aria-checked={pace.skipRecentDays === n} className={`tm-pill${pace.skipRecentDays === n ? ' on' : ''}`} onClick={() => setPace({ ...pace, skipRecentDays: n })}>{n ? `${n} dias` : 'Pode repetir'}</button>)}</div>
+        </div>
+      </section>
+
+      {err ? <p className="tm-err" role="alert">{err}</p> : null}
+      <div className="tm-row dp-foot">
+        {onDone ? <button type="button" className="sp-btn" onClick={onDone}>Fechar</button> : null}
+        <button type="button" className="sp-btn" disabled={busy} onClick={() => void save()}>Salvar{draft ? ' rascunho' : ''}</button>
+        {draft ? <button type="button" className="sp-btn pri" disabled={busy || !preview.data?.count} onClick={() => void start()}>Começar disparo</button> : null}
+      </div>
+    </div>
+  );
+}
+
+// ---------- acompanhamento ----------
+const TARGET: Record<string, [string, string]> = { sent: ['Enviada', 'ok'], failed: ['Não foi', 'bad'], skipped: ['Ficou de fora', 'muted'] };
+function CampaignPage({ id }: { id: string }) {
+  const q = useAsync(() => get(`/campaigns/${id}`), [id]);
+  const opts = useAsync(() => get('/campaigns'), []);
+  useEventReload((e: any) => e.type === 'CampaignUpdated' && e.data?.campaignId === id, () => { void q.reload(true); });
+  const c = q.data;
+  if (q.error) return <p className="tm-err" role="alert">{q.error.message}</p>;
+  if (!c || !opts.data) return <p className="sp-note">Carregando o disparo…</p>;
+  const reload = () => { void q.reload(true); };
+  if (c.status === 'draft') return <><Editor key={c.id} c={c} opts={opts.data.options} onChanged={reload} /><Shield /></>;
+  return <DetailWithOpts c={c} opts={opts.data.options} reload={reload} />;
+}
+function DetailWithOpts({ c, opts, reload }: { c: any; opts: any; reload: () => void }) {
+  const [edit, setEdit] = useState(false);
+  if (edit && c.status === 'paused') return <Editor key={c.id + c.updatedAt} c={c} opts={opts} onChanged={() => { reload(); setEdit(false); }} onDone={() => setEdit(false)} />;
+  return <DetailBody c={c} reload={reload} onEdit={() => setEdit(true)} />;
+}
+function DetailBody({ c, reload, onEdit }: { c: any; reload: () => void; onEdit: () => void }) {
+  return <>
+    <section className="sp-card dp-detail">
+      <div className="dp-item-top"><h2>{c.name}</h2><span className={`sp-chip ${CHIP[c.status]}`}>{c.status === 'running' ? <i /> : null}{c.statusLabel}</span></div>
+      <Progress c={c} />
+      <Actions c={c} onChanged={reload} onEdit={onEdit} />
+    </section>
+    <DetailRest c={c} />
+  </>;
+}
+function DetailRest({ c }: { c: any }) {
+  return <>
+    <section className="sp-card" aria-label="Mensagem do disparo">
+      <div className="sp-card-head"><h2>{c.messages.length > 1 ? `Mensagem (${c.messages.length} versões)` : 'Mensagem'}</h2><span className="sp-muted">Até {c.pace.dailyLimit} por dia em cada chip · das {hhmm(c.pace.windowStart)} às {hhmm(c.pace.windowEnd)} · {c.pace.days.map((d: number) => DAYS[d]).join(', ')}</span></div>
+      {c.messages.map((m: string, i: number) => <div key={i} className="dp-bubble"><p>{m}</p></div>)}
+    </section>
+    <section className="sp-card flush" aria-label="Últimos envios">
+      <div className="sp-card-head pad"><h2>Últimos envios</h2><span className="sp-muted">Quem responde cai em Conversas e a IA (ou a equipe) atende normalmente.</span></div>
+      {c.recent.length ? (
+        <ul className="dp-sent">
+          {c.recent.map((t: any) => (
+            <li key={t.customerId}>
+              {t.conversationId ? <a href={`#/conversas/${t.conversationId}`}>{t.name}</a> : <span>{t.name}</span>}
+              <span className={`sp-chip ${TARGET[t.status]?.[1] ?? 'muted'}`}>{TARGET[t.status]?.[0] ?? t.status}</span>
+              <span className="sp-muted">{t.sentAt ? when(t.sentAt) : t.reason ?? ''}</span>
+            </li>
+          ))}
+        </ul>
+      ) : <p className="sp-note dp-pad">Nenhuma mensagem saiu ainda.</p>}
+    </section>
+  </>;
+}
+function DisparosPage({ id, showTitle = true }: { id?: string; showTitle?: boolean }) {
+  const list = useAsync(() => (id ? Promise.resolve(null) : get('/campaigns')), [id]);
+  useEventReload((e: any) => e.type === 'CampaignUpdated', () => { if (!id) void list.reload(true); });
+  return (
+    <div className="sp-page dp">
+      {showTitle ? (
+        <header className="sp-head">
+          {id ? <a className="sp-link dp-backlink" href="#/disparos">← Todos os disparos</a> : null}
+          <h1>Disparos</h1>
+          <p>Mensagens para quem já é cliente, uma de cada vez e no ritmo de uma pessoa, com limite por dia em cada chip.</p>
+        </header>
+      ) : id ? <a className="sp-link dp-backlink" href="#/disparos">← Todos os disparos</a> : null}
+      {id ? <CampaignPage key={id} id={id} /> : list.data ? <List data={list.data} reload={() => void list.reload(true)} /> : list.error ? <p className="tm-err" role="alert">{list.error.message}</p> : <p className="sp-note">Carregando…</p>}
+    </div>
+  );
+}
+
+/** Celular: barra com voltar + disparos. */
+export function DisparosScreen({ params }: { params: { id?: string } }) {
+  const { theme } = useSession();
+  return (
+    <div className={`rf s-Assinatura sp-mob ${theme}`}>
+      <main className="app-scroll sp-mob-main">
+        <header className="sp-mhead"><a href={params?.id ? '#/disparos' : '#/perfil'} aria-label="Voltar" className="sp-back">{back}</a><h1>Disparos</h1><span aria-hidden="true" /></header>
+        <DisparosPage id={params?.id} showTitle={false} />
+      </main>
+    </div>
+  );
+}
+
+/** Web: menu lateral + disparos. */
+export function WebDisparosScreen({ params }: { params: { id?: string } }) {
+  const { theme } = useSession();
+  return (
+    <div className={`rf s-Web-Assinatura sp-web ${theme}`}>
+      <WebSidebar active="disparos" />
+      <main className="sp-web-main"><DisparosPage id={params?.id} /></main>
+    </div>
+  );
+}

@@ -226,6 +226,23 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .coin{position:absolute;top:-20px;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe39a,#f5b544 60%,#c78a16);box-shadow:0 2px 4px rgba(0,0,0,.4);animation:fall 1.4s cubic-bezier(.3,.6,.4,1) forwards}
 @keyframes fall{to{transform:translateY(560px) rotate(540deg);opacity:0}}
 
+/* programa para Windows */
+.desk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;align-items:center}
+.desk-copy{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+.desk-copy h2{font-size:clamp(30px,3.4vw,44px);line-height:1.1;font-weight:800}
+.desk-copy>p{font-size:17px;color:var(--mu)}
+.desk-list{list-style:none;margin:0;padding:0;display:grid;gap:14px;width:100%}
+.desk-list li{padding-left:16px;border-left:2px solid var(--line2)}
+.desk-list b{display:block;font-size:16px}
+.desk-list span{color:var(--mu);font-size:15px}
+.desk-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
+.desk-copy>.desk-meta{font-size:14px}
+.desk-warn{width:100%;border-top:1px solid var(--line);padding-top:14px;font-size:14.5px}
+.desk-warn summary{cursor:pointer;font-weight:700}
+.desk-warn p{margin-top:10px;color:var(--mu)}
+.desk-warn p b{color:var(--tx)}
+.desk-warn code{display:block;margin-top:4px;font-size:12px;overflow-wrap:anywhere;color:var(--tx)}
+
 /* recursos */
 .feats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .feats article{padding:24px;border-radius:var(--r);background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow)}
@@ -334,6 +351,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
   .demo-side{width:100%}
   .calc-in{grid-template-columns:1fr}
   .feats{grid-template-columns:repeat(2,1fr)}
+  .desk{grid-template-columns:minmax(0,1fr);gap:36px}
 }
 @media (max-width:720px){
   .top-in{height:62px;gap:10px}
@@ -349,6 +367,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
   .facts{grid-template-columns:1fr}
   .sec{padding-top:72px}
   .phases,.feats{grid-template-columns:1fr}
+  .desk-cta,.desk-cta .btn{width:100%}
   .phone{width:100%;max-width:380px;height:580px}
   .car-nav{display:none}
   .car-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}

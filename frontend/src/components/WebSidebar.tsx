@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useSession } from '../lib/session';
-import { BrandLogo, BrandMark } from './Brand';
+import { BrandLogo, BrandMark, StoreLogo } from './Brand';
+import { NotificationBell } from './Notifications';
 import { LogoutButton } from './LogoutButton';
 
 const KEY = 'rf.sidebar';
@@ -13,6 +14,8 @@ const ITEMS: { key: string; href: string; label: string; icon: any }[] = [
   { key: 'clientes', href: '#/clientes', label: 'Clientes', icon: I(<><circle cx="9" cy="8" r="4" /><path d="M2 21a7 7 0 0 1 14 0" /><path d="M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3" /></>) },
   { key: 'estoque', href: '#/estoque', label: 'Estoque', icon: I(<><path d="M21 8l-9-5-9 5 9 5 9-5z" /><path d="M3 8v8l9 5 9-5V8" /><path d="M12 13v8" /></>) },
   { key: 'filas', href: '#/filas', label: 'Filas e regras', icon: I(<><circle cx="5" cy="12" r="2.5" /><circle cx="19" cy="5" r="2.5" /><circle cx="19" cy="19" r="2.5" /><path d="M7.5 12h3a3 3 0 0 0 3-3V7.5a2.5 2.5 0 0 1 2.5-2.5M10.5 12a3 3 0 0 1 3 3v1.5a2.5 2.5 0 0 0 2.5 2.5" /></>) },
+  { key: 'disparos', href: '#/disparos', label: 'Disparos', icon: I(<><path d="M3 11l17-7-7 17-2.5-7.5L3 11z" /><path d="M10.5 13.5L20 4" /></>) },
+  { key: 'equipe', href: '#/equipe', label: 'Equipe', icon: I(<><circle cx="8" cy="9" r="3.2" /><circle cx="16.5" cy="9.5" r="2.6" /><path d="M2.5 20a5.5 5.5 0 0 1 11 0" /><path d="M14 15.2a4.6 4.6 0 0 1 7.5 3.8" /></>) },
   { key: 'config', href: '#/config', label: 'Configuração', icon: I(<><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1" /><circle cx="15" cy="6" r="2" /><circle cx="9" cy="12" r="2" /><circle cx="17" cy="18" r="2" /></>) },
   { key: 'assinatura', href: '#/assinatura', label: 'Assinatura', icon: I(<><rect x="2" y="5" width="20" height="14" rx="2" /><path d="M2 10h20" /></>) },
   { key: 'perfil', href: '#/perfil', label: 'Meu perfil', icon: I(<><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></>) },
@@ -32,13 +35,14 @@ export function WebSidebar({ active }: { active: string }) {
   return (
     <aside className={`g sb${min ? ' min' : ''}`} aria-label="Menu">
       <div className="sb-top">
-        {min ? <BrandMark size={44} /> : <BrandLogo height={56} />}
+        {min ? <StoreLogo height={40} compact /> : <StoreLogo height={52} />}
+        {me ? <NotificationBell className="sb-ntf" /> : null}
         <button type="button" className="sb-tog" onClick={toggle} aria-expanded={!min} aria-label={min ? 'Expandir menu' : 'Recolher menu'} title={min ? 'Expandir menu' : 'Recolher menu'}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
         </button>
       </div>
       <nav className="nav sb-nav" aria-label="Navegação principal">
-        {ITEMS.filter((it) => it.key !== 'assinatura' || owner || !me).map((it) => (
+        {ITEMS.filter((it) => (it.key !== 'assinatura' && it.key !== 'disparos') || owner || !me).map((it) => (
           <a key={it.key} href={it.href} className={it.key === active ? 'on' : undefined} aria-current={it.key === active ? 'page' : undefined} title={min ? it.label : undefined}>
             {it.icon}
             <span className="sb-label">{it.label}</span>
@@ -54,6 +58,9 @@ export function WebSidebar({ active }: { active: string }) {
         <span className={`sb-chip${chipOk ? ' ok' : ''}`}><span className="sb-dot" /><span className="sb-label">{chipOk ? 'Chip conectado' : 'Chip desconectado'}</span></span>
       </div>
       <LogoutButton />
+      <a className="sb-brand" href="/" target="_blank" rel="noopener noreferrer" aria-label="Recuperafone" title="Recuperafone">
+        {min ? <BrandMark size={22} /> : <BrandLogo height={24} />}
+      </a>
     </aside>
   );
 }

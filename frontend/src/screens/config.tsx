@@ -5,10 +5,13 @@ import { useAsync } from '../lib/hooks';
 import { Modal } from '../components/Modal';
 import { AudioLibrary } from '../components/AudioLibrary';
 import { WhatsAppMode } from '../components/WhatsAppMode';
+import { ChipsPanel } from '../components/ChipsManager';
 import { QrModal } from '../components/QrModal';
 import { ConfigView } from '../views/Config';
 import { WebConfigView } from '../views/WebConfig';
 import { formatPhone } from '../lib/format';
+import { StoreLogoCard } from '../components/StoreLogoCard';
+import { AgendaPanel } from '../components/Agenda';
 
 const ONB = ['plano', 'chip', 'ia', 'estoque', 'pronto', 'done'];
 const sw = (on: boolean) => ({ aria: on ? 'true' : 'false', swBg: on ? 'var(--ac)' : 'var(--line)', knob: on ? '21px' : '3px' });
@@ -55,7 +58,7 @@ export function ConfigScreen() {
   const step = ONB.indexOf(x.me?.tenant?.onboarding?.step ?? 'done');
   const [prods, queues, team] = counts.data ?? [];
   return <>{ConfigView({
-    tema: theme, steps: x.me?.tenant?.onboarding?.completed || step >= 5 ? '5 de 5 etapas' : `${Math.max(1, step)} de 5 etapas`,
+    tema: theme, logoCard: <StoreLogoCard />, steps: x.me?.tenant?.onboarding?.completed || step >= 5 ? '5 de 5 etapas' : `${Math.max(1, step)} de 5 etapas`,
     chipNumber: x.chip.number ? formatPhone(x.chip.number) : 'Nenhum chip conectado', chipOk: x.chipOk, chipLabel: x.chipOk ? 'Conectado' : 'Desconectado',
     showQr: () => x.setModal(x.chipOk ? 'qr' : 'qr-create'), changeChip: x.disconnect,
     name, setName, context, setContext, saveBasics: () => { if (p && (name !== p.assistantName || context !== (p.businessContext ?? ''))) void saveProfile({ assistantName: name, businessContext: context }); },
@@ -85,6 +88,7 @@ function QuickModal({ onClose, onDone }: { onClose: () => void; onDone: () => vo
 export function WebConfigScreen() {
   const { theme } = useSession();
   const x = useConfig();
+  const owner = x.me?.user?.role === 'owner';
   const [t, setT] = useState('wa');
   const [hours, setHoursS] = useState<any>({ weekdays: '', saturday: '', outOfHours: 'normal' });
   useEffect(() => { if (x.settings.data) setHoursS(x.settings.data.hours); }, [x.settings.data]);
@@ -99,8 +103,19 @@ export function WebConfigScreen() {
   const save = async () => { try { await put('/settings', { hours }); x.toast('Alterações salvas'); void x.settings.reload(true); } catch (e: any) { x.toast(e.message, true); } };
   const since = x.settings.data ? (x.chipOk ? 'Conectado · sincronizado pela Evolution API' : 'Desconectado · conecte pelo QR code') : '';
   return <>{WebConfigView({
-    tema: theme, save, isWa: t === 'wa', isIa: t === 'ia', isResp: t === 'resp', isInt: t === 'int', isAud: t === 'aud', browserMode: x.chip.mode === 'browser', waModePanel: t === 'wa' ? <WhatsAppMode canEdit={x.me?.user?.role === 'owner'} onChanged={() => { x.reloadAll(); }} /> : null, audioPanel: t === 'aud' ? <AudioLibrary canEdit={x.me?.user?.role === 'owner'} /> : null,
-    tabs: [['wa', 'WhatsApp e horário'], ['ia', 'Assistente de IA'], ['aud', 'Áudios'], ['resp', 'Respostas rápidas'], ['int', 'Integrações']].map(([k, label]) => { const on = t === k; return { label, on: on ? 'true' : 'false', bg: on ? 'var(--ac)' : 'transparent', fg: on ? 'var(--onac)' : 'var(--mu)', pick: () => setT(k) }; }),
+    tema: theme, save, isWa: t === 'wa', isIa: t === 'ia', isResp: t === 'resp', isInt: t === 'int', isAud: t === 'aud', browserMode: x.chip.mode === 'browser', multiChip: owner,
+    // dona: todos os chips e onde cada um roda; a extensão do Chrome fica como outra forma de conectar o principal
+    waModePanel: t !== 'wa' ? null : owner ? <ChipsPanel onChanged={() => { x.reloadAll(); }} /> : <WhatsAppMode canEdit={false} onChanged={() => { x.reloadAll(); }} />, audioPanel: t === 'aud' ? <AudioLibrary canEdit={x.me?.user?.role === 'owner'} /> : null,
+    isLoja: t === 'loja', logoPanel: t === 'loja' ? <StoreLogoCard /> : null,
+    // agenda de reuniões (Google Agenda e Calendly) também nas Integrações: é onde a loja procura
+    agendaPanel: t === 'int' ? (
+      <section className="g aip int-agenda" aria-labelledby="int-ag-t" data-testid="int-agenda">
+        <h2 id="int-ag-t">{'Agenda de reuniões · Google Agenda e Calendly'}</h2>
+        <span className="hint">{'A IA lê os horários livres da agenda ligada, oferece só horário vago (com dia da semana e data) e marca a reunião com a duração escolhida.'}</span>
+        <AgendaPanel owner={owner} />
+      </section>
+    ) : null,
+    tabs: [['wa', 'WhatsApp e horário'], ['ia', 'Assistente de IA'], ['aud', 'Áudios'], ['resp', 'Respostas rápidas'], ['int', 'Integrações'], ['loja', 'Logo da loja']].map(([k, label]) => { const on = t === k; return { label, on: on ? 'true' : 'false', bg: on ? 'var(--ac)' : 'transparent', fg: on ? 'var(--onac)' : 'var(--mu)', pick: () => setT(k) }; }),
     chipNumber: x.chip.number ? formatPhone(x.chip.number) : 'Nenhum chip conectado', chipSince: x.settings.data?.chipSince ?? since, chipLabel: x.chipOk ? 'Conectado' : 'Desconectado', chipOk: x.chipOk,
     showQr: () => x.setModal(x.chipOk ? 'qr' : 'qr-create'), disconnect: x.disconnect, sync: x.sync, syncing: x.syncing,
     hours, setHours: (p: any) => setHoursS({ ...hours, ...p }),

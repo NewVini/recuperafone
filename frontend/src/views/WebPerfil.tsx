@@ -144,7 +144,7 @@ export function WebPerfilView(v: any) {
                 {"Equipe"}
               </h2>
               <button className="btn pri" onClick={v.invite} style={{ height: "36px" }}>
-                {"Convidar atendente"}
+                {"Gerenciar equipe"}
               </button>
             </div>
             {' '}

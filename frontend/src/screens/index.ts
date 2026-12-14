@@ -10,3 +10,5 @@ export { OnboardingMobileScreen, WebOnboardingScreen } from './onboarding';
 export { AdminScreen, AdminLojaScreen, AdminChipsScreen, AdminFaturasScreen } from './admin';
 export { AdminCobrancaScreen, AdminPlanosScreen, AdminAssinaturasScreen, AdminCuponsScreen, AdminAfiliadosScreen } from './adminSaas';
 export { AdminSegurancaScreen, AdminInfraScreen } from './adminSecurity';
+export { EquipeScreen, WebEquipeScreen } from './equipe';
+export { DisparosScreen, WebDisparosScreen } from './disparos';

@@ -103,7 +103,7 @@ export function PerfilView(v: any) {
             </span>
           </a>
           {' '}
-          <a href="#/perfil" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: "56px", textDecoration: "none", color: "var(--tx)" }}>
+          <a href="#/equipe" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: "56px", textDecoration: "none", color: "var(--tx)" }}>
             <span style={{ display: "flex", flexDirection: "column" }}>
               <span style={{ fontSize: "14px", fontWeight: "700" }}>
                 {"Equipe e segurança"}
@@ -117,6 +117,19 @@ export function PerfilView(v: any) {
             </span>
           </a>
           {' '}
+          {v.owner ? <a href="#/disparos" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: "56px", textDecoration: "none", color: "var(--tx)", borderTop: "1px solid var(--line)" }}>
+            <span style={{ display: "flex", flexDirection: "column" }}>
+              <span style={{ fontSize: "14px", fontWeight: "700" }}>
+                {"Disparos"}
+              </span>
+              <span style={{ fontSize: "12px", color: "var(--mu)", fontWeight: "600" }}>
+                {"Mensagens para clientes, no ritmo humano"}
+              </span>
+            </span>
+            <span style={{ color: "var(--mu)", fontWeight: "800" }} aria-hidden="true">
+              {"›"}
+            </span>
+          </a> : null}
         </nav>
         {' '}
         <section className="g" style={{ borderRadius: "22px", padding: "6px 16px", display: "flex", flexDirection: "column" }}>

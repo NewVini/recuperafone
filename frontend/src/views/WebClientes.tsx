@@ -18,7 +18,7 @@ export function WebClientesView(v: any) {
           {' '}
           <div style={{ display: "flex", flexDirection: "column" }}>
             <span style={{ fontSize: "13px", color: "var(--mu)", fontWeight: "600" }}>
-              {"Identificados automaticamente pelo número do WhatsApp"}
+              {v.mineOnly ? "Os clientes das conversas que você atende ou pode puxar" : "Identificados automaticamente pelo número do WhatsApp"}
             </span>
             <h1 style={{ margin: "0", fontSize: "28px", fontWeight: "800", letterSpacing: "-.02em" }}>
               {"Clientes"}

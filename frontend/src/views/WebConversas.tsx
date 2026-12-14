@@ -6,6 +6,11 @@ import { Face } from '../components/Face';
 import { Messages } from '../components/Messages';
 import { RecoveryControl } from '../components/Recovery';
 import { ListPicker } from '../components/ListPicker';
+import { TransferMenu } from '../components/Transfer';
+import { FlowSection } from '../components/Flow';
+import { MeetingSection } from '../components/Agenda';
+import { GalleryButton } from '../components/MediaLibrary';
+import { SummarySection, NotesSection } from '../components/Notes';
 
 const SrOnly = ({ children }: { children: any }) => <span style={{ position: 'absolute', width: '1px', height: '1px', overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>{children}</span>;
 
@@ -25,6 +30,11 @@ export function WebConversasView(v: any) {
           <input type="search" placeholder="Buscar nome, telefone, produto" value={v.q} onChange={v.onSearch} />
         </label>
         <ListPicker options={v.lists} value={v.listKey} onPick={v.pickList} />
+        {v.who ? (
+          <div className="cv-who-tabs" role="tablist" aria-label="Quem está atendendo">
+            {(v.who as any[]).map((t: any) => <button key={t.key} type="button" role="tab" aria-selected={t.on} className={`cv-wt${t.on ? ' on' : ''}${t.warn ? ' warn' : ''}`} onClick={t.pick}>{t.label}{t.count != null ? <b className="num">{t.count}</b> : null}</button>)}
+          </div>
+        ) : null}
         <div className="cv-items app-scroll">
           {(v.items as any[]).map((c: any, i: number) => (
             <a key={i} href={`#/conversas/${c.id}`} aria-current={c.current} className="cv-item">
@@ -34,6 +44,8 @@ export function WebConversasView(v: any) {
                 <span className="cv-msg">{c.msg}</span>
                 <span className="cv-badges">
                   <span className="cv-badge" style={{ background: c.qBg, color: c.qFg }}>{c.qLabel}</span>
+                  {c.whoBadge ? <span className={`cv-badge who ${c.whoBadge.cls}`}>{c.whoBadge.label}</span> : null}
+                  {c.chip ? <span className="cv-badge chip" title="Chip da conversa">{c.chip}</span> : null}
                   <TagChips tags={c.tags} />
                   {c.sold ? <span className="cv-badge sold">{'Venda recuperada'}</span> : null}
                 </span>
@@ -53,8 +65,9 @@ export function WebConversasView(v: any) {
                 <span className="cv-who-n">{v.c.customer.name}</span>
                 <span className="num cv-who-s">
                   {v.c.customer.phone}
-                  <i className={v.c.aiActive ? 'ai' : 'human'} />
-                  {v.c.aiActive ? 'IA atendendo' : `${v.c.assignedName ?? 'Equipe'} atendendo`}
+                  <i className={v.c.aiActive ? 'ai' : v.c.waiting ? 'wait' : 'human'} />
+                  {v.c.mine ? 'Você está atendendo' : v.c.waiting ? 'Aguardando atendente' : v.c.aiActive ? 'IA atendendo' : `${v.c.assignedName ?? 'Equipe'} atendendo`}
+                  {v.c.chip ? <span className="cv-chipname">{` · ${v.c.chip.label}`}</span> : null}
                 </span>
                 <span className="cv-who-t"><TagEditor conversationId={v.c.id} tags={v.c.tags ?? []} onChanged={v.reloadDet} /></span>
               </span>
@@ -64,12 +77,16 @@ export function WebConversasView(v: any) {
                   {`Venda recuperada · ${v.c.recoveredSale.amount}`}
                 </span>
               ) : null}
-              <button type="button" className="cv-btn" onClick={v.toggleAssign} disabled={v.busy}>{v.c.aiActive ? 'Assumir conversa' : 'Devolver para IA'}</button>
+              <span className="cv-acts">
+                <TransferMenu conv={v.c} onDone={v.reloadDet} />
+                <button type="button" className={`cv-btn${v.c.waiting ? ' pri' : ''}`} onClick={v.toggleAssign} disabled={v.busy}>{v.c.mine ? 'Devolver para IA' : v.c.waiting ? 'Puxar para mim' : 'Assumir conversa'}</button>
+              </span>
             </header>
             <div className="cv-body app-scroll" ref={v.listRef}>
-              <Messages items={v.c.messages} web />
+              <Messages items={v.c.messages} web convId={v.c.id} onChanged={v.reloadDet} />
             </div>
             <form onSubmit={v.send} className="cv-compose">
+              <GalleryButton convId={v.c.id} onSent={v.reloadDet} />
               <label className="cv-input">
                 <SrOnly>{'Mensagem'}</SrOnly>
                 <input type="text" list="quick-replies" placeholder="Escreva para intervir… ( / para respostas rápidas)" value={v.text} onChange={v.onText} maxLength={4000} />
@@ -97,7 +114,11 @@ export function WebConversasView(v: any) {
             </div>
             <div className="cv-sect">
               <h3>{'Resumo da IA'}</h3>
-              <p>{v.c.customer.conversationSummary ?? v.c.customer.aiSummaryShort ?? v.c.customer.aiSummary ?? 'A IA ainda está conhecendo este cliente.'}</p>
+              <SummarySection conv={v.c} onChanged={v.reload} />
+            </div>
+            <div className="cv-sect">
+              <h3>{'Anotações internas'}</h3>
+              <NotesSection conv={v.c} onChanged={v.reload} />
             </div>
             <div className="cv-sect">
               <h3>{'Histórico'}</h3>
@@ -116,6 +137,8 @@ export function WebConversasView(v: any) {
               </div>
             ) : null}
             <div className="cv-sect"><h3>{'Venda'}</h3><RecoveryControl conv={v.c} onChanged={v.reload} /></div>
+            {v.c.agendaOn || v.c.appointments?.length ? <div className="cv-sect"><h3>{'Reunião'}</h3><MeetingSection conv={v.c} onChanged={v.reload} /></div> : null}
+            <div className="cv-sect"><h3>{'Fluxo'}</h3><FlowSection conv={v.c} onChanged={v.reload} /></div>
           </>
         ) : <p className="cv-side-empty">{'A ficha do cliente aparece aqui quando você abre uma conversa.'}</p>}
       </aside>

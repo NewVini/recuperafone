@@ -72,7 +72,7 @@ export function ChatView(v: any) {
       </div> : <div className="g" style={{ position: "relative", margin: "12px 16px 0", padding: "12px 14px", borderRadius: "18px" }}><RecoveryControl conv={v.c} onChanged={v.reload} compact /></div>}
       {' '}
       <section aria-label="Mensagens" className="app-scroll" ref={v.listRef} style={{ position: "relative", padding: "14px 16px 170px", display: "flex", flexDirection: "column", gap: "8px", flex: "1", minHeight: "0", overflowY: "auto" }}>
-        <Messages items={v.c.messages} />
+        <Messages items={v.c.messages} convId={v.c.id} onChanged={v.reload} />
         <div ref={v.endRef} />
 </section>
       {' '}
@@ -88,9 +88,12 @@ export function ChatView(v: any) {
             {" "}{v.modo}{" "}
           </span>
           {' '}
+          <span style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+          {v.transfer}
           <button onClick={v.toggle} style={{ height: "34px", padding: "0 12px", borderRadius: "10px", border: "1px solid var(--gb)", background: "var(--glass2)", color: "var(--tx)", fontSize: "12px", fontWeight: "800", cursor: "pointer" }}>
             {v.acao}
           </button>
+          </span>
           {' '}
         </div>
         {' '}

@@ -27,6 +27,8 @@ copyFileSync(join(here, 'src/index.html'), join(out, 'app.html'));
 const copyDir = (from, to) => { if (!existsSync(from)) return; mkdirSync(to, { recursive: true }); for (const f of readdirSync(from)) copyFileSync(join(from, f), join(to, f)); };
 copyDir(join(here, 'src/fonts'), join(out, 'fonts'));
 copyDir(join(here, 'landing/img'), join(out, 'img'));
+// instalador do Windows (gerado por node desktop/build.mjs), baixado na página de vendas em /downloads
+copyDir(join(here, '../desktop/dist'), join(out, 'downloads'));
 writeFileSync(join(out, 'landing.css'), readFileSync(join(here, 'src/styles/fonts.css'), 'utf8') + '\n' + readFileSync(join(here, 'landing/landing.css'), 'utf8'));
 copyFileSync(join(here, 'landing/landing.js'), join(out, 'landing.js'));
 copyFileSync(join(here, 'landing/index.html'), join(out, 'index.html'));

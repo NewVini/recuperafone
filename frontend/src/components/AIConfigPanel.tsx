@@ -1,13 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import { get, put, post, del } from '../lib/api';
 import { useSession } from '../lib/session';
+import { AgendaPanel } from './Agenda';
+import { MediaLibraryPanel } from './MediaLibrary';
 
 /**
  * Configuração completa da IA (SPEC §5): tudo o que define como a IA se porta, em abas, + sandbox.
  * Persona, tom, emojis, tamanho, tratamento, contexto, sempre/nunca, limites, proibidos, transferência humana,
  * exemplos, mensagens padrão, arquivos de referência, imagem → texto (Google), provedor/modelo/chave/temperatura.
  */
-export const AI_TABS: [string, string][] = [['id', 'Identidade e tom'], ['ctx', 'Contexto'], ['rules', 'Regras e limites'], ['handoff', 'Transferência humana'], ['ex', 'Exemplos'], ['msgs', 'Mensagens padrão'], ['img', 'Imagem → texto'], ['prov', 'Provedor']];
+export const AI_TABS: [string, string][] = [['id', 'Identidade e tom'], ['ctx', 'Contexto'], ['rules', 'Regras e limites'], ['handoff', 'Transferência humana'], ['ex', 'Exemplos'], ['msgs', 'Mensagens padrão'], ['img', 'Imagem e áudio'], ['agenda', 'Agenda e reuniões'], ['prov', 'Provedor']];
 
 function Sw({ on, onChange, label }: { on: boolean; onChange: (v: boolean) => void; label: string }) {
   return <button type="button" className="sw" role="switch" aria-checked={on ? 'true' : 'false'} aria-label={label} onClick={() => onChange(!on)} style={{ background: on ? 'var(--ac)' : 'var(--line)' }}><span style={{ left: on ? 21 : 3 }} /></button>;
@@ -142,12 +144,18 @@ export function AIConfigPanel({ initialTab = 'id', showSandbox = true, allowNoTa
         {S('Usar emojis', p.useEmojis, (v) => set({ useEmojis: v }))}
       </>;
       case 'ctx': return <>
-        {T('Contexto do negócio', p.businessContext, (v) => set({ businessContext: v }), { area: true, rows: 4 })}
+        <label className="f">Contexto do negócio<textarea className="in" rows={10} maxLength={8000} value={p.businessContext ?? ''} onChange={(e: any) => set({ businessContext: e.target.value })} /></label>
+        <span className="hint" data-testid="ctx-count">{`${(p.businessContext ?? '').length.toLocaleString('pt-BR')} de 8.000 caracteres · a IA lê o texto inteiro a cada resposta`}</span>
         <div className="aip-grid">{T('O que vende', p.business.sells, (v) => setIn('business', { sells: v }))}{T('Prazos', p.business.deadlines, (v) => setIn('business', { deadlines: v }))}{T('Frete', p.business.shipping, (v) => setIn('business', { shipping: v }))}{T('Pagamento', p.business.payment, (v) => setIn('business', { payment: v }))}{T('Trocas', p.business.exchanges, (v) => setIn('business', { exchanges: v }))}{T('Horário', p.business.hours, (v) => setIn('business', { hours: v }))}{T('Endereço', p.business.address, (v) => setIn('business', { address: v }))}</div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}><span className="hint">Arquivos de referência:</span>
-          {(p.references ?? []).map((r: any) => <span key={r.id} className="chip" title={r.text.slice(0, 200)}>{r.name}{owner ? <button type="button" aria-label={`Remover ${r.name}`} onClick={async () => { await del(`/ai/references/${r.id}`); void load(); }} style={{ border: 0, background: 'transparent', color: 'var(--mu)', cursor: 'pointer', fontWeight: 800 }}>×</button> : null}</span>)}
+          {(p.references ?? []).map((r: any) => <span key={r.id} className="chip" title={r.text.slice(0, 200)}>{`${r.name} · ${r.text.length.toLocaleString('pt-BR')} caracteres`}{owner ? <button type="button" aria-label={`Remover ${r.name}`} onClick={async () => { await del(`/ai/references/${r.id}`); void load(); }} style={{ border: 0, background: 'transparent', color: 'var(--mu)', cursor: 'pointer', fontWeight: 800 }}>×</button> : null}</span>)}
           {owner ? <label className="btn2" style={{ display: 'inline-flex', alignItems: 'center', height: 30, fontSize: 12, borderStyle: 'dashed', color: 'var(--act)' }}>+ Anexar<input type="file" accept=".txt,.csv,.md,.json,image/png,image/jpeg,image/webp" onChange={upload} style={{ display: 'none' }} /></label> : null}</div>
-        <span className="hint">Texto e CSV são lidos direto; imagens passam pelo imagem → texto do Google.</span>
+        <span className="hint">Texto, Markdown e CSV são lidos direto; imagens passam pelo imagem → texto do Google.</span>
+        {(p.references ?? []).length ? (() => {
+          const total = (p.references ?? []).reduce((s: number, r: any) => s + r.text.length, 0);
+          return <span className="hint" data-testid="ref-usage" style={total > 60000 ? { color: 'var(--or)' } : undefined}>{total > 60000 ? `Os arquivos somam ${total.toLocaleString('pt-BR')} caracteres: a IA lê os primeiros 60.000. Deixe o mais importante no começo ou divida o conteúdo.` : `A IA lê os arquivos inteiros (${total.toLocaleString('pt-BR')} de 60.000 caracteres) a cada resposta.`}</span>;
+        })() : null}
+        <MediaLibraryPanel owner={owner} />
       </>;
       case 'rules': return <>
         <div className="aip-grid">{T('Sempre faça (uma por linha)', lines(p.alwaysDo), (v) => set({ alwaysDo: v.split('\n') }), { area: true })}{T('Nunca faça (uma por linha)', lines(p.neverDo), (v) => set({ neverDo: v.split('\n') }), { area: true })}</div>
@@ -181,10 +189,12 @@ export function AIConfigPanel({ initialTab = 'id', showSandbox = true, allowNoTa
         {T('Follow-up 3', p.messages.followup3, (v) => setIn('messages', { followup3: v }), { area: true, rows: 2 })}
       </>;
       case 'img': return <>
-        {S('Ler imagens enviadas pelo cliente', p.imageToText.enabled, (v) => setIn('imageToText', { enabled: v }), 'Comprovante pix, foto de produto ou print viram texto no chat ("Imagem: …") e no contexto da IA')}
+        {S('Entender imagens enviadas pelo cliente', p.imageToText.enabled, (v) => setIn('imageToText', { enabled: v }), 'Comprovante pix, foto de produto ou print: a IA vê o que é e responde; a foto fica na conversa')}
+        {S('Ouvir os áudios do cliente', p.audioToText?.enabled !== false, (v) => setIn('audioToText', { enabled: v }), 'A mensagem de voz vira texto na conversa e a IA responde ao que foi falado; o áudio fica para ouvir')}
         <label className="f">Provedor de imagem → texto (Google)<select className="in" value={p.imageToText.provider} onChange={(e: any) => setIn('imageToText', { provider: e.target.value })}><option value="gemini_vision">Gemini Vision (descreve a imagem)</option><option value="google_vision">Google Cloud Vision (OCR + rótulos)</option><option value="mock">Simulado (demonstração)</option></select></label>
         {owner ? <label className="f">Chave da API de imagem {prov?.visionKey ? `(atual ${prov.visionKey})` : prov?.useOwnKey ? '(vazio = a sua chave do Google)' : '(vale com a sua chave ligada)'}<input className="in" type="password" autoComplete="off" value={visionKeyIn} onChange={(e: any) => setVisionKeyIn(e.target.value)} placeholder="Cole para trocar" /></label> : null}
       </>;
+      case 'agenda': return <AgendaPanel owner={owner} />;
       case 'prov': return owner && prov ? <>
         <span className="hint">{prov.useOwnKey ? 'Provedor e modelo abaixo valem enquanto "Usar minha própria chave" estiver ligado.' : `Com a chave própria desligada, a loja usa a IA do Recuperafone (${prov.system?.model ?? 'padrão'}). Provedor e modelo abaixo passam a valer quando você ligar a sua chave.`}</span>
         <div className="aip-grid">
@@ -204,7 +214,7 @@ export function AIConfigPanel({ initialTab = 'id', showSandbox = true, allowNoTa
       <div className="aip-tabs" role="tablist" aria-label="Configuração da IA">{AI_TABS.map(([k, l]) => <button key={k} type="button" role="tab" className="aip-tab" aria-selected={tab === k ? 'true' : 'false'} onClick={() => setTab(allowNoTab && tab === k ? null : k)}>{l}</button>)}</div>
       {tab ? <div className="aip-body" role="tabpanel">{body()}
         {err ? <span className="hint" style={{ color: 'var(--rd)' }}>{err}</span> : null}
-        {owner ? <button type="button" className="btn2 pri" style={{ alignSelf: 'flex-start' }} onClick={save} disabled={busy}>{busy ? 'Salvando…' : 'Salvar ajustes da IA'}</button> : null}
+        {owner && tab !== 'agenda' ? <button type="button" className="btn2 pri" style={{ alignSelf: 'flex-start' }} onClick={save} disabled={busy}>{busy ? 'Salvando…' : 'Salvar ajustes da IA'}</button> : null}
         {showSandbox ? <Sandbox compact /> : null}</div> : null}
     </div>
   );

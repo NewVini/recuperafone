@@ -78,6 +78,7 @@ export function ConversasView(v: any) {
           {' '}
         </div>
         {' '}
+        {v.who ? <div className="cv-who-tabs" role="tablist" aria-label="Quem está atendendo">{(v.who as any[]).map((t: any) => <button key={t.key} type="button" role="tab" aria-selected={t.on} className={`cv-wt${t.on ? ' on' : ''}${t.warn ? ' warn' : ''}`} onClick={t.pick}>{t.label}{t.count != null ? <b className="num">{t.count}</b> : null}</button>)}</div> : null}
         <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
           {' '}
           {(v.items as any[]).map((c: any, i5: number) => (
@@ -118,6 +119,8 @@ export function ConversasView(v: any) {
                     <span style={{ fontSize: "11px", fontWeight: "700", padding: "3px 8px", borderRadius: "999px", background: c.qBg, color: c.qFg }}>
                       {c.qLabel}
                     </span>
+                    {c.whoBadge ? <span className={`cv-badge who ${c.whoBadge.cls}`} style={{ fontSize: "11px", padding: "3px 8px" }}>{c.whoBadge.label}</span> : null}
+                    {c.chip ? <span className="cv-badge chip" style={{ fontSize: "11px", padding: "3px 8px" }}>{c.chip}</span> : null}
                     <TagChips tags={c.tags} />
                     {' '}
                     {c.sold ? (

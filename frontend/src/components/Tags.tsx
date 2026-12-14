@@ -27,7 +27,7 @@ export function TagEditor({ conversationId, tags, onChanged }: { conversationId:
     return () => { document.removeEventListener('pointerdown', close); document.removeEventListener('keydown', esc); };
   }, [open]);
   const ids = new Set(tags.map((t) => t.id));
-  const save = async (next: string[]) => { try { await put(`/conversations/${conversationId}/tags`, { tagIds: next }); onChanged(); } catch (e: any) { toast(e.message, true); } };
+  const save = async (next: string[]) => { try { const r: any = await put(`/conversations/${conversationId}/tags`, { tagIds: next }); if (r?.movedTo) toast(`Movida para a fila ${r.movedTo.name}`); onChanged(); } catch (e: any) { toast(e.message, true); } };
   const toggle = (id: string) => void save(ids.has(id) ? [...ids].filter((x) => x !== id) : [...ids, id]);
   const create = async (e: any) => {
     e.preventDefault();

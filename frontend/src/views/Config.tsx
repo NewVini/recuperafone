@@ -24,6 +24,7 @@ export function ConfigView(v: any) {
           {' '}
         </header>
         {' '}
+        {v.logoCard}
         <section className="g" style={{ borderRadius: "22px", padding: "16px", display: "flex", flexDirection: "column", gap: "12px" }}>
           {' '}
           <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>

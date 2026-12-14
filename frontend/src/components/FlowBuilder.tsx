@@ -32,7 +32,7 @@ const Icon: Record<NodeType, any> = {
 
 export interface FlowBuilderProps {
   initial: FlowGraph;
-  catalog: { fields: Record<string, string>; ops: Record<string, string>; opsByField: Record<string, string[]>; valuesByField?: Record<string, [string, string][]>; audioCategories?: [string, string][]; actions: Record<string, string>; colors: string[]; presets: { label: string; field: string; op: string; value: string }[] };
+  catalog: { fields: Record<string, string>; ops: Record<string, string>; opsByField: Record<string, string[]>; valuesByField?: Record<string, [string, string][]>; audioCategories?: [string, string][]; library?: { id: string; name: string; kind: string }[]; actions: Record<string, string>; colors: string[]; presets: { label: string; field: string; op: string; value: string }[] };
   issues: { nodeId: string | null; message: string }[];
   queues: { nodeId: string; position: number; openConversations: number; enteredThisMonth: number }[];
   readOnly?: boolean;
@@ -40,7 +40,12 @@ export interface FlowBuilderProps {
   onSave: (g: FlowGraph) => Promise<any>;
   loadTemplate: () => Promise<FlowGraph>;
   toast: (msg: string, err?: boolean) => void;
+  /** assistente: a pessoa descreve o fluxo e recebe o desenho pronto (nada é salvo até clicar em Salvar) */
+  askAi?: (messages: { role: 'user' | 'assistant'; text: string }[], graph: FlowGraph) => Promise<{ reply: string; graph: FlowGraph | null; issues: { nodeId: string | null; message: string }[]; queues: { name: string }[] }>;
+  aiExamples?: string[];
 }
+
+type ChatMsg = { role: 'user' | 'assistant'; text: string; applied?: number; error?: boolean };
 
 export function FlowBuilder(p: FlowBuilderProps) {
   const [nodes, setNodes] = useState<FNode[]>(p.initial.nodes);
@@ -52,6 +57,11 @@ export function FlowBuilder(p: FlowBuilderProps) {
   const [dirty, setDirty] = useState(false);
   const [saving, setSaving] = useState(false);
   const [palette, setPalette] = useState(!p.compact);
+  const [ai, setAi] = useState(false);
+  const [chat, setChat] = useState<ChatMsg[]>([]);
+  const [askText, setAskText] = useState('');
+  const [asking, setAsking] = useState(false);
+  const chatEnd = useRef<any>(null);
   const canvas = useRef<any>(null);
   const drag = useRef<any>(null);
   const hist = useRef<FlowGraph[]>([]);
@@ -189,6 +199,26 @@ export function FlowBuilder(p: FlowBuilderProps) {
     setTimeout(() => fit(g.nodes), 30);
   };
 
+  const ask = async (text: string) => {
+    const t = text.trim();
+    if (!t || asking || !p.askAi) return;
+    const msgs: ChatMsg[] = [...chat, { role: 'user', text: t }];
+    setChat(msgs); setAskText(''); setAsking(true);
+    try {
+      const r = await p.askAi(msgs.filter((m) => !m.error).slice(-12).map((m) => ({ role: m.role, text: m.text })), { nodes: st.current.nodes, edges: st.current.edges });
+      let applied = 0;
+      if (r.graph) {
+        // o desenho novo entra no quadro como uma edição comum: dá para desfazer e nada vale até salvar
+        remember(); setNodes(r.graph.nodes); setEdges(r.graph.edges); setIssues(r.issues ?? []); setSel(null);
+        applied = r.queues?.length ?? 0;
+        setTimeout(() => fit(r.graph!.nodes), 30);
+      }
+      setChat([...msgs, { role: 'assistant', text: r.reply, applied }]);
+    } catch (e: any) { setChat([...msgs, { role: 'assistant', text: e?.message ?? 'O assistente não respondeu agora.', error: true }]); }
+    finally { setAsking(false); }
+  };
+  useEffect(() => { chatEnd.current?.scrollIntoView?.({ block: 'end' }); }, [chat.length, asking]);
+
   const zoom = (f: number) => { const r = canvas.current.getBoundingClientRect(); setView((v) => { const k = clamp(v.k * f, 0.35, 1.7); const px = r.width / 2, py = r.height / 2; return { k, x: px - ((px - v.x) * k) / v.k, y: py - ((py - v.y) * k) / v.k }; }); };
   const onCanvasDown = (e: any) => {
     if (e.button !== 0 && e.pointerType === 'mouse') return;
@@ -217,6 +247,7 @@ export function FlowBuilder(p: FlowBuilderProps) {
       { type: 'action', label: 'Passar para atendente', data: { action: 'assign_agent', label: 'Atendente assume', detail: '' } },
       { type: 'action', label: 'Reativação', data: { action: 'reactivation', label: 'Reativação', detail: '' } },
       { type: 'action', label: 'Enviar áudio', data: { action: 'send_audio', label: '', detail: 'follow_up' } },
+      { type: 'action', label: 'Enviar mídia da galeria', data: { action: 'send_media', label: '', detail: '', mediaId: p.catalog.library?.[0]?.id ?? '' } },
     ] },
   ];
   const onlyStart = nodes.length <= 1;
@@ -234,6 +265,7 @@ export function FlowBuilder(p: FlowBuilderProps) {
           <span className="fb-sep" />
           <button type="button" className="fb-btn" onClick={undo} disabled={!hist.current.length} title="Desfazer (Ctrl+Z)">Desfazer</button>
           <button type="button" className="fb-btn" onClick={() => void template()}>Modelo pronto</button>
+          {p.askAi ? <button type="button" className={`fb-btn fb-ai-btn${ai ? ' on' : ''}`} onClick={() => setAi(!ai)} aria-expanded={ai}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18 9.4l-4.2 1.8L12 16l-1.8-4.8L6 9.4l4.2-1.8z" /><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" /></svg>Montar com IA</button> : null}
           <span className="fb-grow" />
           <span className={`fb-state${dirty ? ' dirty' : ''}`}>{dirty ? 'Alterações não salvas' : 'Tudo salvo'}</span>
           <button type="button" className="fb-btn pri" onClick={() => void save()} disabled={saving || !dirty}>{saving ? 'Salvando…' : 'Salvar fluxo'}</button>
@@ -302,9 +334,41 @@ export function FlowBuilder(p: FlowBuilderProps) {
               <b>Monte suas filas desenhando</b>
               <span>Arraste blocos da esquerda e ligue com setas: <i>Início → condição → fila → esperas e ações</i>.</span>
               <button type="button" className="fb-btn pri" onClick={() => void template()}>Começar com o modelo pronto</button>
+              {p.askAi ? <button type="button" className="fb-btn" onClick={() => setAi(true)}>Ou descreva para a IA montar</button> : null}
             </div>
           ) : null}
         </div>
+        {ai && p.askAi && !ro ? (
+          <aside className="fb-ai" aria-label="Assistente do fluxo">
+            <div className="fb-ai-h">
+              <b>Assistente do fluxo</b>
+              <button type="button" className="fb-x" onClick={() => setAi(false)} aria-label="Fechar assistente">×</button>
+            </div>
+            <div className="fb-ai-msgs app-scroll" aria-live="polite">
+              {!chat.length ? <>
+                <p className="fb-ai-intro">Conte em poucas frases como quer o atendimento: quem entra em cada fila, quanto tempo esperar, quando a IA retoma a conversa e quando chamar alguém da equipe. A IA monta o desenho; você confere e salva.</p>
+                <span className="fb-pal-t">Exemplos</span>
+                {(p.aiExamples ?? []).map((ex) => <button key={ex} type="button" className="fb-ai-ex" onClick={() => void ask(ex)} disabled={asking}>{ex}</button>)}
+              </> : null}
+              {chat.map((m, i) => (
+                <div key={i} className={`fb-ai-m ${m.role}${m.error ? ' err' : ''}`}>
+                  <span>{m.text}</span>
+                  {m.applied ? <span className="fb-ai-done">{`Desenho atualizado · ${m.applied} fila(s).`} <button type="button" className="fb-ai-link" onClick={undo}>Desfazer</button></span> : null}
+                </div>
+              ))}
+              {asking ? <div className="fb-ai-m assistant wait"><span className="fb-ai-dots" aria-label="Montando o fluxo"><i /><i /><i /></span></div> : null}
+              <div ref={chatEnd} />
+            </div>
+            <form className="fb-ai-form" onSubmit={(e: any) => { e.preventDefault(); void ask(askText); }}>
+              <label className="sp-sr" htmlFor="fb-ai-text">Como você quer o fluxo</label>
+              <textarea id="fb-ai-text" className="fb-in" rows={3} maxLength={2000} value={askText} placeholder={chat.length ? 'Peça um ajuste: ex. troca a espera para 3 horas' : 'Ex.: quem pediu preço e sumiu recebe follow-up em 2 horas…'} onChange={(e: any) => setAskText(e.target.value)} onKeyDown={(e: any) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); void ask(askText); } }} />
+              <div className="fb-ai-row">
+                {chat.length ? <button type="button" className="fb-ai-link" onClick={() => setChat([])} disabled={asking}>Nova conversa</button> : <span />}
+                <button type="submit" className="fb-btn pri" disabled={asking || !askText.trim()}>{asking ? 'Montando…' : 'Enviar'}</button>
+              </div>
+            </form>
+          </aside>
+        ) : null}
       </div>
     </div>
   );
@@ -336,6 +400,12 @@ export function FlowBuilder(p: FlowBuilderProps) {
         </div>
         <label className="fb-check"><input type="checkbox" checked={!!d.marksRecovery} disabled={ro} onChange={(e: any) => { remember(); patch(n.id, { marksRecovery: e.target.checked }); }} /> Conta como recuperação de venda</label>
         <label className="fb-check"><input type="checkbox" checked={d.active !== false} disabled={ro} onChange={(e: any) => { remember(); patch(n.id, { active: e.target.checked }); }} /> Fila ligada</label>
+        <label className="fb-lbl"><span className="fb-sub">Quando chamar a equipe</span>
+          <select className="fb-in" value={d.handoff === 'pull' ? 'pull' : 'auto'} disabled={ro} aria-label="Distribuição para a equipe" onChange={(e: any) => { remember(); patch(n.id, { handoff: e.target.value === 'pull' ? 'pull' : undefined }); }}>
+            <option value="auto">Vai para quem tem menos conversas</option>
+            <option value="pull">Fica aguardando: quem puxar primeiro</option>
+          </select>
+        </label>
         {s ? <span className="fb-stat num">{s.openConversations} conversa(s) agora · {s.enteredThisMonth} no mês</span> : null}
       </>;
     }
@@ -347,12 +417,22 @@ export function FlowBuilder(p: FlowBuilderProps) {
       </div>;
     }
     return <>
-      <select className="fb-in" value={d.action} disabled={ro} aria-label="Ação" onChange={(e: any) => patch(n.id, { action: e.target.value, ...(e.target.value === 'send_audio' ? { detail: 'follow_up' } : d.action === 'send_audio' ? { detail: '' } : {}) })}>{Object.entries(p.catalog.actions).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select>
+      <select className="fb-in" value={d.action} disabled={ro} aria-label="Ação" onChange={(e: any) => patch(n.id, { action: e.target.value, ...(e.target.value === 'send_audio' ? { detail: 'follow_up' } : d.action === 'send_audio' ? { detail: '' } : {}), ...(e.target.value === 'send_media' ? { mediaId: d.mediaId || p.catalog.library?.[0]?.id || '' } : {}) })}>{Object.entries(p.catalog.actions).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select>
       {d.action === 'send_audio' ? (
         <select className="fb-in" value={d.detail ?? ''} disabled={ro} aria-label="Categoria do áudio" onChange={(e: any) => patch(n.id, { detail: e.target.value })}>{(p.catalog.audioCategories ?? []).map(([k, l]) => <option key={k} value={k}>{`Áudio: ${l}`}</option>)}</select>
       ) : null}
+      {d.action === 'send_media' ? (
+        (p.catalog.library ?? []).length ? (
+          <select className="fb-in" value={d.mediaId ?? ''} disabled={ro} aria-label="Mídia da galeria" onChange={(e: any) => patch(n.id, { mediaId: e.target.value })}>
+            {d.mediaId && !(p.catalog.library ?? []).some((m) => m.id === d.mediaId) ? <option value={d.mediaId}>{'Mídia apagada da galeria'}</option> : null}
+            {(p.catalog.library ?? []).map((m) => <option key={m.id} value={m.id}>{`${m.kind === 'video' ? 'Vídeo' : m.kind === 'image' ? 'Foto' : 'PDF'}: ${m.name}`}</option>)}
+          </select>
+        ) : <span className="fb-sub">{'Suba vídeos e fotos na galeria (IA → Contexto) para escolher aqui.'}</span>
+      ) : null}
       <input className="fb-in" value={d.label ?? ''} disabled={ro} aria-label="Título da etapa" placeholder="Título (ex.: Follow-up 1)" maxLength={60} onChange={(e: any) => patch(n.id, { label: e.target.value })} />
-      {d.action === 'send_audio' ? null : <textarea className="fb-in fb-area" value={d.detail ?? ''} disabled={ro} aria-label="Orientação para a IA ou para a equipe" placeholder="Orientação (opcional)" maxLength={280} rows={2} onChange={(e: any) => patch(n.id, { detail: e.target.value })} />}
+      {d.action === 'send_audio' ? null : d.action === 'send_media'
+        ? <textarea className="fb-in fb-area" value={d.detail ?? ''} disabled={ro} aria-label="Mensagem que vai junto" placeholder="Mensagem que vai junto (legenda, opcional)" maxLength={280} rows={2} onChange={(e: any) => patch(n.id, { detail: e.target.value })} />
+        : <textarea className="fb-in fb-area" value={d.detail ?? ''} disabled={ro} aria-label="Orientação para a IA ou para a equipe" placeholder="Orientação (opcional)" maxLength={280} rows={2} onChange={(e: any) => patch(n.id, { detail: e.target.value })} />}
     </>;
   }
 }
