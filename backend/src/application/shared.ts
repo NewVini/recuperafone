@@ -48,9 +48,13 @@ export interface Deps {
   whatsapp: P.WhatsAppGateway;
   /** WhatsApp no navegador da loja: canal com a extensão (presente quando o app sobe com o hub) */
   bridge?: P.BrowserBridge;
+  /** cofre de sessões (programa do Windows); ausente = só o modo com QR */
+  sessionVault?: P.SessionVault;
   llm: P.LLMProviderFactory;
   vision: P.ImageToTextFactory;
   payments: P.PaymentGateway;
+  /** agendas externas (Google Agenda, Calendly) para a IA marcar reuniões */
+  calendar: P.CalendarGateway;
   config: AppConfig;
   /** Lastlink (gateway do SaaS): monta o cliente com as credenciais (env ou painel admin). */
   lastlinkFactory?: (creds: { clientId: string; clientSecret: string }) => P.LastlinkApi;

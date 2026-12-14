@@ -19,6 +19,8 @@ export interface RouteOptions {
   contentTypes?: string[];
   rateLimit?: 'login' | 'otp' | 'webhook' | 'register' | 'refresh';
   raw?: boolean;
+  /** conferência só com o cabeçalho, antes de ler o corpo (recusa quem não tem acesso sem receber o arquivo) */
+  before?: (headers: IncomingMessage['headers']) => void;
 }
 export type Handler = (ctx: Ctx) => Promise<unknown> | unknown;
 export interface Route { method: string; segments: string[]; handler: Handler; opts: RouteOptions }

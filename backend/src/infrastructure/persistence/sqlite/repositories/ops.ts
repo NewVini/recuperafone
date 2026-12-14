@@ -51,14 +51,14 @@ export class SqliteProductRepository implements P.ProductRepository {
   }
 }
 
-const queueRow = (r: any): E.Queue => ({ id: r.id, tenantId: r.tenant_id, key: r.key, name: r.name, color: r.color, summary: r.summary, position: r.position, active: b(r.active), marksRecovery: b(r.marks_recovery), conditions: j(r.conditions_json, []), steps: j(r.steps_json, []), isDefault: b(r.is_default), detail: r.detail ?? null });
+const queueRow = (r: any): E.Queue => ({ id: r.id, tenantId: r.tenant_id, key: r.key, name: r.name, color: r.color, summary: r.summary, position: r.position, active: b(r.active), marksRecovery: b(r.marks_recovery), conditions: j(r.conditions_json, []), steps: j(r.steps_json, []), isDefault: b(r.is_default), detail: r.detail ?? null, handoff: r.handoff === 'pull' ? 'pull' : 'auto' });
 export class SqliteQueueRepository implements P.QueueRepository {
   constructor(private db: DB) {}
   list(tenantId: string) { return (this.db.prepare('SELECT * FROM queues WHERE tenant_id = ? ORDER BY position').all(tenantId) as any[]).map(queueRow); }
   get(tenantId: string, id: string) { const r = this.db.prepare('SELECT * FROM queues WHERE tenant_id = ? AND id = ?').get(tenantId, id); return r ? queueRow(r) : null; }
   getByKey(tenantId: string, key: string) { const r = this.db.prepare('SELECT * FROM queues WHERE tenant_id = ? AND key = ?').get(tenantId, key); return r ? queueRow(r) : null; }
-  insert(q: E.Queue) { this.db.prepare('INSERT INTO queues (id,tenant_id,key,name,color,summary,position,active,marks_recovery,conditions_json,steps_json,is_default,detail) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)').run(q.id, q.tenantId, q.key, q.name, q.color, q.summary, q.position, q.active ? 1 : 0, q.marksRecovery ? 1 : 0, JSON.stringify(q.conditions), JSON.stringify(q.steps), q.isDefault ? 1 : 0, q.detail ?? null); }
-  update(q: E.Queue) { this.db.prepare('UPDATE queues SET name=?,color=?,summary=?,position=?,active=?,marks_recovery=?,conditions_json=?,steps_json=?,detail=? WHERE tenant_id=? AND id=?').run(q.name, q.color, q.summary, q.position, q.active ? 1 : 0, q.marksRecovery ? 1 : 0, JSON.stringify(q.conditions), JSON.stringify(q.steps), q.detail ?? null, q.tenantId, q.id); }
+  insert(q: E.Queue) { this.db.prepare('INSERT INTO queues (id,tenant_id,key,name,color,summary,position,active,marks_recovery,conditions_json,steps_json,is_default,detail,handoff) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)').run(q.id, q.tenantId, q.key, q.name, q.color, q.summary, q.position, q.active ? 1 : 0, q.marksRecovery ? 1 : 0, JSON.stringify(q.conditions), JSON.stringify(q.steps), q.isDefault ? 1 : 0, q.detail ?? null, q.handoff === 'pull' ? 'pull' : 'auto'); }
+  update(q: E.Queue) { this.db.prepare('UPDATE queues SET name=?,color=?,summary=?,position=?,active=?,marks_recovery=?,conditions_json=?,steps_json=?,detail=?,handoff=? WHERE tenant_id=? AND id=?').run(q.name, q.color, q.summary, q.position, q.active ? 1 : 0, q.marksRecovery ? 1 : 0, JSON.stringify(q.conditions), JSON.stringify(q.steps), q.detail ?? null, q.handoff === 'pull' ? 'pull' : 'auto', q.tenantId, q.id); }
   delete(tenantId: string, id: string) { this.db.prepare('DELETE FROM queues WHERE tenant_id = ? AND id = ?').run(tenantId, id); }
   /** clientes distintos que entraram em cada fila desde `since` (jornada) */
   journeyCounts(tenantId: string, since: number) { const out: Record<string, number> = {}; for (const r of this.db.prepare('SELECT queue_key k, COUNT(DISTINCT customer_id) n FROM queue_journey WHERE tenant_id = ? AND at >= ? GROUP BY queue_key').all(tenantId, since) as any[]) out[r.k] = r.n; return out; }
@@ -100,6 +100,7 @@ export class SqliteSettingsRepository implements P.SettingsRepository {
   quickReplies(tenantId: string) { return (this.db.prepare('SELECT * FROM quick_replies WHERE tenant_id = ? ORDER BY rowid').all(tenantId) as any[]).map((r) => ({ id: r.id, tenantId: r.tenant_id, shortcut: r.shortcut, text: r.text })); }
   addQuickReply(q: E.QuickReply) { this.db.prepare('INSERT INTO quick_replies (id,tenant_id,shortcut,text) VALUES (?,?,?,?)').run(q.id, q.tenantId, q.shortcut, q.text); }
   invites(tenantId: string) { return (this.db.prepare('SELECT * FROM invites WHERE tenant_id = ? ORDER BY created_at').all(tenantId) as any[]).map((r) => ({ id: r.id, tenantId: r.tenant_id, email: r.email, role: r.role, createdAt: r.created_at, acceptedAt: r.accepted_at })); }
+  acceptInvite(id: string, at: number) { this.db.prepare('UPDATE invites SET accepted_at = COALESCE(accepted_at, ?) WHERE id = ?').run(at, id); }
   addInvite(i: E.Invite) { this.db.prepare('INSERT INTO invites (id,tenant_id,email,role,created_at,accepted_at) VALUES (?,?,?,?,?,?)').run(i.id, i.tenantId, i.email, i.role, i.createdAt, i.acceptedAt); }
 }
 

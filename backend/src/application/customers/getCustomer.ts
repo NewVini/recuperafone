@@ -4,6 +4,7 @@ import { customerListItem, saleDto, SEGMENT_LABEL } from '../presenters';
 import { avatarUrl } from '../whatsapp/avatars';
 import { formatBRL } from '../../domain/money';
 import { ddmm, ddmmyyyy, MONTHS, toLocal } from '../../domain/time';
+import { requireCustomerAccess } from '../team/access';
 
 const QUEUE_NOW: Record<string, string> = { rec: 'Recuperadas', emrec: 'Em recuperação', comp: 'Compraram', sem: 'Clientes novos' };
 
@@ -11,6 +12,7 @@ const QUEUE_NOW: Record<string, string> = { rec: 'Recuperadas', emrec: 'Em recup
 export function getCustomer(d: Deps, actor: Actor, id: string) {
   const tenantId = tenantOf(actor);
   const c = requireFound(d.repos.customers.get(tenantId, id), 'Cliente');
+  requireCustomerAccess(d, actor, c.id);
   const now = d.clock.now(); const tz = d.config.tzOffsetMin;
   // pedidos: nome do produto como está no catálogo hoje (a venda guarda o rótulo usado na conversa)
   const catalogName = (pid: string) => d.repos.products.get(tenantId, pid)?.name ?? null;
@@ -33,7 +35,7 @@ export function getCustomer(d: Deps, actor: Actor, id: string) {
   const journey = d.repos.customers.journey(tenantId, id).map((j) => ({ key: j.queueKey, label: j.label, detail: j.detail || ddmm(j.at, tz), date: ddmm(j.at, tz) }));
   const notes = d.repos.customers.notes(tenantId, id).map((n) => ({ id: n.id, text: n.text, author: n.authorName, date: ddmmyyyy(n.createdAt, tz) }));
   const openConv = convs.find((x) => !x.closedAt) ?? null;
-  const assigned = openConv && openConv.assignedTo !== 'ai' ? d.repos.users.get(openConv.assignedTo) : null;
+  const assigned = openConv && openConv.assignedTo !== 'ai' && openConv.assignedTo !== 'waiting' ? d.repos.users.get(openConv.assignedTo) : null;
   const profile = d.repos.ai.getProfile(tenantId);
   return {
     ...customerListItem(c, now, tz, avatarUrl(d, c)),
@@ -42,6 +44,8 @@ export function getCustomer(d: Deps, actor: Actor, id: string) {
     currentQueue: QUEUE_NOW[c.segment] ?? SEGMENT_LABEL[c.segment], attendant: assigned ? assigned.name : `IA (${profile?.assistantName ?? 'Rê'})`,
     sales, conversations, journey, notes,
     openConversationId: openConv?.id ?? null, openConversationStatus: openConv?.recoveryStatus ?? null,
+    // disparos: null = recebe; data = pediu para sair (ou a loja tirou)
+    optOutAt: c.optOutAt ?? null,
     monthsBought: sales.filter((s) => !s.recovered).map((s) => MONTHS[toLocal(s.at, tz).getUTCMonth()].slice(0, 3).toLowerCase()),
   };
 }

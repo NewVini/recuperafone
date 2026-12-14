@@ -8,10 +8,12 @@ import { TIME } from './time';
  */
 export type ConditionField = 'total_spent' | 'first_seen' | 'orders' | 'last_customer_reply' | 'product_mentioned' | 'tag' | 'recovery_status' | 'intent' | 'any';
 export type ConditionOp = 'gt' | 'lt' | 'eq' | 'within_last' | 'more_than_ago' | 'exists' | 'contains';
-export type StepAction = 'ai_reply' | 'ai_followup' | 'offer_coupon' | 'assign_agent' | 'reactivation' | 'send_audio';
+export type StepAction = 'ai_reply' | 'ai_followup' | 'offer_coupon' | 'assign_agent' | 'reactivation' | 'send_audio' | 'send_media';
 
 export interface QueueCondition { join: 'SE' | 'E' | 'OU'; field: ConditionField; op: ConditionOp; value: string }
-export interface QueueStep { when: string; action: StepAction; what: string; detail: string }
+export interface QueueStep { when: string; action: StepAction; what: string; detail: string;
+  /** send_media: id da mídia da galeria (a mensagem que vai junto fica em `detail`) */
+  media?: string }
 export interface QueueDef {
   id: string; key: string; name: string; color: string; summary: string;
   position: number; active: boolean;
@@ -43,7 +45,7 @@ export const OP_LABELS: Record<ConditionOp, string> = {
 };
 export const ACTION_LABELS: Record<StepAction, string> = {
   ai_reply: 'IA responde', ai_followup: 'Follow-up da IA', offer_coupon: 'Oferecer cupom',
-  assign_agent: 'Atribuir a atendente', reactivation: 'Campanha de reativação', send_audio: 'Enviar áudio',
+  assign_agent: 'Atribuir a atendente', reactivation: 'Campanha de reativação', send_audio: 'Enviar áudio', send_media: 'Enviar mídia da galeria',
 };
 
 /** "24 horas" → ms, "7 dias" → ms, "30 min" → ms */
@@ -110,7 +112,11 @@ export function evaluateCondition(c: QueueCondition, f: CustomerFacts): boolean 
       break;
     }
     case 'tag': {
-      if (c.op === 'contains' || c.op === 'eq') return f.tags.map((t) => t.toLowerCase()).includes(String(c.value).toLowerCase());
+      // etiqueta da conversa (ou do cliente): "contém" vale para parte do nome; sem diferenciar acento nem maiúscula
+      const want = normTag(c.value);
+      if (!want) return false;
+      if (c.op === 'contains') return f.tags.some((t) => normTag(t).includes(want));
+      if (c.op === 'eq') return f.tags.some((t) => normTag(t) === want);
       break;
     }
     case 'recovery_status': {
@@ -120,6 +126,16 @@ export function evaluateCondition(c: QueueCondition, f: CustomerFacts): boolean 
   }
   throw new DomainError('VALIDATION', `Operador "${c.op}" não suportado para "${c.field}"`);
 }
+
+/** "Reunião " → "reuniao" (comparação de etiquetas). */
+export function normTag(v: unknown): string {
+  return String(v ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase().replace(/\s+/g, ' ');
+}
+
+/** A fila depende de etiqueta? (a etiqueta posta numa conversa leva a conversa para ela na hora) */
+export const usesTag = (q: { conditions: QueueCondition[] }) => q.conditions.some((c) => c.field === 'tag');
+/** Fila "de silêncio": condição "Última resposta do cliente há mais de…" (a varredura leva a conversa para ela). */
+export const usesSilence = (q: { conditions: QueueCondition[] }) => q.conditions.some((c) => c.field === 'last_customer_reply' && c.op === 'more_than_ago');
 
 /** E tem precedência sobre OU: (a E b) OU (c E d). */
 export function matches(conditions: QueueCondition[], f: CustomerFacts): boolean {
@@ -158,10 +174,10 @@ export function stepDelay(when: string, enteredAt: number, tzOffsetMin = -180): 
   throw new DomainError('VALIDATION', `Momento da etapa inválido: "${when}"`);
 }
 
-export interface PlannedStep { index: number; runAt: number; action: StepAction; label: string; detail: string }
+export interface PlannedStep { index: number; runAt: number; action: StepAction; label: string; detail: string; media?: string }
 
 export function planSteps(q: QueueDef, enteredAt: number, tzOffsetMin = -180): PlannedStep[] {
-  return q.steps.map((s, index) => ({ index, runAt: enteredAt + stepDelay(s.when, enteredAt, tzOffsetMin), action: s.action, label: s.what, detail: s.detail }));
+  return q.steps.map((s, index) => ({ index, runAt: enteredAt + stepDelay(s.when, enteredAt, tzOffsetMin), action: s.action, label: s.what, detail: s.detail, ...(s.media ? { media: s.media } : {}) }));
 }
 
 export function validateQueue(q: Pick<QueueDef, 'name' | 'conditions' | 'steps'>): void {

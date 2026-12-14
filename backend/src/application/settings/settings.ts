@@ -19,7 +19,7 @@ export function getSettings(d: Deps, actor: Actor) {
   const t = requireFound(d.repos.tenants.get(tenantOf(actor)), 'Loja');
   const inst = d.repos.instances.getByTenant(t.id);
   const since = inst ? ddmmyyyy(inst.statusSince, d.config.tzOffsetMin) : null;
-  return { storeName: t.name, city: t.city, cnpj: t.cnpj, ...t.settings, chip: inst ? { status: inst.status, number: inst.number, mode: inst.mode ?? 'server' } : { status: 'disconnected', number: null, mode: 'server' }, chipSince: inst ? (inst.status === 'connected' ? `Conectado desde ${since} · ${inst.mode === 'browser' ? 'pelo WhatsApp Web da loja' : syncLabel(inst.lastSyncAt ?? null, d.clock.now())}` : `Desconectado desde ${since}`) : 'Nenhum chip conectado' };
+  return { storeName: t.name, city: t.city, cnpj: t.cnpj, ...t.settings, chip: inst ? { status: inst.status, number: inst.number, mode: inst.mode ?? 'server' } : { status: 'disconnected', number: null, mode: 'server' }, chipSince: inst ? (inst.status === 'connected' ? `Conectado desde ${since} · ${inst.mode === 'browser' ? 'pela internet da loja' : syncLabel(inst.lastSyncAt ?? null, d.clock.now())}` : `Desconectado desde ${since}`) : 'Nenhum chip conectado' };
 }
 
 const RANGE = /^([01]\d|2[0-3]):[0-5]\d às ([01]\d|2[0-3]):[0-5]\d$|^Fechado$/;

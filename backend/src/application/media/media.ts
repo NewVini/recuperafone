@@ -7,14 +7,16 @@ import { tenantOf, audit, requireFound } from '../shared';
 import { DomainError, invalid } from '../../domain/errors';
 import { formatBRL } from '../../domain/money';
 import { AUDIO_CATEGORIES, AUDIO_REPEAT_MS, AUDIO_MAX_BYTES, AUDIO_MIMES, IMAGE_MIMES, IMAGE_MAX_BYTES, isAudioCategory, type AudioCategory } from '../../domain/media';
-import { addMessage } from '../conversations/ops';
+import { addMessage, chipOf } from '../conversations/ops';
 import { photoGroupKey } from '../../domain/productSize';
 
 // ---------- links assinados (a tag <img>/<audio> não manda o token de acesso) ----------
-type Kind = 'audio' | 'product';
+type Kind = 'audio' | 'product' | 'message' | 'library' | 'logo';
+export const MEDIA_PATH: Record<Kind, string> = { audio: 'audios', product: 'products', message: 'messages', library: 'library', logo: 'logos' };
+const PATH = MEDIA_PATH;
 const sign = (d: Deps, kind: Kind, tenantId: string, id: string, v: number) => createHmac('sha256', d.config.leadPepper).update(`${kind}:${tenantId}:${id}:${v}`).digest('hex').slice(0, 32);
 export const mediaUrl = (d: Deps, kind: Kind, tenantId: string, id: string, v: number) =>
-  `/api/v1/media/${kind === 'audio' ? 'audios' : 'products'}/${encodeURIComponent(id)}?t=${encodeURIComponent(tenantId)}&v=${v}&s=${sign(d, kind, tenantId, id, v)}`;
+  `/api/v1/media/${PATH[kind]}/${encodeURIComponent(id)}?t=${encodeURIComponent(tenantId)}&v=${v}&s=${sign(d, kind, tenantId, id, v)}`;
 export function verifyMedia(d: Deps, kind: Kind, tenantId: string, id: string, v: string, s: string): boolean {
   const ver = Number(v);
   if (!tenantId || !Number.isFinite(ver) || !/^[0-9a-f]{32}$/.test(s)) return false;
@@ -22,6 +24,9 @@ export function verifyMedia(d: Deps, kind: Kind, tenantId: string, id: string, v
 }
 export function mediaFile(d: Deps, kind: Kind, tenantId: string, id: string, v: string, s: string) {
   if (!verifyMedia(d, kind, tenantId, id, v, s)) return null;
+  if (kind === 'message') return d.repos.media.getMessageMedia(tenantId, id);
+  if (kind === 'library') return d.repos.media.getLibraryItem(tenantId, id);
+  if (kind === 'logo') return id === tenantId ? d.repos.media.getLogo(tenantId) : null;
   return kind === 'audio' ? d.repos.media.getAudio(tenantId, id) : d.repos.media.getProductImage(tenantId, id);
 }
 
@@ -35,8 +40,8 @@ const sentMsgs = (d: Deps, tenantId: string, convId: string, category: string) =
  */
 export async function sendAudioCategory(d: Deps, tenantId: string, convId: string, category: AudioCategory, opts: { force?: boolean } = {}): Promise<boolean> {
   if (!d.whatsapp.sendAudio) return false;
-  const inst = d.repos.instances.getByTenant(tenantId);
   const conv = d.repos.conversations.get(tenantId, convId);
+  const inst = conv ? chipOf(d, tenantId, conv.instanceId) : null;
   if (!inst || inst.status !== 'connected' || !conv) return false;
   const clips = d.repos.media.listAudios(tenantId).filter((c) => c.category === category);
   if (!clips.length) return false;
@@ -125,8 +130,8 @@ export function restoreDefaultAudios(d: Deps, actor: Actor) {
 // ---------- fotos de produto ----------
 /** Envia a foto do produto (legenda com nome e preço do cadastro). */
 export async function sendProductPhoto(d: Deps, tenantId: string, convId: string, productId: string): Promise<boolean> {
-  const inst = d.repos.instances.getByTenant(tenantId);
   const conv = d.repos.conversations.get(tenantId, convId);
+  const inst = conv ? chipOf(d, tenantId, conv.instanceId) : null;
   const p = d.repos.products.get(tenantId, productId);
   const img = d.repos.media.getProductImage(tenantId, productId);
   if (!inst || inst.status !== 'connected' || !conv || !p || !img) return false;

@@ -15,6 +15,7 @@ import { tenantRoutes } from './controllers/tenant';
 import { adminRoutes } from './controllers/admin';
 import { webhookRoutes } from './controllers/webhooks';
 import { bridgeRoutes } from './controllers/bridge';
+import { scopeFor, canSee } from '../../application/team/access';
 import { maskString } from '../logging/logger';
 
 const STATUS: Record<ErrorCode, number> = {
@@ -150,6 +151,7 @@ export function createHttpServer(d: Deps, opts: ServerOptions): Server & { route
       let rawBody = ''; let body: any = undefined;
       if (req.method !== 'GET' && req.method !== 'DELETE') {
         const ct = String(req.headers['content-type'] ?? '').split(';')[0].trim().toLowerCase();
+        route.opts.before?.(req.headers);
         rawBody = await readBody(req, route.opts.bodyLimit ?? 1024 * 1024);
         if (rawBody.length) {
           const allowed = route.opts.contentTypes ?? ['application/json'];
@@ -200,6 +202,14 @@ function sse(d: Deps, req: IncomingMessage, res: ServerResponse, url: URL) {
   res.write(`retry: 3000\nevent: ready\ndata: {"ok":true}\n\n`);
   const unsub = d.events.subscribe((e) => {
     if (u.role !== 'platform_admin' && e.tenantId !== u.tenantId) return;
+    // notificação é de uma pessoa só
+    if (e.type === 'NotificationCreated' && e.userId !== u.id) return;
+    // atendente: eventos de conversas fora do alcance dele não chegam (a troca de dono chega, para a lista se atualizar)
+    if (u.role === 'agent' && 'conversationId' in e && e.conversationId && e.type !== 'ConversationAssigned') {
+      const scope = scopeFor(d, { userId: u.id, tenantId: u.tenantId, role: u.role, name: u.name });
+      const c = scope ? d.repos.conversations.get(e.tenantId, e.conversationId) : null;
+      if (c && !canSee(scope, c)) return;
+    }
     res.write(`event: ${e.type}\ndata: ${JSON.stringify(e)}\n\n`);
   });
   const ping = setInterval(() => res.write(`: ping\n\n`), 25_000);

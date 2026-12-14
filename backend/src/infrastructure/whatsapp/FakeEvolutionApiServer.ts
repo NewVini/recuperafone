@@ -6,7 +6,7 @@ import { randomBytes } from 'node:crypto';
  * e dispara webhooks. Usado nos testes de integração e no e2e através do adaptador real.
  */
 export interface FakeInstance { name: string; token: string; state: 'open' | 'close' | 'connecting'; webhookUrl: string; number: string }
-export interface SentMessage { instance: string; number: string; text?: string; media?: string; caption?: string; audio?: string; id: string; at: number }
+export interface SentMessage { instance: string; number: string; text?: string; media?: string; caption?: string; audio?: string; mediatype?: string; fileName?: string; id: string; at: number }
 
 /** QR de mentira (não é um QR válido): padrão 25×25 determinístico com os três "olhos", como SVG em data URL. */
 function fakeQrSvg(): string {
@@ -35,6 +35,10 @@ export class FakeEvolutionApiServer {
   chats: any[] = [];
   /** fotos de perfil por jid/dígitos ("123@lid" ou "5585..."), servidas em /pp/<jid> */
   pictures = new Map<string, Buffer>();
+  /** arquivos que a Evolution guarda por id de mensagem (/chat/getBase64FromMediaMessage) */
+  media = new Map<string, { base64: string; mimetype: string }>();
+  /** mensagens apagadas para todos (/chat/deleteMessageForEveryone) */
+  readonly deleted: { instance: string; id: string; remoteJid: string; fromMe: boolean }[] = [];
   constructor(readonly apiKey = 'evo-global-key') {}
 
   get url() { return `http://127.0.0.1:${this.port}`; }
@@ -81,7 +85,7 @@ export class FakeEvolutionApiServer {
         }
         if (req.method === 'POST' && url.pathname.startsWith('/message/sendMedia/')) {
           const id = '3EB0' + randomBytes(8).toString('hex').toUpperCase();
-          this.sent.push({ instance: inst, number: String(json.number), media: json.media, caption: json.caption, id, at: Date.now() });
+          this.sent.push({ instance: inst, number: String(json.number), media: json.media, caption: json.caption, mediatype: json.mediatype, fileName: json.fileName, id, at: Date.now() });
           return send(201, { key: { remoteJid: `${json.number}@s.whatsapp.net`, fromMe: true, id }, status: 'PENDING' });
         }
         if (req.method === 'POST' && url.pathname.startsWith('/message/sendWhatsAppAudio/')) {
@@ -90,6 +94,15 @@ export class FakeEvolutionApiServer {
           return send(201, { key: { remoteJid: `${json.number}@s.whatsapp.net`, fromMe: true, id }, status: 'PENDING' });
         }
         if (req.method === 'POST' && url.pathname.startsWith('/chat/findChats/')) return send(200, this.chats);
+        if (req.method === 'POST' && url.pathname.startsWith('/chat/getBase64FromMediaMessage/')) {
+          const f = this.media.get(String(json.message?.key?.id ?? ''));
+          return f ? send(201, { mediaType: 'audioMessage', mimetype: f.mimetype, base64: f.base64 }) : send(400, { response: { message: 'Message not found' } });
+        }
+        if (req.method === 'DELETE' && url.pathname.startsWith('/chat/deleteMessageForEveryone/')) {
+          this.deleted.push({ instance: inst, id: String(json.id), remoteJid: String(json.remoteJid), fromMe: !!json.fromMe });
+          return send(201, { key: { id: json.id }, status: 'PENDING' });
+        }
+        if (req.method === 'POST' && url.pathname.startsWith('/webhook/set/')) { const i = this.ensure(inst); i.webhookUrl = json.webhook?.url ?? i.webhookUrl; return send(201, { webhook: json.webhook }); }
         if (req.method === 'POST' && url.pathname.startsWith('/chat/fetchProfilePictureUrl/')) {
           const jid = String(json.number ?? '');
           return send(200, { wuid: jid, profilePictureUrl: this.pictures.has(jid) ? `${this.url}/pp/${encodeURIComponent(jid)}` : null });
@@ -135,12 +148,28 @@ export class FakeEvolutionApiServer {
     return { id, status: res.status, body: res.body };
   }
 
+  /** Simula mensagem de voz do cliente (audioMessage com o arquivo em base64, como a Evolution manda). */
+  async receiveAudio(name: string, fromNumber: string, audio: { base64: string; mimetype?: string; seconds?: number }, pushName = 'Cliente') {
+    const i = this.ensure(name);
+    const id = 'BAE5' + randomBytes(8).toString('hex').toUpperCase();
+    const message = { audioMessage: { mimetype: audio.mimetype ?? 'audio/ogg; codecs=opus', seconds: audio.seconds ?? 4, ptt: true }, base64: audio.base64 };
+    const payload = { event: 'messages.upsert', instance: name, data: { key: { remoteJid: `${fromNumber}@s.whatsapp.net`, fromMe: false, id }, pushName, message, messageType: 'audioMessage', messageTimestamp: Math.floor(Date.now() / 1000) }, apikey: i.token, date_time: new Date().toISOString(), server_url: this.url };
+    const res = await this.post(i, payload);
+    return { id, status: res.status, body: res.body };
+  }
+
   /** Simula mensagem enviada pelo celular da loja (fora do painel): MESSAGES_UPSERT com fromMe. */
   async sendFromPhone(name: string, toNumber: string, text: string, id = '3EB0' + randomBytes(8).toString('hex').toUpperCase()) {
     const i = this.ensure(name);
     const payload = { event: 'messages.upsert', instance: name, data: { key: { remoteJid: `${toNumber}@s.whatsapp.net`, fromMe: true, id }, pushName: 'Você', message: { conversation: text }, messageType: 'conversation', messageTimestamp: Math.floor(Date.now() / 1000) }, apikey: i.token, date_time: new Date().toISOString(), server_url: this.url };
     const res = await this.post(i, payload);
     return { id, status: res.status, body: res.body };
+  }
+
+  /** Webhook cru (qualquer evento/mensagem, como a Evolution manda): contatos, áudio sem base64, apagar para todos. */
+  async raw(name: string, event: string, data: unknown) {
+    const i = this.ensure(name);
+    return this.post(i, { event, instance: name, data, apikey: i.token, date_time: new Date().toISOString(), server_url: this.url });
   }
 
   private async post(i: FakeInstance, payload: unknown) {

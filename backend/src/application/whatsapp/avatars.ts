@@ -2,6 +2,7 @@ import { createHmac, timingSafeEqual } from 'node:crypto';
 import type { Deps } from '../shared';
 import type * as E from '../../domain/entities';
 import { TIME } from '../../domain/time';
+import { chipOf } from '../conversations/ops';
 
 /** Foto de perfil é consultada de novo depois de uma semana (o cliente pode ter trocado). */
 export const AVATAR_TTL = 7 * TIME.DAY;
@@ -42,10 +43,13 @@ async function drain(d: Deps, q: AvatarQueue) {
 
 /** Busca e guarda a foto agora. Sem foto (ou foto privada) remove a antiga e fica com as iniciais. */
 export async function refreshAvatar(d: Deps, tenantId: string, customerId: string): Promise<boolean> {
-  const inst = d.repos.instances.getByTenant(tenantId);
-  if (!inst || inst.status !== 'connected' || !d.whatsapp.fetchProfilePicture) return false;
   const c = d.repos.customers.get(tenantId, customerId);
-  if (!c) return false;
+  if (!c || !d.whatsapp.fetchProfilePicture) return false;
+  // pelo chip em que o cliente falou por último; se ele estiver fora do ar, qualquer chip conectado da loja serve
+  const last = d.repos.conversations.byCustomer(tenantId, customerId)[0];
+  const own = chipOf(d, tenantId, last?.instanceId);
+  const inst = own?.status === 'connected' ? own : d.repos.instances.listByTenant(tenantId).find((i) => i.status === 'connected') ?? null;
+  if (!inst) return false;
   // contas com número oculto só mostram a foto pelo "@lid"
   const pic = await d.whatsapp.fetchProfilePicture(inst.instanceName, c.waJid ?? c.phone.replace(/\D/g, ''));
   const now = d.clock.now();

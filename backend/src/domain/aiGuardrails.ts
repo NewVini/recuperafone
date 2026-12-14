@@ -3,7 +3,7 @@ import type { AIProfile } from './aiProfile';
 import { formatBRL, parseBRL } from './money';
 
 /** Guardrails da IA: injeção de prompt, transferência humana, validação de saída e whitelist de ferramentas. */
-export const ALLOWED_TOOLS = ['check_stock', 'reserve_product', 'send_pix', 'offer_coupon', 'send_product_photo', 'transfer_to_human'] as const;
+export const ALLOWED_TOOLS = ['check_stock', 'reserve_product', 'send_pix', 'offer_coupon', 'send_product_photo', 'transfer_to_human', 'check_schedule', 'book_meeting', 'send_media'] as const;
 export type AllowedTool = (typeof ALLOWED_TOOLS)[number];
 
 const INJECTION_PATTERNS = [

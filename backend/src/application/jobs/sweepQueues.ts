@@ -1,25 +1,38 @@
 import type { Deps } from '../shared';
-import { matches } from '../../domain/queueRules';
-import { customerFacts, enterQueue } from '../conversations/ops';
+import { matches, usesSilence, usesTag } from '../../domain/queueRules';
+import { customerFacts, enterQueue, moveForTag, sendsMessages } from '../conversations/ops';
 import { TIME } from '../../domain/time';
 
 /**
- * Varredura periódica: move conversas paradas para filas "de silêncio" (condição "Última resposta do cliente há mais de…"),
- * em ordem de prioridade. Só avança no funil: não mexe em conversa recuperada, com atendente ou já nessa fila.
+ * Varredura periódica das filas que dependem do tempo ou de etiqueta, em ordem de prioridade:
+ * 1. etiqueta: a conversa com uma etiqueta que pede fila vai para ela (a de maior prioridade). Vale mais que as filas de
+ *    silêncio: uma pessoa escolheu a etiqueta (ex.: "sair" → Não contatar nunca cai em "Parou no meio");
+ * 2. silêncio (condição "Última resposta do cliente há mais de…"): move conversas paradas que estão com a IA.
+ * Só avança no funil: não mexe em conversa recuperada nem já na fila certa; conversa espelhada do histórico do chip não
+ * entra em fila que manda mensagem sozinha (follow-up para contato antigo é disparo em massa → banimento).
  */
 export function sweepQueues(d: Deps, tenantId: string): { moved: { conversationId: string; queue: string }[] } {
-  const queues = d.repos.queues.list(tenantId).filter((q) => q.active && q.conditions.some((c) => c.field === 'last_customer_reply' && c.op === 'more_than_ago'));
+  const active = d.repos.queues.list(tenantId).filter((q) => q.active).sort((a, b) => a.position - b.position);
+  const tagQueues = active.filter(usesTag);
+  const silenceQueues = active.filter((q) => usesSilence(q) && !usesTag(q));
   const moved: { conversationId: string; queue: string }[] = [];
+  if (!tagQueues.length && !silenceQueues.length) return { moved };
   for (const conv of d.repos.conversations.allOpen(tenantId)) {
-    if (conv.recoveryStatus === 'recovered' || conv.assignedTo !== 'ai') continue;
-    // conversa espelhada do WhatsApp (histórico do chip): follow-up para contato antigo é disparo em massa → banimento
-    if (conv.importedAt) continue;
+    if (conv.recoveryStatus === 'recovered') continue;
     const cust = d.repos.customers.get(tenantId, conv.customerId);
     if (!cust) continue;
     const facts = customerFacts(d, cust, conv);
-    const target = queues.find((q) => matches(q.conditions, facts));
+    const byTag = tagQueues.find((q) => matches(q.conditions, facts));
+    if (byTag) {
+      if (byTag.key === conv.queueKey || (conv.importedAt && sendsMessages(byTag))) continue;
+      d.uow.transaction(() => moveForTag(d, conv, byTag));
+      moved.push({ conversationId: conv.id, queue: byTag.key });
+      continue;
+    }
+    if (conv.assignedTo !== 'ai' || conv.importedAt) continue;
+    const target = silenceQueues.find((q) => matches(q.conditions, facts));
     if (!target || target.key === conv.queueKey) continue;
-    const cur = conv.queueKey ? queues.find((q) => q.key === conv.queueKey) : null;
+    const cur = conv.queueKey ? active.find((q) => q.key === conv.queueKey) : null;
     if (cur && cur.position <= target.position && cur.marksRecovery && !target.marksRecovery && conv.recoveryStatus === 'in_recovery') continue;
     const hours = conv.lastInboundAt ? Math.floor((d.clock.now() - conv.lastInboundAt) / TIME.HOUR) : 0;
     const reason = hours >= 48 ? `Sem resposta há ${Math.floor(hours / 24)} dias` : `Sem resposta há ${hours}h`;

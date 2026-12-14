@@ -6,6 +6,8 @@ import { buildSystemPrompt, sourcesUsed, sourcesSummary, type PromptInput } from
 import { detectPromptInjection, shouldHandoff, mentionsForbiddenTopic, validateOutput, safeFallback, ALLOWED_TOOLS } from '../../domain/aiGuardrails';
 import { hhmm, weekdayShort, ddmmyyyy } from '../../domain/time';
 import { mentionsSizeOf } from '../../domain/productSize';
+import { libraryPrompt } from '../media/library';
+import { agendaPrompt, toolCheckSchedule, toolBookMeeting } from '../agenda/agenda';
 
 /** Motor de resposta da IA: guardrails de entrada → prompt → LLM → validação de saída. */
 export interface ReplyResult {
@@ -23,6 +25,8 @@ export interface ReplyResult {
   photos: string[];
   /** ferramentas que a IA usou (disparam os áudios: consultar estoque, fechamento…) */
   toolsUsed: string[];
+  /** mídias da galeria para enviar depois da resposta (ferramenta send_media) */
+  media: { id: string; caption: string }[];
 }
 
 export const TOOL_DEFS = [
@@ -33,6 +37,16 @@ export const TOOL_DEFS = [
   { name: 'send_product_photo', description: 'Envia a foto do aparelho pelo SKU. Use quando o cliente pedir foto, imagem ou quiser ver o produto', parameters: { type: 'object', properties: { sku: { type: 'string' } }, required: ['sku'] } },
   { name: 'transfer_to_human', description: 'Transfere a conversa para um atendente humano', parameters: { type: 'object', properties: { reason: { type: 'string' } } } },
 ].filter((t) => (ALLOWED_TOOLS as readonly string[]).includes(t.name));
+/** Ferramentas da agenda (só quando a loja liga a agenda de reuniões). */
+export const AGENDA_TOOL_DEFS = [
+  { name: 'check_schedule', description: 'Consulta os horários livres para reunião (todos ou de um dia: dia = AAAA-MM-DD)', parameters: { type: 'object', properties: { dia: { type: 'string' } } } },
+  { name: 'book_meeting', description: 'Marca a reunião no horário que o cliente escolheu (inicio = AAAA-MM-DDTHH:MM, um dos horários livres)', parameters: { type: 'object', properties: { inicio: { type: 'string' } }, required: ['inicio'] } },
+];
+
+/** Galeria de mídia (só quando a loja tem mídias liberadas para a IA). */
+export const LIBRARY_TOOL_DEFS = [
+  { name: 'send_media', description: 'Envia um vídeo, foto ou documento da galeria da loja (midia = id da lista "Galeria de mídia"; legenda = mensagem curta que vai junto)', parameters: { type: 'object', properties: { midia: { type: 'string' }, legenda: { type: 'string' } }, required: ['midia'] } },
+];
 
 export function loadProfile(d: Deps, tenantId: string): AIProfile {
   const t = d.repos.tenants.get(tenantId);
@@ -111,12 +125,17 @@ export function runTool(d: Deps, tenantId: string, profile: AIProfile, call: { n
   }
 }
 
-export async function generateReply(d: Deps, tenantId: string, opts: { history: E.Message[]; userText: string; customer: E.Customer | null; productId?: string | null; images?: LLMImage[]; profile?: AIProfile; orderValueCents?: number; task?: string }): Promise<ReplyResult> {
+export async function generateReply(d: Deps, tenantId: string, opts: { history: E.Message[]; userText: string; customer: E.Customer | null; productId?: string | null; images?: LLMImage[]; profile?: AIProfile; orderValueCents?: number; task?: string; conversationId?: string | null }): Promise<ReplyResult> {
   const profile = opts.profile ?? loadProfile(d, tenantId);
   const input = promptInput(d, tenantId, profile, opts.customer, opts.userText, opts.productId);
+  // agenda de reuniões: horários livres de verdade no prompt + ferramentas para consultar e marcar
+  input.agenda = await agendaPrompt(d, tenantId);
+  // galeria: a IA vê nome + descrição de cada mídia e escolhe quando enviar
+  input.library = libraryPrompt(d, tenantId);
+  const tools = [...TOOL_DEFS, ...(input.agenda ? AGENDA_TOOL_DEFS : []), ...(input.library ? LIBRARY_TOOL_DEFS : [])];
   const sources = sourcesUsed(input, opts.userText);
   const provider = d.llm.forTenant(tenantId);
-  const base = { blocked: false, violations: [] as string[], injection: false, sources, sourcesSummary: sourcesSummary(input, opts.userText), provider: provider.name, usage: { inputTokens: 0, outputTokens: 0 }, photos: [] as string[], toolsUsed: [] as string[] };
+  const base = { blocked: false, violations: [] as string[], injection: false, sources, sourcesSummary: sourcesSummary(input, opts.userText), provider: provider.name, usage: { inputTokens: 0, outputTokens: 0 }, photos: [] as string[], toolsUsed: [] as string[], media: [] as { id: string; caption: string }[] };
 
   if (!opts.task) {
     // Guardrails de entrada (antes de chamar o modelo)
@@ -142,20 +161,26 @@ export async function generateReply(d: Deps, tenantId: string, opts: { history: 
 
   const prov = d.repos.ai.getProvider(tenantId);
   const temperature = prov?.temperature ?? 0.4;
-  let res = await provider.generate({ system, messages, tools: TOOL_DEFS, images: opts.images, temperature });
+  let res = await provider.generate({ system, messages, tools, images: opts.images, temperature });
   const allCalls = [...(res.toolCalls ?? [])];
   // modelos reais pedem ferramentas (ex.: check_stock) e devolvem texto vazio: executa e pede a resposta final
   const pending = (res.toolCalls ?? []).filter((t) => t.name !== 'transfer_to_human');
   const photos: string[] = [];
+  const media: { id: string; caption: string }[] = [];
+  const alreadySent = new Set(opts.history.map((m) => String(m.meta?.libraryId ?? '')).filter(Boolean));
   if (pending.length) {
-    const results = pending.map((t) => {
-      const resultado = runTool(d, tenantId, profile, t);
+    const results = [];
+    for (const t of pending) {
+      const resultado = t.name === 'check_schedule' ? await toolCheckSchedule(d, tenantId, t.args ?? {})
+        : t.name === 'book_meeting' ? await toolBookMeeting(d, tenantId, t.args ?? {}, { conversationId: opts.conversationId })
+        : t.name === 'send_media' ? toolSendMedia(d, tenantId, t.args ?? {}, media, alreadySent)
+        : runTool(d, tenantId, profile, t);
       if (t.name === 'send_product_photo' && resultado.ok) {
         const p = d.repos.products.all(tenantId).find((x) => x.sku.toLowerCase() === String(t.args?.sku ?? '').trim().toLowerCase());
         if (p && !photos.includes(p.id) && photos.length < 3) photos.push(p.id);
       }
-      return { ferramenta: t.name, resultado };
-    });
+      results.push({ ferramenta: t.name, resultado });
+    }
     const usage = res.usage;
     res = await provider.generate({
       system, temperature, images: opts.images,
@@ -172,7 +197,7 @@ Agora responda ao cliente em texto, usando só esses dados.` }],
   const violations = validateOutput(res.text, profile, catalog, allCalls);
   const transferCall = allCalls.find((t) => t.name === 'transfer_to_human');
   const toolsUsed = [...new Set(allCalls.map((t) => t.name))];
-  Object.assign(base, { photos, toolsUsed });
+  Object.assign(base, { photos, toolsUsed, media });
   if (!res.text.trim()) {
     // nunca manda mensagem vazia no WhatsApp
     if (transferCall) return { ...base, text: profile.address === 'senhor' ? 'Claro! Vou chamar alguém da equipe para atender o senhor(a) agora mesmo.' : 'Claro! Vou chamar alguém da equipe para te atender agora mesmo.', transfer: { reason: String(transferCall.args?.reason ?? 'Pedido da IA') }, usage: res.usage };
@@ -184,4 +209,15 @@ Agora responda ao cliente em texto, usando só esses dados.` }],
     return { ...base, text: safeFallback(profile), transfer: null, blocked: true, violations: violations.map((v) => v.message), usage: res.usage };
   }
   return { ...base, text: res.text.trim(), transfer: transferCall ? { reason: String(transferCall.args?.reason ?? 'Pedido da IA') } : null, usage: res.usage };
+}
+
+/** send_media: confere a mídia (existe, liberada para a IA, ainda não enviada nesta conversa) e agenda o envio. */
+function toolSendMedia(d: Deps, tenantId: string, args: Record<string, unknown>, out: { id: string; caption: string }[], sent: Set<string>) {
+  const id = String(args.midia ?? args.id ?? '').trim();
+  const item = d.repos.media.listLibrary(tenantId).find((x) => x.id === id && x.aiEnabled);
+  if (!item) return { ok: false, aviso: 'Mídia não encontrada na galeria' };
+  if (sent.has(id) || out.some((x) => x.id === id)) return { ok: false, aviso: 'Essa mídia já foi enviada nesta conversa' };
+  if (out.length >= 1) return { ok: false, aviso: 'Envie só uma mídia por resposta' };
+  out.push({ id, caption: String(args.legenda ?? '').trim().slice(0, 300) });
+  return { ok: true, enviado: item.name, tipo: item.kind };
 }

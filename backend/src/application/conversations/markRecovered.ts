@@ -37,7 +37,7 @@ export function markRecovered(d: Deps, actor: Actor, id: string, input: MarkReco
       saleItems.push({ productId: p.id, name: p.name, qty: it.qty, unitCents: p.priceCents });
       units += it.qty;
     }
-    const assigned = c.assignedTo !== 'ai' ? d.repos.users.get(c.assignedTo) : null;
+    const assigned = c.assignedTo !== 'ai' && c.assignedTo !== 'waiting' ? d.repos.users.get(c.assignedTo) : null;
     const sale: E.Sale = {
       id: d.ids.next('sale'), tenantId, customerId: c.customerId, conversationId: c.id, amountCents: input.amountCents, items: saleItems,
       origin: c.assignedTo === 'ai' ? 'ai' : 'agent', recovered, fromQueue: c.queueKey, recoveryMs: c.recoveryStartedAt ? now - c.recoveryStartedAt : null,

@@ -30,19 +30,25 @@ export class SqliteTenantRepository implements P.TenantRepository {
   delete(id: string) { this.db.prepare('DELETE FROM tenants WHERE id = ?').run(id); }
 }
 
-const userRow = (r: any): E.User => ({ id: r.id, tenantId: r.tenant_id, name: r.name, email: r.email, phone: r.phone, role: r.role, passwordHash: r.password_hash, prefs: j(r.prefs_json), failedLogins: r.failed_logins, lockedUntil: r.locked_until, createdAt: r.created_at, title: r.title, lastSeenAt: r.last_seen_at, monthConversations: r.month_conversations, monthSales: r.month_sales });
+const userRow = (r: any): E.User => ({ id: r.id, tenantId: r.tenant_id, name: r.name, email: r.email, phone: r.phone, role: r.role, passwordHash: r.password_hash, prefs: j(r.prefs_json), failedLogins: r.failed_logins, lockedUntil: r.locked_until, createdAt: r.created_at, title: r.title, lastSeenAt: r.last_seen_at, monthConversations: r.month_conversations, monthSales: r.month_sales, perms: permsOf(r.perms_json), disabledAt: r.disabled_at ?? null });
+/** Permissões gravadas: qualquer coisa fora do formato vira "todas as filas e chips". */
+export function permsOf(raw: string | null | undefined): E.UserPerms {
+  const p = j(raw ?? '{}', {} as any) ?? {};
+  const ids = (v: unknown) => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string').slice(0, 100) : null);
+  return { queues: ids(p.queues), chips: ids(p.chips), seeAll: p.seeAll === true };
+}
 export class SqliteUserRepository implements P.UserRepository {
   constructor(private db: DB) {}
   get(id: string) { const r = this.db.prepare('SELECT * FROM users WHERE id = ?').get(id); return r ? userRow(r) : null; }
   getByEmail(email: string) { const r = this.db.prepare('SELECT * FROM users WHERE email = ?').get(email.toLowerCase()); return r ? userRow(r) : null; }
   getByPhone(phone: string) { const r = this.db.prepare('SELECT * FROM users WHERE phone = ?').get(phone); return r ? userRow(r) : null; }
   insert(u: E.User) {
-    this.db.prepare('INSERT INTO users (id,tenant_id,name,email,phone,role,password_hash,prefs_json,failed_logins,locked_until,created_at,title,last_seen_at,month_conversations,month_sales) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
-      .run(u.id, u.tenantId, u.name, u.email.toLowerCase(), u.phone, u.role, u.passwordHash, JSON.stringify(u.prefs), u.failedLogins, u.lockedUntil, u.createdAt, u.title, u.lastSeenAt ?? null, u.monthConversations ?? 0, u.monthSales ?? 0);
+    this.db.prepare('INSERT INTO users (id,tenant_id,name,email,phone,role,password_hash,prefs_json,failed_logins,locked_until,created_at,title,last_seen_at,month_conversations,month_sales,perms_json) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
+      .run(u.id, u.tenantId, u.name, u.email.toLowerCase(), u.phone, u.role, u.passwordHash, JSON.stringify(u.prefs), u.failedLogins, u.lockedUntil, u.createdAt, u.title, u.lastSeenAt ?? null, u.monthConversations ?? 0, u.monthSales ?? 0, JSON.stringify(u.perms ?? {}));
   }
   update(u: E.User) {
-    this.db.prepare('UPDATE users SET name=?,email=?,phone=?,role=?,password_hash=?,prefs_json=?,failed_logins=?,locked_until=?,title=?,last_seen_at=?,month_conversations=?,month_sales=? WHERE id=?')
-      .run(u.name, u.email.toLowerCase(), u.phone, u.role, u.passwordHash, JSON.stringify(u.prefs), u.failedLogins, u.lockedUntil, u.title, u.lastSeenAt ?? null, u.monthConversations ?? 0, u.monthSales ?? 0, u.id);
+    this.db.prepare('UPDATE users SET name=?,email=?,phone=?,role=?,password_hash=?,prefs_json=?,failed_logins=?,locked_until=?,title=?,last_seen_at=?,month_conversations=?,month_sales=?,perms_json=COALESCE(?,perms_json) WHERE id=?')
+      .run(u.name, u.email.toLowerCase(), u.phone, u.role, u.passwordHash, JSON.stringify(u.prefs), u.failedLogins, u.lockedUntil, u.title, u.lastSeenAt ?? null, u.monthConversations ?? 0, u.monthSales ?? 0, u.perms ? JSON.stringify(u.perms) : null, u.id);
   }
   listByTenant(tenantId: string) { return (this.db.prepare('SELECT * FROM users WHERE tenant_id = ? ORDER BY created_at').all(tenantId) as any[]).map(userRow); }
 }
@@ -111,16 +117,20 @@ export class SqliteInvoiceRepository implements P.InvoiceRepository {
   findByPeriod(tenantId: string, period: string) { const r = this.db.prepare('SELECT * FROM invoices WHERE tenant_id = ? AND period = ? AND id NOT IN (SELECT invoice_id FROM invoice_billing)').get(tenantId, period); return r ? invRow(r) : null; }
 }
 
-const instRow = (r: any): E.WhatsAppInstance => ({ id: r.id, tenantId: r.tenant_id, instanceName: r.instance_name, number: r.number, server: r.server, status: r.status, tokenEnc: r.token_enc, statusSince: r.status_since, msgsToday: r.msgs_today, qr: r.qr, uptimePermille: r.uptime_permille, lastSyncAt: r.last_sync_at ?? null, mode: r.mode === 'browser' ? 'browser' : 'server', connectorHash: r.connector_hash ?? null, connectorSeenAt: r.connector_seen_at ?? null, connectorIp: r.connector_ip ?? null, connectorVersion: r.connector_version ?? null });
+const instRow = (r: any): E.WhatsAppInstance => ({ id: r.id, tenantId: r.tenant_id, instanceName: r.instance_name, number: r.number, server: r.server, status: r.status, tokenEnc: r.token_enc, statusSince: r.status_since, msgsToday: r.msgs_today, qr: r.qr, uptimePermille: r.uptime_permille, lastSyncAt: r.last_sync_at ?? null, mode: r.mode === 'browser' ? 'browser' : 'server', connectorHash: r.connector_hash ?? null, connectorSeenAt: r.connector_seen_at ?? null, connectorIp: r.connector_ip ?? null, connectorVersion: r.connector_version ?? null,
+  label: r.label ?? null, position: r.position ?? 0, deviceId: r.device_id ?? null, moveTo: r.move_to ?? null, handoffEnc: r.handoff_enc ?? null, createdAt: r.created_at ?? null });
 export class SqliteInstanceRepository implements P.InstanceRepository {
   constructor(private db: DB) {}
-  getByTenant(tenantId: string) { const r = this.db.prepare('SELECT * FROM whatsapp_instances WHERE tenant_id = ?').get(tenantId); return r ? instRow(r) : null; }
+  /** o chip principal da loja (o primeiro da lista) */
+  getByTenant(tenantId: string) { const r = this.db.prepare('SELECT * FROM whatsapp_instances WHERE tenant_id = ? ORDER BY position, rowid LIMIT 1').get(tenantId); return r ? instRow(r) : null; }
+  listByTenant(tenantId: string) { return (this.db.prepare('SELECT * FROM whatsapp_instances WHERE tenant_id = ? ORDER BY position, rowid').all(tenantId) as any[]).map(instRow); }
   getByName(name: string) { const r = this.db.prepare('SELECT * FROM whatsapp_instances WHERE instance_name = ?').get(name); return r ? instRow(r) : null; }
   get(id: string) { const r = this.db.prepare('SELECT * FROM whatsapp_instances WHERE id = ?').get(id); return r ? instRow(r) : null; }
   upsert(i: E.WhatsAppInstance) {
-    this.db.prepare('INSERT INTO whatsapp_instances (id,tenant_id,instance_name,number,server,status,token_enc,status_since,msgs_today,qr,uptime_permille,last_sync_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET number=excluded.number, server=excluded.server, status=excluded.status, token_enc=excluded.token_enc, status_since=excluded.status_since, msgs_today=excluded.msgs_today, qr=excluded.qr, uptime_permille=excluded.uptime_permille, last_sync_at=NULLIF(MAX(COALESCE(excluded.last_sync_at,0), COALESCE(whatsapp_instances.last_sync_at,0)),0)')
-      .run(i.id, i.tenantId, i.instanceName, i.number, i.server, i.status, i.tokenEnc, i.statusSince, i.msgsToday, i.qr, i.uptimePermille ?? 1000, i.lastSyncAt ?? null);
+    this.db.prepare('INSERT INTO whatsapp_instances (id,tenant_id,instance_name,number,server,status,token_enc,status_since,msgs_today,qr,uptime_permille,last_sync_at,label,position,created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET number=excluded.number, server=excluded.server, status=excluded.status, token_enc=excluded.token_enc, status_since=excluded.status_since, msgs_today=excluded.msgs_today, qr=excluded.qr, uptime_permille=excluded.uptime_permille, last_sync_at=NULLIF(MAX(COALESCE(excluded.last_sync_at,0), COALESCE(whatsapp_instances.last_sync_at,0)),0)')
+      .run(i.id, i.tenantId, i.instanceName, i.number, i.server, i.status, i.tokenEnc, i.statusSince, i.msgsToday, i.qr, i.uptimePermille ?? 1000, i.lastSyncAt ?? null, i.label ?? null, i.position ?? this.nextPosition(i.tenantId), i.createdAt ?? i.statusSince);
   }
+  nextPosition(tenantId: string) { return ((this.db.prepare('SELECT MAX(position) m FROM whatsapp_instances WHERE tenant_id = ?').get(tenantId) as any)?.m ?? -1) + 1; }
   touchSync(id: string, at: number) { this.db.prepare('UPDATE whatsapp_instances SET last_sync_at = ? WHERE id = ?').run(at, id); }
   listAll() { return (this.db.prepare("SELECT w.* FROM whatsapp_instances w JOIN tenants t ON t.id = w.tenant_id ORDER BY CASE w.status WHEN 'connected' THEN 1 ELSE 0 END, w.rowid").all() as any[]).map(instRow); }
   setMode(id: string, mode: E.WhatsAppMode) { this.db.prepare('UPDATE whatsapp_instances SET mode = ? WHERE id = ?').run(mode, id); }
@@ -133,5 +143,26 @@ export class SqliteInstanceRepository implements P.InstanceRepository {
     if (sets.length) this.db.prepare(`UPDATE whatsapp_instances SET ${sets.join(', ')} WHERE id = ?`).run(...args, id);
   }
   getByConnectorHash(hash: string) { const r = this.db.prepare('SELECT * FROM whatsapp_instances WHERE connector_hash = ?').get(hash); return r ? instRow(r) : null; }
+  setPlacement(id: string, p: { deviceId?: string | null; moveTo?: string | null; handoffEnc?: string | null; label?: string | null; position?: number }) {
+    const cols: [keyof typeof p, string][] = [['deviceId', 'device_id'], ['moveTo', 'move_to'], ['handoffEnc', 'handoff_enc'], ['label', 'label'], ['position', 'position']];
+    const sets: string[] = []; const args: any[] = [];
+    for (const [k, col] of cols) if (p[k] !== undefined) { sets.push(`${col} = ?`); args.push(p[k]); }
+    if (sets.length) this.db.prepare(`UPDATE whatsapp_instances SET ${sets.join(', ')} WHERE id = ?`).run(...args, id);
+  }
+  /** chips que rodam no computador ou que estão indo para ele */
+  listForDevice(deviceId: string) { return (this.db.prepare('SELECT * FROM whatsapp_instances WHERE device_id = ? OR move_to = ? ORDER BY position, rowid').all(deviceId, deviceId) as any[]).map(instRow); }
+  delete(id: string) { this.db.prepare('DELETE FROM whatsapp_instances WHERE id = ?').run(id); this.db.prepare('UPDATE conversations SET instance_id = NULL WHERE instance_id = ?').run(id); }
+}
+
+const deviceRow = (r: any): E.Device => ({ id: r.id, tenantId: r.tenant_id, name: r.name, tokenHash: r.token_hash, platform: r.platform, version: r.version ?? null, ip: r.ip ?? null, createdBy: r.created_by ?? null, createdAt: r.created_at, lastSeenAt: r.last_seen_at ?? null, revokedAt: r.revoked_at ?? null });
+export class SqliteDeviceRepository implements P.DeviceRepository {
+  constructor(private db: DB) {}
+  insert(x: E.Device) { this.db.prepare('INSERT INTO devices (id,tenant_id,name,token_hash,platform,version,ip,created_by,created_at,last_seen_at,revoked_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)').run(x.id, x.tenantId, x.name, x.tokenHash, x.platform, x.version, x.ip, x.createdBy, x.createdAt, x.lastSeenAt, x.revokedAt); }
+  get(id: string) { const r = this.db.prepare('SELECT * FROM devices WHERE id = ?').get(id); return r ? deviceRow(r) : null; }
+  getByHash(hash: string) { const r = this.db.prepare('SELECT * FROM devices WHERE token_hash = ?').get(hash); return r ? deviceRow(r) : null; }
+  listByTenant(tenantId: string) { return (this.db.prepare('SELECT * FROM devices WHERE tenant_id = ? AND revoked_at IS NULL ORDER BY created_at').all(tenantId) as any[]).map(deviceRow); }
+  touch(id: string, t: { at: number; ip?: string | null; version?: string | null }) { this.db.prepare('UPDATE devices SET last_seen_at = ?, ip = COALESCE(?, ip), version = COALESCE(?, version) WHERE id = ?').run(t.at, t.ip ?? null, t.version ?? null, id); }
+  rename(id: string, name: string) { this.db.prepare('UPDATE devices SET name = ? WHERE id = ?').run(name, id); }
+  revoke(id: string, at: number) { this.db.prepare('UPDATE devices SET revoked_at = COALESCE(revoked_at, ?) WHERE id = ?').run(at, id); }
 }
 void b;

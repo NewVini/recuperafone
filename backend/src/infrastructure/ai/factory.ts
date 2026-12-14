@@ -32,4 +32,11 @@ export class DefaultLLMProviderFactory implements LLMProviderFactory {
     const baseUrl = (custom ? cfg?.baseUrl : null) ?? (provider === 'openai_compatible' ? this.env.openaiBaseUrl : null);
     return build({ apiKey, model, baseUrl, fetchImpl: this.fetchImpl, mock: this.mock });
   }
+  platform(): LLMProvider {
+    const { provider, model } = this.env;
+    const apiKey = provider === 'gemini' ? this.env.geminiKey : provider === 'openai_compatible' ? this.env.openaiKey : 'mock';
+    const build = BUILDERS[provider];
+    if (!build || !apiKey) return this.mock;
+    return build({ apiKey, model, baseUrl: provider === 'openai_compatible' ? this.env.openaiBaseUrl : null, fetchImpl: this.fetchImpl, mock: this.mock });
+  }
 }

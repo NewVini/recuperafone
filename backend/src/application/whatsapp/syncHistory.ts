@@ -15,8 +15,9 @@ export const HISTORY_MAX_MESSAGES = 5000;
  * Só leitura do lado do WhatsApp: nada é enviado, marcado como lido nem respondido pela IA, e nada conta como lead.
  * Pode rodar quantas vezes quiser: mensagens já espelhadas são ignoradas.
  */
-export async function syncWhatsAppHistory(d: Deps, tenantId: string, actor?: Actor) {
-  const inst = d.repos.instances.getByTenant(tenantId);
+export async function syncWhatsAppHistory(d: Deps, tenantId: string, actor?: Actor, instanceId?: string | null) {
+  const pick = instanceId ? d.repos.instances.get(instanceId) : null;
+  const inst = pick && pick.tenantId === tenantId ? pick : d.repos.instances.getByTenant(tenantId);
   if (!inst || inst.status !== 'connected') throw new DomainError('CONFLICT', 'Conecte o chip antes de sincronizar as conversas');
   const empty = { conversations: 0, created: 0, messages: 0, hidden: 0 };
   if (!d.whatsapp.fetchHistory) return empty;
@@ -37,7 +38,7 @@ export async function syncWhatsAppHistory(d: Deps, tenantId: string, actor?: Act
     if (phone) unread.set(phone, (unread.get(phone) ?? 0) + u.count);
   }
 
-  const r = mirrorMessages(d, tenantId, items, { unread });
+  const r = mirrorMessages(d, tenantId, items, { unread, instanceId: inst.id });
   d.repos.instances.touchSync(inst.id, now);
   const result = { conversations: r.touched.length, created: r.createdConversations, messages: r.added, hidden: hidden.size };
   if (r.added) d.events.publish({ type: 'ConversationsSynced', tenantId, conversations: r.touched.length, messages: r.added, at: now });
@@ -53,10 +54,10 @@ export async function syncWhatsAppHistory(d: Deps, tenantId: string, actor?: Act
  * Ao conectar o chip o WhatsApp manda o histórico em lotes, e a Evolution leva alguns segundos para gravar:
  * sincroniza algumas vezes depois da conexão (é idempotente).
  */
-export function scheduleHistorySync(d: Deps, tenantId: string) {
+export function scheduleHistorySync(d: Deps, tenantId: string, instanceId?: string | null) {
   for (const ms of d.config.historySyncDelaysMs ?? []) {
     const t = setTimeout(() => {
-      syncWhatsAppHistory(d, tenantId).catch((e) => d.logger.warn('whatsapp history sync failed', { tenantId, err: String(e) }));
+      syncWhatsAppHistory(d, tenantId, undefined, instanceId).catch((e) => d.logger.warn('whatsapp history sync failed', { tenantId, err: String(e) }));
     }, ms);
     t.unref?.();
   }

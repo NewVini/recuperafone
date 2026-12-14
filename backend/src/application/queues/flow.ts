@@ -8,7 +8,7 @@ import { AUDIO_CATEGORIES } from '../../domain/media';
 import { compileFlow, emptyFlow, flowTemplate, flowFromQueues, conditionLabel, QUEUE_COLORS, type FlowGraph, type CompiledQueue } from '../../domain/flow';
 
 /** Atalhos da paleta: condições prontas que o lojista arrasta para o desenho. */
-const PRESETS = [
+export const PRESETS = [
   { label: 'Quer comprar celular', field: 'intent', op: 'eq', value: 'comprar_celular' },
   { label: 'Pediu assistência', field: 'intent', op: 'eq', value: 'assistencia' },
   { label: 'Cliente novo', field: 'first_seen', op: 'within_last', value: '1 dia' },
@@ -20,13 +20,13 @@ const PRESETS = [
 ];
 
 /** Operadores que fazem sentido para cada campo (o bloco só mostra estes). */
-const OPS_BY_FIELD: Record<string, string[]> = {
+export const OPS_BY_FIELD: Record<string, string[]> = {
   total_spent: ['gt', 'lt', 'eq'], orders: ['gt', 'lt', 'eq'], first_seen: ['within_last', 'more_than_ago'],
   last_customer_reply: ['more_than_ago', 'within_last'], product_mentioned: ['exists'], tag: ['contains'], recovery_status: ['eq'], intent: ['eq'],
 };
 
 /** Campos com valores fixos: o bloco mostra uma lista em vez de texto livre. */
-const VALUES_BY_FIELD: Record<string, [string, string][]> = {
+export const VALUES_BY_FIELD: Record<string, [string, string][]> = {
   intent: Object.entries(INTENT_LABELS),
   recovery_status: [['none', 'Sem recuperação'], ['in_recovery', 'Em recuperação'], ['recovered', 'Recuperada']],
 };
@@ -37,7 +37,7 @@ function catalog() {
   return { fields, ops: OP_LABELS, opsByField: OPS_BY_FIELD, valuesByField: VALUES_BY_FIELD, audioCategories, actions: ACTION_LABELS, colors: QUEUE_COLORS, presets: PRESETS };
 }
 
-function currentGraph(d: Deps, tenantId: string): { graph: FlowGraph; updatedAt: number | null } {
+export function currentGraph(d: Deps, tenantId: string): { graph: FlowGraph; updatedAt: number | null } {
   const saved = d.repos.flows.get(tenantId);
   if (saved) return saved;
   // loja que já tinha filas (antes do flow builder): desenha as mesmas filas
@@ -59,7 +59,9 @@ export function getFlow(d: Deps, actor: Actor) {
   const tenantId = tenantOf(actor);
   const { graph, updatedAt } = currentGraph(d, tenantId);
   const { queues, issues } = compileFlow(graph);
-  return { graph, updatedAt, issues, queues: summary(d, tenantId, queues), catalog: catalog() };
+  // mídias da galeria para a etapa "Enviar mídia"
+  const library = d.repos.media.listLibrary(tenantId).map((i) => ({ id: i.id, name: i.name, kind: i.kind }));
+  return { graph, updatedAt, issues, queues: summary(d, tenantId, queues), catalog: { ...catalog(), library } };
 }
 
 /**
@@ -71,7 +73,7 @@ function applyFlow(d: Deps, tenantId: string, graph: FlowGraph, compiled: Compil
     const keep = new Set(compiled.map((q) => q.key));
     for (const c of compiled) {
       const prev = existing.find((q) => q.key === c.key);
-      const q: E.Queue = { id: prev?.id ?? d.ids.next('q'), tenantId, key: c.key, name: c.name, color: c.color, summary: c.summary, position: c.position + 1, active: c.active, marksRecovery: c.marksRecovery, conditions: c.conditions, steps: c.steps, isDefault: false, detail: c.detail };
+      const q: E.Queue = { id: prev?.id ?? d.ids.next('q'), tenantId, key: c.key, name: c.name, color: c.color, summary: c.summary, position: c.position + 1, active: c.active, marksRecovery: c.marksRecovery, conditions: c.conditions, steps: c.steps, isDefault: false, detail: c.detail, handoff: c.handoff };
       if (prev) d.repos.queues.update(q); else d.repos.queues.insert(q);
     }
     const gone = existing.filter((q) => !keep.has(q.key));

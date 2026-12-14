@@ -1,4 +1,4 @@
-import type { WhatsAppGateway, Logger } from '../../ports';
+import type { WhatsAppGateway, Logger, WaMessageRef } from '../../ports';
 import type { WhatsAppEvent } from '../../domain/events';
 import { DomainError } from '../../domain/errors';
 
@@ -50,6 +50,17 @@ export class AllowlistWhatsAppGateway implements WhatsAppGateway {
   }
   fetchProfilePicture(name: string, jid: string) {
     return this.inner.fetchProfilePicture ? this.inner.fetchProfilePicture(name, jid) : Promise.resolve(null); // só leitura
+  }
+  async ensureWebhook(name: string, webhookUrl: string) { if (this.inner.ensureWebhook) await this.inner.ensureWebhook(name, webhookUrl); }
+  downloadMedia(name: string, ref: WaMessageRef) { return this.inner.downloadMedia ? this.inner.downloadMedia(name, ref) : Promise.resolve(null); } // só leitura
+  async deleteForEveryone(name: string, ref: WaMessageRef) {
+    if (!this.inner.deleteForEveryone) throw new Error('Apagar para todos indisponível');
+    return this.inner.deleteForEveryone(name, ref);
+  }
+  async sendMedia(name: string, to: string, m: { kind: 'video' | 'image' | 'document'; base64: string; mime: string; caption?: string; fileName?: string }) {
+    this.guard(to);
+    if (!this.inner.sendMedia) throw new Error('Envio de vídeo/arquivo indisponível');
+    return this.inner.sendMedia(name, to, m);
   }
   parseWebhook(raw: unknown): WhatsAppEvent[] {
     return this.inner.parseWebhook(raw).map((ev) => {

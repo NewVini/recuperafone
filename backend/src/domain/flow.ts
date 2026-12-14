@@ -18,6 +18,8 @@ export interface FlowIssue { nodeId: string | null; message: string }
 export interface CompiledQueue {
   key: string; nodeId: string; name: string; color: string; summary: string; detail: string;
   position: number; active: boolean; marksRecovery: boolean; conditions: QueueCondition[]; steps: QueueStep[];
+  /** quando a fila chama uma pessoa: distribui sozinha ou espera alguém da equipe puxar */
+  handoff: 'auto' | 'pull';
 }
 
 export const FLOW_LIMITS = { nodes: 200, edges: 400 };
@@ -112,6 +114,7 @@ export function compileFlow(graph: FlowGraph): { queues: CompiledQueue[]; issues
     } else if (n.type === 'action') {
       if (!(d.action in ACTION_LABELS)) issue(n.id, 'Escolha a ação');
       if (d.action === 'send_audio' && !isAudioCategory(d.detail)) issue(n.id, 'Escolha a categoria do áudio');
+      if (d.action === 'send_media' && !/^[\w-]{1,60}$/.test(String(d.mediaId ?? ''))) issue(n.id, 'Escolha a mídia da galeria');
       if (String(d.detail ?? '').length > 280) issue(n.id, 'Texto da ação muito longo');
     }
     if ((n.type === 'queue' || n.type === 'wait' || n.type === 'action') && (out.get(n.id)?.length ?? 0) > 1) issue(n.id, 'As etapas seguem em fila: só uma seta saindo deste bloco');
@@ -167,13 +170,13 @@ export function compileFlow(graph: FlowGraph): { queues: CompiledQueue[]; issues
       else if (n.type === 'action') {
         const action = n.data.action as StepAction;
         const what = String(n.data.label ?? '').trim().slice(0, 60) || (action === 'send_audio' && isAudioCategory(n.data.detail) ? `Áudio: ${AUDIO_CATEGORIES[n.data.detail].label}` : ACTION_LABELS[action]);
-        steps.push({ when: formatWhen(minutes), action, what, detail: String(n.data.detail ?? '').trim() });
+        steps.push({ when: formatWhen(minutes), action, what, detail: String(n.data.detail ?? '').trim(), ...(action === 'send_media' ? { media: String(n.data.mediaId) } : {}) });
       }
     }
     const summary = conditions.map((c, i) => `${i ? `${c.join} ` : ''}${conditionLabel(c)}`).join(' ').slice(0, 200);
     const detail = steps.length ? steps.map((s) => `${s.when}: ${s.what}`).join(' → ').slice(0, 300) : 'Sem etapas automáticas';
     const color = QUEUE_COLORS.includes(q.data.color) ? q.data.color : QUEUE_COLORS[position % QUEUE_COLORS.length];
-    return { key: queueKeyOf(q.id), nodeId: q.id, name: String(q.data.name).trim(), color, summary, detail, position, active: q.data.active !== false, marksRecovery: !!q.data.marksRecovery, conditions, steps };
+    return { key: queueKeyOf(q.id), nodeId: q.id, name: String(q.data.name).trim(), color, summary, detail, position, active: q.data.active !== false, marksRecovery: !!q.data.marksRecovery, conditions, steps, handoff: q.data.handoff === 'pull' ? 'pull' : 'auto' };
   });
   return { queues, issues: [] };
 }
@@ -238,7 +241,7 @@ export function flowFromQueues(queues: { key: string; name: string; color: strin
       g.edges.push({ id: nid('e'), from: prev, to: qid });
     });
     const qx = 330 + depth * 270;
-    g.nodes.push({ id: qid, type: 'queue', x: qx, y, data: { name: q.name, color: q.color, marksRecovery: q.marksRecovery, active: q.active } });
+    g.nodes.push({ id: qid, type: 'queue', x: qx, y, data: { name: q.name, color: q.color, marksRecovery: q.marksRecovery, active: q.active, ...((q as any).handoff === 'pull' ? { handoff: 'pull' } : {}) } });
     let prev = qid, x = qx, last = 0;
     for (const s of q.steps) {
       let mins = 0;
@@ -251,7 +254,7 @@ export function flowFromQueues(queues: { key: string; name: string; color: strin
         g.edges.push({ id: nid('e'), from: prev, to: id }); prev = id; last = mins;
       }
       const id = nid('a'); x += 250;
-      g.nodes.push({ id, type: 'action', x, y, data: { action: s.action, label: s.what, detail: s.detail } });
+      g.nodes.push({ id, type: 'action', x, y, data: { action: s.action, label: s.what, detail: s.detail, ...(s.media ? { mediaId: s.media } : {}) } });
       g.edges.push({ id: nid('e'), from: prev, to: id }); prev = id;
     }
   });

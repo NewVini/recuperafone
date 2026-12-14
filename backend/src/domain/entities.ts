@@ -1,3 +1,4 @@
+import type { CampaignStatus, CampaignAudience, CampaignPace } from './campaign';
 import type { RecoveryStatus } from './recovery';
 import type { OveragePolicy } from './leadMeter';
 import type { QueueCondition, QueueStep } from './queueRules';
@@ -22,7 +23,13 @@ export interface User {
   passwordHash: string; prefs: { theme: 'escuro' | 'claro'; notifications: Record<string, boolean> };
   failedLogins: number; lockedUntil: number | null; createdAt: number; title: string | null;
   lastSeenAt?: number | null; monthConversations?: number; monthSales?: number;
+  /** o que a pessoa atende (só vale para atendentes; a dona vê tudo) */
+  perms?: UserPerms;
+  /** conta desativada pela dona (não entra mais) */
+  disabledAt?: number | null;
 }
+/** Filas e chips que a pessoa atende (null = todos) e se ela vê também as conversas assumidas por outras pessoas. */
+export interface UserPerms { queues: string[] | null; chips: string[] | null; seeAll: boolean }
 
 export interface Subscription { tenantId: string; planId: string; overagePolicy: OveragePolicy; periodStart: number; periodEnd: number; status: 'trialing' | 'active' | 'past_due' | 'canceled'; paymentMethod: string; cardLast4: string | null; cardExp?: string | null }
 export interface Invoice { id: string; tenantId: string; period: string; planLabel: string; leads: number; amountCents: number; method: string; dueDate: number; status: 'paid' | 'pending' | 'overdue'; paidAt: number | null; createdAt: number }
@@ -31,7 +38,18 @@ export type InstanceStatus = 'disconnected' | 'qr_pending' | 'connected';
 export type WhatsAppMode = 'server' | 'browser';
 export interface WhatsAppInstance { id: string; tenantId: string; instanceName: string; number: string | null; server: string; status: InstanceStatus; tokenEnc: string | null; statusSince: number; msgsToday: number; qr: string | null; uptimePermille: number; lastSyncAt?: number | null;
   /** onde a sessão do WhatsApp roda: servidor (Evolution) ou navegador da loja (extensão) — gravado por setMode */
-  mode?: WhatsAppMode; connectorHash?: string | null; connectorSeenAt?: number | null; connectorIp?: string | null; connectorVersion?: string | null }
+  mode?: WhatsAppMode; connectorHash?: string | null; connectorSeenAt?: number | null; connectorIp?: string | null; connectorVersion?: string | null;
+  /** nome que a loja deu ao chip e a ordem na lista (o primeiro é o principal) */
+  label?: string | null; position?: number;
+  /** computador da loja onde o chip roda (modo navegador pelo programa do Windows) */
+  deviceId?: string | null;
+  /** mudança pedida e ainda não concluída: 'server' ou o id do computador que vai receber */
+  moveTo?: string | null;
+  /** sessão em trânsito entre dois computadores (cifrada); some quando o destino recebe */
+  handoffEnc?: string | null;
+  createdAt?: number | null }
+/** Computador da loja com o programa do Windows (pode rodar vários chips). */
+export interface Device { id: string; tenantId: string; name: string; tokenHash: string; platform: string; version: string | null; ip: string | null; createdBy: string | null; createdAt: number; lastSeenAt: number | null; revokedAt: number | null }
 
 export type CustomerSegment = 'rec' | 'comp' | 'emrec' | 'sem';
 export interface Customer {
@@ -43,13 +61,35 @@ export interface Customer {
   waJid?: string | null;
   /** quando a foto de perfil foi guardada (null: sem foto) e quando foi consultada pela última vez */
   avatarAt?: number | null; avatarCheckedAt?: number | null;
+  /** pediu para não receber disparos (respondeu SAIR) ou a loja tirou da lista */
+  optOutAt?: number | null;
+}
+
+/** Disparo: mensagem para parte da base, no ritmo humano (regras em domain/campaign.ts). */
+export interface Campaign {
+  id: string; tenantId: string; name: string; status: CampaignStatus;
+  /** versões da mensagem (cada contato recebe uma, sorteada) */
+  messages: string[];
+  /** junta o aviso "responda SAIR" no fim */
+  optOutHint: boolean;
+  audience: CampaignAudience; pace: CampaignPace;
+  createdBy: string | null; createdAt: number; updatedAt: number; startedAt: number | null; finishedAt: number | null;
+  /** quando pode mandar a próxima; o lote atual (para a pausa maior) */
+  nextAt: number | null; sentSinceBreak: number; breakEvery: number;
+  /** por que está esperando (fora do horário, limite do dia, chip desligado…) */
+  waitReason: string | null;
+}
+export type CampaignTargetStatus = 'pending' | 'sent' | 'failed' | 'skipped';
+export interface CampaignTarget {
+  campaignId: string; tenantId: string; customerId: string; conversationId: string | null; instanceId: string | null; position: number;
+  status: CampaignTargetStatus; sentAt: number | null; messageId: string | null; variant: number | null; reason: string | null;
 }
 export interface CustomerNote { id: string; tenantId: string; customerId: string; authorId: string | null; authorName: string; text: string; createdAt: number }
 
 export type Direction = 'in' | 'out_ai' | 'out_agent' | 'system';
 export interface Message {
   id: string; tenantId: string; conversationId: string; direction: Direction;
-  kind: 'text' | 'image' | 'notice' | 'sale' | 'followup' | 'reaction' | 'audio';
+  kind: 'text' | 'image' | 'notice' | 'sale' | 'followup' | 'reaction' | 'audio' | 'video' | 'contact' | 'document' | 'sticker';
   text: string; meta: Record<string, unknown>; createdAt: number; externalId: string | null; authorId: string | null;
 }
 export interface Conversation {
@@ -64,6 +104,8 @@ export interface Conversation {
   importedAt?: number | null;
   /** intenção detectada nas mensagens do cliente (ex.: comprar_celular) */
   intent?: string | null;
+  /** chip pelo qual o cliente falou por último (a resposta sai por ele) */
+  instanceId?: string | null;
 }
 export interface SaleItem { productId: string; name: string; qty: number; unitCents: number }
 export interface Sale { id: string; tenantId: string; customerId: string; conversationId: string | null; amountCents: number; items: SaleItem[]; origin: 'ai' | 'agent'; recovered: boolean; fromQueue: string | null; recoveryMs: number | null; agentName: string | null; createdAt: number; paymentMethod: string | null }
@@ -71,7 +113,10 @@ export interface Sale { id: string; tenantId: string; customerId: string; conver
 export interface Product { id: string; tenantId: string; name: string; sku: string; priceCents: number; stock: number; stockMax: number; sold30d: number; active: boolean; createdAt: number; updatedAt: number; model?: string | null }
 export interface StockMovement { id: string; tenantId: string; productId: string; delta: number; reason: string; ref: string | null; balanceAfter: number; createdAt: number; userId: string | null }
 
-export interface Queue { id: string; tenantId: string; key: string; name: string; color: string; summary: string; position: number; active: boolean; marksRecovery: boolean; conditions: QueueCondition[]; steps: QueueStep[]; isDefault?: boolean; detail?: string | null }
+export interface Queue { id: string; tenantId: string; key: string; name: string; color: string; summary: string; position: number; active: boolean; marksRecovery: boolean; conditions: QueueCondition[]; steps: QueueStep[]; isDefault?: boolean; detail?: string | null;
+  /** quando a fila chama uma pessoa: distribui sozinha para quem atende a fila ou deixa aguardando alguém puxar */
+  handoff?: QueueHandoff }
+export type QueueHandoff = 'auto' | 'pull';
 export interface QueueJourneyEntry { id: string; tenantId: string; customerId: string; queueKey: string; label: string; detail: string; at: number }
 
 export type JobType = 'queue_step' | 'evaluate_queues';

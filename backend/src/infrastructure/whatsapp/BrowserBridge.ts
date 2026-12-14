@@ -1,4 +1,5 @@
-import type { WhatsAppGateway, BrowserBridge, BridgeCommand, BridgeHello, Logger } from '../../ports';
+import type { WhatsAppGateway, BrowserBridge, BridgeCommand, BridgeHello, Logger, WaMessageRef } from '../../ports';
+type MediaOut = { kind: 'video' | 'image' | 'document'; base64: string; mime: string; caption?: string; fileName?: string };
 import type { WhatsAppEvent, WhatsAppHistory } from '../../domain/events';
 import { DomainError } from '../../domain/errors';
 
@@ -28,7 +29,7 @@ interface Conn {
 export const BRIDGE_OFFLINE_MS = 45_000;
 
 export class BridgeOfflineError extends DomainError {
-  constructor() { super('UPSTREAM', 'WhatsApp do navegador desconectado: abra o WhatsApp Web com a extensão Recuperafone Conector'); }
+  constructor() { super('UPSTREAM', 'WhatsApp da loja desconectado: abra o Recuperafone no computador da loja'); }
 }
 
 export class BridgeHub implements BrowserBridge {
@@ -101,7 +102,7 @@ export class BridgeHub implements BrowserBridge {
       const p = c.pending.get(r.id);
       if (!p) continue;
       c.pending.delete(r.id); clearTimeout(p.timer);
-      if (r.ok) p.resolve(r.data ?? {}); else p.reject(new DomainError('UPSTREAM', `WhatsApp do navegador: ${String(r.error ?? 'falhou').slice(0, 200)}`));
+      if (r.ok) p.resolve(r.data ?? {}); else p.reject(new DomainError('UPSTREAM', `WhatsApp da loja: ${String(r.error ?? 'falhou').slice(0, 200)}`));
     }
   }
 
@@ -111,7 +112,7 @@ export class BridgeHub implements BrowserBridge {
     const c = this.conn(name);
     const id = `cmd_${(++this.seq).toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
     return new Promise<T>((resolve, reject) => {
-      const timer = setTimeout(() => { c.pending.delete(id); reject(new DomainError('UPSTREAM', 'WhatsApp do navegador não respondeu a tempo')); }, timeoutMs);
+      const timer = setTimeout(() => { c.pending.delete(id); reject(new DomainError('UPSTREAM', 'O WhatsApp da loja não respondeu a tempo')); }, timeoutMs);
       c.pending.set(id, { resolve, reject, timer });
       const cmd: BridgeCommand = { id, type, args };
       if (c.waiter) c.waiter([cmd]); else c.queue.push(cmd);
@@ -153,6 +154,14 @@ export class BrowserBridgeGateway implements WhatsAppGateway {
     const r = await this.hub.command<{ externalId: string }>(name, 'send_audio', { to: digits(toE164), base64, mime: 'audio/ogg; codecs=opus', recordingMs }, recordingMs + 60_000);
     return { externalId: String(r.externalId ?? '') };
   }
+  /** programa do Windows 2.2+: apaga para todos e envia vídeo/documento (versões antigas respondem "ordem desconhecida") */
+  async deleteForEveryone(name: string, ref: WaMessageRef) {
+    await this.hub.command(name, 'delete', { id: ref.id, remoteJid: ref.remoteJid, fromMe: ref.fromMe }, 30_000);
+  }
+  async sendMedia(name: string, toE164: string, m: MediaOut) {
+    const r = await this.hub.command<{ externalId: string }>(name, 'send_media', { to: digits(toE164), kind: m.kind, base64: m.base64, mime: m.mime, caption: m.caption ?? '', fileName: m.fileName ?? '' }, 180_000);
+    return { externalId: String(r.externalId ?? '') };
+  }
   async fetchHistory(name: string, opts: { since: number; maxMessages: number }): Promise<WhatsAppHistory> {
     const r = await this.hub.command<WhatsAppHistory>(name, 'history', { since: opts.since, maxMessages: opts.maxMessages }, 120_000);
     return sanitizeHistory(r, opts.maxMessages);
@@ -170,16 +179,21 @@ export class BrowserBridgeGateway implements WhatsAppGateway {
     if (!b || b.source !== 'rf-bridge' || typeof b.instance !== 'string' || !Array.isArray(b.events)) return [];
     const out: WhatsAppEvent[] = [];
     for (const e of b.events.slice(0, 200)) {
+      if (e?.kind === 'revoke' && typeof e.externalId === 'string' && e.externalId) { out.push({ kind: 'revoke', instance: b.instance, externalId: e.externalId.slice(0, 128), fromMe: !!e.fromMe }); continue; }
       if (!e || e.kind !== 'message') continue;
       const from = String(e.from ?? '');
       const externalId = String(e.externalId ?? '').slice(0, 128);
       if (!PN.test(from) || !externalId) continue;
       const img = e.image && typeof e.image === 'object' && /^image\/[\w.+-]+$/.test(String(e.image.mimeType)) ? e.image : null;
+      const aud = e.audio && typeof e.audio === 'object' && /^audio\/[\w.+-]+(;.*)?$/.test(String(e.audio.mimeType)) ? e.audio : null;
       out.push({
         kind: 'message', instance: b.instance, externalId, from, remoteJid: typeof e.remoteJid === 'string' ? e.remoteJid.slice(0, 80) : from,
         pushName: typeof e.pushName === 'string' ? e.pushName.slice(0, 80) : undefined, fromMe: !!e.fromMe,
         text: typeof e.text === 'string' ? e.text.slice(0, 4096) : undefined,
         image: img ? { mimeType: String(img.mimeType), caption: typeof img.caption === 'string' ? img.caption.slice(0, 1024) : undefined, base64: typeof img.base64 === 'string' && img.base64.length <= 7_000_000 ? img.base64 : undefined } : undefined,
+        audio: aud ? { mimeType: String(aud.mimeType).slice(0, 60), seconds: Number(aud.seconds) > 0 ? Math.min(3600, Math.round(Number(aud.seconds))) : undefined, ptt: !!aud.ptt, base64: typeof aud.base64 === 'string' && aud.base64.length <= 4_000_000 ? aud.base64 : undefined } : undefined,
+        sticker: e.sticker && typeof e.sticker === 'object' && /^image\/[\w.+-]+$/.test(String(e.sticker.mimeType)) ? { mimeType: String(e.sticker.mimeType), animated: !!e.sticker.animated, base64: typeof e.sticker.base64 === 'string' && e.sticker.base64.length <= 1_400_000 ? e.sticker.base64 : undefined } : undefined,
+        contacts: Array.isArray(e.contacts) ? e.contacts.slice(0, 10).filter((c: any) => c && typeof c === 'object').map((c: any) => ({ name: String(c.name ?? 'Contato').slice(0, 80), phones: (Array.isArray(c.phones) ? c.phones : []).map((p: unknown) => String(p).replace(/\D/g, '')).filter((p: string) => p.length >= 8 && p.length <= 15).slice(0, 5) })) : undefined,
         at: Number.isFinite(Number(e.at)) && Number(e.at) > 0 ? Number(e.at) : Date.now(),
       });
     }
@@ -217,5 +231,15 @@ export class RoutingWhatsAppGateway implements WhatsAppGateway {
   }
   fetchHistory(name: string, opts: { since: number; maxMessages: number }) { const g = this.pick(name); return g.fetchHistory ? g.fetchHistory(name, opts) : Promise.resolve({ messages: [], unread: [] }); }
   fetchProfilePicture(name: string, jid: string) { const g = this.pick(name); return g.fetchProfilePicture ? g.fetchProfilePicture(name, jid) : Promise.resolve(null); }
+  async ensureWebhook(name: string, webhookUrl: string) { const g = this.pick(name); if (g.ensureWebhook) await g.ensureWebhook(name, webhookUrl); }
+  downloadMedia(name: string, ref: WaMessageRef) { const g = this.pick(name); return g.downloadMedia ? g.downloadMedia(name, ref) : Promise.resolve(null); }
+  deleteForEveryone(name: string, ref: WaMessageRef) {
+    const g = this.pick(name);
+    return g.deleteForEveryone ? g.deleteForEveryone(name, ref) : Promise.reject(new Error('Apagar para todos indisponível neste chip'));
+  }
+  sendMedia(name: string, to: string, m: MediaOut) {
+    const g = this.pick(name);
+    return g.sendMedia ? g.sendMedia(name, to, m) : Promise.reject(new Error('Envio de vídeo/arquivo indisponível neste chip'));
+  }
   parseWebhook(raw: unknown): WhatsAppEvent[] { return (raw as any)?.source === 'rf-bridge' ? this.browser.parseWebhook(raw) : this.server.parseWebhook(raw); }
 }

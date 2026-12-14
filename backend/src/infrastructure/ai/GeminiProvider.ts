@@ -38,7 +38,8 @@ export class GeminiProvider implements LLMProvider {
 
   private async generateWith(model: string, req: LLMRequest, contents: any[], retry: boolean): Promise<LLMResponse> {
     const flash = /flash/i.test(model);
-    const generationConfig: Record<string, unknown> = { temperature: req.temperature ?? 0.4, maxOutputTokens: flash ? 1024 : 4096 };
+    const generationConfig: Record<string, unknown> = { temperature: req.temperature ?? 0.4, maxOutputTokens: req.maxTokens ?? (flash ? 1024 : 4096) };
+    if (req.json && !req.tools?.length) generationConfig.responseMimeType = 'application/json';
     const body: any = { systemInstruction: { parts: [{ text: req.system }] }, contents, generationConfig };
     if (req.tools?.length) body.tools = [{ functionDeclarations: req.tools.map((t) => ({ name: t.name, description: t.description, parameters: t.parameters })) }];
     const url = `${this.baseUrl}/v1beta/models/${encodeURIComponent(model)}:generateContent`;
@@ -47,7 +48,7 @@ export class GeminiProvider implements LLMProvider {
     const post = async () => {
       for (let i = 0; ; i++) {
         if (thinking[i]) generationConfig.thinkingConfig = thinking[i]; else delete generationConfig.thinkingConfig;
-        try { return await postJson(this.fetchImpl, url, { 'x-goog-api-key': this.apiKey }, body, this.timeoutMs); }
+        try { return await postJson(this.fetchImpl, url, { 'x-goog-api-key': this.apiKey }, body, req.timeoutMs ?? this.timeoutMs); }
         catch (e) { if (i + 1 >= thinking.length || !(e instanceof DomainError) || !/respondeu 400: .*invalid argument/i.test(e.message)) throw e; }
       }
     };

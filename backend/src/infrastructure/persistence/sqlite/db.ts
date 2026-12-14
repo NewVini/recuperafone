@@ -11,6 +11,11 @@ import * as m008 from './migrations/008_whatsapp_bridge';
 import * as m009 from './migrations/009_billing';
 import * as m010 from './migrations/010_security';
 import * as m011 from './migrations/011_own_key_lifetime';
+import * as m012 from './migrations/012_team_chips_devices';
+import * as m013 from './migrations/013_campaigns';
+import * as m014 from './migrations/014_message_media';
+import * as m015 from './migrations/015_agenda';
+import * as m016 from './migrations/016_media_library';
 
 /** Migrações versionadas: cada arquivo exporta `up`. A tabela schema_migrations guarda as aplicadas. */
 const MIGRATIONS: { version: number; name: string; up: string }[] = [
@@ -25,6 +30,11 @@ const MIGRATIONS: { version: number; name: string; up: string }[] = [
   { version: 9, name: '009_billing', up: m009.up },
   { version: 10, name: '010_security', up: m010.up },
   { version: 11, name: '011_own_key_lifetime', up: m011.up },
+  { version: 12, name: '012_team_chips_devices', up: m012.up },
+  { version: 13, name: '013_campaigns', up: m013.up },
+  { version: 14, name: '014_message_media', up: m014.up },
+  { version: 15, name: '015_agenda', up: m015.up },
+  { version: 16, name: '016_media_library', up: m016.up },
 ];
 
 export type DB = DatabaseSync;

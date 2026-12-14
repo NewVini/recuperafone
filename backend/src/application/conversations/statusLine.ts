@@ -6,6 +6,7 @@ import { TIME } from '../../domain/time';
 export function statusLine(d: Deps, c: E.Conversation, users: Map<string, E.User>): string {
   if (c.recoveryStatus === 'recovered') return '';
   if (c.statusNote) return c.statusNote;
+  if (c.assignedTo === 'waiting') return 'Aguardando atendente';
   if (c.assignedTo !== 'ai') { const u = users.get(c.assignedTo); return u ? `Atendente: ${u.name.split(' ')[0]}` : 'Com a equipe'; }
   if (c.importedAt) return 'Do WhatsApp · IA responde a próxima mensagem';
   if (c.unread > 0 && c.lastInboundAt && c.lastInboundAt >= c.lastMessageAt) return 'IA respondendo…';

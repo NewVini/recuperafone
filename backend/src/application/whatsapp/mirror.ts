@@ -4,7 +4,9 @@ import { formatIntl } from '../../domain/phone';
 import { addMessage } from '../conversations/ops';
 
 /** Mensagem que já aconteceu no WhatsApp e só precisa aparecer no painel. `phone` em E.164. */
-export interface MirrorItem { externalId: string; phone: string; fromMe: boolean; at: number; text: string; kind: 'text' | 'image'; pushName?: string;
+export interface MirrorItem { externalId: string; phone: string; fromMe: boolean; at: number; text: string; kind: E.Message['kind']; pushName?: string;
+  /** dados extras da mensagem (áudio com duração, vídeo, contatos) */
+  meta?: Record<string, unknown>;
   /** id da conversa no WhatsApp ("<id>@lid" quando o número é oculto): usado para buscar a foto de perfil */
   jid?: string }
 
@@ -23,7 +25,7 @@ export interface MirrorResult {
  *
  * `unread`: não lidas que o WhatsApp informou (só para conversa criada agora). `countUnread`: soma as recebidas.
  */
-export function mirrorMessages(d: Deps, tenantId: string, items: MirrorItem[], opts: { unread?: Map<string, number>; countUnread?: boolean } = {}): MirrorResult {
+export function mirrorMessages(d: Deps, tenantId: string, items: MirrorItem[], opts: { unread?: Map<string, number>; countUnread?: boolean; instanceId?: string | null } = {}): MirrorResult {
   const now = d.clock.now();
   const byPhone = new Map<string, MirrorItem[]>();
   for (const it of items) byPhone.set(it.phone, [...(byPhone.get(it.phone) ?? []), it]);
@@ -60,7 +62,7 @@ export function mirrorMessages(d: Deps, tenantId: string, items: MirrorItem[], o
       let conv = d.repos.conversations.openByCustomer(tenantId, customer.id);
       const created = !conv;
       if (!conv) {
-        conv = { id: d.ids.next('c'), tenantId, customerId: customer.id, queueKey: null, assignedTo: 'ai', recoveryStatus: 'none', everInRecovery: false, unread: 0, lastMessageAt: last.at, lastInboundAt: null, lastInboundText: null, closedAt: null, productId: null, createdAt: first.at, statusNote: null, topic: null, outcome: null, queueEnteredAt: null, recoveryStartedAt: null, importedAt: now };
+        conv = { id: d.ids.next('c'), tenantId, customerId: customer.id, queueKey: null, assignedTo: 'ai', recoveryStatus: 'none', everInRecovery: false, unread: 0, lastMessageAt: last.at, lastInboundAt: null, lastInboundText: null, closedAt: null, productId: null, createdAt: first.at, statusNote: null, topic: null, outcome: null, queueEnteredAt: null, recoveryStartedAt: null, importedAt: now, instanceId: opts.instanceId ?? null };
         d.repos.conversations.insert(conv);
         out.createdConversations++;
       }
@@ -68,7 +70,7 @@ export function mirrorMessages(d: Deps, tenantId: string, items: MirrorItem[], o
       let lastMsg: E.Message | null = null;
       let inbound = 0;
       for (const it of fresh) {
-        lastMsg = addMessage(d, conv, it.fromMe ? 'out_agent' : 'in', it.kind, it.text, { via: it.fromMe ? 'celular' : 'whatsapp' }, { externalId: it.externalId, at: it.at });
+        lastMsg = addMessage(d, conv, it.fromMe ? 'out_agent' : 'in', it.kind, it.text, { ...(it.meta ?? {}), via: it.fromMe ? 'celular' : 'whatsapp' }, { externalId: it.externalId, at: it.at });
         out.added++;
         if (!it.fromMe) {
           inbound++;
@@ -79,6 +81,8 @@ export function mirrorMessages(d: Deps, tenantId: string, items: MirrorItem[], o
       conv.lastMessageAt = Math.max(conv.lastMessageAt, last.at);
       if (created) conv.unread = opts.unread?.get(phone) ?? 0;
       if (opts.countUnread) conv.unread += inbound;
+      // o chip por onde a conversa passou por último (a resposta sai por ele)
+      if (opts.instanceId && (newest || !conv.instanceId)) conv.instanceId = opts.instanceId;
       d.repos.conversations.update(conv);
       if (created || newest) d.repos.conversations.bump(tenantId, conv.id);
       out.touched.push({ conversationId: conv.id, customerId: customer.id, lastMessageId: lastMsg!.id });

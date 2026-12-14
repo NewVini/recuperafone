@@ -1,6 +1,32 @@
-import type { ImageToTextFactory, ImageToTextProvider, ImageToTextResult, LLMImage, Repositories, SecretCipher } from '../../ports';
+import type { AudioToTextProvider, AudioToTextResult, ImageToTextFactory, ImageToTextProvider, ImageToTextResult, LLMImage, Repositories, SecretCipher } from '../../ports';
 import { postJson } from '../ai/http';
-import { GEMINI_DEFAULT_MODEL } from '../ai/GeminiProvider';
+import { GEMINI_DEFAULT_MODEL, GEMINI_FALLBACK_MODELS } from '../ai/GeminiProvider';
+import { DomainError } from '../../domain/errors';
+
+/**
+ * generateContent com o mesmo cuidado do chat: cada geração do Gemini aceita um jeito de desligar o raciocínio
+ * (orçamento 0, nível mínimo ou nenhum); se o modelo recusar ("invalid argument"), tenta o próximo. Modelo ocupado
+ * (503/429) ou sem resposta: tenta outro modelo com a mesma chave (cada modelo tem cota própria), como o chat.
+ */
+async function geminiGenerate(fetchImpl: typeof fetch, baseUrl: string, apiKey: string, model: string, parts: any[], cfg: Record<string, unknown>) {
+  const models = [model, ...GEMINI_FALLBACK_MODELS.filter((m) => m !== model)].slice(0, 3);
+  let last: unknown;
+  for (const m of models) {
+    try { return await geminiOnce(fetchImpl, baseUrl, apiKey, m, parts, cfg); }
+    catch (e) { if (!(e instanceof DomainError) || !/respondeu (503|429)|Falha ao chamar o provedor/.test(e.message)) throw e; last = e; }
+  }
+  throw last;
+}
+async function geminiOnce(fetchImpl: typeof fetch, baseUrl: string, apiKey: string, model: string, parts: any[], cfg: Record<string, unknown>) {
+  const url = `${baseUrl}/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+  const thinking: (Record<string, unknown> | null)[] = /flash/i.test(model) ? [{ thinkingBudget: 0 }, { thinkingLevel: 'minimal' }, null] : [null];
+  for (let i = 0; ; i++) {
+    const generationConfig = { ...cfg, ...(thinking[i] ? { thinkingConfig: thinking[i] } : {}) };
+    try { return await postJson(fetchImpl, url, { 'x-goog-api-key': apiKey }, { contents: [{ role: 'user', parts }], generationConfig }); }
+    catch (e) { if (i + 1 >= thinking.length || !(e instanceof DomainError) || !/respondeu 400: .*invalid argument/i.test(e.message)) throw e; }
+  }
+}
+const textOf = (data: any) => String((data?.candidates?.[0]?.content?.parts ?? []).map((p: any) => p.text ?? '').join('')).trim();
 
 /** Google Cloud Vision: images:annotate com TEXT_DETECTION (OCR) e LABEL_DETECTION. */
 export class GoogleVisionOcrProvider implements ImageToTextProvider {
@@ -23,14 +49,33 @@ export class GeminiVisionProvider implements ImageToTextProvider {
   constructor(private readonly apiKey: string, private readonly model = GEMINI_DEFAULT_MODEL, private readonly fetchImpl: typeof fetch = fetch, private readonly baseUrl = 'https://generativelanguage.googleapis.com') {}
   async extract(img: LLMImage): Promise<ImageToTextResult> {
     const prompt = 'Você recebe uma imagem enviada por um cliente de loja no WhatsApp (comprovante pix, foto de produto ou print). Responda exatamente em duas linhas:\nDESCRICAO: <uma frase curta em português>\nTEXTO: <texto visível transcrito, ou vazio>';
-    const data = await postJson(this.fetchImpl, `${this.baseUrl}/v1beta/models/${encodeURIComponent(this.model)}:generateContent`, { 'x-goog-api-key': this.apiKey }, {
-      contents: [{ role: 'user', parts: [{ text: prompt }, { inlineData: { mimeType: img.mimeType, data: img.base64 } }] }],
-      generationConfig: { temperature: 0.1, maxOutputTokens: 400, ...(/flash/i.test(this.model) ? { thinkingConfig: { thinkingBudget: 0 } } : {}) },
-    });
-    const out = String((data?.candidates?.[0]?.content?.parts ?? []).map((p: any) => p.text ?? '').join('')).trim();
+    const data = await geminiGenerate(this.fetchImpl, this.baseUrl, this.apiKey, this.model, [{ text: prompt }, { inlineData: { mimeType: img.mimeType, data: img.base64 } }], { temperature: 0.1, maxOutputTokens: 400 });
+    const out = textOf(data);
     const description = out.match(/DESCRICAO:\s*(.*)/i)?.[1]?.trim() ?? out.split('\n')[0] ?? 'imagem';
     const text = out.match(/TEXTO:\s*([\s\S]*)/i)?.[1]?.trim() ?? '';
     return { text: text.slice(0, 2000), description: description.slice(0, 300), labels: [], provider: this.name };
+  }
+}
+
+/** Gemini ouvindo o áudio: a mensagem de voz do cliente (ogg/opus do WhatsApp, mp3, m4a…) vira texto. */
+export class GeminiAudioProvider implements AudioToTextProvider {
+  readonly name = 'gemini_audio';
+  constructor(private readonly apiKey: string, private readonly model = GEMINI_DEFAULT_MODEL, private readonly fetchImpl: typeof fetch = fetch, private readonly baseUrl = 'https://generativelanguage.googleapis.com') {}
+  async transcribe(audio: { mimeType: string; base64: string }): Promise<AudioToTextResult> {
+    const prompt = 'Transcreva em português, palavra por palavra, o áudio que um cliente mandou para uma loja pelo WhatsApp. Responda só com a transcrição, sem comentários nem aspas. Se não houver fala, responda exatamente: [sem fala]';
+    const mimeType = audio.mimeType.split(';')[0]!.trim().toLowerCase() || 'audio/ogg';
+    const data = await geminiGenerate(this.fetchImpl, this.baseUrl, this.apiKey, this.model, [{ text: prompt }, { inlineData: { mimeType, data: audio.base64 } }], { temperature: 0, maxOutputTokens: 1200 });
+    const out = textOf(data);
+    return { text: /^\[sem fala\]$/i.test(out) ? '' : out.slice(0, 4000), provider: this.name };
+  }
+}
+
+/** Mock: "ouve" o áudio de teste (o texto depois de FALA: dentro do arquivo); sem isso, áudio sem fala. */
+export class MockHearing implements AudioToTextProvider {
+  readonly name = 'mock';
+  async transcribe(audio: { mimeType: string; base64: string }): Promise<AudioToTextResult> {
+    const raw = Buffer.from(audio.base64, 'base64').toString('utf8');
+    return { text: raw.match(/FALA:\s*([^\n]+)/)?.[1]?.trim() ?? '', provider: this.name };
   }
 }
 
@@ -49,6 +94,7 @@ export interface VisionEnv { googleVisionKey?: string; geminiKey?: string; model
 
 export class DefaultImageToTextFactory implements ImageToTextFactory {
   readonly mock = new MockVision();
+  readonly hearing = new MockHearing();
   constructor(private readonly env: VisionEnv, private readonly repos: Repositories, private readonly cipher: SecretCipher, private readonly fetchImpl: typeof fetch = fetch) {}
   forTenant(tenantId: string, provider: string): ImageToTextProvider {
     const cfg = this.repos.ai.getProvider(tenantId);
@@ -59,5 +105,13 @@ export class DefaultImageToTextFactory implements ImageToTextFactory {
     if (provider === 'google_vision') { const k = tenantVisionKey ?? this.env.googleVisionKey; return k ? new GoogleVisionOcrProvider(k, this.fetchImpl) : this.mock; }
     if (provider === 'gemini_vision') { const k = tenantVisionKey ?? tenantAiKey ?? this.env.geminiKey; return k ? new GeminiVisionProvider(k, this.env.model ?? GEMINI_DEFAULT_MODEL, this.fetchImpl) : this.mock; }
     return this.mock;
+  }
+  audioForTenant(tenantId: string): AudioToTextProvider {
+    const cfg = this.repos.ai.getProvider(tenantId);
+    const own = !!cfg?.useOwnKey;
+    // a loja com chave própria do Gemini usa a dela; senão, a do sistema (a mesma da IA)
+    const tenantAiKey = own && cfg?.apiKeyEnc && (cfg.provider === 'gemini' || cfg.provider === 'env') ? this.cipher.decrypt(cfg.apiKeyEnc) : null;
+    const k = tenantAiKey ?? (own && cfg?.visionKeyEnc && cfg.visionProvider === 'gemini_vision' ? this.cipher.decrypt(cfg.visionKeyEnc) : null) ?? this.env.geminiKey;
+    return k ? new GeminiAudioProvider(k, this.env.model ?? GEMINI_DEFAULT_MODEL, this.fetchImpl) : this.hearing;
   }
 }

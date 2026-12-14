@@ -3,6 +3,8 @@ import { thisMonth, monthStart, requireFound } from '../shared';
 import { publicUser } from './session';
 import { formatInt } from '../../domain/money';
 import { initials } from '../../domain/phone';
+import { scopeFor } from '../team/access';
+import { logoUrl } from '../settings/logo';
 
 /** Dados do usuário + resumo da loja para o cabeçalho/sidebar (leads do mês, chip, conversas). */
 export function getMe(d: Deps, actor: Actor) {
@@ -14,7 +16,8 @@ export function getMe(d: Deps, actor: Actor) {
   const plan = sub ? d.repos.plans.get(sub.planId) : null;
   const used = d.repos.stats.leadCount(t.id, thisMonth(d));
   const inst = d.repos.instances.getByTenant(t.id);
-  const counts = d.repos.conversations.counts(t.id, monthStart(d));
+  // atendente: o número do menu conta só as conversas ao alcance dela
+  const counts = d.repos.conversations.counts(t.id, monthStart(d), scopeFor(d, actor));
   return {
     ...base,
     tenant: {
@@ -23,7 +26,9 @@ export function getMe(d: Deps, actor: Actor) {
       leads: { used, cap: plan?.leadCap ?? null, label: `${formatInt(used)} / ${plan?.leadCap ? formatInt(plan.leadCap) : '∞'}`, pct: plan?.leadCap ? Math.round((used / plan.leadCap) * 100) : 0 },
       chip: { status: inst?.status ?? 'disconnected', number: inst?.number ?? null, mode: inst?.mode ?? 'server' },
       conversations: counts.all ?? 0,
-      unreadNotifications: 3,
+      // logo da loja no topo do painel (null: mostra o nome da loja)
+      logoUrl: logoUrl(d, t.id),
+      unreadNotifications: d.repos.workspace.unreadCount(u.id),
     },
   };
 }

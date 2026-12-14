@@ -2,6 +2,7 @@ import type { Deps, Actor } from '../shared';
 import { tenantOf, audit, requireFound } from '../shared';
 import { DomainError, invalid } from '../../domain/errors';
 import { TAG_COLORS } from '../../domain/media';
+import { applyTagQueues } from './ops';
 
 /** Etiquetas de conversa: a loja cria (nome e cor) e marca as conversas. */
 export const tagDto = (t: { id: string; name: string; color: string }) => ({ id: t.id, name: t.name, color: t.color });
@@ -40,7 +41,12 @@ export function setConversationTags(d: Deps, actor: Actor, conversationId: strin
   requireFound(d.repos.conversations.get(tenantId, conversationId), 'Conversa');
   const valid = new Set(d.repos.tags.list(tenantId).map((t) => t.id));
   const ids = [...new Set((tagIds ?? []).map(String))].filter((x) => valid.has(x)).slice(0, 10);
-  d.uow.transaction(() => d.repos.tags.setForConversation(tenantId, conversationId, ids));
-  d.events.publish({ type: 'ConversationAssigned', tenantId, conversationId, assignedTo: d.repos.conversations.get(tenantId, conversationId)!.assignedTo, at: d.clock.now() });
-  return { tags: (d.repos.tags.forConversations(tenantId, [conversationId]).get(conversationId) ?? []).map(tagDto) };
+  // a etiqueta pode pedir uma fila (Filas e regras: "Etiqueta contém …"): a conversa vai para ela na hora
+  const moved = d.uow.transaction(() => {
+    d.repos.tags.setForConversation(tenantId, conversationId, ids);
+    return applyTagQueues(d, d.repos.conversations.get(tenantId, conversationId)!, actor.name.split(' ')[0]);
+  });
+  d.events.publish({ type: 'ConversationAssigned', tenantId, conversationId, assignedTo: d.repos.conversations.get(tenantId, conversationId)!.assignedTo, at: d.clock.now(), by: actor.userId });
+  if (moved) audit(d, actor, 'conversation.tag_queue', conversationId, { queue: moved.key });
+  return { tags: (d.repos.tags.forConversations(tenantId, [conversationId]).get(conversationId) ?? []).map(tagDto), movedTo: moved ? { key: moved.key, name: moved.name } : null };
 }

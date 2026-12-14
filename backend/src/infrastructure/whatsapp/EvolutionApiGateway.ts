@@ -1,4 +1,4 @@
-import type { WhatsAppGateway } from '../../ports';
+import type { WhatsAppGateway, WaMessageRef } from '../../ports';
 import type { WhatsAppEvent, WhatsAppHistory, WhatsAppHistoryMessage } from '../../domain/events';
 import { DomainError } from '../../domain/errors';
 
@@ -30,7 +30,7 @@ export class EvolutionApiGateway implements WhatsAppGateway {
   }
 
   async createInstance(name: string, webhookUrl: string, token?: string) {
-    const webhook = { url: webhookUrl, byEvents: false, base64: true, events: ['MESSAGES_UPSERT', 'CONNECTION_UPDATE', 'QRCODE_UPDATED'] };
+    const webhook = { url: webhookUrl, byEvents: false, base64: true, events: EVOLUTION_EVENTS };
     let r: any;
     try {
       r = await this.call<any>('POST', '/instance/create', {
@@ -78,6 +78,24 @@ export class EvolutionApiGateway implements WhatsAppGateway {
     const recordingMs = Math.max(0, Math.round(opts.recordingMs ?? 0));
     const r = await this.call<any>('POST', `/message/sendWhatsAppAudio/${encodeURIComponent(name)}`, { number: to.replace(/\D/g, ''), audio: base64, encoding: true, ...(recordingMs ? { delay: recordingMs } : {}) }, recordingMs + 15_000);
     return { externalId: r.key?.id ?? '' };
+  }
+  /** Mídia de uma mensagem guardada pela Evolution (ela baixa do WhatsApp e devolve em base64). */
+  async downloadMedia(name: string, ref: WaMessageRef) {
+    const r = await this.call<any>('POST', `/chat/getBase64FromMediaMessage/${encodeURIComponent(name)}`, { message: { key: { id: ref.id, remoteJid: ref.remoteJid, fromMe: ref.fromMe } }, convertToMp4: false }, 45_000);
+    const base64 = typeof r?.base64 === 'string' ? r.base64.replace(/^data:[^,]+,/, '') : '';
+    return base64 ? { base64, mimeType: String(r.mimetype ?? 'application/octet-stream') } : null;
+  }
+  async deleteForEveryone(name: string, ref: WaMessageRef) {
+    await this.call('DELETE', `/chat/deleteMessageForEveryone/${encodeURIComponent(name)}`, { id: ref.id, remoteJid: ref.remoteJid, fromMe: ref.fromMe });
+  }
+  async sendMedia(name: string, to: string, m: { kind: 'video' | 'image' | 'document'; base64: string; mime: string; caption?: string; fileName?: string }) {
+    const ext = m.mime.split('/')[1]?.split(';')[0] ?? 'bin';
+    const r = await this.call<any>('POST', `/message/sendMedia/${encodeURIComponent(name)}`, { number: to.replace(/\D/g, ''), mediatype: m.kind, mimetype: m.mime, media: m.base64, caption: m.caption || undefined, fileName: m.fileName ?? `${m.kind === 'video' ? 'video' : m.kind === 'image' ? 'foto' : 'arquivo'}.${ext}` }, 90_000);
+    return { externalId: r.key?.id ?? '' };
+  }
+  /** Garante que o webhook da instância recebe os eventos de que o sistema precisa (instâncias criadas antes de um evento novo). */
+  async ensureWebhook(name: string, webhookUrl: string) {
+    await this.call('POST', `/webhook/set/${encodeURIComponent(name)}`, { webhook: { enabled: true, url: webhookUrl, byEvents: false, base64: true, events: EVOLUTION_EVENTS } });
   }
   async disconnect(name: string) {
     // instância inexistente ou já desconectada na Evolution: para a loja, o resultado é o mesmo
@@ -127,6 +145,34 @@ export class EvolutionApiGateway implements WhatsAppGateway {
   }
 }
 
+/** MESSAGES_DELETE: alguém apagou a mensagem para todos. */
+export const EVOLUTION_EVENTS = ['MESSAGES_UPSERT', 'MESSAGES_DELETE', 'CONNECTION_UPDATE', 'QRCODE_UPDATED'];
+
+/** Conteúdo de verdade da mensagem (sem os envelopes de temporária, visualização única e documento com legenda). */
+export const unwrapWa = (raw: any): any => raw?.ephemeralMessage?.message ?? raw?.viewOnceMessage?.message ?? raw?.viewOnceMessageV2?.message ?? raw?.documentWithCaptionMessage?.message ?? raw ?? {};
+
+/** Telefones de um vCard: o "waid" (número do WhatsApp) primeiro; só dígitos. */
+export function vcardPhones(vcard: unknown): string[] {
+  const out: string[] = [];
+  for (const line of String(vcard ?? '').split(/\r?\n/)) {
+    if (!/^(item\d+\.)?TEL/i.test(line)) continue;
+    const waid = /waid=(\d{8,15})/i.exec(line)?.[1];
+    const num = (line.split(':').slice(1).join(':') || '').replace(/\D/g, '');
+    const p = waid ?? (num.length >= 8 && num.length <= 15 ? num : '');
+    if (p && !out.includes(p)) out.push(p);
+  }
+  return out.slice(0, 5);
+}
+/** Cartões de contato (um ou vários) que vieram na mensagem. */
+export function waContacts(raw: any): { name: string; phones: string[] }[] | undefined {
+  const m = unwrapWa(raw);
+  const list = m.contactMessage ? [m.contactMessage] : Array.isArray(m.contactsArrayMessage?.contacts) ? m.contactsArrayMessage.contacts : [];
+  const out = list.slice(0, 10).map((c: any) => ({ name: String(c?.displayName ?? '').trim().slice(0, 80), phones: vcardPhones(c?.vcard) }))
+    .filter((c: { name: string; phones: string[] }) => c.name || c.phones.length)
+    .map((c: { name: string; phones: string[] }) => ({ name: c.name || 'Contato', phones: c.phones }));
+  return out.length ? out : undefined;
+}
+
 const isPn = (j: unknown): j is string => typeof j === 'string' && j.endsWith('@s.whatsapp.net');
 /** grupos, status, listas de transmissão, canais e a conta oficial do WhatsApp (0@) não são conversas com cliente */
 const notACustomerChat = (jid: string) => !jid || /@(g\.us|broadcast|newsletter)$/.test(jid) || jid.startsWith('0@');
@@ -137,13 +183,13 @@ const notACustomerChat = (jid: string) => !jid || /@(g\.us|broadcast|newsletter)
  */
 export function describeWaMessage(raw: any): { text: string; kind: 'text' | 'image' } | null {
   if (!raw || typeof raw !== 'object') return null;
-  const m = raw.ephemeralMessage?.message ?? raw.viewOnceMessage?.message ?? raw.viewOnceMessageV2?.message ?? raw.documentWithCaptionMessage?.message ?? raw;
+  const m = unwrapWa(raw);
   const withCaption = (label: string, c?: unknown) => (typeof c === 'string' && c.trim() ? `${label} ${c.trim()}` : label);
   const text = m.conversation ?? m.extendedTextMessage?.text;
   if (typeof text === 'string' && text.trim()) return { text, kind: 'text' };
   if (m.imageMessage) return { text: withCaption('[Imagem]', m.imageMessage.caption), kind: 'image' };
   if (m.videoMessage || m.ptvMessage) return { text: withCaption('[Vídeo]', m.videoMessage?.caption), kind: 'text' };
-  if (m.audioMessage) return { text: '[Áudio]', kind: 'text' };
+  if (m.audioMessage) return { text: '[Áudio]', kind: 'text' }; // o webhook entrega o áudio à parte (ev.audio) para transcrever
   if (m.stickerMessage) return { text: '[Figurinha]', kind: 'text' };
   if (m.documentMessage) return { text: withCaption('[Documento]', m.documentMessage.caption ?? m.documentMessage.fileName), kind: 'text' };
   if (m.locationMessage || m.liveLocationMessage) return { text: '[Localização]', kind: 'text' };
@@ -199,20 +245,38 @@ export function parseEvolutionWebhook(raw: unknown): WhatsAppEvent[] {
       if (notACustomerChat(rawJid)) return null; // ignora grupos, status, listas e canais
       // contas novas do WhatsApp chegam como "<id>@lid" (identificador anônimo); o telefone vem em campo alternativo
       const jid = rawJid.endsWith('@lid') ? String(m.key?.remoteJidAlt ?? m.key?.senderPn ?? m.remoteJidAlt ?? '') : rawJid;
-      if (!jid || !jid.endsWith('@s.whatsapp.net')) return null;
       const msg = m.message ?? {};
-      const img = msg.imageMessage;
+      const inner = unwrapWa(msg);
+      // "apagar para todos" chega como protocolMessage do tipo REVOKE apontando para a mensagem original
+      const proto = inner.protocolMessage;
+      if (proto && (proto.type === 0 || proto.type === 'REVOKE') && proto.key?.id) return { kind: 'revoke', instance, externalId: String(proto.key.id), fromMe: !!m.key?.fromMe, from: jid || rawJid };
+      if (!jid || !jid.endsWith('@s.whatsapp.net')) return null;
+      const img = inner.imageMessage;
+      const aud = inner.audioMessage;
+      const vid = inner.videoMessage ?? inner.ptvMessage;
+      const stk = inner.stickerMessage;
       const desc = describeWaMessage(msg);
-      if (!desc && !img) return null; // reação, mensagem apagada/editada, troca de chaves: não é conteúdo
+      if (!desc && !img) return null; // reação, mensagem editada, troca de chaves: não é conteúdo
       const text = msg.conversation ?? msg.extendedTextMessage?.text ?? (desc && desc.kind === 'text' ? desc.text : undefined);
       const base64 = msg.base64 ?? img?.base64 ?? m.base64;
       return {
         kind: 'message', instance, externalId: String(m.key?.id ?? ''), from: jid, remoteJid: rawJid, pushName: m.pushName, fromMe: !!m.key?.fromMe,
         text: typeof text === 'string' ? text.slice(0, 4096) : undefined,
         image: img ? { mimeType: String(img.mimetype ?? 'image/jpeg'), caption: img.caption, base64: typeof base64 === 'string' ? base64 : undefined, url: img.url } : undefined,
+        // mensagem de voz: com o webhook em base64, a Evolution manda o arquivo junto
+        audio: aud ? { mimeType: String(aud.mimetype ?? 'audio/ogg; codecs=opus'), seconds: Number(aud.seconds) || undefined, ptt: !!aud.ptt, base64: typeof base64 === 'string' && base64.length <= 4_000_000 ? base64 : undefined } : undefined,
+        video: vid ? { mimeType: String(vid.mimetype ?? 'video/mp4'), seconds: Number(vid.seconds) || undefined, caption: typeof vid.caption === 'string' ? vid.caption.slice(0, 1024) : undefined } : undefined,
+        contacts: waContacts(msg),
+        sticker: stk ? { mimeType: String(stk.mimetype ?? 'image/webp'), animated: !!stk.isAnimated, base64: typeof base64 === 'string' && base64.length <= 1_400_000 ? base64 : undefined } : undefined,
         at: Number(m.messageTimestamp ?? 0) * 1000 || Date.now(),
       };
     }).filter((x: WhatsAppEvent | null): x is WhatsAppEvent => !!x && !!(x as any).externalId);
+  }
+  if (ev === 'MESSAGES_DELETE') {
+    // a Evolution manda a chave da mensagem apagada (às vezes dentro de "key")
+    const items = Array.isArray(b.data) ? b.data : [b.data];
+    return items.map((x: any) => x?.key ?? x).filter((k: any) => k && k.id && !notACustomerChat(String(k.remoteJid ?? '')))
+      .map((k: any): WhatsAppEvent => ({ kind: 'revoke', instance, externalId: String(k.id), fromMe: !!k.fromMe, from: String(k.remoteJidAlt ?? k.remoteJid ?? '') }));
   }
   if (ev === 'CONNECTION_UPDATE') {
     const st = b.data?.state;

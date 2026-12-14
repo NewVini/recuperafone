@@ -42,6 +42,8 @@ export interface AIProfile {
   messages: { greeting: string; outOfHours: string; followup1: string; followup2: string; followup3: string };
   references: ReferenceFile[];
   imageToText: { enabled: boolean; provider: 'google_vision' | 'gemini_vision' | 'mock' };
+  /** ouvir os áudios do cliente: a mensagem de voz vira texto (Gemini) e a IA responde ao que foi falado */
+  audioToText?: { enabled: boolean };
 }
 
 /**
@@ -85,6 +87,7 @@ export function defaultAIProfile(storeName = 'sua loja'): AIProfile {
     },
     references: [],
     imageToText: { enabled: true, provider: 'gemini_vision' },
+    audioToText: { enabled: true },
   };
 }
 
