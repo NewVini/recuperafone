@@ -30,3 +30,7 @@ __pycache__/
 .idea/
 .DS_Store
 Thumbs.db
+
+# programa do Windows (gerado por node desktop/build.mjs)
+desktop/.cache/
+desktop/dist/

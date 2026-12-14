@@ -4,8 +4,9 @@
 set -euo pipefail
 export DEBIAN_FRONTEND=noninteractive
 DOMAIN=${DOMAIN:-recuperafone.com}
-OLD_HOST=162-35-47-254.sslip.io
-PUBLIC_IP=162.35.47.254
+# servidor de produção desde 09/12/2026 (a 162.35.47.254 passou a ser de outro sistema)
+PUBLIC_IP=${PUBLIC_IP:-162.246.17.54}
+OLD_HOST=${OLD_HOST:-${PUBLIC_IP//./-}.sslip.io}
 
 echo "== caddy oficial (2.6 do Ubuntu é antigo)"
 if ! caddy version 2>/dev/null | grep -qE '^v2\.(9|1[0-9])'; then
@@ -199,7 +200,17 @@ cat > /etc/caddy/Caddyfile <<EOF
 
 $DOMAIN {
 	encode zstd gzip
-	request_body {
+	# só a devolução da sessão do WhatsApp (programa do Windows) e a galeria de mídia (vídeo até 16 MB) podem ser maiores
+	@devolucao path /api/v1/bridge/return
+	request_body @devolucao {
+		max_size 20MB
+	}
+	@galeria path /api/v1/media-library
+	request_body @galeria {
+		max_size 24MB
+	}
+	@resto not path /api/v1/bridge/return /api/v1/media-library
+	request_body @resto {
 		max_size 4MB
 	}
 	header {
@@ -227,6 +238,11 @@ $DOMAIN {
 # www e o endereço provisório (sslip.io) com certificado próprio, redirecionando para o domínio principal
 www.$DOMAIN, $OLD_HOST {
 	redir https://$DOMAIN{uri} permanent
+}
+
+# admin.: atalho para a área de admin do painel (temporário, para poder mudar o destino depois)
+admin.$DOMAIN {
+	redir "https://$DOMAIN/app#/admin" 302
 }
 
 http://$PUBLIC_IP, https://$PUBLIC_IP {

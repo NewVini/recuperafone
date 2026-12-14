@@ -1,0 +1,64 @@
+# Teste do cofre: Evolution de verdade, sem internet (rede interna) e com um "WhatsApp" falso e mudo. Nenhum chip.
+# node infra/evolution/tests/run.mjs
+name: rf-cofre-teste
+x-img: &img recuperafone/evolution-api:v2.3.8-rf2
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment: { POSTGRES_USER: evolution, POSTGRES_PASSWORD: teste, POSTGRES_DB: evolution }
+    networks: [n]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U evolution"], interval: 2s, retries: 30 }
+  redis:
+    image: redis:7-alpine
+    networks: [n]
+  wa:
+    image: *img
+    entrypoint: ["node", "/t/fake-wa.mjs"]
+    volumes: ["./:/t:ro", "${CERTS:?}:/certs:ro"]
+    networks: { n: { aliases: [web.whatsapp.com] } }
+  evolution:
+    image: *img
+    depends_on: { postgres: { condition: service_healthy }, redis: { condition: service_started }, wa: { condition: service_started } }
+    environment:
+      SERVER_URL: http://127.0.0.1:8080
+      AUTHENTICATION_API_KEY: chave-de-teste
+      DATABASE_ENABLED: "true"
+      DATABASE_PROVIDER: postgresql
+      DATABASE_CONNECTION_URI: postgresql://evolution:teste@postgres:5432/evolution
+      CACHE_REDIS_ENABLED: "true"
+      CACHE_REDIS_URI: redis://redis:6379/1
+      CONFIG_SESSION_PHONE_CLIENT: Recuperafone
+      LOG_LEVEL: ERROR,WARN,INFO
+      NODE_TLS_REJECT_UNAUTHORIZED: "0"
+    volumes: ["instances:/evolution/instances"]
+    networks: [n]
+  cofre:
+    image: *img
+    depends_on: { postgres: { condition: service_healthy }, redis: { condition: service_started } }
+    entrypoint: ["node", "/cofre/cofre.mjs"]
+    environment:
+      COFRE_DIR: /copias
+      COFRE_TOKEN: token-de-teste-com-mais-de-32-caracteres
+      EVOLUTION_URL: http://evolution:8080
+      EVOLUTION_API_KEY: chave-de-teste
+      DATABASE_CONNECTION_URI: postgresql://evolution:teste@postgres:5432/evolution
+      CACHE_REDIS_URI: redis://redis:6379/1
+    volumes: ["../cofre.mjs:/cofre/cofre.mjs:ro", "instances:/evolution/instances", "copias:/copias"]
+    networks: [n, host]
+    # igual à produção: só leitura, sem privilégio e porta só neste computador
+    ports: ["127.0.0.1:18082:8082"]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 192m
+  driver:
+    image: *img
+    profiles: [driver]
+    entrypoint: ["node", "/t/driver.mjs"]
+    volumes: ["./:/t:ro"]
+    networks: [n]
+networks:
+  n: { internal: true }
+  host: { driver_opts: { com.docker.network.bridge.enable_ip_masquerade: "false" } }
+volumes: { instances: {}, copias: {} }

@@ -2,9 +2,10 @@
 # Atualiza o Recuperafone na VPS: build (extensão apontando para o domínio), backup do banco, envio, troca atômica da
 # versão (a anterior fica em /opt/recuperafone.prev para voltar), reinício e conferência.
 # Uso: infra/vps/deploy.sh            (HOST=alias ssh, DOMAIN=domínio público)
-# Voltar versão: ssh rf-vps 'mv /opt/recuperafone /opt/recuperafone.bad && mv /opt/recuperafone.prev /opt/recuperafone && systemctl restart recuperafone'
+# Voltar versão: ssh recuperafone 'mv /opt/recuperafone /opt/recuperafone.bad && mv /opt/recuperafone.prev /opt/recuperafone && systemctl restart recuperafone'
+# Produção desde 09/12/2026: alias "recuperafone" = 162.246.17.54. O alias antigo "rf-vps" (162.35.47.254) é de outro sistema: não use.
 set -euo pipefail
-HOST=${HOST:-rf-vps}
+HOST=${HOST:-recuperafone}
 DOMAIN=${DOMAIN:-recuperafone.com}
 cd "$(dirname "$0")/../.."
 

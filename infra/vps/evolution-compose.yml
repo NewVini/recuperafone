@@ -1,5 +1,6 @@
 # WhatsApp (Evolution API + Postgres + Redis) do Recuperafone em produção.
-# Nada exposto na internet: banco e Redis só na rede interna; a Evolution só em 127.0.0.1:8081 (o app fala com ela por ali).
+# Nada exposto na internet: banco e Redis só na rede interna; a Evolution só em 127.0.0.1:8081 e o cofre só em 127.0.0.1:8082
+# (o app fala com eles por ali).
 name: rf-evo
 services:
   postgres:
@@ -24,7 +25,7 @@ services:
 
   evolution:
     build: ./evolution
-    image: recuperafone/evolution-api:v2.3.8-pairfix
+    image: recuperafone/evolution-api:v2.3.8-rf2
     restart: unless-stopped
     depends_on:
       postgres: { condition: service_healthy }
@@ -45,8 +46,35 @@ services:
     networks: [internal, egress]
     mem_limit: 768m
 
+  # Cofre: entrega a sessão de uma loja para o programa do Windows dela e recebe de volta (infra/evolution/cofre.mjs).
+  # Só leitura, sem privilégio, sem saída para a internet; token próprio, que só o app conhece.
+  cofre:
+    image: recuperafone/evolution-api:v2.3.8-rf2
+    pull_policy: never
+    restart: unless-stopped
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_started }
+    entrypoint: ["node", "/cofre/cofre.mjs"]
+    environment:
+      COFRE_DIR: /copias
+      COFRE_TOKEN: ${COFRE_TOKEN:?}
+      EVOLUTION_URL: http://evolution:8080
+      EVOLUTION_API_KEY: ${EVOLUTION_API_KEY:?}
+      DATABASE_CONNECTION_URI: postgresql://evolution:${POSTGRES_PASSWORD}@postgres:5432/evolution
+      CACHE_REDIS_URI: redis://redis:6379/1
+    volumes: ["./evolution/cofre.mjs:/cofre/cofre.mjs:ro", "evolution-instances:/evolution/instances", "cofre-copias:/copias"]
+    ports: ["127.0.0.1:8082:8082"]
+    networks: [internal, local]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 192m
+
 networks:
   internal: { internal: true }
   egress: {}
+  local: { driver_opts: { com.docker.network.bridge.enable_ip_masquerade: "false" } }
 
-volumes: { pg-data: {}, redis-data: {}, evolution-instances: {} }
+volumes: { pg-data: {}, redis-data: {}, evolution-instances: {}, cofre-copias: {} }
