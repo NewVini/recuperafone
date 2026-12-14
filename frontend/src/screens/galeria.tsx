@@ -4,12 +4,13 @@ import { WebSidebar } from '../components/WebSidebar';
 import { MobileTabBar } from '../components/MobileTabBar';
 import { MediaGallery } from '../components/MediaLibrary';
 
-/** Galeria de mídia: vídeos, fotos e PDFs com nome e descrição, para o fluxograma e para a IA enviarem. */
+/** Galeria de mídia: vídeos, fotos e PDFs com nome e descrição, para o fluxograma e para a IA enviarem.
+ * Usa as cores de tema da tela de Filas (os tokens de cor são definidos por tela em screens.css). */
 export function WebGaleriaScreen() {
   const { theme, me } = useSession();
   const owner = me?.user?.role === 'owner';
   return (
-    <div className={`rf s-Web-Galeria ${theme}`} style={{ position: 'relative', minHeight: '100vh', boxSizing: 'border-box', padding: '20px', display: 'flex', gap: '20px', alignItems: 'flex-start' }}>
+    <div className={`rf s-Web-Filas s-Web-Galeria ${theme}`} style={{ position: 'relative', minHeight: '100vh', boxSizing: 'border-box', padding: '20px', display: 'flex', gap: '20px', alignItems: 'flex-start' }}>
       <WebSidebar active="galeria" />
       <main style={{ position: 'relative', flex: '1 1 0', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '16px' }}>
         <header style={{ display: 'flex', flexDirection: 'column' }}>
@@ -26,7 +27,7 @@ export function GaleriaScreen() {
   const { theme, me } = useSession();
   const owner = me?.user?.role === 'owner';
   return (
-    <div className={`rf s-Galeria ${theme}`} style={{ position: 'relative', minHeight: '100vh', boxSizing: 'border-box', padding: '16px 16px 110px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+    <div className={`rf s-Filas s-Galeria ${theme}`} style={{ position: 'relative', minHeight: '100vh', boxSizing: 'border-box', padding: '16px 16px 110px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
       <h1 style={{ margin: 0, fontSize: '24px', fontWeight: 800, letterSpacing: '-.02em' }}>Galeria de mídia</h1>
       <MediaGallery owner={owner} />
       <MobileTabBar active="config" />

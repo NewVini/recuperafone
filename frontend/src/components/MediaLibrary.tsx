@@ -4,7 +4,7 @@ import { useSession } from '../lib/session';
 import { Modal } from './Modal';
 
 const ACCEPT = 'video/mp4,video/3gpp,video/quicktime,video/webm,image/jpeg,image/png,image/webp,application/pdf';
-const mb = (n: number) => `${(n / 1_000_000).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} MB`;
+const mb = (n: number) => (n < 1_000_000 ? `${Math.max(1, Math.round(n / 1000))} KB` : `${(n / 1_000_000).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} MB`);
 const readAsBase64 = (f: File) => new Promise<string>((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).replace(/^data:[^,]+,/, '')); r.onerror = () => rej(new Error('Não deu para ler o arquivo')); r.readAsDataURL(f); });
 
 function Preview({ it }: { it: any }) {
