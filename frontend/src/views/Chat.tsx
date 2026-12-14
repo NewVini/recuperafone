@@ -4,6 +4,7 @@ import { TagEditor } from '../components/Tags';
 import { Face } from '../components/Face';
 import { Messages } from '../components/Messages';
 import { RecoveryControl } from '../components/Recovery';
+import { VoiceRecorder } from '../components/VoiceRecorder';
 
 export function ChatView(v: any) {
   return (
@@ -97,7 +98,7 @@ export function ChatView(v: any) {
           {' '}
         </div>
         {' '}
-        <form onSubmit={v.send} style={{ display: "flex", gap: "8px", margin: "0" }}>
+        <form onSubmit={v.send} style={{ display: "flex", gap: "8px", margin: "0", position: "relative" }}>
           <label style={{ flex: "1", display: "flex", alignItems: "center", height: "48px", padding: "0 14px", borderRadius: "16px", background: "var(--line)", boxSizing: "border-box" }}>
             {' '}
             <span style={{ position: "absolute", width: "1px", height: "1px", overflow: "hidden", clip: "rect(0 0 0 0)" }}>
@@ -108,12 +109,14 @@ export function ChatView(v: any) {
             {' '}
           </label>
           {' '}
+          {String(v.text ?? '').trim() ? (
           <button type="submit" aria-label="Enviar" disabled={v.sending} style={{ flex: "none", width: "48px", height: "48px", borderRadius: "16px", border: "0", background: "var(--ac)", color: "var(--onac)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M22 2L11 13" />
               <path d="M22 2l-7 20-4-9-9-4 20-7z" />
             </svg>
           </button>
+          ) : <VoiceRecorder convId={v.c.id} onSent={v.reload} className="vr-mob" />}
           {' '}
         </form>
         {' '}

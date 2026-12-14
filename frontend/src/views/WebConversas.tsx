@@ -11,6 +11,7 @@ import { FlowSection } from '../components/Flow';
 import { MeetingSection } from '../components/Agenda';
 import { GalleryButton } from '../components/MediaLibrary';
 import { SummarySection, NotesSection } from '../components/Notes';
+import { VoiceRecorder } from '../components/VoiceRecorder';
 
 const SrOnly = ({ children }: { children: any }) => <span style={{ position: 'absolute', width: '1px', height: '1px', overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>{children}</span>;
 
@@ -85,15 +86,17 @@ export function WebConversasView(v: any) {
             <div className="cv-body app-scroll" ref={v.listRef}>
               <Messages items={v.c.messages} web convId={v.c.id} onChanged={v.reloadDet} />
             </div>
-            <form onSubmit={v.send} className="cv-compose">
+            <form onSubmit={v.send} className="cv-compose" style={{ position: 'relative' }}>
               <GalleryButton convId={v.c.id} onSent={v.reloadDet} />
               <label className="cv-input">
                 <SrOnly>{'Mensagem'}</SrOnly>
                 <input type="text" list="quick-replies" placeholder="Escreva para intervir… ( / para respostas rápidas)" value={v.text} onChange={v.onText} maxLength={4000} />
               </label>
-              <button type="submit" aria-label="Enviar" disabled={v.sending} className="cv-send">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M22 2L11 13" /><path d="M22 2l-7 20-4-9-9-4 20-7z" /></svg>
-              </button>
+              {String(v.text ?? '').trim() ? (
+                <button type="submit" aria-label="Enviar" disabled={v.sending} className="cv-send">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M22 2L11 13" /><path d="M22 2l-7 20-4-9-9-4 20-7z" /></svg>
+                </button>
+              ) : <VoiceRecorder convId={v.c.id} onSent={v.reloadDet} />}
             </form>
             <datalist id="quick-replies">{(v.quick ?? []).map((q: any) => <option key={q.id} value={q.text}>{q.shortcut}</option>)}</datalist>
           </>

@@ -145,3 +145,32 @@ test('apagar para todos: a loja apaga o que enviou (até 2 dias) e o que o clien
     assert.equal(c.body.messages.filter((x: any) => x.deleted).length, 3);
   } finally { await t.stop(); }
 });
+
+test('áudio gravado pelo atendente no painel: vai para o WhatsApp como voz e fica com o player na conversa', async () => {
+  const t = await startTestApp({ seed: true });
+  try {
+    const o = t.client(); await o.login('larissa@lojaaurora.com.br', PASS);
+    const webm = Buffer.concat([Buffer.from([0x1a, 0x45, 0xdf, 0xa3]), Buffer.alloc(4000, 3)]).toString('base64');
+    assert.equal((await o.post('/api/v1/conversations/c_rafael/audio', { mime: 'video/mp4', dataBase64: webm })).status, 400, 'só áudio');
+    assert.equal((await o.post('/api/v1/conversations/c_rafael/audio', { mime: 'audio/webm', dataBase64: 'AAAA' })).status, 400, 'vazio não vai');
+    const before = t.fake.sent.length;
+    const r = await o.post('/api/v1/conversations/c_rafael/audio', { mime: 'audio/webm;codecs=opus', dataBase64: webm, durationMs: 4200 });
+    assert.equal(r.status, 200, JSON.stringify(r.body));
+    const sent = t.fake.sent.slice(before).find((s) => s.audio);
+    assert.ok(sent, 'saiu como áudio de voz');
+    assert.equal(sent!.audio, webm);
+    const c = await o.get('/api/v1/conversations/c_rafael');
+    const m = c.body.messages.find((x: any) => x.id === r.body.id);
+    assert.equal(m.kind, 'audio'); assert.equal(m.direction, 'out_agent'); assert.equal(m.meta.audio.seconds, 4);
+    assert.ok(m.audioUrl, 'player com o arquivo gravado');
+    assert.equal((await fetch(t.base + m.audioUrl)).headers.get('content-type'), 'audio/webm');
+    // a atendente que grava numa conversa da IA passa a ser dona dela (como ao escrever)
+    const bia = t.client(); await bia.login('bia@lojaaurora.com.br', 'Equipe@2026');
+    const own = t.app.deps.repos.conversations.allOpen('t_aurora').find((x) => x.assignedTo === 'ai' && x.queueKey === 'novos');
+    if (own) {
+      assert.equal((await bia.post(`/api/v1/conversations/${own.id}/audio`, { mime: 'audio/ogg', dataBase64: webm })).status, 200);
+      assert.equal(t.app.deps.repos.conversations.get('t_aurora', own.id)!.assignedTo, 'u_bia');
+    }
+  } finally { await t.stop(); }
+});
+

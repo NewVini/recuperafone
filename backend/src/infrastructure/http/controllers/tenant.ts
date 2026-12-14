@@ -63,6 +63,7 @@ import { listNotifications, readNotifications } from '../../../application/notif
 import { refreshConversationSummary } from '../../../application/ai/summaries';
 import { addConversationNote, updateConversationNote, deleteConversationNote } from '../../../application/conversations/notes';
 import { flowBoard } from '../../../application/queues/board';
+import { sendAgentAudio } from '../../../application/conversations/sendAgentAudio';
 
 const A = { roles: [...OWNER_AGENT] };
 const O = { roles: [...OWNER] };
@@ -175,6 +176,7 @@ export function tenantRoutes(r: Router, d: Deps) {
   r.get('/conversations/:id', (ctx) => getConversation(d, actorOf(ctx), ctx.params.id), A);
   r.post('/conversations/:id/read', (ctx) => markRead(d, guardConv(ctx), ctx.params.id), A);
   r.post('/conversations/:id/transfer', (ctx) => { const b = parse(s.object({ to: s.string({ min: 1, max: 120 }), note: s.optional(s.string({ max: 140 })) }), ctx.body); return transferConversation(d, actorOf(ctx), ctx.params.id, b.to, b.note); }, A);
+  r.post('/conversations/:id/audio', (ctx) => sendAgentAudio(d, actorOf(ctx), ctx.params.id, parse(s.object({ mime: s.string({ min: 1, max: 60 }), dataBase64: s.string({ min: 1, max: 4_100_000, trim: false }), durationMs: s.optional(s.number({ int: true, min: 0, max: 600_000 })) }), ctx.body) as any), { ...A, bodyLimit: 4 * 1024 * 1024 });
   r.post('/conversations/:id/messages', (ctx) => sendAgentMessage(d, actorOf(ctx), ctx.params.id, parse(s.object({ text: s.string({ min: 1, max: 4000 }) }), ctx.body).text), A);
   r.post('/conversations/:id/assume', (ctx) => assumeConversation(d, actorOf(ctx), ctx.params.id), A);
   r.post('/conversations/:id/release', (ctx) => releaseConversation(d, actorOf(ctx), ctx.params.id), A);
