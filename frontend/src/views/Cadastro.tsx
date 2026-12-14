@@ -1,5 +1,6 @@
 // View derivada (tools/dc2tsx.py) de design/Cadastro.dc.html — esqueleto fiel ao design.
 import React from 'react';
+import { Select } from '../components/ui/Select';
 
 export function CadastroView(v: any) {
   return (
@@ -62,7 +63,7 @@ export function CadastroView(v: any) {
             {' '}
             <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "13px", fontWeight: "700", color: "var(--mu)" }}>
               {"Segmento"}
-              <select className="fld" {...v.f('segment')}>
+              <Select className="fld" {...v.f('segment')}>
                 <option>
                   {"Moda e calçados"}
                 </option>
@@ -78,7 +79,7 @@ export function CadastroView(v: any) {
                 <option>
                   {"Outro"}
                 </option>
-              </select>
+              </Select>
             </label>
             {' '}
           </div>

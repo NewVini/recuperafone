@@ -2,6 +2,7 @@
 import React from 'react';
 import { AIConfigPanel } from '../components/AIConfigPanel';
 import { MobileTabBar } from '../components/MobileTabBar';
+import { Select } from '../components/ui/Select';
 
 export function ConfigView(v: any) {
   return (
@@ -154,21 +155,21 @@ export function ConfigView(v: any) {
             {' '}
             <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "12px", fontWeight: "700", color: "var(--mu)" }}>
               {"1º follow-up "}
-              <select className="sel" value={v.firstFu} onChange={(e: any) => v.setRecovery({ firstFollowupHours: Number(e.target.value) })}>
+              <Select className="sel" value={v.firstFu} onChange={(e: any) => v.setRecovery({ firstFollowupHours: Number(e.target.value) })}>
                 <option value="24">{"após 24 horas"}</option>
                 <option value="6">{"após 6 horas"}</option>
                 <option value="48">{"após 48 horas"}</option>
-              </select>
+              </Select>
               {' '}
             </label>
             {' '}
             <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "12px", fontWeight: "700", color: "var(--mu)" }}>
               {"Máx. de tentativas "}
-              <select className="sel" value={v.maxAtt} onChange={(e: any) => v.setRecovery({ maxAttempts: Number(e.target.value) })}>
+              <Select className="sel" value={v.maxAtt} onChange={(e: any) => v.setRecovery({ maxAttempts: Number(e.target.value) })}>
                 <option value="3">{"3 tentativas"}</option>
                 <option value="2">{"2 tentativas"}</option>
                 <option value="5">{"5 tentativas"}</option>
-              </select>
+              </Select>
               {' '}
             </label>
             {' '}

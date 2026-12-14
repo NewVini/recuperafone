@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Select } from './ui/Select';
 
 /**
  * Flow builder de filas e regras: blocos arrastáveis ligados por setas (estilo mapa mental).
@@ -20,7 +21,7 @@ const COLOR_NAME: Record<string, string> = { 'var(--act)': 'Verde', 'var(--bl)':
 const uid = () => `n${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 const snap = (v: number) => Math.round(v / 10) * 10;
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
-const typing = (el: any) => !!el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable);
+const typing = (el: any) => !!el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable || !!el.closest?.('[role="combobox"],[role="listbox"]'));
 
 const Icon: Record<NodeType, any> = {
   start: <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" /></svg>,
@@ -380,13 +381,13 @@ export function FlowBuilder(p: FlowBuilderProps) {
       const ops = p.catalog.opsByField[d.field] ?? Object.keys(p.catalog.ops);
       const noValue = d.op === 'exists' && d.field !== 'product_mentioned';
       return <>
-        <select className="fb-in" value={d.field} disabled={ro} aria-label="O que comparar" onChange={(e: any) => { const f = e.target.value; patch(n.id, { field: f, op: (p.catalog.opsByField[f] ?? ['eq'])[0], value: p.catalog.valuesByField?.[f]?.[0]?.[0] ?? VALUE_HINT[f] ?? '' }); }}>
+        <Select className="fb-in" value={d.field} disabled={ro} aria-label="O que comparar" onChange={(e: any) => { const f = e.target.value; patch(n.id, { field: f, op: (p.catalog.opsByField[f] ?? ['eq'])[0], value: p.catalog.valuesByField?.[f]?.[0]?.[0] ?? VALUE_HINT[f] ?? '' }); }}>
           {Object.entries(p.catalog.fields).map(([k, l]) => <option key={k} value={k}>{l}</option>)}
-        </select>
+        </Select>
         <div className="fb-row">
-          <select className="fb-in" value={d.op} disabled={ro} aria-label="Comparação" onChange={(e: any) => patch(n.id, { op: e.target.value })}>{ops.map((k) => <option key={k} value={k}>{p.catalog.ops[k]}</option>)}</select>
+          <Select className="fb-in" value={d.op} disabled={ro} aria-label="Comparação" onChange={(e: any) => patch(n.id, { op: e.target.value })}>{ops.map((k) => <option key={k} value={k}>{p.catalog.ops[k]}</option>)}</Select>
           {noValue ? null : p.catalog.valuesByField?.[d.field] ? (
-            <select className="fb-in" value={d.value ?? ''} disabled={ro} aria-label="Valor" onChange={(e: any) => patch(n.id, { value: e.target.value })}>{p.catalog.valuesByField[d.field].map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select>
+            <Select className="fb-in" value={d.value ?? ''} disabled={ro} aria-label="Valor" onChange={(e: any) => patch(n.id, { value: e.target.value })}>{p.catalog.valuesByField[d.field].map(([k, l]) => <option key={k} value={k}>{l}</option>)}</Select>
           ) : <input className="fb-in" value={d.value ?? ''} disabled={ro} aria-label="Valor" placeholder={VALUE_HINT[d.field] ?? ''} onChange={(e: any) => patch(n.id, { value: e.target.value })} />}
         </div>
       </>;
@@ -401,10 +402,10 @@ export function FlowBuilder(p: FlowBuilderProps) {
         <label className="fb-check"><input type="checkbox" checked={!!d.marksRecovery} disabled={ro} onChange={(e: any) => { remember(); patch(n.id, { marksRecovery: e.target.checked }); }} /> Conta como recuperação de venda</label>
         <label className="fb-check"><input type="checkbox" checked={d.active !== false} disabled={ro} onChange={(e: any) => { remember(); patch(n.id, { active: e.target.checked }); }} /> Fila ligada</label>
         <label className="fb-lbl"><span className="fb-sub">Quando chamar a equipe</span>
-          <select className="fb-in" value={d.handoff === 'pull' ? 'pull' : 'auto'} disabled={ro} aria-label="Distribuição para a equipe" onChange={(e: any) => { remember(); patch(n.id, { handoff: e.target.value === 'pull' ? 'pull' : undefined }); }}>
+          <Select className="fb-in" value={d.handoff === 'pull' ? 'pull' : 'auto'} disabled={ro} aria-label="Distribuição para a equipe" onChange={(e: any) => { remember(); patch(n.id, { handoff: e.target.value === 'pull' ? 'pull' : undefined }); }}>
             <option value="auto">Vai para quem tem menos conversas</option>
             <option value="pull">Fica aguardando: quem puxar primeiro</option>
-          </select>
+          </Select>
         </label>
         {s ? <span className="fb-stat num">{s.openConversations} conversa(s) agora · {s.enteredThisMonth} no mês</span> : null}
       </>;
@@ -413,21 +414,21 @@ export function FlowBuilder(p: FlowBuilderProps) {
       return <div className="fb-row">
         <span className="fb-sub">Esperar</span>
         <input className="fb-in fb-num" type="number" min={1} value={d.amount ?? 1} disabled={ro} aria-label="Quanto tempo" onChange={(e: any) => patch(n.id, { amount: Math.max(1, Math.round(Number(e.target.value) || 1)) })} />
-        <select className="fb-in" value={d.unit ?? 'h'} disabled={ro} aria-label="Unidade" onChange={(e: any) => patch(n.id, { unit: e.target.value })}>{UNITS.map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select>
+        <Select className="fb-in" value={d.unit ?? 'h'} disabled={ro} aria-label="Unidade" onChange={(e: any) => patch(n.id, { unit: e.target.value })}>{UNITS.map(([k, l]) => <option key={k} value={k}>{l}</option>)}</Select>
       </div>;
     }
     return <>
-      <select className="fb-in" value={d.action} disabled={ro} aria-label="Ação" onChange={(e: any) => patch(n.id, { action: e.target.value, ...(e.target.value === 'send_audio' ? { detail: 'follow_up' } : d.action === 'send_audio' ? { detail: '' } : {}), ...(e.target.value === 'send_media' ? { mediaId: d.mediaId || p.catalog.library?.[0]?.id || '' } : {}) })}>{Object.entries(p.catalog.actions).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select>
+      <Select className="fb-in" value={d.action} disabled={ro} aria-label="Ação" onChange={(e: any) => patch(n.id, { action: e.target.value, ...(e.target.value === 'send_audio' ? { detail: 'follow_up' } : d.action === 'send_audio' ? { detail: '' } : {}), ...(e.target.value === 'send_media' ? { mediaId: d.mediaId || p.catalog.library?.[0]?.id || '' } : {}) })}>{Object.entries(p.catalog.actions).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</Select>
       {d.action === 'send_audio' ? (
-        <select className="fb-in" value={d.detail ?? ''} disabled={ro} aria-label="Categoria do áudio" onChange={(e: any) => patch(n.id, { detail: e.target.value })}>{(p.catalog.audioCategories ?? []).map(([k, l]) => <option key={k} value={k}>{`Áudio: ${l}`}</option>)}</select>
+        <Select className="fb-in" value={d.detail ?? ''} disabled={ro} aria-label="Categoria do áudio" onChange={(e: any) => patch(n.id, { detail: e.target.value })}>{(p.catalog.audioCategories ?? []).map(([k, l]) => <option key={k} value={k}>{`Áudio: ${l}`}</option>)}</Select>
       ) : null}
       {d.action === 'send_media' ? (
         (p.catalog.library ?? []).length ? (
-          <select className="fb-in" value={d.mediaId ?? ''} disabled={ro} aria-label="Mídia da galeria" onChange={(e: any) => patch(n.id, { mediaId: e.target.value })}>
+          <Select className="fb-in" value={d.mediaId ?? ''} disabled={ro} aria-label="Mídia da galeria" onChange={(e: any) => patch(n.id, { mediaId: e.target.value })}>
             {d.mediaId && !(p.catalog.library ?? []).some((m) => m.id === d.mediaId) ? <option value={d.mediaId}>{'Mídia apagada da galeria'}</option> : null}
             {(p.catalog.library ?? []).map((m) => <option key={m.id} value={m.id}>{`${m.kind === 'video' ? 'Vídeo' : m.kind === 'image' ? 'Foto' : 'PDF'}: ${m.name}`}</option>)}
-          </select>
-        ) : <span className="fb-sub">{'Suba vídeos e fotos na galeria (IA → Contexto) para escolher aqui.'}</span>
+          </Select>
+        ) : <a className="fb-sub" href="#/galeria">{'Nenhuma mídia ainda: envie vídeos e fotos na Galeria de mídia para escolher aqui.'}</a>
       ) : null}
       <input className="fb-in" value={d.label ?? ''} disabled={ro} aria-label="Título da etapa" placeholder="Título (ex.: Follow-up 1)" maxLength={60} onChange={(e: any) => patch(n.id, { label: e.target.value })} />
       {d.action === 'send_audio' ? null : d.action === 'send_media'

@@ -1,6 +1,7 @@
 // View derivada (tools/dc2tsx.py) de design/Web-Cadastro.dc.html — esqueleto fiel ao design.
 import React from 'react';
 import { BrandLogo } from '../components/Brand';
+import { Select } from '../components/ui/Select';
 
 export function WebCadastroView(v: any) {
   return (
@@ -139,7 +140,7 @@ export function WebCadastroView(v: any) {
               {' '}
               <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "13px", fontWeight: "700", color: "var(--mu)" }}>
                 {"Segmento"}
-                <select className="fld" {...v.f('segment')} style={{ height: "48px" }}>
+                <Select className="fld" {...v.f('segment')} style={{ height: "48px" }}>
                   <option>
                     {"Moda e calçados"}
                   </option>
@@ -155,7 +156,7 @@ export function WebCadastroView(v: any) {
                   <option>
                     {"Outro"}
                   </option>
-                </select>
+                </Select>
               </label>
               {' '}
             </div>

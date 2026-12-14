@@ -36,7 +36,8 @@ test('desktop: login → painel → conversa → assumir/devolver → marcar ven
   // marcar venda recuperada
   await aside.getByRole('button', { name: 'Marcar venda recuperada feita' }).click();
   const dlg = page.getByRole('dialog', { name: 'Marcar venda recuperada' });
-  await dlg.getByLabel('Produto').selectOption({ label: 'Runner Pro branco 37 · R$ 349,90 · 5 un.' });
+  await dlg.getByRole('combobox', { name: 'Produto' }).click();
+  await page.getByRole('option', { name: 'Runner Pro branco 37 · R$ 349,90 · 5 un.' }).click();
   await dlg.getByLabel('Valor (R$)').fill('349,90');
   await dlg.getByRole('button', { name: 'Confirmar venda' }).click();
   await dlg.waitFor({ state: 'detached' });
@@ -95,7 +96,8 @@ test('desktop: estoque por CSV, filas, configuração da IA + sandbox, assinatur
   await page.getByTestId('ai-config').getByRole('tab', { name: 'Provedor' }).click();
   await page.getByText('(atual ****9876)').waitFor();
   // volta o provedor para o modo de demonstração (a chave falsa não serve)
-  await page.getByTestId('ai-config').getByLabel('Provedor de IA').selectOption('mock');
+  await page.getByTestId('ai-config').getByRole('combobox', { name: 'Provedor de IA' }).click();
+  await page.getByRole('option', { name: 'Simulado (testes)' }).click();
   await page.getByTestId('ai-config').getByRole('button', { name: 'Salvar ajustes da IA' }).click();
   await page.getByPlaceholder('Escreva como se fosse um cliente…').last().fill('Tem o Trail X cinza 40?');
   await page.getByRole('button', { name: 'Enviar' }).last().click();

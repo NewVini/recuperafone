@@ -1,0 +1,184 @@
+/* ==========================================================================================
+   Campos (estilo "outlined" do Material, no padrão opaco do sistema): um só visual para todo
+   input, select, textarea e o Select próprio (.ui-select), em todas as telas, modais e no admin.
+   Carregado depois de ui.css: substitui as variações antigas por tela (.fld, .in, .sel, .mfld,
+   .sa-in, .fb-in…). Altura padrão 44 px; densa (38 px) em barras de filtro, admin e fluxograma.
+   Campos "nus" dentro de uma caixa própria (busca, campo da conversa) ficam de fora.
+   ========================================================================================== */
+.rf[class]{
+  --f-h:44px;--f-h-dense:38px;--f-r:12px;
+  --f-bg:var(--ui-input);--f-bd:var(--ui-border2);--f-bd-h:color-mix(in srgb,var(--tx) 28%,var(--ui-border2));
+  --f-tx:var(--tx);--f-ph:color-mix(in srgb,var(--mu) 80%,transparent);
+  --f-focus:var(--ac);--f-ring:color-mix(in srgb,var(--ac) 22%,transparent);
+  --f-dis:var(--ui-raise);
+  color-scheme:dark;
+}
+.rf.claro[class]{color-scheme:light;--f-bd-h:color-mix(in srgb,var(--tx) 32%,var(--ui-border2))}
+
+/* todos os campos de texto, número, data e hora, área de texto, select nativo e o Select próprio */
+.rf :is(input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=color],[type=hidden],[type=submit],[type=button],[type=image]),textarea,select,.ui-select):not([style*="background: transparent"]):not(.cv-input *):not(.cv-search *){
+  box-sizing:border-box;height:var(--f-h);min-height:0;padding:0 14px;
+  border:1px solid var(--f-bd);border-radius:var(--f-r);background:var(--f-bg);background-image:none;
+  color:var(--f-tx);font:600 14px/1.25 Manrope,system-ui,sans-serif;letter-spacing:0;
+  box-shadow:none;outline:none;
+  transition:border-color .15s ease,box-shadow .15s ease,background-color .15s ease;
+}
+.rf :is(input,textarea,select,.ui-select):not([style*="background: transparent"]):not(.cv-input *):not(.cv-search *):hover:not(:disabled):not(:focus):not(:focus-visible):not(.open){border-color:var(--f-bd-h)}
+.rf :is(input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=color]),textarea,select,.ui-select):not([style*="background: transparent"]):not(.cv-input *):not(.cv-search *):is(:focus,:focus-visible,.open){
+  border-color:var(--f-focus);box-shadow:0 0 0 3px var(--f-ring);outline:none;
+}
+.rf :is(input,textarea,select,.ui-select):disabled{background:var(--f-dis);color:var(--mu);cursor:not-allowed;opacity:.75}
+.rf :is(input,textarea,select,.ui-select)[aria-invalid=true]{border-color:var(--rd)!important}
+.rf :is(input,textarea,select,.ui-select)[aria-invalid=true]:focus{box-shadow:0 0 0 3px color-mix(in srgb,var(--rd) 22%,transparent)!important}
+.rf :is(input,textarea)::placeholder{color:var(--f-ph);font-weight:500;opacity:1}
+
+/* área de texto: altura pelo conteúdo (rows), com respiro (vence a altura fixa dos campos de uma linha) */
+.rf textarea:not([style*="background: transparent"]){height:auto!important;min-height:72px;padding:11px 14px!important;line-height:1.5!important;font-weight:500;resize:vertical}
+
+/* campos densos: admin, barras de filtro e blocos do fluxograma */
+.rf :is(.sa-in,.fb-in,.s-Admin .fld,.sel.sm,.fbd-q,.dense):not(textarea){--f-h:var(--f-h-dense);padding:0 12px;font-size:13px}
+.rf .fb-in:not(textarea){--f-h:36px;padding:0 10px;border-radius:10px}
+.rf textarea.fb-in,.rf textarea.sa-in{min-height:56px;font-size:13px;padding:8px 10px!important}
+
+/* número: sem as setinhas (o teclado continua funcionando), alinhado como texto */
+.rf input[type=number]{-moz-appearance:textfield;appearance:textfield}
+.rf input[type=number]::-webkit-outer-spin-button,.rf input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+
+/* data e hora: ícone visível nos dois temas */
+.rf :is(input[type=date],input[type=time],input[type=datetime-local],input[type=month])::-webkit-calendar-picker-indicator{opacity:.7;cursor:pointer;filter:none}
+.rf :is(input[type=date],input[type=time],input[type=datetime-local],input[type=month])::-webkit-calendar-picker-indicator:hover{opacity:1}
+
+/* preenchimento automático do navegador: sem o fundo amarelo/azul */
+.rf input:-webkit-autofill,.rf input:-webkit-autofill:hover,.rf input:-webkit-autofill:focus{
+  -webkit-text-fill-color:var(--f-tx);caret-color:var(--f-tx);
+  -webkit-box-shadow:0 0 0 1000px var(--f-bg) inset;transition:background-color 9999s ease-out 0s;
+}
+.rf input:-webkit-autofill:focus{-webkit-box-shadow:0 0 0 1000px var(--f-bg) inset,0 0 0 3px var(--f-ring)}
+
+/* select nativo que sobrar: mesma seta do Select próprio e lista escura */
+.rf select:not([multiple]){appearance:none;-webkit-appearance:none;padding-right:38px;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%239AA5A0' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")!important;
+  background-repeat:no-repeat!important;background-position:right 12px center!important}
+.rf select option{background:var(--ui-panel);color:var(--tx)}
+
+/* caixas de marcar e opções: na cor de ação, um pouco maiores */
+.rf input[type=checkbox],.rf input[type=radio]{accent-color:var(--ac);width:18px;height:18px;margin:0;flex:none;cursor:pointer}
+.rf input[type=range]{accent-color:var(--ac)}
+
+/* caixas de busca com campo "nu" dentro: a caixa ganha o foco */
+.rf :is(.cv-search,.cv-input):focus-within,.rf :has(> input[style*="background: transparent"]):focus-within{border-color:var(--f-focus)!important;box-shadow:0 0 0 3px var(--f-ring)}
+
+/* rótulos acima do campo: um só estilo */
+.rf label.f,.rf .aip label.f,.modal label.f{display:flex;flex-direction:column;gap:6px;font-size:12.5px;font-weight:700;color:var(--mu);min-width:0}
+
+/* ---------- Select próprio (.ui-select) ---------- */
+.rf .ui-select{display:inline-flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-width:0;padding-right:10px;text-align:left;cursor:pointer}
+.rf .ui-select:disabled{cursor:not-allowed}
+.rf .ui-select .ui-sel-val{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rf .ui-select.empty .ui-sel-val{color:var(--f-ph);font-weight:500}
+.rf .ui-select .ui-sel-chev{flex:none;color:var(--mu);transition:transform .18s ease}
+.rf .ui-select.open .ui-sel-chev{transform:rotate(180deg);color:var(--tx)}
+/* o menu */
+.ui-menu{position:fixed;z-index:400;margin:0;padding:6px;list-style:none;overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;
+  background:var(--ui-panel,#101512);border:1px solid var(--ui-border2,#2f3933);border-radius:14px;
+  box-shadow:0 18px 44px -12px rgba(0,0,0,.6),0 2px 6px rgba(0,0,0,.25);
+  color:var(--tx,#F2F5F3);font:600 14px/1.25 Manrope,system-ui,sans-serif;
+  animation:ui-menu-in .14s ease-out;transform-origin:top center}
+.ui-menu.up{transform-origin:bottom center}
+@keyframes ui-menu-in{from{opacity:0;transform:translateY(-4px) scale(.98)}to{opacity:1;transform:none}}
+.ui-menu.up{animation-name:ui-menu-up}
+@keyframes ui-menu-up{from{opacity:0;transform:translateY(4px) scale(.98)}to{opacity:1;transform:none}}
+.ui-opt{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:40px;padding:8px 12px;border-radius:10px;cursor:pointer;user-select:none}
+.ui-opt-t{flex:1;min-width:0;overflow-wrap:anywhere}
+.ui-opt.active{background:var(--ui-raise2,#1d241f)}
+.ui-opt.sel{color:var(--act,#2BD97C);font-weight:800}
+.ui-opt.sel svg{flex:none;color:var(--act,#2BD97C)}
+.ui-opt.dis{opacity:.45;cursor:not-allowed}
+.ui-menu::-webkit-scrollbar{width:10px}
+.ui-menu::-webkit-scrollbar-thumb{background:var(--ui-border2,#2f3933);border-radius:10px;border:3px solid transparent;background-clip:content-box}
+@media (pointer:coarse){.ui-opt{min-height:46px}}
+@media (prefers-reduced-motion:reduce){.ui-menu,.rf .ui-select .ui-sel-chev,.rf :is(input,textarea,select,.ui-select){animation:none;transition:none}}
+
+/* ==========================================================================================
+   Responsividade
+   ========================================================================================== */
+/* cabeçalho da conversa: nome e número numa linha (com reticências); os botões descem quando falta espaço */
+.rf .cv-who{flex:1 1 160px}
+.rf .cv-who-n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rf .cv-who-s{flex-wrap:wrap;row-gap:2px}
+.rf .cv-who-s.num{white-space:nowrap}
+.rf .cv-acts{flex-wrap:wrap;justify-content:flex-end}
+/* abas da IA no celular: rolam de lado (não cortam na borda) */
+@media (max-width:760px){.rf .aip-tabs{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.rf .aip-tabs::-webkit-scrollbar{display:none}.rf .aip-tabs>*{flex:none;white-space:nowrap}}
+/* abas de configuração: rolam de lado em vez de quebrar em duas linhas */
+.rf [role=tablist][aria-label="Seções"]{flex-wrap:nowrap!important;overflow-x:auto;max-width:100%;scrollbar-width:none}
+.rf [role=tablist][aria-label="Seções"]::-webkit-scrollbar{display:none}
+.rf [role=tablist][aria-label="Seções"]>*{flex:none;white-space:nowrap}
+/* tablet: as telas de celular ficam centralizadas (sem esticar formulários e listas na tela toda) */
+@media (min-width:700px) and (max-width:1023px){
+  .rf[class*=" s-"]:not([class*="s-Web"]):not([class*="s-Admin"]){max-width:720px;margin-inline:auto;box-shadow:0 0 0 1px var(--ui-border)}
+  .rf[class*=" s-"]:not([class*="s-Web"]):not([class*="s-Admin"]) nav[aria-label="Navegação principal"]{left:calc(50% - 348px)!important;right:calc(50% - 348px)!important}
+}
+html,body{background:#070908}
+body:has(.rf.claro){background:#E6EAE8}
+/* celular: logo da loja em linha (não ocupa meia tela) */
+@media (max-width:600px){
+  .rf .slc{flex-wrap:nowrap;align-items:flex-start;gap:14px;padding:16px}
+  .rf .slc-prev{width:72px;height:72px}
+  .rf .slc-tx p{font-size:12.5px}
+}
+/* modais no celular: ocupam a largura e rolam por dentro */
+@media (max-width:600px){
+  .modal{width:calc(100vw - 24px)!important;max-width:none!important;max-height:calc(100dvh - 32px);overflow-y:auto;box-sizing:border-box}
+}
+
+.rf .ag-warn{margin:0;padding:10px 12px;border-radius:12px;border:1px solid color-mix(in srgb,var(--or) 45%,transparent);background:color-mix(in srgb,var(--or) 10%,transparent);color:var(--tx);font-size:13px;font-weight:600;line-height:1.45}
+
+/* ---------- gravar áudio na conversa (como no WhatsApp Web) ---------- */
+.rf .vr-mic{flex:none}
+.rf .vr-mob{flex:none;width:48px;height:48px;border-radius:16px;border:0;background:var(--ac);color:var(--onac);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.rf .vr-bar{position:absolute;inset:8px 12px;z-index:3;display:flex;align-items:center;gap:12px;padding:0 6px 0 8px;border-radius:16px;background:var(--ui-raise,#161c18);border:1px solid var(--ui-border2,#2f3933)}
+.rf .vr-del,.rf .vr-send{flex:none;width:40px;height:40px;border-radius:12px;border:0;display:grid;place-items:center;cursor:pointer}
+.rf .vr-del{background:transparent;color:var(--mu)}
+.rf .vr-del:hover{color:var(--rd);background:color-mix(in srgb,var(--rd) 12%,transparent)}
+.rf .vr-send{background:var(--ac);color:var(--onac)}
+.rf .vr-del:focus-visible,.rf .vr-send:focus-visible,.rf .vr-mic:focus-visible{outline:2px solid var(--act);outline-offset:2px}
+.rf .vr-dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--rd);animation:vr-pulse 1.1s ease-in-out infinite}
+.rf .vr-dot.off{animation:none;opacity:.4}
+@keyframes vr-pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.rf .vr-time{flex:none;min-width:44px;font-size:14px;font-weight:800;color:var(--tx)}
+.rf .vr-wave{flex:1;min-width:0;height:28px;display:flex;align-items:center;gap:3px;overflow:hidden}
+.rf .vr-wave i{flex:1 1 0;max-width:4px;min-width:2px;border-radius:2px;background:var(--act);transition:height .09s linear}
+@media (prefers-reduced-motion:reduce){.rf .vr-dot{animation:none}.rf .vr-wave i{transition:none}}
+
+/* ---------- tela Galeria de mídia ---------- */
+.rf .mg{display:flex;flex-direction:column;gap:16px}
+.rf .mg-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:26px 16px;border:1.5px dashed var(--ui-border2);border-radius:18px;background:var(--ui-raise);text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
+.rf .mg-drop:hover,.rf .mg-drop.on,.rf .mg-drop:focus-within{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 7%,var(--ui-raise))}
+.rf .mg-drop b{font-size:15px}
+.rf .mg-drop span{font-size:12.5px;color:var(--mu);max-width:560px;line-height:1.45}
+.rf .mg-drop-ic{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--ui-raise2);color:var(--act)}
+.rf .mg-tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.rf .mg-tools input[type=search]{flex:1 1 240px;max-width:360px}
+.rf .mg-kinds{display:inline-flex;gap:4px;padding:3px;border-radius:12px;border:1px solid var(--ui-border);background:var(--ui-raise)}
+.rf .mg-kind{height:30px;padding:0 12px;border:0;border-radius:9px;background:transparent;color:var(--mu);font-size:12.5px;font-weight:800;cursor:pointer}
+.rf .mg-kind.on{background:var(--ui-raise2);color:var(--tx)}
+.rf .mg-kind:focus-visible{outline:2px solid var(--act);outline-offset:2px}
+.rf .mg-count{margin-left:auto;font-size:12px;color:var(--mu)}
+.rf .mg-empty{margin:0;padding:24px 8px;text-align:center;color:var(--mu);font-size:13.5px}
+.rf .mg-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.rf .mg-card{display:flex;flex-direction:column;border:1px solid var(--ui-border);border-radius:16px;background:var(--ui-panel);overflow:hidden;min-width:0}
+.rf .mg-pv{aspect-ratio:16/10;background:#000;display:block}
+.rf .mg-pv .ml-pv{width:100%;height:100%;border-radius:0}
+.rf .mg-body{display:flex;flex-direction:column;gap:4px;padding:12px 14px 10px;min-width:0;flex:1}
+.rf .mg-name{font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rf .mg-meta{font-size:11.5px;color:var(--mu)}
+.rf .mg-desc{font-size:12.5px;line-height:1.45;color:var(--tx);overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.rf .mg-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.rf .mg-tag{font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;background:var(--ui-raise2);color:var(--mu)}
+.rf .mg-tag.on{color:var(--act)}
+.rf .mg-tag.flow{color:var(--bl)}
+.rf .mg-acts{display:flex;gap:8px;padding:0 14px 14px}
+.rf .mg-acts .rf-btn{flex:1;height:34px;font-size:12.5px}
+@media (max-width:600px){.rf .mg-grid{grid-template-columns:1fr}.rf .mg-count{margin-left:0}}
+

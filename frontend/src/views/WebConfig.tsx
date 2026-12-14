@@ -2,6 +2,7 @@
 import React from 'react';
 import { AIConfigPanel } from '../components/AIConfigPanel';
 import { WebSidebar } from '../components/WebSidebar';
+import { Select } from '../components/ui/Select';
 
 export function WebConfigView(v: any) {
   return (
@@ -114,11 +115,11 @@ export function WebConfigView(v: any) {
                     {' '}
                     <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "12px", fontWeight: "700", color: "var(--mu)" }}>
                       {"Fora do horário"}
-                      <select className="fld" value={v.hours.outOfHours} onChange={(e: any) => v.setHours({ outOfHours: e.target.value })}>
+                      <Select className="fld" value={v.hours.outOfHours} onChange={(e: any) => v.setHours({ outOfHours: e.target.value })}>
                         <option value="normal">{"IA responde normalmente"}</option>
                         <option value="agenda">{"IA avisa e agenda retorno"}</option>
                         <option value="silencio">{"Não responder"}</option>
-                      </select>
+                      </Select>
                     </label>
                     {' '}
                   </div>

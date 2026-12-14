@@ -4,6 +4,7 @@ import { useSession, useEventReload } from '../lib/session';
 import { useAsync, useDebounced } from '../lib/hooks';
 import { navigate } from '../lib/router';
 import { WebSidebar } from '../components/WebSidebar';
+import { Select } from '../components/ui/Select';
 
 /**
  * Disparos: mensagens para os clientes da loja, uma de cada vez, no ritmo de uma pessoa. A dona escreve a mensagem
@@ -285,9 +286,9 @@ function Editor({ c, opts, onChanged, onDone }: { c: any; opts: any; onChanged: 
           </div>
           <div className="tm-pick"><span className="sp-label">Horário</span>
             <div className="dp-time">
-              <select aria-label="Começa às" value={pace.windowStart} onChange={(e: any) => setPace({ ...pace, windowStart: Number(e.target.value) })}>{TIMES.filter((t) => t < pace.windowEnd).map((t) => <option key={t} value={t}>{hhmm(t)}</option>)}</select>
+              <Select aria-label="Começa às" value={pace.windowStart} onChange={(e: any) => setPace({ ...pace, windowStart: Number(e.target.value) })}>{TIMES.filter((t) => t < pace.windowEnd).map((t) => <option key={t} value={t}>{hhmm(t)}</option>)}</Select>
               <span>às</span>
-              <select aria-label="Termina às" value={pace.windowEnd} onChange={(e: any) => setPace({ ...pace, windowEnd: Number(e.target.value) })}>{TIMES.filter((t) => t > pace.windowStart).map((t) => <option key={t} value={t}>{hhmm(t)}</option>)}</select>
+              <Select aria-label="Termina às" value={pace.windowEnd} onChange={(e: any) => setPace({ ...pace, windowEnd: Number(e.target.value) })}>{TIMES.filter((t) => t > pace.windowStart).map((t) => <option key={t} value={t}>{hhmm(t)}</option>)}</Select>
             </div>
             <span className="sp-muted">Fora do horário de atendimento da loja também não sai.</span>
           </div>

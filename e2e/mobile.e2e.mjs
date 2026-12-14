@@ -67,7 +67,8 @@ test('mobile: conversas com filtros de status, chat em tempo real, marcar em rec
   await page.locator('[role=radio][aria-checked=true]', { hasText: 'Em recuperação' }).waitFor();
   await page.getByRole('button', { name: 'Marcar venda recuperada feita' }).click();
   const dlg = page.getByRole('dialog', { name: 'Marcar venda recuperada' });
-  await dlg.getByLabel('Produto').selectOption({ label: 'Slide Comfort preto 39 · R$ 119,90 · 4 un.' });
+  await dlg.getByRole('combobox', { name: 'Produto' }).click();
+  await page.getByRole('option', { name: 'Slide Comfort preto 39 · R$ 119,90 · 4 un.' }).click();
   await dlg.getByRole('button', { name: 'Confirmar venda' }).click();
   await page.getByText('Venda recuperada · R$ 119,90').waitFor();
   await page.getByText('Pagamento confirmado · venda recuperada').waitFor();

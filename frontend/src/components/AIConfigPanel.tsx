@@ -3,6 +3,7 @@ import { get, put, post, del } from '../lib/api';
 import { useSession } from '../lib/session';
 import { AgendaPanel } from './Agenda';
 import { MediaLibraryPanel } from './MediaLibrary';
+import { Select } from './ui/Select';
 
 /**
  * Configuração completa da IA (SPEC §5): tudo o que define como a IA se porta, em abas, + sandbox.
@@ -136,8 +137,8 @@ export function AIConfigPanel({ initialTab = 'id', showSandbox = true, allowNoTa
     switch (tab) {
       case 'id': return <>
         <div className="aip-grid">{T('Nome do assistente', p.assistantName, (v) => set({ assistantName: v }))}
-          <label className="f">Tamanho das respostas<select className="in" value={p.length} onChange={(e: any) => set({ length: e.target.value })}><option value="curtas">Curtas</option><option value="medias">Médias</option><option value="detalhadas">Detalhadas</option></select></label>
-          <label className="f">Tratamento<select className="in" value={p.address} onChange={(e: any) => set({ address: e.target.value })}><option value="voce">Você</option><option value="senhor">Senhor / senhora</option></select></label></div>
+          <label className="f">Tamanho das respostas<Select className="in" value={p.length} onChange={(e: any) => set({ length: e.target.value })}><option value="curtas">Curtas</option><option value="medias">Médias</option><option value="detalhadas">Detalhadas</option></Select></label>
+          <label className="f">Tratamento<Select className="in" value={p.address} onChange={(e: any) => set({ address: e.target.value })}><option value="voce">Você</option><option value="senhor">Senhor / senhora</option></Select></label></div>
         {T('Persona', p.persona, (v) => set({ persona: v }), { area: true, rows: 2 })}
         {T('Descrição da loja', p.storeDescription, (v) => set({ storeDescription: v }), { area: true, rows: 2 })}
         <div role="radiogroup" aria-label="Tom" style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 6 }}>{[['amigavel', 'Amigável'], ['formal', 'Formal'], ['direto', 'Direto']].map(([k, l]) => <button key={k} type="button" role="radio" aria-checked={p.tone === k ? 'true' : 'false'} className="aip-tab" onClick={() => set({ tone: k })} style={p.tone === k ? { background: 'var(--ac)', color: 'var(--onac)' } : {}}>{l}</button>)}</div>
@@ -191,14 +192,14 @@ export function AIConfigPanel({ initialTab = 'id', showSandbox = true, allowNoTa
       case 'img': return <>
         {S('Entender imagens enviadas pelo cliente', p.imageToText.enabled, (v) => setIn('imageToText', { enabled: v }), 'Comprovante pix, foto de produto ou print: a IA vê o que é e responde; a foto fica na conversa')}
         {S('Ouvir os áudios do cliente', p.audioToText?.enabled !== false, (v) => setIn('audioToText', { enabled: v }), 'A mensagem de voz vira texto na conversa e a IA responde ao que foi falado; o áudio fica para ouvir')}
-        <label className="f">Provedor de imagem → texto (Google)<select className="in" value={p.imageToText.provider} onChange={(e: any) => setIn('imageToText', { provider: e.target.value })}><option value="gemini_vision">Gemini Vision (descreve a imagem)</option><option value="google_vision">Google Cloud Vision (OCR + rótulos)</option><option value="mock">Simulado (demonstração)</option></select></label>
+        <label className="f">Provedor de imagem → texto (Google)<Select className="in" value={p.imageToText.provider} onChange={(e: any) => setIn('imageToText', { provider: e.target.value })}><option value="gemini_vision">Gemini Vision (descreve a imagem)</option><option value="google_vision">Google Cloud Vision (OCR + rótulos)</option><option value="mock">Simulado (demonstração)</option></Select></label>
         {owner ? <label className="f">Chave da API de imagem {prov?.visionKey ? `(atual ${prov.visionKey})` : prov?.useOwnKey ? '(vazio = a sua chave do Google)' : '(vale com a sua chave ligada)'}<input className="in" type="password" autoComplete="off" value={visionKeyIn} onChange={(e: any) => setVisionKeyIn(e.target.value)} placeholder="Cole para trocar" /></label> : null}
       </>;
       case 'agenda': return <AgendaPanel owner={owner} />;
       case 'prov': return owner && prov ? <>
         <span className="hint">{prov.useOwnKey ? 'Provedor e modelo abaixo valem enquanto "Usar minha própria chave" estiver ligado.' : `Com a chave própria desligada, a loja usa a IA do Recuperafone (${prov.system?.model ?? 'padrão'}). Provedor e modelo abaixo passam a valer quando você ligar a sua chave.`}</span>
         <div className="aip-grid">
-          <label className="f">Provedor de IA<select className="in" value={prov.provider} onChange={(e: any) => setProv({ ...prov, provider: e.target.value, model: e.target.value === 'env' ? prov.model : prov.available.models[e.target.value]?.[0] ?? prov.model })}><option value="env">Padrão do servidor ({prov.effectiveProvider})</option><option value="gemini">Google Gemini</option><option value="openai_compatible">Compatível com OpenAI</option><option value="mock">Simulado (testes)</option></select></label>
+          <label className="f">Provedor de IA<Select className="in" value={prov.provider} onChange={(e: any) => setProv({ ...prov, provider: e.target.value, model: e.target.value === 'env' ? prov.model : prov.available.models[e.target.value]?.[0] ?? prov.model })}><option value="env">Padrão do servidor ({prov.effectiveProvider})</option><option value="gemini">Google Gemini</option><option value="openai_compatible">Compatível com OpenAI</option><option value="mock">Simulado (testes)</option></Select></label>
           <label className="f">Modelo<input className="in" list="ai-models" value={prov.model} onChange={(e: any) => setProv({ ...prov, model: e.target.value })} /><datalist id="ai-models">{(prov.available.models[prov.provider] ?? prov.available.models.gemini).map((m: string) => <option key={m} value={m} />)}</datalist></label>
           <label className="f">Temperatura ({Number(prov.temperature).toFixed(1)})<input type="range" min="0" max="1.5" step="0.1" value={prov.temperature} onChange={(e: any) => setProv({ ...prov, temperature: Number(e.target.value) })} /></label>
         </div>

@@ -4,6 +4,7 @@ import { useSession, useEventReload } from '../lib/session';
 import { useAsync } from '../lib/hooks';
 import { Loading, ErrorState } from '../components/States';
 import { AdminSidebarDetail } from '../components/AdminSidebarDetail';
+import { Select } from '../components/ui/Select';
 
 /**
  * Admin do SaaS: cobrança (Lastlink + ajustes + métricas), planos (preço, períodos, desconto do Pix), assinaturas,
@@ -284,13 +285,13 @@ export function AdminAssinaturasScreen() {
 
           <h3 className="sa-sub">Plano e cobrança</h3>
           <div className="sa-grid">
-            <F label="Plano"><select className="sa-in" value={plan} onChange={(e: any) => setPlan(e.target.value)}>{(plans.data?.items ?? []).map((p: any) => <option key={p.id} value={p.id}>{p.name}</option>)}</select></F>
-            <F label="Período"><select className="sa-in" value={months} onChange={(e: any) => setMonths(e.target.value)}>{PERIODS.map(([m, l]) => <option key={m} value={m}>{l}</option>)}</select></F>
+            <F label="Plano"><Select className="sa-in" value={plan} onChange={(e: any) => setPlan(e.target.value)}>{(plans.data?.items ?? []).map((p: any) => <option key={p.id} value={p.id}>{p.name}</option>)}</Select></F>
+            <F label="Período"><Select className="sa-in" value={months} onChange={(e: any) => setMonths(e.target.value)}>{PERIODS.map(([m, l]) => <option key={m} value={m}>{l}</option>)}</Select></F>
             <button type="button" className="sa-btn wide" onClick={() => void act({ action: 'change_plan', planId: plan, periodMonths: Number(months) }, 'Plano alterado')}>Trocar plano/período</button>
             {!ed.lifetime ? <>
             <F label="Dar dias de uso"><input className="sa-in num" inputMode="numeric" value={days} onChange={(e: any) => setDays(e.target.value)} /></F>
             <button type="button" className="sa-btn" onClick={() => void act({ action: 'extend', days: Number(days) }, `+${days} dias`)}>Estender</button>
-            <F label="Forma de pagamento"><select className="sa-in" value={ed.method} onChange={(e: any) => void act({ action: 'set_method', method: e.target.value }, 'Forma alterada')}><option value="card">Cartão (Lastlink)</option><option value="pix">Pix</option><option value="manual">Manual / cortesia</option></select></F>
+            <F label="Forma de pagamento"><Select className="sa-in" value={ed.method} onChange={(e: any) => void act({ action: 'set_method', method: e.target.value }, 'Forma alterada')}><option value="card">Cartão (Lastlink)</option><option value="pix">Pix</option><option value="manual">Manual / cortesia</option></Select></F>
             </> : null}
           </div>
           {!ed.lifetime ? <div className="sa-row">
@@ -337,11 +338,11 @@ export function AdminCuponsScreen() {
         <Drawer title={ed.id ? `Cupom ${ed.code}` : 'Novo cupom'} onClose={() => setEd(null)} foot={<button type="button" className="sa-btn pri" onClick={() => void save()}>Salvar cupom</button>}>
           <div className="sa-grid">
             <F label="Código" hint="Letras e números, até 25"><input className="sa-in mono" value={ed.code} onChange={(e: any) => setEd({ ...ed, code: e.target.value.toUpperCase() })} /></F>
-            <F label="Tipo"><select className="sa-in" value={ed.kind} onChange={(e: any) => setEd({ ...ed, kind: e.target.value })}><option value="percent">Porcentagem</option><option value="fixed">Valor fixo (R$)</option></select></F>
+            <F label="Tipo"><Select className="sa-in" value={ed.kind} onChange={(e: any) => setEd({ ...ed, kind: e.target.value })}><option value="percent">Porcentagem</option><option value="fixed">Valor fixo (R$)</option></Select></F>
             <F label={ed.kind === 'fixed' ? 'Desconto (R$)' : 'Desconto (%)'}><input className="sa-in num" inputMode="decimal" value={ed.valueTxt} onChange={(e: any) => setEd({ ...ed, valueTxt: e.target.value })} /></F>
-            <F label="Duração"><select className="sa-in" value={ed.duration} onChange={(e: any) => setEd({ ...ed, duration: e.target.value })}><option value="once">Só no 1º pagamento</option><option value="repeating">Por alguns ciclos</option><option value="forever">Para sempre</option></select></F>
+            <F label="Duração"><Select className="sa-in" value={ed.duration} onChange={(e: any) => setEd({ ...ed, duration: e.target.value })}><option value="once">Só no 1º pagamento</option><option value="repeating">Por alguns ciclos</option><option value="forever">Para sempre</option></Select></F>
             {ed.duration === 'repeating' ? <F label="Quantos ciclos"><input className="sa-in num" inputMode="numeric" value={ed.durationCycles ?? 3} onChange={(e: any) => setEd({ ...ed, durationCycles: e.target.value })} /></F> : null}
-            <F label="Formas de pagamento"><select className="sa-in" value={ed.methods} onChange={(e: any) => setEd({ ...ed, methods: e.target.value })}><option value="any">Cartão e Pix</option><option value="card">Só cartão</option><option value="pix">Só Pix</option></select></F>
+            <F label="Formas de pagamento"><Select className="sa-in" value={ed.methods} onChange={(e: any) => setEd({ ...ed, methods: e.target.value })}><option value="any">Cartão e Pix</option><option value="card">Só cartão</option><option value="pix">Só Pix</option></Select></F>
             <F label="Válido de"><input className="sa-in" type="date" value={ed.fromTxt} onChange={(e: any) => setEd({ ...ed, fromTxt: e.target.value })} /></F>
             <F label="Válido até"><input className="sa-in" type="date" value={ed.untilTxt} onChange={(e: any) => setEd({ ...ed, untilTxt: e.target.value })} /></F>
             <F label="Limite de usos" hint="Vazio = sem limite"><input className="sa-in num" inputMode="numeric" value={ed.maxRedemptions ?? ''} onChange={(e: any) => setEd({ ...ed, maxRedemptions: e.target.value === '' ? null : e.target.value })} /></F>
@@ -392,7 +393,7 @@ export function AdminAfiliadosScreen() {
             <F label="Nome" wide><input className="sa-in" value={ed.name} onChange={(e: any) => setEd({ ...ed, name: e.target.value })} /></F>
             <F label="Código do link" hint="Fica recuperafone…/r/código"><input className="sa-in mono" value={ed.code} onChange={(e: any) => setEd({ ...ed, code: e.target.value.toLowerCase() })} placeholder="automático" /></F>
             <F label="Comissão (%)" hint={`Vazio = padrão (${a.data?.defaultPct ?? 20}%)`}><input className="sa-in num" inputMode="decimal" value={ed.commissionPct} onChange={(e: any) => setEd({ ...ed, commissionPct: e.target.value })} /></F>
-            <F label="Comissão vale"><select className="sa-in" value={ed.commissionDuration} onChange={(e: any) => setEd({ ...ed, commissionDuration: e.target.value })}><option value="forever">Enquanto a loja pagar</option><option value="months">Por alguns pagamentos</option><option value="first">Só no 1º pagamento</option></select></F>
+            <F label="Comissão vale"><Select className="sa-in" value={ed.commissionDuration} onChange={(e: any) => setEd({ ...ed, commissionDuration: e.target.value })}><option value="forever">Enquanto a loja pagar</option><option value="months">Por alguns pagamentos</option><option value="first">Só no 1º pagamento</option></Select></F>
             {ed.commissionDuration === 'months' ? <F label="Quantos pagamentos"><input className="sa-in num" inputMode="numeric" value={ed.commissionMonths ?? 12} onChange={(e: any) => setEd({ ...ed, commissionMonths: e.target.value })} /></F> : null}
             <F label="E-mail"><input className="sa-in" type="email" value={ed.email ?? ''} onChange={(e: any) => setEd({ ...ed, email: e.target.value })} /></F>
             <F label="Telefone"><input className="sa-in" value={ed.phone ?? ''} onChange={(e: any) => setEd({ ...ed, phone: e.target.value })} /></F>

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { get, post } from '../lib/api';
 import { useSession } from '../lib/session';
 import { Modal } from './Modal';
+import { Select } from './ui/Select';
 
 /**
  * Status de recuperação (dois estados visíveis: "Em recuperação" e "Recuperado com sucesso") e o botão
@@ -37,17 +38,17 @@ export function MarkRecoveredModal({ conv, onClose, onDone }: { conv: any; onClo
       <form onSubmit={submit} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
         <p style={{ margin: 0, fontSize: 13, color: 'var(--mu)', lineHeight: '19px' }}>{conv.customer?.name ?? 'Cliente'} · a venda entra no relatório, o estoque baixa e a conversa vira “Recuperado com sucesso”.</p>
         <label>Produto
-          <select className="mfld" value={productId} onChange={(e: any) => pick(e.target.value)}>
+          <Select className="mfld" value={productId} onChange={(e: any) => pick(e.target.value)}>
             <option value="">Sem baixa de estoque</option>
             {products.map((p) => <option key={p.id} value={p.id} disabled={p.stock <= 0}>{`${p.name} · ${p.price} · ${p.stock} un.`}</option>)}
-          </select>
+          </Select>
         </label>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: 10 }}>
           <label>Quantidade<input className="mfld" inputMode="numeric" value={qty} onChange={(e: any) => setQty(e.target.value.replace(/\D/g, ''))} disabled={!productId} /></label>
           <label>Valor (R$)<input className="mfld" inputMode="decimal" value={amount} onChange={(e: any) => setAmount(e.target.value)} placeholder="349,90" required /></label>
         </div>
         <label>Pagamento
-          <select className="mfld" value={payment} onChange={(e: any) => setPayment(e.target.value)}><option>Pix</option><option>Cartão</option><option>Cartão 3x</option><option>Boleto</option><option>Dinheiro</option></select>
+          <Select className="mfld" value={payment} onChange={(e: any) => setPayment(e.target.value)}><option>Pix</option><option>Cartão</option><option>Cartão 3x</option><option>Boleto</option><option>Dinheiro</option></Select>
         </label>
         {err ? <p className="merr" role="alert">{err}</p> : null}
         <div className="row"><button type="button" className="mbtn" onClick={onClose}>Cancelar</button><button className="mbtn pri" disabled={busy}>{busy ? 'Salvando…' : 'Confirmar venda'}</button></div>

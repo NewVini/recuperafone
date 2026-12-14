@@ -1,6 +1,7 @@
 // View derivada (tools/dc2tsx.py) de design/Web-Filas.dc.html — esqueleto fiel ao design.
 import React from 'react';
 import { WebSidebar } from '../components/WebSidebar';
+import { Select } from '../components/ui/Select';
 
 export function WebFilasView(v: any) {
   return (
@@ -106,18 +107,18 @@ export function WebFilasView(v: any) {
                       <span className="sr">
                         {"Campo"}
                       </span>
-                      <select className="fld" value={c.field} onChange={(e: any) => v.setCond(i7, { field: e.target.value })}>
+                      <Select className="fld" value={c.field} onChange={(e: any) => v.setCond(i7, { field: e.target.value })}>
                         {(v.fieldOpts as any[]).map((o: any) => <option key={o[0]} value={o[0]}>{o[1]}</option>)}
-                      </select>
+                      </Select>
                     </label>
                     {' '}
                     <label>
                       <span className="sr">
                         {"Operador"}
                       </span>
-                      <select className="fld" value={c.op} onChange={(e: any) => v.setCond(i7, { op: e.target.value })}>
+                      <Select className="fld" value={c.op} onChange={(e: any) => v.setCond(i7, { op: e.target.value })}>
                         {(v.opOpts(c.field) as any[]).map((o: any) => <option key={o[0]} value={o[0]}>{o[1]}</option>)}
-                      </select>
+                      </Select>
                     </label>
                     {' '}
                     <label>

@@ -11,7 +11,10 @@ declare module 'react' {
   export const useContext: <T = any>(c: any) => T;
   export const createContext: <T = any>(v: T) => any;
   export const Fragment: any;
+  export const useId: () => string;
   export type ReactNode = any;
+  export type CSSProperties = Record<string, any>;
+  export type KeyboardEvent = any;
 }
 declare module 'react/jsx-runtime' { export const jsx: any; export const jsxs: any; export const Fragment: any; }
 declare module 'react-dom/client' { export const createRoot: (el: Element) => { render(n: any): void } }

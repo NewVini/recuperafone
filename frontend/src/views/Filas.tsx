@@ -1,6 +1,7 @@
 // View derivada (tools/dc2tsx.py) de design/Filas.dc.html — esqueleto fiel ao design.
 import React from 'react';
 import { MobileTabBar } from '../components/MobileTabBar';
+import { Select } from '../components/ui/Select';
 
 export function FilasView(v: any) {
   return (
@@ -96,15 +97,15 @@ export function FilasView(v: any) {
                 <span style={{ flex: "none", width: "26px", fontSize: "11px", fontWeight: "800", color: "var(--act)" }}>{k === 0 ? "SE" : "E"}</span>
                 <label style={{ flex: "1.3", display: "flex" }}>
                   <span className="sr">{"Campo"}</span>
-                  <select className="sel" style={{ flex: "1" }} value={c.field} onChange={(e: any) => v.setCond(k, { field: e.target.value })}>
+                  <Select className="sel" style={{ flex: "1" }} value={c.field} onChange={(e: any) => v.setCond(k, { field: e.target.value })}>
                     {(v.fieldOpts(k) as any[]).map((o: any) => <option key={o[0]} value={o[0]}>{o[1]}</option>)}
-                  </select>
+                  </Select>
                 </label>
                 <label style={{ flex: "1", display: "flex" }}>
                   <span className="sr">{"Operador"}</span>
-                  <select className="sel" style={{ flex: "1" }} value={c.op} onChange={(e: any) => v.setCond(k, { op: e.target.value })}>
+                  <Select className="sel" style={{ flex: "1" }} value={c.op} onChange={(e: any) => v.setCond(k, { op: e.target.value })}>
                     {(v.opOpts(c.field) as any[]).map((o: any) => <option key={o[0]} value={o[0]}>{o[1]}</option>)}
-                  </select>
+                  </Select>
                 </label>
                 <label style={{ flex: "1", display: "flex" }}>
                   <span className="sr">{"Valor"}</span>
@@ -131,7 +132,7 @@ export function FilasView(v: any) {
                 <span className="sr">
                   {"Ação"}
                 </span>
-                <select className="sel" style={{ flex: "1" }} value={v.action} onChange={(e: any) => v.setAction(e.target.value)}>
+                <Select className="sel" style={{ flex: "1" }} value={v.action} onChange={(e: any) => v.setAction(e.target.value)}>
                   <option value="ai_followup">
                     {"IA envia follow-up"}
                   </option>
@@ -141,14 +142,14 @@ export function FilasView(v: any) {
                   <option value="offer_coupon">
                     {"Oferecer cupom"}
                   </option>
-                </select>
+                </Select>
               </label>
               {' '}
               <label style={{ flex: "1", display: "flex" }}>
                 <span className="sr">
                   {"Quando"}
                 </span>
-                <select className="sel" style={{ flex: "1" }} value={v.when} onChange={(e: any) => v.setWhen(e.target.value)}>
+                <Select className="sel" style={{ flex: "1" }} value={v.when} onChange={(e: any) => v.setWhen(e.target.value)}>
                   <option value="24 h">
                     {"após 24h"}
                   </option>
@@ -158,7 +159,7 @@ export function FilasView(v: any) {
                   <option value="48 h">
                     {"após 48h"}
                   </option>
-                </select>
+                </Select>
               </label>
               {' '}
             </div>

@@ -125,7 +125,7 @@ test('fluxo: a dona descreve o follow-up para a IA, o desenho aparece no quadro 
   await panel.getByRole('button', { name: 'Enviar' }).click();
   await panel.getByText(/Desenho atualizado/).nth(1).waitFor({ timeout: 20000 });
   assert.ok((await names()).includes('Assistência técnica'));
-  const pulls = await page.locator('select[aria-label="Distribuição para a equipe"]').evaluateAll((els) => els.map((e) => e.value));
+  const pulls = await page.locator('[role=combobox][aria-label="Distribuição para a equipe"]').evaluateAll((els) => els.map((e) => e.dataset.value));
   assert.ok(pulls.includes('pull'));
   await page.screenshot({ path: 'e2e/out/fluxo-ia.png' });
   await page.getByRole('button', { name: 'Salvar fluxo' }).click();

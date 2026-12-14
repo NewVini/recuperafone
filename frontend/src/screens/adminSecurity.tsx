@@ -4,6 +4,7 @@ import { useSession } from '../lib/session';
 import { useAsync } from '../lib/hooks';
 import { navigate } from '../lib/router';
 import { Shell, Drawer, F, Toggle, Pills, State, copy } from './adminSaas';
+import { Select } from '../components/ui/Select';
 
 /**
  * Painel admin → Segurança (postura, ataques, eventos, firewall, proteções, acessos e auditoria) e Infraestrutura
@@ -129,8 +130,8 @@ function Events({ initialIp }: { initialIp: string }) {
   return (
     <section className="sa-card sa-table-wrap">
       <div className="sec-filters">
-        <select className="sa-in" value={f.type} onChange={(e) => setF({ ...f, type: e.target.value })} aria-label="Tipo de evento"><option value="">Todos os eventos</option>{types.map((t) => <option key={t.key} value={t.key}>{t.label}</option>)}</select>
-        <select className="sa-in" value={f.severity} onChange={(e) => setF({ ...f, severity: e.target.value })} aria-label="Gravidade"><option value="">Toda gravidade</option>{Object.entries(SEV).map(([k, v]) => <option key={k} value={k}>{v[0]}</option>)}</select>
+        <Select className="sa-in" value={f.type} onChange={(e) => setF({ ...f, type: e.target.value })} aria-label="Tipo de evento"><option value="">Todos os eventos</option>{types.map((t) => <option key={t.key} value={t.key}>{t.label}</option>)}</Select>
+        <Select className="sa-in" value={f.severity} onChange={(e) => setF({ ...f, severity: e.target.value })} aria-label="Gravidade"><option value="">Toda gravidade</option>{Object.entries(SEV).map(([k, v]) => <option key={k} value={k}>{v[0]}</option>)}</Select>
         <input className="sa-in num" placeholder="IP" value={f.ip} onChange={(e) => setF({ ...f, ip: e.target.value.trim() })} aria-label="Filtrar por IP" />
         <input className="sa-in" placeholder="Buscar e-mail, caminho, motivo…" value={f.q} onChange={(e) => setF({ ...f, q: e.target.value })} aria-label="Buscar" />
       </div>
@@ -188,7 +189,7 @@ function Firewall() {
           <F label="IP ou faixa (CIDR)" hint="Ex.: 203.0.113.7, 203.0.113.0/24 ou 2001:db8::/48"><input className="sa-in num" value={ed.cidr} onChange={(e) => setEd({ ...ed, cidr: e.target.value })} autoFocus /></F>
           {ed.action === 'allow' ? <F label="Vale para"><Pills value={ed.scope} set={(v) => setEd({ ...ed, scope: v })} opts={[['all', 'Todo o site (ignora bloqueios)'], ['admin', 'Só o painel admin']]} /></F> : null}
           <F label="Motivo"><input className="sa-in" value={ed.reason} onChange={(e) => setEd({ ...ed, reason: e.target.value })} placeholder={ed.action === 'block' ? 'Ex.: tentativa de invasão' : 'Ex.: escritório'} /></F>
-          <F label="Validade"><select className="sa-in" value={ed.hours} onChange={(e) => setEd({ ...ed, hours: e.target.value })}><option value="">Permanente</option><option value="1">1 hora</option><option value="24">24 horas</option><option value="168">7 dias</option><option value="720">30 dias</option></select></F>
+          <F label="Validade"><Select className="sa-in" value={ed.hours} onChange={(e) => setEd({ ...ed, hours: e.target.value })}><option value="">Permanente</option><option value="1">1 hora</option><option value="24">24 horas</option><option value="168">7 dias</option><option value="720">30 dias</option></Select></F>
         </Drawer>
       ) : null}
     </>
