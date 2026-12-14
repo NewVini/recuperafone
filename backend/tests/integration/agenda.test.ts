@@ -160,3 +160,25 @@ test('agenda: endereço secreto (iCal), Calendly com link do horário e agenda f
     assert.equal(off.body.preview.duration, '1h30');
   } finally { await ctx.stop(); }
 });
+
+test('agenda conectada com "A IA marca reuniões" desligada (caso FrotaK): conectar liga a IA, que oferece o horário livre de verdade; sem agenda, não inventa horário', async () => {
+  const { ctx, cal, owner, say } = await setup();
+  try {
+    // sem agenda ligada: a IA não recebe horários e o prompt proíbe inventar ("amanhã às 10h ou 15h")
+    await owner.put('/api/v1/agenda', { rules: { ...RULES, enabled: false } });
+    const before = await say('5579981600001', 'em quais horarios da agenda esta livre para uma reuniao?');
+    assert.doesNotMatch(before.reply, /\d{1,2}(h|:\d{2})/, 'sem agenda, nenhum horário oferecido');
+    // conecta o Google Agenda pelo endereço secreto com a chave desligada: a IA passa a usar a agenda
+    cal.icsBusyList = [{ start: at('2026-11-20T15:00'), end: at('2026-11-20T18:00') }, { start: at('2026-11-23T09:00'), end: at('2026-11-23T12:00') }];
+    const g = await owner.put('/api/v1/agenda/google', { mode: 'ics', icsUrl: 'https://calendar.google.com/calendar/ical/x%40gmail.com/private-abc/basic.ics' });
+    assert.equal(g.status, 200, JSON.stringify(g.body));
+    assert.equal(g.body.autoEnabled, true);
+    assert.equal(g.body.rules.enabled, true);
+    // a IA oferece o que está livre na agenda (sexta está ocupada; segunda só depois do almoço), com a duração da loja
+    const r = await say('5579981600002', 'em quais horarios da agenda esta livre para uma reuniao?');
+    assert.match(r.reply, /segunda-feira \(seg, 23\/11\) às 13:00/);
+    assert.doesNotMatch(r.reply, /\b(10h|15h)\b/);
+    // a chave não volta a desligar sozinha ao reconectar, e desligar pela tela continua valendo
+    assert.equal((await owner.put('/api/v1/agenda', { rules: { enabled: false } })).body.rules.enabled, false);
+  } finally { await ctx.stop(); }
+});

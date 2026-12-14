@@ -308,9 +308,11 @@ export async function setGoogleCalendar(d: Deps, actor: Actor, i: { mode: 'servi
     const host = (() => { try { return new URL(url.replace(/^webcal:/i, 'https:')).hostname; } catch { return 'agenda'; } })();
     google = { mode: 'ics', icsEnc: d.cipher.encrypt(url), icsHint: `${host} · …${url.slice(-10)}`, status: 'ok', error: null, checkedAt: now };
   }
-  saveAgenda(d, tenantId, { ...a, google });
-  audit(d, actor, 'agenda.google', null, { mode: i.mode });
-  return getAgenda(d, actor);
+  // agenda conectada = a IA passa a usar: sem isso ela seguia o contexto e inventava horários ("10h ou 15h")
+  const autoEnabled = !a.rules.enabled;
+  saveAgenda(d, tenantId, { ...a, google, rules: { ...a.rules, enabled: true } });
+  audit(d, actor, 'agenda.google', null, { mode: i.mode, autoEnabled });
+  return { ...(await getAgenda(d, actor)), autoEnabled };
 }
 
 /** PUT /agenda/calendly {token?, eventType?} — token novo (confere e lista os tipos de evento), troca de tipo ou desliga (token null). */
@@ -333,9 +335,11 @@ export async function setCalendly(d: Deps, actor: Actor, i: { token?: string | n
     if (i.eventType && !(k.eventTypes ?? []).some((e) => e.uri === i.eventType)) throw invalid('Tipo de evento não encontrado no Calendly');
     k.eventTypeUri = i.eventType || null;
   }
-  saveAgenda(d, tenantId, { ...a, calendly: k });
-  audit(d, actor, 'agenda.calendly', null, { connected: true, eventType: !!k.eventTypeUri });
-  return getAgenda(d, actor);
+  // token novo conectado: a IA passa a marcar pela agenda (como no Google)
+  const autoEnabled = !!i.token && !a.rules.enabled;
+  saveAgenda(d, tenantId, { ...a, calendly: k, rules: autoEnabled ? { ...a.rules, enabled: true } : a.rules });
+  audit(d, actor, 'agenda.calendly', null, { connected: true, eventType: !!k.eventTypeUri, autoEnabled });
+  return { ...(await getAgenda(d, actor)), autoEnabled };
 }
 
 /** Reuniões da conversa (ficha). */

@@ -16,6 +16,7 @@ import * as m013 from './migrations/013_campaigns';
 import * as m014 from './migrations/014_message_media';
 import * as m015 from './migrations/015_agenda';
 import * as m016 from './migrations/016_media_library';
+import * as m017 from './migrations/017_agenda_on';
 
 /** Migrações versionadas: cada arquivo exporta `up`. A tabela schema_migrations guarda as aplicadas. */
 const MIGRATIONS: { version: number; name: string; up: string }[] = [
@@ -35,6 +36,7 @@ const MIGRATIONS: { version: number; name: string; up: string }[] = [
   { version: 14, name: '014_message_media', up: m014.up },
   { version: 15, name: '015_agenda', up: m015.up },
   { version: 16, name: '016_media_library', up: m016.up },
+  { version: 17, name: '017_agenda_on', up: m017.up },
 ];
 
 export type DB = DatabaseSync;
