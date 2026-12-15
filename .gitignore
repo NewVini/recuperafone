@@ -34,3 +34,6 @@ Thumbs.db
 # programa do Windows (gerado por node desktop/build.mjs)
 desktop/.cache/
 desktop/dist/
+
+# listas de leads (contatos de terceiros — nunca no repo)
+*.csv

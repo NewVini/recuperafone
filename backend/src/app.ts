@@ -35,6 +35,10 @@ export interface AppEnv {
   NODE_ENV?: string; PORT?: string; DB_PATH?: string; JWT_SECRET?: string; MASTER_KEY?: string; FIXED_NOW?: string;
   PUBLIC_URL?: string; ALLOWED_ORIGINS?: string; EVOLUTION_URL?: string; EVOLUTION_API_KEY?: string; WHATSAPP_WEBHOOK_SECRET?: string;
   PAYMENTS_WEBHOOK_SECRET?: string; AI_PROVIDER?: string; AI_MODEL?: string; GEMINI_API_KEY?: string; OPENAI_API_KEY?: string; OPENAI_BASE_URL?: string;
+  /** quota global do provedor da plataforma (req/min). Default 8 pra ficar abaixo do tier free do Gemini (10) com margem. */
+  AI_RATE_LIMIT_PER_MIN?: string;
+  /** janela (ms) para agrupar rajadas numa única chamada LLM (debounce da conversa). Default 20000. */
+  AI_REPLY_DEBOUNCE_MS?: string;
   GOOGLE_VISION_API_KEY?: string; LEAD_PEPPER?: string; SCRYPT_N?: string; LOG_SILENT?: string; TRUST_PROXY?: string;
   LASTLINK_CLIENT_ID?: string; LASTLINK_CLIENT_SECRET?: string; LASTLINK_API_URL?: string; LASTLINK_SCOPE?: string; APP_URL?: string;
   /** agenda: conta de serviço do Google (JSON cru ou base64) e endereços das APIs (testes) */
@@ -99,7 +103,7 @@ export function createApp(env: AppEnv, overrides: { whatsapp?: WhatsAppGateway; 
     bridge,
     sessionVault: overrides.sessionVault ?? (env.SESSION_VAULT_URL && env.SESSION_VAULT_TOKEN ? new HttpSessionVault(env.SESSION_VAULT_URL, env.SESSION_VAULT_TOKEN, fetchImpl) : undefined),
     lastlinkFactory: (c) => new LastlinkClient({ baseUrl: (env.LASTLINK_API_URL ?? 'https://api.lastlink.com').replace(/\/+$/, ''), clientId: c.clientId, clientSecret: c.clientSecret, scope: env.LASTLINK_SCOPE ?? 'catalog:write sales:read' }, fetchImpl),
-    llm: new DefaultLLMProviderFactory({ provider: config.aiDefault.provider, model: config.aiDefault.model, geminiKey: env.GEMINI_API_KEY, openaiKey: env.OPENAI_API_KEY, openaiBaseUrl: env.OPENAI_BASE_URL }, repos, cipher, fetchImpl),
+    llm: new DefaultLLMProviderFactory({ provider: config.aiDefault.provider, model: config.aiDefault.model, geminiKey: env.GEMINI_API_KEY, openaiKey: env.OPENAI_API_KEY, openaiBaseUrl: env.OPENAI_BASE_URL, platformRpm: Number(env.AI_RATE_LIMIT_PER_MIN ?? 8) }, repos, cipher, fetchImpl),
     // imagem e áudio do cliente usam o mesmo modelo do Gemini que o chat (o escolhido em AI_MODEL)
     vision: new DefaultImageToTextFactory({ googleVisionKey: env.GOOGLE_VISION_API_KEY, geminiKey: env.GEMINI_API_KEY, model: config.aiDefault.provider === 'gemini' ? config.aiDefault.model : undefined }, repos, cipher, fetchImpl),
     payments: new HmacPaymentGateway(env.PAYMENTS_WEBHOOK_SECRET ?? 'dev-payments-webhook-secret', () => clock.now()),
