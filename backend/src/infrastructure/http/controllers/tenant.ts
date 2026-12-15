@@ -15,7 +15,7 @@ import { listLibrary, uploadLibraryItem, updateLibraryItem, deleteLibraryItem, s
 import { listTags, createTag, deleteTag, setConversationTags } from '../../../application/conversations/tags';
 import { DomainError } from '../../../domain/errors';
 import { getAgenda, updateAgendaRules, setGoogleCalendar, setCalendly, cancelAppointment, bookFromPanel, previewSlots } from '../../../application/agenda/agenda';
-import { listCampaigns, getCampaign, createCampaign, updateCampaign, deleteCampaign, startCampaign, pauseCampaign, resumeCampaign, cancelCampaign, duplicateCampaign, previewAudience, renderSamples, setCustomerOptOut, uploadCampaignList, removeCampaignList, getTimeline } from '../../../application/campaigns/campaigns';
+import { listCampaigns, getCampaign, createCampaign, updateCampaign, deleteCampaign, startCampaign, pauseCampaign, resumeCampaign, cancelCampaign, duplicateCampaign, previewAudience, renderSamples, setCustomerOptOut, uploadCampaignList, removeCampaignList, getTimeline, getLeads } from '../../../application/campaigns/campaigns';
 import { listConversations } from '../../../application/conversations/listConversations';
 import { getConversation } from '../../../application/conversations/getConversation';
 import { markRead } from '../../../application/conversations/markRead';
@@ -334,5 +334,7 @@ export function tenantRoutes(r: Router, d: Deps) {
   r.delete('/campaigns/:id/list', (ctx) => removeCampaignList(d, actorOf(ctx), cid(ctx)), O);
   // linha do tempo do disparo: marcos (começou, pausou, lista enviada…) e envios com a primeira resposta
   r.get('/campaigns/:id/timeline', (ctx) => getTimeline(d, actorOf(ctx), cid(ctx), { before: Number(ctx.query.get('before')) || null, limit: Number(ctx.query.get('limit')) || 30 }), O);
+  // lista completa de leads do disparo (pending + sent + failed + skipped), com filtro por status e paginação
+  r.get('/campaigns/:id/leads', (ctx) => getLeads(d, actorOf(ctx), cid(ctx), { status: ctx.query.get('status'), cursor: ctx.query.get('cursor'), limit: Number(ctx.query.get('limit')) || 50 }), O);
   r.put('/customers/:id/opt-out', (ctx) => setCustomerOptOut(d, actorOf(ctx), String(ctx.params.id).slice(0, 60), parse(s.object({ out: s.boolean() }), ctx.body).out), A);
 }

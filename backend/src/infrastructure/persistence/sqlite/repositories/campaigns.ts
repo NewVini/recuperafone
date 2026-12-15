@@ -88,4 +88,27 @@ export class SqliteCampaignRepository implements P.CampaignRepository {
     return rows.map((r) => ({ ...targetRow(r), customerName: r.customer_name ?? null, optOutAt: r.customer_opt_out ?? null, repliedAt: r.replied_at ?? null, replyText: r.reply_text ?? null }));
   }
   lastSendTo(tenantId: string, customerId: string) { return ((this.db.prepare("SELECT MAX(sent_at) AS t FROM campaign_targets WHERE tenant_id = ? AND customer_id = ? AND status = 'sent'").get(tenantId, customerId) as any)?.t ?? null) as number | null; }
+  leads(campaignId: string, f: { status: E.CampaignTargetStatus | null; limit: number; offset: number }) {
+    // pending primeiro (próximos a receber), depois sent mais recente, depois os outros; nome e telefone do cliente;
+    // repliedAt quando o cliente escreveu depois do envio; optOutAt quando ele pediu para sair.
+    const where = f.status ? "AND t.status = ?" : '';
+    const args: any[] = [campaignId];
+    if (f.status) args.push(f.status);
+    const total = Number((this.db.prepare(`SELECT COUNT(*) AS n FROM campaign_targets t WHERE t.campaign_id = ? ${where}`).get(...args) as any).n);
+    const rows = this.db.prepare(`
+      SELECT t.position, t.customer_id, t.status, t.sent_at, t.conversation_id, t.variant, t.reason,
+        c.name AS customer_name, c.phone AS customer_phone, c.opt_out_at AS customer_opt_out,
+        (SELECT MIN(m.created_at) FROM messages m JOIN conversations v ON v.id = m.conversation_id
+          WHERE v.tenant_id = t.tenant_id AND v.customer_id = t.customer_id AND m.direction = 'in' AND m.kind <> 'reaction' AND t.status = 'sent' AND m.created_at > t.sent_at) AS replied_at
+      FROM campaign_targets t LEFT JOIN customers c ON c.id = t.customer_id AND c.tenant_id = t.tenant_id
+      WHERE t.campaign_id = ? ${where}
+      ORDER BY (t.status = 'pending') DESC, (t.status = 'sent') DESC, t.position ASC
+      LIMIT ? OFFSET ?`).all(...args, f.limit, f.offset) as any[];
+    const items: P.CampaignLeadRow[] = rows.map((r) => ({
+      position: Number(r.position), customerId: r.customer_id, customerName: r.customer_name ?? null, phone: String(r.customer_phone ?? ''),
+      status: r.status, sentAt: r.sent_at ?? null, conversationId: r.conversation_id ?? null,
+      variant: r.variant ?? null, reason: r.reason ?? null, repliedAt: r.replied_at ?? null, optOutAt: r.customer_opt_out ?? null,
+    }));
+    return { items, total };
+  }
 }

@@ -214,6 +214,31 @@ export function getCampaign(d: Deps, actor: Actor, id: string) {
 }
 
 /**
+ * GET /campaigns/:id/leads — lista completa de leads do disparo: próximos a receber (pending), enviados, pulados,
+ * com nome, telefone, status e primeira resposta do cliente. Pagina por offset; filtra por status.
+ */
+export function getLeads(d: Deps, actor: Actor, id: string, i: { status?: string | null; cursor?: string | null; limit?: number } = {}) {
+  const tenantId = tenantOf(actor);
+  const c = campaignOf(d, tenantId, id);
+  const limit = Math.min(Math.max(1, Math.round(Number(i.limit) || 50)), 200);
+  const offset = Math.max(0, Math.round(Number(i.cursor) || 0));
+  const allowed: E.CampaignTargetStatus[] = ['pending', 'sent', 'failed', 'skipped'];
+  const status = i.status && (allowed as string[]).includes(i.status) ? i.status as E.CampaignTargetStatus : null;
+  const r = d.repos.campaigns.leads(c.id, { status, limit: limit + 1, offset });
+  const hasMore = r.items.length > limit;
+  const items = r.items.slice(0, limit).map((x) => ({
+    position: x.position, customerId: x.customerId, name: x.customerName ?? formatIntl(x.phone), phone: formatIntl(x.phone),
+    status: x.status, statusLabel: x.status === 'pending' ? 'Aguardando' : (x.status === 'sent' ? 'Enviada' : (x.status === 'failed' ? 'Não foi' : 'Fora')),
+    sentAt: x.sentAt, conversationId: x.conversationId, variant: x.variant, reason: x.reason ? SKIP_LABEL[x.reason] ?? x.reason : null,
+    repliedAt: x.repliedAt, optedOut: !!x.optOutAt && !!x.sentAt && x.optOutAt >= x.sentAt,
+  }));
+  const counts: Record<string, number> = { all: 0, pending: 0, sent: 0, failed: 0, skipped: 0 };
+  for (const s of allowed) counts[s] = d.repos.campaigns.leads(c.id, { status: s, limit: 0, offset: 0 }).total;
+  counts.all = counts.pending + counts.sent + counts.failed + counts.skipped;
+  return { items, total: r.total, counts, nextCursor: hasMore ? String(offset + limit) : null };
+}
+
+/**
  * GET /campaigns/:id/timeline — linha do tempo do disparo: os marcos (começou, pausou, lista enviada…) e cada envio
  * (com a primeira resposta do cliente). Pagina do mais recente; `before` é o `at` da última linha já mostrada.
  */

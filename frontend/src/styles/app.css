@@ -1526,6 +1526,28 @@ textarea.sa-in{height:auto;padding:8px 10px;resize:vertical;line-height:1.4}
 .dp-tl-reply .sp-label{font-size:11.5px}
 .dp-tl-reply p{margin:0;font-size:13px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
 @media (max-width:1023px){.dp-sent{padding:0 16px 10px}.dp-sent li{grid-template-columns:minmax(0,1fr) auto}.dp-sent .sp-muted{grid-column:1/-1;text-align:left}.dp-foot{bottom:8px}.dp-tl-head .sp-muted{margin-left:0;flex-basis:100%}}
+/* Próximos envios e Lista de leads */
+.dp-upnext{gap:10px}
+.dp-upnext-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.dp-upnext-row{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background:var(--sp-raise);border:1px solid var(--sp-border)}
+.dp-upnext-pos{min-width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;border-radius:7px;background:var(--sp-raise2);color:var(--mu)}
+.dp-upnext-who{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.dp-upnext-who b{font-size:13.5px;font-weight:700;color:var(--tx);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dp-upnext-who .sp-muted{font-size:12.5px}
+.dp-leads{gap:10px}
+.dp-leads-filter{gap:6px}
+.dp-leads-filter .tm-pill .num{margin-left:6px;font-weight:800;color:inherit;opacity:.8}
+.dp-leads-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;max-height:560px;overflow-y:auto}
+.dp-leads-row{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background:var(--sp-raise);border:1px solid var(--sp-border)}
+.dp-leads-pos{min-width:46px;font-size:11px;font-weight:800;color:var(--mu)}
+.dp-leads-who{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.dp-leads-who a,.dp-leads-who b{font-size:13.5px;font-weight:700;color:var(--tx);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dp-leads-who a:hover{text-decoration:underline}
+.dp-leads-meta{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;justify-content:flex-end}
+.dp-leads-meta .sp-muted{font-size:12px}
+.dp-leads-failed{border-color:var(--rd);background:color-mix(in srgb,var(--rd) 6%,var(--sp-raise))}
+.dp-leads-sent{border-color:color-mix(in srgb,var(--ac) 40%,var(--sp-border))}
+@media (max-width:1023px){.dp-leads-row{flex-wrap:wrap}.dp-leads-pos{min-width:unset}.dp-leads-meta{flex-basis:100%;justify-content:flex-start}}
 /* ficha do cliente: recebe disparos */
 .modal label.cu-optin{flex-direction:row;align-items:flex-start;gap:12px;cursor:pointer}
 .cu-optin span{display:flex;flex-direction:column;gap:2px}

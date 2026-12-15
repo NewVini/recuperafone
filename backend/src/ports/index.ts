@@ -272,10 +272,17 @@ export interface CampaignRepository {
   addEvent(e: CampaignEvent): void;
   events(campaignId: string): CampaignEvent[];
   timeline(campaignId: string, limit: number, before: number | null): CampaignTimelineRow[];
+  /** lista completa de leads do disparo (pending + já tratados), com paginação e filtro opcional por status */
+  leads(campaignId: string, filter: { status: E.CampaignTargetStatus | null; limit: number; offset: number }): { items: CampaignLeadRow[]; total: number };
 }
 export interface CampaignListRow { phone: string; name: string | null; line: number }
 export interface CampaignEvent { id: string; campaignId: string; tenantId: string; kind: string; text: string; actor: string | null; at: number }
 export interface CampaignTimelineRow extends E.CampaignTarget { customerName: string | null; optOutAt: number | null; repliedAt: number | null; replyText: string | null }
+export interface CampaignLeadRow {
+  position: number; customerId: string; customerName: string | null; phone: string;
+  status: E.CampaignTargetStatus; sentAt: number | null; conversationId: string | null;
+  variant: number | null; reason: string | null; repliedAt: number | null; optOutAt: number | null;
+}
 
 export interface JobRepository {
   insert(j: E.Job): void; due(now: number, limit: number): E.Job[]; markRunning(id: string): boolean; complete(id: string): void; fail(id: string, err: string, retryAt: number | null): void;

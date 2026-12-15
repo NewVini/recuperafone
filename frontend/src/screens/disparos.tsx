@@ -455,8 +455,110 @@ function DetailRest({ c }: { c: any }) {
       <div className="sp-card-head"><h2>{c.messages.length > 1 ? `Mensagem (${c.messages.length} versões)` : 'Mensagem'}</h2><span className="sp-muted">Até {c.pace.dailyLimit} por dia em cada chip · das {hhmm(c.pace.windowStart)} às {hhmm(c.pace.windowEnd)} · {c.pace.days.map((d: number) => DAYS[d]).join(', ')}</span></div>
       {c.messages.map((m: string, i: number) => <div key={i} className="dp-bubble"><p>{m}</p></div>)}
     </section>
+    <UpNext c={c} />
+    <Leads c={c} />
     <Timeline c={c} />
   </>;
+}
+
+// ---------- próximos envios ----------
+function UpNext({ c }: { c: any }) {
+  const q = useAsync(() => get(`/campaigns/${c.id}/leads?status=pending&limit=10`), [c.id, c.status, c.nextAt]);
+  useEventReload((e: any) => e.type === 'CampaignUpdated' && e.data?.campaignId === c.id, () => { void q.reload(true); });
+  const items: any[] = q.data?.items ?? [];
+  const pending = q.data?.counts?.pending ?? 0;
+  return (
+    <section className="sp-card dp-upnext" aria-label="Próximos envios">
+      <div className="sp-card-head">
+        <h2>Próximos envios</h2>
+        <span className="sp-muted">
+          {c.status === 'running'
+            ? (c.waitReason ? <><b>{c.waitReason}</b>{c.nextAt ? ` · volta ${when(c.nextAt)}` : ''}</> : c.nextAt ? <>Próxima mensagem <b>{when(c.nextAt)}</b></> : 'Mandando…')
+            : c.status === 'paused' ? 'Disparo pausado' : c.status === 'done' ? 'Disparo concluído' : c.status === 'canceled' ? 'Disparo cancelado' : ''}
+          {pending ? ` · ${fmt(pending)} ${pending === 1 ? 'aguardando' : 'aguardando'}` : ''}
+        </span>
+      </div>
+      {items.length ? (
+        <ol className="dp-upnext-list">
+          {items.map((it, i) => (
+            <li key={it.customerId} className="dp-upnext-row">
+              <span className="dp-upnext-pos">{i + 1}</span>
+              <div className="dp-upnext-who">
+                <b>{it.name}</b>
+                <span className="sp-muted">{it.phone}</span>
+              </div>
+              <span className="sp-chip muted">Aguardando</span>
+            </li>
+          ))}
+        </ol>
+      ) : <p className="sp-note">{pending ? 'Carregando…' : 'Nenhum envio pendente.'}</p>}
+    </section>
+  );
+}
+
+// ---------- lista completa de leads ----------
+const LEAD_FILTERS: { key: string; label: string }[] = [
+  { key: 'all', label: 'Todos' },
+  { key: 'pending', label: 'Aguardando' },
+  { key: 'sent', label: 'Enviadas' },
+  { key: 'failed', label: 'Não foram' },
+  { key: 'skipped', label: 'Fora' },
+];
+const LEAD_STATUS_CHIP: Record<string, string> = { pending: 'muted', sent: 'ok', failed: 'bad', skipped: 'muted' };
+function Leads({ c }: { c: any }) {
+  const [filter, setFilter] = useState<string>('all');
+  const q = useAsync(() => get(`/campaigns/${c.id}/leads?limit=50${filter !== 'all' ? `&status=${filter}` : ''}`), [c.id, filter]);
+  useEventReload((e: any) => e.type === 'CampaignUpdated' && e.data?.campaignId === c.id, () => { void q.reload(true); });
+  const [extra, setExtra] = useState<any[]>([]);
+  const [nextCursor, setNextCursor] = useState<string | null>(null);
+  const [more, setMore] = useState(false);
+  useEffect(() => { setExtra([]); setNextCursor(q.data?.nextCursor ?? null); }, [q.data, filter]);
+  const loadMore = async () => {
+    if (!nextCursor) return; setMore(true);
+    try { const r = await get(`/campaigns/${c.id}/leads?limit=50${filter !== 'all' ? `&status=${filter}` : ''}&cursor=${nextCursor}`); setExtra((e) => [...e, ...(r.items ?? [])]); setNextCursor(r.nextCursor ?? null); }
+    finally { setMore(false); }
+  };
+  const counts = q.data?.counts ?? { all: 0, pending: 0, sent: 0, failed: 0, skipped: 0 };
+  const items: any[] = [...(q.data?.items ?? []), ...extra];
+  return (
+    <section className="sp-card dp-leads" aria-label="Lista de leads">
+      <div className="sp-card-head">
+        <h2>Lista de leads</h2>
+        <span className="sp-muted">Todos os contatos deste disparo · {fmt(counts.all)} no total</span>
+      </div>
+      <div className="tm-pills dp-leads-filter" role="tablist" aria-label="Filtrar por status">
+        {LEAD_FILTERS.map((f) => (
+          <button key={f.key} type="button" role="tab" aria-selected={filter === f.key} className={`tm-pill${filter === f.key ? ' on' : ''}`} onClick={() => setFilter(f.key)}>
+            {f.label} <b className="num">{fmt(counts[f.key] ?? 0)}</b>
+          </button>
+        ))}
+      </div>
+      {q.error ? <p className="tm-err" role="alert">{q.error.message}</p>
+        : !q.data ? <p className="sp-note">Carregando…</p>
+        : items.length ? <>
+          <ol className="dp-leads-list">
+            {items.map((it) => (
+              <li key={`${it.position}:${it.customerId}`} className={`dp-leads-row dp-leads-${it.status}`}>
+                <span className="dp-leads-pos">#{it.position + 1}</span>
+                <div className="dp-leads-who">
+                  {it.conversationId ? <a href={`#/conversas/${it.conversationId}`}>{it.name}</a> : <b>{it.name}</b>}
+                  <span className="sp-muted">{it.phone}</span>
+                </div>
+                <div className="dp-leads-meta">
+                  <span className={`sp-chip ${LEAD_STATUS_CHIP[it.status] ?? 'muted'}`}>{it.statusLabel}</span>
+                  {it.sentAt ? <span className="sp-muted">{when(it.sentAt)}</span> : null}
+                  {it.variant != null && c.messages.length > 1 ? <span className="sp-muted">v{it.variant + 1}</span> : null}
+                  {it.repliedAt ? <span className="sp-chip info">Respondeu {when(it.repliedAt)}</span> : null}
+                  {it.optedOut ? <span className="sp-chip warn">Pediu para sair</span> : null}
+                  {it.reason ? <span className="sp-muted">{it.reason}</span> : null}
+                </div>
+              </li>
+            ))}
+          </ol>
+          {nextCursor ? <button type="button" className="sp-btn sm" disabled={more} onClick={() => void loadMore()}>{more ? 'Carregando…' : 'Mostrar mais'}</button> : null}
+        </> : <p className="sp-note">Nenhum lead {filter === 'all' ? '' : `com o status "${LEAD_FILTERS.find((f) => f.key === filter)?.label.toLowerCase()}"`}.</p>}
+    </section>
+  );
 }
 
 // ---------- linha do tempo ----------
