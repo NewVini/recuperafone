@@ -12,6 +12,9 @@ import { nextOpening } from '../../domain/businessHours';
 import { readPauseMs } from '../../domain/humanize';
 import { sendOutbound, addMessage, chipOf } from '../conversations/ops';
 import { SEGMENT_LABEL } from '../presenters';
+import { parseCsv } from '../../domain/csv';
+import { normalizeE164, formatIntl } from '../../domain/phone';
+import { LIST_LIMITS, mapContactColumns } from '../../domain/campaign';
 
 /**
  * Disparos: a dona escreve a mensagem (com versões e trechos sorteados), escolhe para quem vai e o ritmo; o worker
@@ -65,9 +68,19 @@ function selectAudience(d: Deps, tenantId: string, a: CampaignAudience, pace: Ca
 }
 
 /** POST /campaigns/audience — quantos recebem (e quantos ficam de fora, por quê) e quanto tempo leva. */
-export function previewAudience(d: Deps, actor: Actor, i: { audience?: Partial<CampaignAudience>; pace?: Partial<CampaignPace> }) {
+export function previewAudience(d: Deps, actor: Actor, i: { audience?: Partial<CampaignAudience>; pace?: Partial<CampaignPace>; campaignId?: string }) {
   const tenantId = tenantOf(actor);
   const a = sanitizeAudience(i.audience); const pace = sanitizePace(i.pace);
+  if (a.source === 'list' && i.campaignId) {
+    const c = campaignOf(d, tenantId, i.campaignId);
+    const lp = listAudience(d, tenantId, c.id, pace);
+    const chips = Math.max(1, d.repos.instances.listByTenant(tenantId).length);
+    return {
+      count: lp.ok.length, list: true, newContacts: lp.ok.filter((x) => !x.customer).length,
+      excluded: Object.entries(lp.out).map(([k, n]) => ({ key: k, label: SKIP_LABEL[k] ?? k, count: n })).sort((x, y) => y.count - x.count),
+      sample: lp.ok.slice(0, 6).map((x) => x.customer?.name ?? x.row.name ?? formatIntl(x.row.phone)), chips, estimateDays: estimateDays(lp.ok.length, chips, pace),
+    };
+  }
   const { ok, out, primary } = selectAudience(d, tenantId, a, pace);
   const chips = new Set(ok.map((r) => r.instanceId ?? primary ?? ''));
   return {
@@ -76,6 +89,83 @@ export function previewAudience(d: Deps, actor: Actor, i: { audience?: Partial<C
     sample: ok.slice(0, 6).map((r) => r.customer.name),
     chips: chips.size, estimateDays: estimateDays(ok.length, chips.size, pace),
   };
+}
+
+// ---------- lista CSV ----------
+/** Contatos da lista que recebem (e os que ficam de fora, por quê). Cliente que ainda não existe é criado ao começar. */
+function listAudience(d: Deps, tenantId: string, campaignId: string, pace: CampaignPace) {
+  const now = d.clock.now();
+  const ok: { row: { phone: string; name: string | null }; customer: E.Customer | null }[] = []; const out: Record<string, number> = {};
+  for (const row of d.repos.campaigns.listRows(campaignId)) {
+    const cu = d.repos.customers.getByPhone(tenantId, row.phone);
+    const last = cu ? d.repos.campaigns.lastSendTo(tenantId, cu.id) : null;
+    const why = cu?.optOutAt ? 'optOut' : pace.skipRecentDays > 0 && last && last > now - pace.skipRecentDays * DAY ? 'recent' : null;
+    if (why) out[why] = (out[why] ?? 0) + 1; else ok.push({ row, customer: cu });
+  }
+  return { ok, out };
+}
+
+/**
+ * POST /campaigns/:id/list — a dona envia uma lista CSV (telefone e nome) para este disparo. Acha as colunas pelo
+ * cabeçalho (ou pelo conteúdo), valida os números (DDD do Brasil quando faltar o 55), tira repetidos e conta quem já
+ * pediu para sair. A lista troca a anterior; a confirmação de consentimento volta a ser pedida.
+ */
+export function uploadCampaignList(d: Deps, actor: Actor, id: string, i: { csv: string; fileName?: string }) {
+  const tenantId = tenantOf(actor);
+  const c = campaignOf(d, tenantId, id);
+  if (c.status !== 'draft') throw new DomainError('CONFLICT', 'A lista só pode ser trocada antes de o disparo começar');
+  const rows = parseCsv(String(i.csv ?? ''));
+  if (!rows.length) throw invalid('A lista está vazia');
+  const map = mapContactColumns(rows);
+  const body = map.header ? rows.slice(1) : rows;
+  if (body.length > LIST_LIMITS.maxRows) throw invalid(`A lista tem ${body.length} linhas: o máximo por disparo é ${LIST_LIMITS.maxRows}`);
+  const seen = new Set<string>(); const valid: { phone: string; name: string | null; line: number }[] = [];
+  const invalidRows: { line: number; value: string }[] = []; let duplicates = 0;
+  body.forEach((r, k) => {
+    const line = k + (map.header ? 2 : 1);
+    const raw = String(r[map.phone] ?? '').trim();
+    const phone = normalizeE164(raw.replace(/[^\d+]/g, ''));
+    if (!phone) { if (raw || r.some((x) => x.trim())) invalidRows.push({ line, value: raw.slice(0, 40) || '(vazio)' }); return; }
+    if (seen.has(phone)) { duplicates++; return; }
+    seen.add(phone);
+    const name = map.name != null ? String(r[map.name] ?? '').replace(/[\u0000-\u001f]/g, '').trim().slice(0, 80) || null : null;
+    valid.push({ phone, name, line });
+  });
+  if (!valid.length) throw invalid('Nenhum telefone válido na lista. Use uma coluna "telefone" com DDD (ex.: 11 99999-0000).');
+  const fileName = String(i.fileName ?? '').replace(/[\u0000-\u001f]/g, '').trim().slice(0, 120) || 'lista.csv';
+  let existing = 0; let optedOut = 0;
+  for (const v of valid) { const cu = d.repos.customers.getByPhone(tenantId, v.phone); if (cu) { existing++; if (cu.optOutAt) optedOut++; } }
+  d.uow.transaction(() => {
+    d.repos.campaigns.replaceList(c.id, tenantId, valid);
+    c.audience = { ...c.audience, source: 'list', listName: fileName, listConsent: false };
+    // lista com contatos novos começa no ritmo calmo (chip conversando com quem nunca falou com ele é o maior risco)
+    if (valid.length - existing > 0 && c.pace.dailyLimit > LIST_LIMITS.maxNewPerDay) c.pace = { ...c.pace, dailyLimit: 20, gapMinS: Math.max(c.pace.gapMinS, 240), gapMaxS: Math.max(c.pace.gapMaxS, 600) };
+    save(d, c);
+    logEvent(d, c, 'list', `Lista "${fileName}" enviada: ${valid.length} contatos válidos${duplicates ? `, ${duplicates} repetidos` : ''}${invalidRows.length ? `, ${invalidRows.length} inválidos` : ''}`, actor);
+  });
+  audit(d, actor, 'campaign.list', c.id, { valid: valid.length, invalid: invalidRows.length });
+  return {
+    ...dto(d, c),
+    summary: {
+      fileName, rows: body.length, valid: valid.length, existing, newContacts: valid.length - existing, duplicates, optedOut,
+      invalid: invalidRows.length, invalidSample: invalidRows.slice(0, 8), columns: { header: map.header, phone: map.phone, name: map.name },
+      sample: valid.slice(0, 5).map((v) => ({ name: v.name, phone: formatIntl(v.phone) })),
+    },
+  };
+}
+
+/** DELETE /campaigns/:id/list — volta a usar os filtros da base de clientes. */
+export function removeCampaignList(d: Deps, actor: Actor, id: string) {
+  const tenantId = tenantOf(actor);
+  const c = campaignOf(d, tenantId, id);
+  if (c.status !== 'draft') throw new DomainError('CONFLICT', 'A lista só pode ser trocada antes de o disparo começar');
+  d.uow.transaction(() => {
+    d.repos.campaigns.replaceList(c.id, tenantId, []);
+    c.audience = { ...c.audience, source: 'base', listName: null, listConsent: false };
+    save(d, c);
+    logEvent(d, c, 'list', 'Lista removida: o disparo volta a usar os clientes da base', actor);
+  });
+  return dto(d, c);
 }
 
 // ---------- disparos ----------
@@ -87,9 +177,14 @@ function campaignOf(d: Deps, tenantId: string, id: string) {
 function dto(d: Deps, c: E.Campaign) {
   const stats = d.repos.campaigns.stats(c.id, dayStart(d.clock.now(), d.config.tzOffsetMin));
   return { id: c.id, name: c.name, status: c.status, statusLabel: STATUS_LABEL[c.status], messages: c.messages, optOutHint: c.optOutHint, audience: c.audience, pace: c.pace,
+    list: c.audience.source === 'list' ? { name: c.audience.listName, count: d.repos.campaigns.listCount(c.id), consent: c.audience.listConsent } : null,
     createdAt: c.createdAt, updatedAt: c.updatedAt, startedAt: c.startedAt, finishedAt: c.finishedAt, nextAt: c.status === 'running' ? c.nextAt : null, waitReason: c.status === 'running' ? c.waitReason : null, stats };
 }
 function publish(d: Deps, c: E.Campaign) { d.events.publish({ type: 'CampaignUpdated', tenantId: c.tenantId, campaignId: c.id, status: c.status, at: d.clock.now() }); }
+/** Marco da linha do tempo do disparo (começou, pausou, lista enviada…). */
+function logEvent(d: Deps, c: E.Campaign, kind: string, text: string, actor?: Actor | null) {
+  d.repos.campaigns.addEvent({ id: d.ids.next('cev'), campaignId: c.id, tenantId: c.tenantId, kind, text: text.slice(0, 300), actor: actor?.name ?? null, at: d.clock.now() });
+}
 function save(d: Deps, c: E.Campaign) { c.updatedAt = d.clock.now(); d.repos.campaigns.update(c); publish(d, c); }
 
 /** GET /campaigns — disparos da loja e o que o editor precisa (filas, etiquetas, chips, ritmos prontos). */
@@ -116,6 +211,28 @@ export function getCampaign(d: Deps, actor: Actor, id: string) {
     return { customerId: t.customerId, name: cu?.name ?? 'Cliente removido', conversationId: t.conversationId, status: t.status, sentAt: t.sentAt, reason: t.reason ? SKIP_LABEL[t.reason] ?? t.reason : null };
   });
   return { ...dto(d, c), recent };
+}
+
+/**
+ * GET /campaigns/:id/timeline — linha do tempo do disparo: os marcos (começou, pausou, lista enviada…) e cada envio
+ * (com a primeira resposta do cliente). Pagina do mais recente; `before` é o `at` da última linha já mostrada.
+ */
+export function getTimeline(d: Deps, actor: Actor, id: string, i: { before?: number | null; limit?: number } = {}) {
+  const tenantId = tenantOf(actor);
+  const c = campaignOf(d, tenantId, id);
+  const limit = Math.min(Math.max(1, Math.round(Number(i.limit) || 30)), 100);
+  const before = Number.isFinite(Number(i.before)) && Number(i.before) > 0 ? Number(i.before) : null;
+  const events = before == null ? d.repos.campaigns.events(c.id).map((e) => ({ type: 'event' as const, id: e.id, at: e.at, kind: e.kind, text: e.text, actor: e.actor })) : [];
+  const sends = d.repos.campaigns.timeline(c.id, limit + 1, before).map((t) => ({
+    type: 'send' as const, id: `${t.campaignId}:${t.customerId}`, at: t.sentAt ?? 0, customerId: t.customerId,
+    name: t.customerName ?? 'Cliente removido', conversationId: t.conversationId, status: t.status, source: t.source ?? 'base',
+    reason: t.reason ? SKIP_LABEL[t.reason] ?? t.reason : null,
+    repliedAt: t.repliedAt, replyText: t.replyText ? t.replyText.slice(0, 200) : null,
+    optedOut: !!t.optOutAt && !!t.sentAt && t.optOutAt >= t.sentAt,
+  }));
+  const hasMore = sends.length > limit;
+  const trimmed = hasMore ? sends.slice(0, limit) : sends;
+  return { events, sends: trimmed, nextBefore: hasMore ? trimmed[trimmed.length - 1]?.at ?? null : null };
 }
 
 type Input = { name?: string; messages?: string[]; optOutHint?: boolean; audience?: Partial<CampaignAudience>; pace?: Partial<CampaignPace> };
@@ -164,26 +281,55 @@ export function startCampaign(d: Deps, actor: Actor, id: string) {
   const problem = messageProblems(c.messages);
   if (problem) throw invalid(problem);
   if (!d.repos.instances.listByTenant(tenantId).length) throw new DomainError('CONFLICT', 'Conecte um chip do WhatsApp antes de disparar');
-  const { ok, primary } = selectAudience(d, tenantId, c.audience, c.pace);
-  if (!ok.length) throw invalid('Ninguém recebe com esse público: mude os filtros');
-  // ordem sorteada (não sai em ordem alfabética nem de cadastro)
-  const order = ok.map((r) => ({ r, k: Math.random() })).sort((a, b) => a.k - b.k).map((x) => x.r);
+  const primary = d.repos.instances.listByTenant(tenantId)[0]?.id ?? null;
   const now = d.clock.now();
+  const targets = c.audience.source === 'list' ? listTargets(d, tenantId, c, primary) : baseTargets(d, tenantId, c);
+  if (!targets.length) throw invalid(c.audience.source === 'list' ? 'Nenhum contato da lista recebe (todos saíram ou já receberam recentemente)' : 'Ninguém recebe com esse público: mude os filtros');
+  const total = targets.length;
   d.uow.transaction(() => {
-    d.repos.campaigns.addTargets(order.map((r, n) => ({ campaignId: c.id, tenantId, customerId: r.customer.id, conversationId: r.conversationId, instanceId: r.instanceId ?? primary,
-      position: n, status: 'pending', sentAt: null, messageId: null, variant: null, reason: null })));
+    d.repos.campaigns.addTargets(targets);
     c.status = 'running'; c.startedAt = now; c.nextAt = now; c.waitReason = null;
     c.sentSinceBreak = 0; c.breakEvery = LIMITS.breakEvery[0] + Math.floor(Math.random() * (LIMITS.breakEvery[1] - LIMITS.breakEvery[0] + 1));
     save(d, c);
+    logEvent(d, c, 'started', c.audience.source === 'list' ? `Disparo começou para ${total} contatos da lista` : `Disparo começou para ${total} clientes`, actor);
   });
-  audit(d, actor, 'campaign.started', c.id, { targets: order.length });
+  audit(d, actor, 'campaign.started', c.id, { targets: total, source: c.audience.source });
   return dto(d, c);
+}
+
+function baseTargets(d: Deps, tenantId: string, c: E.Campaign): E.CampaignTarget[] {
+  const { ok, primary } = selectAudience(d, tenantId, c.audience, c.pace);
+  const order = ok.map((r) => ({ r, k: Math.random() })).sort((a, b) => a.k - b.k).map((x) => x.r);
+  return order.map((r, n) => ({ campaignId: c.id, tenantId, customerId: r.customer.id, conversationId: r.conversationId, instanceId: r.instanceId ?? primary,
+    position: n, status: 'pending', sentAt: null, messageId: null, variant: null, reason: null, source: 'base' }));
+}
+function listTargets(d: Deps, tenantId: string, c: E.Campaign, primary: string | null): E.CampaignTarget[] {
+  if (!c.audience.listConsent) throw new DomainError('CONFLICT', 'Confirme que os contatos da lista aceitaram receber mensagens da loja');
+  const now = d.clock.now();
+  const DAY = 86_400_000;
+  const prepared: { customerId: string; conversationId: string | null; instanceId: string | null }[] = [];
+  for (const row of d.repos.campaigns.listRows(c.id)) {
+    let cu = d.repos.customers.getByPhone(tenantId, row.phone);
+    if (!cu) {
+      cu = { id: d.ids.next('cus'), tenantId, phone: row.phone, name: row.name?.slice(0, 80) || formatIntl(row.phone), email: null, city: null, tags: [], aiSummary: null, totalSpentCents: 0, ordersCount: 0, firstSeenAt: now, lastInteractionAt: now, lastTopic: null, segment: 'sem', queueKey: null, preferences: null, seq: d.repos.customers.nextSeq(tenantId), aiSuggestion: null, source: `Lista do disparo "${c.name}"`.slice(0, 120), waJid: null };
+      d.repos.customers.insert(cu);
+    }
+    if (cu.optOutAt) continue;
+    const last = d.repos.campaigns.lastSendTo(tenantId, cu.id);
+    if (c.pace.skipRecentDays > 0 && last && last > now - c.pace.skipRecentDays * DAY) continue;
+    const conv = d.repos.conversations.openByCustomer(tenantId, cu.id);
+    prepared.push({ customerId: cu.id, conversationId: conv?.id ?? null, instanceId: conv?.instanceId ?? null });
+  }
+  const order = prepared.map((p) => ({ p, k: Math.random() })).sort((a, b) => a.k - b.k).map((x) => x.p);
+  return order.map((p, n) => ({ campaignId: c.id, tenantId, customerId: p.customerId, conversationId: p.conversationId, instanceId: p.instanceId ?? primary,
+    position: n, status: 'pending', sentAt: null, messageId: null, variant: null, reason: null, source: 'list' }));
 }
 
 export function pauseCampaign(d: Deps, actor: Actor, id: string) {
   const c = campaignOf(d, tenantOf(actor), id);
   if (c.status !== 'running') throw new DomainError('CONFLICT', 'Este disparo não está enviando');
   c.status = 'paused'; c.waitReason = null; save(d, c);
+  logEvent(d, c, 'paused', 'Disparo pausado', actor);
   audit(d, actor, 'campaign.paused', c.id);
   return dto(d, c);
 }
@@ -192,13 +338,14 @@ export function resumeCampaign(d: Deps, actor: Actor, id: string) {
   if (c.status !== 'paused') throw new DomainError('CONFLICT', 'Este disparo não está pausado');
   // volta devagar: o primeiro envio depois da pausa também espera um intervalo
   c.status = 'running'; c.nextAt = d.clock.now() + c.pace.gapMinS * 1000; c.waitReason = null; save(d, c);
+  logEvent(d, c, 'resumed', 'Disparo retomado', actor);
   audit(d, actor, 'campaign.resumed', c.id);
   return dto(d, c);
 }
 export function cancelCampaign(d: Deps, actor: Actor, id: string) {
   const c = campaignOf(d, tenantOf(actor), id);
   if (c.status !== 'running' && c.status !== 'paused') throw new DomainError('CONFLICT', 'Só dá para cancelar um disparo em andamento');
-  d.uow.transaction(() => { d.repos.campaigns.skipPending(c.id, 'canceled'); c.status = 'canceled'; c.finishedAt = d.clock.now(); c.nextAt = null; save(d, c); });
+  d.uow.transaction(() => { d.repos.campaigns.skipPending(c.id, 'canceled'); c.status = 'canceled'; c.finishedAt = d.clock.now(); c.nextAt = null; save(d, c); logEvent(d, c, 'canceled', 'Disparo cancelado: quem ainda não recebeu fica de fora', actor); });
   audit(d, actor, 'campaign.canceled', c.id);
   return dto(d, c);
 }
@@ -246,11 +393,21 @@ async function sendOne(d: Deps, c: E.Campaign, t: E.CampaignTarget, tenant: E.Te
   const cu = d.repos.customers.get(c.tenantId, t.customerId);
   if (!cu) return skip('removed');
   if (cu.optOutAt) return skip('optOut');
-  // a conversa aberta do cliente (ou a última, reaberta: a resposta dele cai junto do disparo e a IA tem o contexto)
-  const conv = d.repos.conversations.openByCustomer(c.tenantId, cu.id) ?? (t.conversationId ? d.repos.conversations.get(c.tenantId, t.conversationId) : null);
+  // a conversa aberta do cliente (ou a última, reaberta: a resposta dele cai junto do disparo e a IA tem o contexto);
+  // lista CSV: se o contato ainda não tem conversa com a loja, a primeira sai abrindo uma conversa nova por este disparo.
+  let conv = d.repos.conversations.openByCustomer(c.tenantId, cu.id) ?? (t.conversationId ? d.repos.conversations.get(c.tenantId, t.conversationId) : null);
+  let isNewConv = false;
+  if (!conv && t.source === 'list') {
+    const chip = chipOf(d, c.tenantId, t.instanceId);
+    if (!chip) return skip('noConversation');
+    // conversa nova aberta pela própria mensagem do disparo: lastMessageAt = 0 para a regra "está conversando" não disparar
+    conv = { id: d.ids.next('c'), tenantId: c.tenantId, customerId: cu.id, queueKey: null, assignedTo: 'ai', recoveryStatus: 'none', everInRecovery: false, unread: 0, lastMessageAt: 0, lastInboundAt: null, lastInboundText: null, closedAt: null, productId: null, createdAt: now, statusNote: null, topic: null, outcome: null, queueEnteredAt: null, recoveryStartedAt: null, importedAt: null, instanceId: chip.id };
+    d.repos.conversations.insert(conv);
+    isNewConv = true;
+  }
   if (!conv) return skip('noConversation');
   if (conv.importedAt) return skip('imported');
-  if (conv.lastMessageAt > now - TALKING_MS) return skip('talking');
+  if (!isNewConv && conv.lastMessageAt > now - TALKING_MS) return skip('talking');
   const last = d.repos.campaigns.lastSendTo(c.tenantId, cu.id);
   if (c.pace.skipRecentDays > 0 && last && last > now - c.pace.skipRecentDays * DAY) return skip('recent');
   if (conv.closedAt) { conv.closedAt = null; d.repos.conversations.update(conv); }
@@ -262,7 +419,9 @@ async function sendOne(d: Deps, c: E.Campaign, t: E.CampaignTarget, tenant: E.Te
 }
 
 function finish(d: Deps, c: E.Campaign) {
+  const s = d.repos.campaigns.stats(c.id, dayStart(d.clock.now(), d.config.tzOffsetMin));
   c.status = 'done'; c.finishedAt = d.clock.now(); c.nextAt = null; c.waitReason = null; save(d, c);
+  logEvent(d, c, 'done', `Disparo concluído: ${s.sent} enviadas${s.failed ? `, ${s.failed} não foram` : ''}${s.skipped ? `, ${s.skipped} ficaram de fora` : ''}`);
   audit(d, null, 'campaign.done', c.id, {}, c.tenantId);
 }
 function wait(d: Deps, c: E.Campaign, at: number, reason: string | null) {

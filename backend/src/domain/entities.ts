@@ -83,6 +83,8 @@ export type CampaignTargetStatus = 'pending' | 'sent' | 'failed' | 'skipped';
 export interface CampaignTarget {
   campaignId: string; tenantId: string; customerId: string; conversationId: string | null; instanceId: string | null; position: number;
   status: CampaignTargetStatus; sentAt: number | null; messageId: string | null; variant: number | null; reason: string | null;
+  /** 'base' = cliente que já conversou com a loja; 'list' = veio da lista CSV enviada para o disparo */
+  source?: 'base' | 'list';
 }
 export interface CustomerNote { id: string; tenantId: string; customerId: string; authorId: string | null; authorName: string; text: string; createdAt: number }
 

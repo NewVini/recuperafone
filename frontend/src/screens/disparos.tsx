@@ -151,6 +151,98 @@ function List({ data, reload }: { data: any; reload: () => void }) {
   </>;
 }
 
+// ---------- lista CSV ----------
+const upload = <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="17 8 12 3 7 8" /><line x1="12" y1="3" x2="12" y2="15" /></svg>;
+
+function readFile(file: File): Promise<string> {
+  return new Promise((ok, no) => { const r = new FileReader(); r.onerror = () => no(new Error('Não conseguimos ler o arquivo')); r.onload = () => ok(String(r.result ?? '')); r.readAsText(file, 'utf-8'); });
+}
+
+function Summary({ s }: { s: any }) {
+  return (
+    <div className="dp-list-sum">
+      <ul>
+        <li><b className="num">{fmt(s.valid)}</b> {s.valid === 1 ? 'contato válido' : 'contatos válidos'}</li>
+        {s.newContacts ? <li><b className="num">{fmt(s.newContacts)}</b> {s.newContacts === 1 ? 'é novo' : 'são novos'} (ainda não estão na base)</li> : null}
+        {s.existing ? <li><b className="num">{fmt(s.existing)}</b> {s.existing === 1 ? 'já está na base' : 'já estão na base'}</li> : null}
+        {s.duplicates ? <li><b className="num">{fmt(s.duplicates)}</b> {s.duplicates === 1 ? 'repetido' : 'repetidos'}</li> : null}
+        {s.invalid ? <li className="dp-bad"><b className="num">{fmt(s.invalid)}</b> {s.invalid === 1 ? 'telefone inválido' : 'telefones inválidos'}</li> : null}
+        {s.optedOut ? <li><b className="num">{fmt(s.optedOut)}</b> {s.optedOut === 1 ? 'pediu para não receber' : 'pediram para não receber'}</li> : null}
+      </ul>
+      {s.sample?.length ? <p className="sp-muted">Ex.: {s.sample.map((x: any) => x.name ? `${x.name} (${x.phone})` : x.phone).join(', ')}</p> : null}
+      {s.invalidSample?.length ? <details className="dp-list-bad"><summary>Ver linhas inválidas</summary><ul>{s.invalidSample.map((r: any) => <li key={r.line}>Linha {r.line}: <code>{r.value}</code></li>)}</ul></details> : null}
+    </div>
+  );
+}
+
+/** Upload CSV + resumo + consentimento (somente rascunho). A lista fica gravada no backend; o campo audience.listConsent exige o aceite. */
+function ListUpload({ c, onChanged }: { c: any; onChanged: () => void }) {
+  const { toast } = useSession();
+  const [busy, setBusy] = useState(false);
+  const [drag, setDrag] = useState(false);
+  const [summary, setSummary] = useState<any>(null);
+  const [consent, setConsent] = useState<boolean>(!!c.list?.consent);
+  const [err, setErr] = useState('');
+  const inputRef = useRef<HTMLInputElement | null>(null);
+
+  const send = async (file: File) => {
+    if (!file) return;
+    setBusy(true); setErr('');
+    try {
+      const text = await readFile(file);
+      const r = await post(`/campaigns/${c.id}/list`, { csv: text, fileName: file.name });
+      setSummary(r.summary);
+      setConsent(!!r.audience?.listConsent);
+      toast(`Lista "${r.summary.fileName}" enviada: ${r.summary.valid} contatos válidos`);
+      onChanged();
+    } catch (x: any) { setErr(x.message); toast(x.message, true); } finally { setBusy(false); }
+  };
+  const remove = async () => {
+    if (!confirm('Tirar a lista? O disparo volta a usar os clientes da base.')) return;
+    setBusy(true); setErr('');
+    try { await del(`/campaigns/${c.id}/list`); setSummary(null); setConsent(false); toast('Lista removida'); onChanged(); }
+    catch (x: any) { setErr(x.message); toast(x.message, true); } finally { setBusy(false); }
+  };
+  const toggleConsent = async () => {
+    const next = !consent; setConsent(next); setErr('');
+    try { await patch(`/campaigns/${c.id}`, { audience: { ...c.audience, listConsent: next } }); onChanged(); }
+    catch (x: any) { setErr(x.message); setConsent(!next); }
+  };
+  const list = c.list;
+  return (
+    <div className="dp-list-up">
+      <div
+        className={`dp-drop${drag ? ' on' : ''}${busy ? ' busy' : ''}`}
+        onDragOver={(e) => { e.preventDefault(); setDrag(true); }}
+        onDragLeave={() => setDrag(false)}
+        onDrop={(e) => { e.preventDefault(); setDrag(false); const f = e.dataTransfer.files?.[0]; if (f) void send(f); }}
+        onClick={() => inputRef.current?.click()}
+        onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); inputRef.current?.click(); } }}
+        role="button" tabIndex={0} aria-label="Enviar lista CSV"
+      >
+        <input ref={inputRef} type="file" accept=".csv,text/csv,text/plain" hidden onChange={(e: any) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) void send(f); }} />
+        <span className="dp-drop-ic">{upload}</span>
+        {list ? <>
+          <b>{list.name}</b>
+          <span className="sp-muted">{fmt(list.count)} {list.count === 1 ? 'contato na lista' : 'contatos na lista'} · clique para trocar</span>
+        </> : <>
+          <b>Envie a lista CSV</b>
+          <span className="sp-muted">Arraste um arquivo .csv aqui, ou clique para escolher. Formato: uma coluna com o telefone (com DDD), outra com o nome.</span>
+        </>}
+      </div>
+      {err ? <p className="tm-err" role="alert">{err}</p> : null}
+      {summary ? <Summary s={summary} /> : null}
+      {list ? <>
+        <label className="tm-switch">
+          <button type="button" role="switch" aria-checked={consent} className={`tm-sw${consent ? ' on' : ''}`} onClick={toggleConsent} disabled={busy}><i /></button>
+          <span><b>Estes contatos aceitaram receber mensagens da loja</b><small>Obrigatório para começar. Mensagens não autorizadas são o que mais bloqueia chip.</small></span>
+        </label>
+        <button type="button" className="sp-link" onClick={remove} disabled={busy}>Tirar a lista</button>
+      </> : null}
+    </div>
+  );
+}
+
 // ---------- editor ----------
 function Editor({ c, opts, onChanged, onDone }: { c: any; opts: any; onChanged: () => void; onDone?: () => void }) {
   const { toast } = useSession();
@@ -166,8 +258,13 @@ function Editor({ c, opts, onChanged, onDone }: { c: any; opts: any; onChanged: 
   const refs = useRef<(HTMLTextAreaElement | null)[]>([]);
   const L = opts.limits;
 
-  const audKey = useDebounced(JSON.stringify({ audience: aud, pace }), 400);
-  const preview = useAsync(() => (draft ? post('/campaigns/audience', JSON.parse(audKey)) : Promise.resolve(null)), [audKey, draft]);
+  const audKey = useDebounced(JSON.stringify({ audience: aud, pace, campaignId: c.id, listCount: c.list?.count ?? 0 }), 400);
+  const preview = useAsync(() => {
+    if (!draft) return Promise.resolve(null);
+    const b = JSON.parse(audKey);
+    if (b.audience?.source === 'list' && !b.listCount) return Promise.resolve(null);
+    return post('/campaigns/audience', { audience: b.audience, pace: b.pace, campaignId: b.campaignId });
+  }, [audKey, draft]);
   const [spin, setSpin] = useState(0);
   const msgKey = useDebounced(JSON.stringify({ messages: msgs.map((m) => m.trim()).filter(Boolean), optOutHint: hint }), 500);
   const samples = useAsync(() => { const b = JSON.parse(msgKey); return b.messages.length ? post('/campaigns/render', b) : Promise.resolve({ samples: [] }); }, [msgKey, spin]);
@@ -180,7 +277,9 @@ function Editor({ c, opts, onChanged, onDone }: { c: any; opts: any; onChanged: 
     requestAnimationFrame(() => { el?.focus(); el?.setSelectionRange(a + tok.length, a + tok.length); });
   };
   const preset = Object.entries(opts.presets as Record<string, any>).find(([, p]) => p.dailyLimit === pace.dailyLimit && p.gapMinS === pace.gapMinS && p.gapMaxS === pace.gapMaxS)?.[0] ?? null;
-  const body = () => ({ name, messages: msgs.map((m) => m.trim()).filter(Boolean), optOutHint: hint, pace, ...(draft ? { audience: aud } : {}) });
+  // listName e listConsent ficam no backend (gravados pelo upload e pelo aceite): não entram no body do editor
+  const body = () => ({ name, messages: msgs.map((m) => m.trim()).filter(Boolean), optOutHint: hint, pace,
+    ...(draft ? { audience: { segments: aud.segments, queues: aud.queues, tags: aud.tags, chips: aud.chips, lastContact: aud.lastContact, source: aud.source } } : {}) });
   // rascunho salva sozinho, um pouco depois de cada mudança (não se perde se a página recarregar)
   const draftKey = useDebounced(draft ? JSON.stringify(body()) : '', 1500);
   const first = useRef(true);
@@ -244,24 +343,36 @@ function Editor({ c, opts, onChanged, onDone }: { c: any; opts: any; onChanged: 
 
       {draft ? (
         <section className="sp-card dp-aud" aria-label="Quem recebe">
-          <div className="sp-card-head"><h2>Quem recebe</h2><span className="sp-muted">Só clientes que já conversaram com a loja por este WhatsApp.</span></div>
-          <Pills label="Clientes" all="Todos" onAll={() => setAud({ ...aud, segments: [] })} items={opts.segments.map((s: any) => ({ id: s.key, name: s.label }))} value={aud.segments} onToggle={(id) => setAud({ ...aud, segments: toggleIn(aud.segments, id) })} />
-          {opts.queues.length ? <Pills label="Fila" all="Qualquer fila" onAll={() => setAud({ ...aud, queues: [] })} items={opts.queues.map((q: any) => ({ id: q.key, name: q.name }))} value={aud.queues} onToggle={(id) => setAud({ ...aud, queues: toggleIn(aud.queues, id) })} /> : null}
-          {opts.tags.length ? <Pills label="Etiqueta" all="Qualquer etiqueta" onAll={() => setAud({ ...aud, tags: [] })} items={opts.tags.map((t: string) => ({ id: t, name: t }))} value={aud.tags} onToggle={(id) => setAud({ ...aud, tags: toggleIn(aud.tags, id) })} /> : null}
-          {opts.chips.length > 1 ? <Pills label="Chip da conversa" all="Todos os chips" onAll={() => setAud({ ...aud, chips: [] })} items={opts.chips.map((x: any) => ({ id: x.id, name: x.label }))} value={aud.chips} onToggle={(id) => setAud({ ...aud, chips: toggleIn(aud.chips, id) })} /> : null}
-          <div className="tm-pick" role="radiogroup" aria-label="Último contato">
-            <span className="sp-label">Último contato com a loja</span>
-            <div className="tm-pills">
-              {[['any', 'Qualquer data'], ['within', 'Falou nos últimos'], ['over', 'Sem falar há mais de']].map(([k, l]) => <button key={k} type="button" role="radio" aria-checked={lc.kind === k} className={`tm-pill${lc.kind === k ? ' on' : ''}`} onClick={() => setAud({ ...aud, lastContact: { ...lc, kind: k } })}>{l}</button>)}
-            </div>
-            {lc.kind !== 'any' ? <div className="tm-pills">{SINCE.map((n) => <button key={n} type="button" className={`tm-pill${lc.days === n ? ' on' : ''}`} aria-pressed={lc.days === n} onClick={() => setAud({ ...aud, lastContact: { ...lc, days: n } })}>{n} dias</button>)}</div> : null}
+          <div className="sp-card-head"><h2>Quem recebe</h2><span className="sp-muted">Clientes que já conversaram com a loja, ou uma lista CSV que você envia.</span></div>
+          <div className="dp-source" role="radiogroup" aria-label="De onde vem o público">
+            <button type="button" role="radio" aria-checked={aud.source !== 'list'} className={`dp-src${aud.source !== 'list' ? ' on' : ''}`} onClick={() => setAud({ ...aud, source: 'base' })}>
+              <b>Clientes da base</b><span>Filtros pela conversa, fila e etiquetas.</span>
+            </button>
+            <button type="button" role="radio" aria-checked={aud.source === 'list'} className={`dp-src${aud.source === 'list' ? ' on' : ''}`} onClick={() => setAud({ ...aud, source: 'list' })}>
+              <b>Lista CSV</b><span>Telefone e nome num arquivo que você envia.</span>
+            </button>
           </div>
+          {aud.source === 'list'
+            ? <ListUpload c={c} onChanged={onChanged} />
+            : <>
+              <Pills label="Clientes" all="Todos" onAll={() => setAud({ ...aud, segments: [] })} items={opts.segments.map((s: any) => ({ id: s.key, name: s.label }))} value={aud.segments} onToggle={(id) => setAud({ ...aud, segments: toggleIn(aud.segments, id) })} />
+              {opts.queues.length ? <Pills label="Fila" all="Qualquer fila" onAll={() => setAud({ ...aud, queues: [] })} items={opts.queues.map((q: any) => ({ id: q.key, name: q.name }))} value={aud.queues} onToggle={(id) => setAud({ ...aud, queues: toggleIn(aud.queues, id) })} /> : null}
+              {opts.tags.length ? <Pills label="Etiqueta" all="Qualquer etiqueta" onAll={() => setAud({ ...aud, tags: [] })} items={opts.tags.map((t: string) => ({ id: t, name: t }))} value={aud.tags} onToggle={(id) => setAud({ ...aud, tags: toggleIn(aud.tags, id) })} /> : null}
+              {opts.chips.length > 1 ? <Pills label="Chip da conversa" all="Todos os chips" onAll={() => setAud({ ...aud, chips: [] })} items={opts.chips.map((x: any) => ({ id: x.id, name: x.label }))} value={aud.chips} onToggle={(id) => setAud({ ...aud, chips: toggleIn(aud.chips, id) })} /> : null}
+              <div className="tm-pick" role="radiogroup" aria-label="Último contato">
+                <span className="sp-label">Último contato com a loja</span>
+                <div className="tm-pills">
+                  {[['any', 'Qualquer data'], ['within', 'Falou nos últimos'], ['over', 'Sem falar há mais de']].map(([k, l]) => <button key={k} type="button" role="radio" aria-checked={lc.kind === k} className={`tm-pill${lc.kind === k ? ' on' : ''}`} onClick={() => setAud({ ...aud, lastContact: { ...lc, kind: k } })}>{l}</button>)}
+                </div>
+                {lc.kind !== 'any' ? <div className="tm-pills">{SINCE.map((n) => <button key={n} type="button" className={`tm-pill${lc.days === n ? ' on' : ''}`} aria-pressed={lc.days === n} onClick={() => setAud({ ...aud, lastContact: { ...lc, days: n } })}>{n} dias</button>)}</div> : null}
+              </div>
+            </>}
           <div className="dp-count" aria-live="polite" data-count={preview.data?.count ?? ''}>
             {preview.data ? <>
-              <span className="dp-big"><b className="num">{fmt(preview.data.count)}</b> {preview.data.count === 1 ? 'cliente recebe' : 'clientes recebem'}</span>
+              <span className="dp-big"><b className="num">{fmt(preview.data.count)}</b> {preview.data.count === 1 ? (aud.source === 'list' ? 'contato recebe' : 'cliente recebe') : (aud.source === 'list' ? 'contatos recebem' : 'clientes recebem')}</span>
               {preview.data.count ? <span className="sp-muted">{preview.data.sample.slice(0, 4).join(', ')}{preview.data.count > 4 ? ' e outros' : ''} · leva cerca de {preview.data.estimateDays} {preview.data.estimateDays === 1 ? 'dia' : 'dias'}</span> : null}
               {preview.data.excluded.length ? <ul className="dp-out">{preview.data.excluded.map((e: any) => <li key={e.key}><b className="num">{fmt(e.count)}</b> {e.label.toLowerCase()}</li>)}</ul> : null}
-            </> : <span className="sp-muted">Contando…</span>}
+            </> : aud.source === 'list' && !c.list ? <span className="sp-muted">Envie a lista para ver quantos recebem.</span> : <span className="sp-muted">Contando…</span>}
           </div>
         </section>
       ) : null}
@@ -344,21 +455,71 @@ function DetailRest({ c }: { c: any }) {
       <div className="sp-card-head"><h2>{c.messages.length > 1 ? `Mensagem (${c.messages.length} versões)` : 'Mensagem'}</h2><span className="sp-muted">Até {c.pace.dailyLimit} por dia em cada chip · das {hhmm(c.pace.windowStart)} às {hhmm(c.pace.windowEnd)} · {c.pace.days.map((d: number) => DAYS[d]).join(', ')}</span></div>
       {c.messages.map((m: string, i: number) => <div key={i} className="dp-bubble"><p>{m}</p></div>)}
     </section>
-    <section className="sp-card flush" aria-label="Últimos envios">
-      <div className="sp-card-head pad"><h2>Últimos envios</h2><span className="sp-muted">Quem responde cai em Conversas e a IA (ou a equipe) atende normalmente.</span></div>
-      {c.recent.length ? (
-        <ul className="dp-sent">
-          {c.recent.map((t: any) => (
-            <li key={t.customerId}>
-              {t.conversationId ? <a href={`#/conversas/${t.conversationId}`}>{t.name}</a> : <span>{t.name}</span>}
-              <span className={`sp-chip ${TARGET[t.status]?.[1] ?? 'muted'}`}>{TARGET[t.status]?.[0] ?? t.status}</span>
-              <span className="sp-muted">{t.sentAt ? when(t.sentAt) : t.reason ?? ''}</span>
-            </li>
-          ))}
-        </ul>
-      ) : <p className="sp-note dp-pad">Nenhuma mensagem saiu ainda.</p>}
-    </section>
+    <Timeline c={c} />
   </>;
+}
+
+// ---------- linha do tempo ----------
+const EVENT_LABEL: Record<string, string> = { started: 'Disparo começou', paused: 'Pausado', resumed: 'Retomado', canceled: 'Cancelado', done: 'Concluído', list: 'Lista' };
+function Timeline({ c }: { c: any }) {
+  const first = useAsync(() => get(`/campaigns/${c.id}/timeline?limit=30`), [c.id]);
+  const [extra, setExtra] = useState<any[]>([]);
+  const [nextBefore, setNextBefore] = useState<number | null>(null);
+  const [more, setMore] = useState(false);
+  useEventReload((e: any) => e.type === 'CampaignUpdated' && e.data?.campaignId === c.id, () => { void first.reload(true); setExtra([]); setNextBefore(null); });
+  useEffect(() => { if (first.data) setNextBefore(first.data.nextBefore ?? null); }, [first.data]);
+  const loadMore = async () => {
+    if (!nextBefore) return; setMore(true);
+    try { const r = await get(`/campaigns/${c.id}/timeline?limit=30&before=${nextBefore}`); setExtra((e) => [...e, ...(r.sends ?? [])]); setNextBefore(r.nextBefore ?? null); }
+    finally { setMore(false); }
+  };
+  if (first.error) return <section className="sp-card"><p className="tm-err" role="alert">{first.error.message}</p></section>;
+  if (!first.data) return <section className="sp-card"><p className="sp-note">Carregando a linha do tempo…</p></section>;
+  const events: any[] = first.data.events ?? [];
+  const sends = [...(first.data.sends ?? []), ...extra];
+  const items: any[] = [...events, ...sends].filter((x) => x.at > 0).sort((a, b) => b.at - a.at);
+  const stats = c.stats;
+  return (
+    <section className="sp-card dp-tl" aria-label="Linha do tempo do disparo">
+      <div className="sp-card-head"><h2>Linha do tempo</h2><span className="sp-muted">Cada marco e cada envio, do mais novo. Quem responde cai em Conversas e a IA (ou a equipe) atende.</span></div>
+      <div className="dp-tl-stats">
+        <span><b className="num">{fmt(stats.sent)}</b><small>{stats.sent === 1 ? 'enviada' : 'enviadas'}</small></span>
+        <span><b className="num">{fmt(stats.replied)}</b><small>{stats.replied === 1 ? 'resposta' : 'respostas'}</small></span>
+        {stats.optedOut ? <span><b className="num">{fmt(stats.optedOut)}</b><small>{stats.optedOut === 1 ? 'pediu para sair' : 'pediram para sair'}</small></span> : null}
+        {stats.failed ? <span className="dp-bad"><b className="num">{fmt(stats.failed)}</b><small>não {stats.failed === 1 ? 'foi' : 'foram'}</small></span> : null}
+        {stats.skipped ? <span><b className="num">{fmt(stats.skipped)}</b><small>fora</small></span> : null}
+      </div>
+      {items.length ? <ol className="dp-tl-list">
+        {items.map((it) => it.type === 'event' ? (
+          <li key={it.id} className={`dp-tl-ev dp-tl-ev-${it.kind}`}>
+            <span className="dp-tl-dot" aria-hidden="true" />
+            <div className="dp-tl-body">
+              <div className="dp-tl-head"><b>{EVENT_LABEL[it.kind] ?? 'Evento'}</b><span className="sp-muted">{when(it.at)}</span></div>
+              <p>{it.text}</p>
+              {it.actor ? <span className="sp-muted">por {it.actor}</span> : null}
+            </div>
+          </li>
+        ) : (
+          <li key={it.id} className={`dp-tl-send dp-tl-send-${it.status}`}>
+            <span className="dp-tl-dot" aria-hidden="true" />
+            <div className="dp-tl-body">
+              <div className="dp-tl-head">
+                {it.conversationId ? <a href={`#/conversas/${it.conversationId}`}>{it.name}</a> : <b>{it.name}</b>}
+                <span className={`sp-chip ${TARGET[it.status]?.[1] ?? 'muted'}`}>{TARGET[it.status]?.[0] ?? it.status}</span>
+                <span className="sp-muted">{it.at ? when(it.at) : it.reason ?? ''}</span>
+              </div>
+              {it.status === 'sent' && it.repliedAt ? <div className="dp-tl-reply"><span className="sp-label">Respondeu {when(it.repliedAt)}</span>{it.replyText ? <p>{it.replyText}</p> : null}</div> : null}
+              {it.optedOut ? <span className="sp-muted">Pediu para não receber mais disparos</span> : null}
+              {it.status === 'failed' && it.reason ? <span className="sp-muted">{it.reason}</span> : null}
+              {it.status === 'skipped' && it.reason ? <span className="sp-muted">{it.reason}</span> : null}
+              {it.source === 'list' ? <span className="sp-muted">(da lista)</span> : null}
+            </div>
+          </li>
+        ))}
+      </ol> : <p className="sp-note">Nenhuma mensagem saiu ainda.</p>}
+      {nextBefore ? <button type="button" className="sp-btn sm" disabled={more} onClick={() => void loadMore()}>{more ? 'Carregando…' : 'Mostrar mais'}</button> : null}
+    </section>
+  );
 }
 function DisparosPage({ id, showTitle = true }: { id?: string; showTitle?: boolean }) {
   const list = useAsync(() => (id ? Promise.resolve(null) : get('/campaigns')), [id]);

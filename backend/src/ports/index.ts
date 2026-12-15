@@ -264,7 +264,18 @@ export interface CampaignRepository {
   sentOnChipSince(instanceId: string, since: number): number;
   lastOnChip(instanceId: string): number | null;
   lastSendTo(tenantId: string, customerId: string): number | null;
+  /** lista CSV do disparo */
+  replaceList(campaignId: string, tenantId: string, rows: CampaignListRow[]): void;
+  listRows(campaignId: string): CampaignListRow[];
+  listCount(campaignId: string): number;
+  /** linha do tempo: eventos do disparo e envios com a primeira resposta do cliente */
+  addEvent(e: CampaignEvent): void;
+  events(campaignId: string): CampaignEvent[];
+  timeline(campaignId: string, limit: number, before: number | null): CampaignTimelineRow[];
 }
+export interface CampaignListRow { phone: string; name: string | null; line: number }
+export interface CampaignEvent { id: string; campaignId: string; tenantId: string; kind: string; text: string; actor: string | null; at: number }
+export interface CampaignTimelineRow extends E.CampaignTarget { customerName: string | null; optOutAt: number | null; repliedAt: number | null; replyText: string | null }
 
 export interface JobRepository {
   insert(j: E.Job): void; due(now: number, limit: number): E.Job[]; markRunning(id: string): boolean; complete(id: string): void; fail(id: string, err: string, retryAt: number | null): void;

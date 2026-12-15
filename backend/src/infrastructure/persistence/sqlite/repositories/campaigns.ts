@@ -12,7 +12,7 @@ const campRow = (r: any): E.Campaign => ({
 });
 const targetRow = (r: any): E.CampaignTarget => ({
   campaignId: r.campaign_id, tenantId: r.tenant_id, customerId: r.customer_id, conversationId: r.conversation_id, instanceId: r.instance_id, position: r.position,
-  status: r.status, sentAt: r.sent_at, messageId: r.message_id, variant: r.variant, reason: r.reason,
+  status: r.status, sentAt: r.sent_at, messageId: r.message_id, variant: r.variant, reason: r.reason, source: r.source === 'list' ? 'list' : 'base',
 });
 
 export class SqliteCampaignRepository implements P.CampaignRepository {
@@ -40,8 +40,8 @@ export class SqliteCampaignRepository implements P.CampaignRepository {
     return rows.map((r) => ({ customer: custRow(r), conversationId: r.v_id ?? null, instanceId: r.v_instance ?? null, importedAt: r.v_imported ?? null, lastInboundAt: r.v_in ?? null, lastMessageAt: r.v_last ?? null, assignedTo: r.v_assigned ?? null, lastCampaignAt: r.v_campaign ?? null }));
   }
   addTargets(targets: E.CampaignTarget[]) {
-    const st = this.db.prepare('INSERT OR IGNORE INTO campaign_targets (campaign_id,tenant_id,customer_id,conversation_id,instance_id,position,status,sent_at,message_id,variant,reason) VALUES (?,?,?,?,?,?,?,?,?,?,?)');
-    for (const t of targets) st.run(t.campaignId, t.tenantId, t.customerId, t.conversationId, t.instanceId, t.position, t.status, t.sentAt, t.messageId, t.variant, t.reason);
+    const st = this.db.prepare('INSERT OR IGNORE INTO campaign_targets (campaign_id,tenant_id,customer_id,conversation_id,instance_id,position,status,sent_at,message_id,variant,reason,source) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)');
+    for (const t of targets) st.run(t.campaignId, t.tenantId, t.customerId, t.conversationId, t.instanceId, t.position, t.status, t.sentAt, t.messageId, t.variant, t.reason, t.source ?? 'base');
   }
   next(campaignId: string, skipChips: string[]) {
     const skip = skipChips.length ? ` AND (instance_id IS NULL OR instance_id NOT IN (${skipChips.map(() => '?').join(',')}))` : '';
@@ -68,5 +68,24 @@ export class SqliteCampaignRepository implements P.CampaignRepository {
   }
   sentOnChipSince(instanceId: string, since: number) { return (this.db.prepare("SELECT COUNT(*) AS n FROM campaign_targets WHERE instance_id = ? AND status = 'sent' AND sent_at >= ?").get(instanceId, since) as any).n as number; }
   lastOnChip(instanceId: string) { return ((this.db.prepare("SELECT MAX(sent_at) AS t FROM campaign_targets WHERE instance_id = ? AND status = 'sent'").get(instanceId) as any)?.t ?? null) as number | null; }
+  replaceList(campaignId: string, tenantId: string, rows: P.CampaignListRow[]) {
+    this.db.prepare('DELETE FROM campaign_list WHERE campaign_id = ?').run(campaignId);
+    const st = this.db.prepare('INSERT OR IGNORE INTO campaign_list (campaign_id, tenant_id, phone, name, line) VALUES (?,?,?,?,?)');
+    for (const r of rows) st.run(campaignId, tenantId, r.phone, r.name, r.line);
+  }
+  listRows(campaignId: string) { return (this.db.prepare('SELECT phone, name, line FROM campaign_list WHERE campaign_id = ? ORDER BY line').all(campaignId) as any[]).map((r) => ({ phone: String(r.phone), name: r.name ?? null, line: Number(r.line) })); }
+  listCount(campaignId: string) { return Number((this.db.prepare('SELECT COUNT(*) AS n FROM campaign_list WHERE campaign_id = ?').get(campaignId) as any).n); }
+  addEvent(e: P.CampaignEvent) { this.db.prepare('INSERT INTO campaign_events (id, campaign_id, tenant_id, kind, text, actor, at) VALUES (?,?,?,?,?,?,?)').run(e.id, e.campaignId, e.tenantId, e.kind, e.text, e.actor, e.at); }
+  events(campaignId: string) { return (this.db.prepare('SELECT * FROM campaign_events WHERE campaign_id = ? ORDER BY at, rowid').all(campaignId) as any[]).map((r) => ({ id: r.id, campaignId: r.campaign_id, tenantId: r.tenant_id, kind: r.kind, text: r.text, actor: r.actor ?? null, at: Number(r.at) })); }
+  timeline(campaignId: string, limit: number, before: number | null) {
+    // envios (e pulados/falhas) do mais recente; para cada enviado, a primeira mensagem do cliente depois do envio
+    const rows = this.db.prepare(`SELECT t.*, c.name AS customer_name, c.opt_out_at AS customer_opt_out,
+        (SELECT m.created_at FROM messages m JOIN conversations v ON v.id = m.conversation_id WHERE v.tenant_id = t.tenant_id AND v.customer_id = t.customer_id AND m.direction = 'in' AND m.kind <> 'reaction' AND t.status = 'sent' AND m.created_at > t.sent_at ORDER BY m.created_at LIMIT 1) AS replied_at,
+        (SELECT m.text FROM messages m JOIN conversations v ON v.id = m.conversation_id WHERE v.tenant_id = t.tenant_id AND v.customer_id = t.customer_id AND m.direction = 'in' AND m.kind <> 'reaction' AND t.status = 'sent' AND m.created_at > t.sent_at ORDER BY m.created_at LIMIT 1) AS reply_text
+      FROM campaign_targets t LEFT JOIN customers c ON c.id = t.customer_id AND c.tenant_id = t.tenant_id
+      WHERE t.campaign_id = ? AND t.status <> 'pending' AND t.sent_at IS NOT NULL AND (? IS NULL OR t.sent_at < ?)
+      ORDER BY t.sent_at DESC, t.position DESC LIMIT ?`).all(campaignId, before, before, limit) as any[];
+    return rows.map((r) => ({ ...targetRow(r), customerName: r.customer_name ?? null, optOutAt: r.customer_opt_out ?? null, repliedAt: r.replied_at ?? null, replyText: r.reply_text ?? null }));
+  }
   lastSendTo(tenantId: string, customerId: string) { return ((this.db.prepare("SELECT MAX(sent_at) AS t FROM campaign_targets WHERE tenant_id = ? AND customer_id = ? AND status = 'sent'").get(tenantId, customerId) as any)?.t ?? null) as number | null; }
 }

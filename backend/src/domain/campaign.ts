@@ -23,6 +23,12 @@ export interface CampaignAudience {
   chips: string[];
   /** última conversa com a loja: qualquer data, nos últimos N dias ou há mais de N dias */
   lastContact: { kind: 'any' | 'within' | 'over'; days: number };
+  /** 'base' = filtros sobre quem já conversou; 'list' = lista CSV enviada pela dona */
+  source: 'base' | 'list';
+  /** nome do arquivo da lista (só para mostrar) */
+  listName: string | null;
+  /** a dona confirmou que os contatos da lista aceitaram receber mensagens da loja */
+  listConsent: boolean;
 }
 export interface CampaignPace {
   /** mensagens por dia em cada chip (somando todos os disparos da loja) */
@@ -50,7 +56,7 @@ export const PACE_PRESETS: Record<'calmo' | 'devagar' | 'normal', Pick<CampaignP
   normal: { dailyLimit: 80, gapMinS: 60, gapMaxS: 180 },
 };
 export const DEFAULT_PACE: CampaignPace = { ...PACE_PRESETS.devagar, windowStart: 9 * 60, windowEnd: 18 * 60, days: [1, 2, 3, 4, 5, 6], skipRecentDays: 7 };
-export const DEFAULT_AUDIENCE: CampaignAudience = { segments: [], queues: [], tags: [], chips: [], lastContact: { kind: 'any', days: 30 } };
+export const DEFAULT_AUDIENCE: CampaignAudience = { segments: [], queues: [], tags: [], chips: [], lastContact: { kind: 'any', days: 30 }, source: 'base', listName: null, listConsent: false };
 
 const clampInt = (v: unknown, min: number, max: number, dflt: number) => { const n = Math.round(Number(v)); return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : dflt; };
 const strList = (v: unknown, max = 50) => (Array.isArray(v) ? [...new Set(v.filter((x) => typeof x === 'string' && x.length <= 80) as string[])].slice(0, max) : []);
@@ -74,7 +80,28 @@ export function sanitizeAudience(a: Partial<CampaignAudience> | undefined): Camp
   return {
     segments: strList(a?.segments).filter((s) => ['rec', 'comp', 'emrec', 'sem'].includes(s)), queues: strList(a?.queues), tags: strList(a?.tags), chips: strList(a?.chips, 10),
     lastContact: { kind: lc?.kind === 'within' || lc?.kind === 'over' ? lc.kind : 'any', days: clampInt(lc?.days, 1, 3650, 30) },
+    source: a?.source === 'list' ? 'list' : 'base',
+    listName: typeof a?.listName === 'string' && a.listName.trim() ? a.listName.replace(/[\u0000-\u001f]/g, '').trim().slice(0, 120) : null,
+    listConsent: a?.listConsent === true,
   };
+}
+
+// ---------- lista CSV ----------
+export const LIST_LIMITS = { maxRows: 5000, maxNewPerDay: 40 };
+const PHONE_COL = /^(telefone|celular|whats(app)?|fone|phone|mobile|n[uú]mero|numero|tel|contato)\b/i;
+const NAME_COL = /^(nome|cliente|name|contato nome|raz[aã]o social)\b/i;
+/** Linha de uma lista: telefone e nome, achando as colunas pelo cabeçalho (ou pelo conteúdo, sem cabeçalho). */
+export function mapContactColumns(rows: string[][]): { header: boolean; phone: number; name: number | null } {
+  const head = (rows[0] ?? []).map((c) => c.trim());
+  const phone = head.findIndex((c) => PHONE_COL.test(c));
+  if (phone >= 0) { const name = head.findIndex((c, i) => i !== phone && NAME_COL.test(c)); return { header: true, phone, name: name >= 0 ? name : null }; }
+  // sem cabeçalho: a coluna com mais "cara de telefone" é o telefone; a primeira com letras é o nome
+  const sample = rows.slice(0, 20);
+  const width = Math.max(0, ...sample.map((r) => r.length));
+  let best = 0; let bestScore = -1;
+  for (let i = 0; i < width; i++) { const sc = sample.filter((r) => (r[i] ?? '').replace(/\D/g, '').length >= 10).length; if (sc > bestScore) { best = i; bestScore = sc; } }
+  const name = [...Array(width).keys()].find((i) => i !== best && sample.some((r) => /\p{L}{2}/u.test(r[i] ?? '')));
+  return { header: false, phone: best, name: name ?? null };
 }
 
 // ---------- texto ----------

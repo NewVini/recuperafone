@@ -15,7 +15,7 @@ import { listLibrary, uploadLibraryItem, updateLibraryItem, deleteLibraryItem, s
 import { listTags, createTag, deleteTag, setConversationTags } from '../../../application/conversations/tags';
 import { DomainError } from '../../../domain/errors';
 import { getAgenda, updateAgendaRules, setGoogleCalendar, setCalendly, cancelAppointment, bookFromPanel, previewSlots } from '../../../application/agenda/agenda';
-import { listCampaigns, getCampaign, createCampaign, updateCampaign, deleteCampaign, startCampaign, pauseCampaign, resumeCampaign, cancelCampaign, duplicateCampaign, previewAudience, renderSamples, setCustomerOptOut } from '../../../application/campaigns/campaigns';
+import { listCampaigns, getCampaign, createCampaign, updateCampaign, deleteCampaign, startCampaign, pauseCampaign, resumeCampaign, cancelCampaign, duplicateCampaign, previewAudience, renderSamples, setCustomerOptOut, uploadCampaignList, removeCampaignList, getTimeline } from '../../../application/campaigns/campaigns';
 import { listConversations } from '../../../application/conversations/listConversations';
 import { getConversation } from '../../../application/conversations/getConversation';
 import { markRead } from '../../../application/conversations/markRead';
@@ -293,7 +293,8 @@ export function tenantRoutes(r: Router, d: Deps) {
   // ---------- Disparos (a dona monta; cada mensagem sai no ritmo humano, com limite por dia em cada chip) ----------
   const ids = s.array(s.string({ max: 60 }), { max: 100 });
   const audience = s.optional(s.object({ segments: s.optional(ids), queues: s.optional(ids), tags: s.optional(ids), chips: s.optional(ids),
-    lastContact: s.optional(s.object({ kind: s.enum(['any', 'within', 'over'] as const), days: s.number({ int: true, min: 0, max: 3650 }) })) }));
+    lastContact: s.optional(s.object({ kind: s.enum(['any', 'within', 'over'] as const), days: s.number({ int: true, min: 0, max: 3650 }) })),
+    source: s.optional(s.enum(['base', 'list'] as const)), listName: s.optional(s.nullable(s.string({ max: 120 }))), listConsent: s.optional(s.boolean()) }));
   const int = (max: number) => s.optional(s.number({ int: true, min: 0, max }));
   const pace = s.optional(s.object({ dailyLimit: int(10000), windowStart: int(1440), windowEnd: int(1440), days: s.optional(s.array(s.number({ int: true, min: 0, max: 6 }), { max: 7 })),
     gapMinS: int(100000), gapMaxS: int(100000), skipRecentDays: int(365) }));
@@ -318,7 +319,7 @@ export function tenantRoutes(r: Router, d: Deps) {
   r.post('/conversations/:id/appointments', (ctx) => bookFromPanel(d, guardConv(ctx), ctx.params.id, parse(s.object({ start: s.string({ min: 16, max: 25 }) }), ctx.body).start), A);
   r.get('/campaigns', (ctx) => listCampaigns(d, actorOf(ctx)), O);
   r.post('/campaigns', (ctx) => { ctx.res.statusCode = 201; return createCampaign(d, actorOf(ctx), parse(campaign, ctx.body ?? {}) as any); }, O);
-  r.post('/campaigns/audience', (ctx) => previewAudience(d, actorOf(ctx), parse(s.object({ audience, pace }), ctx.body ?? {}) as any), O);
+  r.post('/campaigns/audience', (ctx) => previewAudience(d, actorOf(ctx), parse(s.object({ audience, pace, campaignId: s.optional(s.string({ max: 60 })) }), ctx.body ?? {}) as any), O);
   r.post('/campaigns/render', (ctx) => renderSamples(d, actorOf(ctx), parse(s.object({ messages, optOutHint: s.optional(s.boolean()) }), ctx.body)), O);
   r.get('/campaigns/:id', (ctx) => getCampaign(d, actorOf(ctx), cid(ctx)), O);
   r.patch('/campaigns/:id', (ctx) => updateCampaign(d, actorOf(ctx), cid(ctx), parse(campaign, ctx.body ?? {}) as any), O);
@@ -328,5 +329,10 @@ export function tenantRoutes(r: Router, d: Deps) {
   r.post('/campaigns/:id/resume', (ctx) => resumeCampaign(d, actorOf(ctx), cid(ctx)), O);
   r.post('/campaigns/:id/cancel', (ctx) => cancelCampaign(d, actorOf(ctx), cid(ctx)), O);
   r.post('/campaigns/:id/duplicate', (ctx) => { ctx.res.statusCode = 201; return duplicateCampaign(d, actorOf(ctx), cid(ctx)); }, O);
+  // lista CSV do disparo (telefone e nome). O backend acha as colunas e valida os números.
+  r.post('/campaigns/:id/list', (ctx) => uploadCampaignList(d, actorOf(ctx), cid(ctx), parse(s.object({ csv: s.string({ max: 2_000_000, trim: false }), fileName: s.optional(s.string({ max: 120 })) }), ctx.body) as any), O);
+  r.delete('/campaigns/:id/list', (ctx) => removeCampaignList(d, actorOf(ctx), cid(ctx)), O);
+  // linha do tempo do disparo: marcos (começou, pausou, lista enviada…) e envios com a primeira resposta
+  r.get('/campaigns/:id/timeline', (ctx) => getTimeline(d, actorOf(ctx), cid(ctx), { before: Number(ctx.query.get('before')) || null, limit: Number(ctx.query.get('limit')) || 30 }), O);
   r.put('/customers/:id/opt-out', (ctx) => setCustomerOptOut(d, actorOf(ctx), String(ctx.params.id).slice(0, 60), parse(s.object({ out: s.boolean() }), ctx.body).out), A);
 }

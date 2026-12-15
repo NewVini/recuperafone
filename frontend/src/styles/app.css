@@ -1474,7 +1474,58 @@ textarea.sa-in{height:auto;padding:8px 10px;resize:vertical;line-height:1.4}
 .dp-sent a:hover{text-decoration:underline}
 .dp-sent .sp-muted{text-align:right}
 .dp-pad{padding:0 20px 18px}
-@media (max-width:1023px){.dp-sent{padding:0 16px 10px}.dp-sent li{grid-template-columns:minmax(0,1fr) auto}.dp-sent .sp-muted{grid-column:1/-1;text-align:left}.dp-foot{bottom:8px}}
+/* De onde vem o público do disparo: base ou lista CSV */
+.dp-source{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.dp-src{display:flex;flex-direction:column;gap:3px;padding:14px;border-radius:14px;border:1px solid var(--sp-border2);background:var(--sp-raise);color:var(--tx);font:600 13px Manrope,system-ui,sans-serif;text-align:left;cursor:pointer}
+.dp-src b{font-size:14.5px;font-weight:800}
+.dp-src span{color:var(--mu)}
+.dp-src:hover{border-color:var(--act)}
+.dp-src.on{background:var(--acs);border-color:var(--act)}
+.dp-src.on b{color:var(--act)}
+/* Upload da lista CSV */
+.dp-list-up{display:flex;flex-direction:column;gap:14px}
+.dp-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:22px;text-align:center;border:2px dashed var(--sp-border2);border-radius:16px;background:var(--sp-raise);color:var(--tx);cursor:pointer;transition:border-color .15s,background .15s}
+.dp-drop:hover,.dp-drop.on{border-color:var(--act);background:var(--acs)}
+.dp-drop.busy{opacity:.6;pointer-events:none}
+.dp-drop:focus-visible{outline:2px solid var(--act);outline-offset:2px}
+.dp-drop-ic{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--sp-raise2);color:var(--act);margin-bottom:4px}
+.dp-drop b{font-size:14.5px;font-weight:800}
+.dp-drop span{font-size:12.5px;color:var(--mu);max-width:440px}
+.dp-list-sum{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:14px;background:var(--sp-raise);border:1px solid var(--sp-border)}
+.dp-list-sum ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;font-weight:600;color:var(--mu)}
+.dp-list-sum ul b{color:var(--tx)}
+.dp-list-sum p{margin:0;font-size:12.5px;color:var(--mu)}
+.dp-list-bad summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--mu)}
+.dp-list-bad ul{margin:6px 0 0;padding-left:16px;font-size:12.5px;color:var(--mu)}
+.dp-list-bad code{font-family:ui-monospace,monospace;font-size:12px}
+/* Linha do tempo do disparo */
+.dp-tl{gap:14px}
+.dp-tl-stats{display:flex;flex-wrap:wrap;gap:14px 28px;padding:14px 16px;border-radius:14px;background:var(--sp-raise);border:1px solid var(--sp-border)}
+.dp-tl-stats>span{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--mu)}
+.dp-tl-stats b{font-size:20px;font-weight:800;color:var(--tx);letter-spacing:-.01em}
+.dp-tl-stats small{font-size:12px;font-weight:600}
+.dp-tl-stats .dp-bad b{color:var(--rd)}
+.dp-tl-list{list-style:none;margin:0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:12px;border-left:2px solid var(--sp-border)}
+.dp-tl-list>li{position:relative;display:flex;flex-direction:column;gap:4px;padding:2px 0 2px 2px}
+.dp-tl-dot{position:absolute;left:-26px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--sp-raise2);border:2px solid var(--sp-border)}
+.dp-tl-ev-started .dp-tl-dot,.dp-tl-ev-resumed .dp-tl-dot{background:var(--ac);border-color:var(--ac)}
+.dp-tl-ev-paused .dp-tl-dot{background:var(--yl,var(--mu));border-color:var(--yl,var(--mu))}
+.dp-tl-ev-canceled .dp-tl-dot{background:var(--rd);border-color:var(--rd)}
+.dp-tl-ev-done .dp-tl-dot{background:var(--ac);border-color:var(--ac)}
+.dp-tl-ev-list .dp-tl-dot{background:var(--act);border-color:var(--act)}
+.dp-tl-send-sent .dp-tl-dot{background:var(--ac);border-color:var(--ac)}
+.dp-tl-send-failed .dp-tl-dot{background:var(--rd);border-color:var(--rd)}
+.dp-tl-send-skipped .dp-tl-dot{background:var(--sp-raise2);border-color:var(--sp-border2)}
+.dp-tl-body{display:flex;flex-direction:column;gap:3px}
+.dp-tl-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:13.5px;font-weight:700}
+.dp-tl-head a,.dp-tl-head b{color:var(--tx);text-decoration:none}
+.dp-tl-head a:hover{text-decoration:underline}
+.dp-tl-head .sp-muted{margin-left:auto;font-size:12.5px;font-weight:600}
+.dp-tl-ev-list p,.dp-tl-ev-started p,.dp-tl-ev-paused p,.dp-tl-ev-resumed p,.dp-tl-ev-canceled p,.dp-tl-ev-done p{margin:0;font-size:13px;color:var(--mu)}
+.dp-tl-reply{display:flex;flex-direction:column;gap:2px;margin-top:4px;padding:8px 12px;border-radius:12px 12px 12px 4px;background:var(--acs);border:1px solid var(--sp-border)}
+.dp-tl-reply .sp-label{font-size:11.5px}
+.dp-tl-reply p{margin:0;font-size:13px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+@media (max-width:1023px){.dp-sent{padding:0 16px 10px}.dp-sent li{grid-template-columns:minmax(0,1fr) auto}.dp-sent .sp-muted{grid-column:1/-1;text-align:left}.dp-foot{bottom:8px}.dp-tl-head .sp-muted{margin-left:0;flex-basis:100%}}
 /* ficha do cliente: recebe disparos */
 .modal label.cu-optin{flex-direction:row;align-items:flex-start;gap:12px;cursor:pointer}
 .cu-optin span{display:flex;flex-direction:column;gap:2px}
