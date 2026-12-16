@@ -5,11 +5,16 @@ import { formatInt } from '../../domain/money';
 import { initials } from '../../domain/phone';
 import { scopeFor } from '../team/access';
 import { logoUrl } from '../settings/logo';
+import { LATEST_RELEASE } from '../../domain/release';
 
 /** Dados do usuário + resumo da loja para o cabeçalho/sidebar (leads do mês, chip, conversas). */
 export function getMe(d: Deps, actor: Actor) {
   const u = requireFound(d.repos.users.get(actor.userId), 'Usuário');
-  const base = { user: { ...publicUser(u), initials: initials(u.name), phone: u.phone, notifications: u.prefs.notifications } };
+  const releaseSeen = (u.prefs as any)?.releaseSeen ?? null;
+  const base = {
+    user: { ...publicUser(u), initials: initials(u.name), phone: u.phone, notifications: u.prefs.notifications, releaseSeen },
+    release: { version: LATEST_RELEASE.version, date: LATEST_RELEASE.date, title: LATEST_RELEASE.title, highlights: LATEST_RELEASE.highlights, unseen: releaseSeen !== LATEST_RELEASE.version },
+  };
   if (!u.tenantId) return { ...base, tenant: null };
   const t = requireFound(d.repos.tenants.get(u.tenantId), 'Loja');
   const sub = d.repos.subscriptions.get(t.id);

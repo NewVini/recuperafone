@@ -181,7 +181,7 @@ async function processInbound(d: Deps, tenant: E.Tenant, ev: Extract<WhatsAppEve
       meta.contacts = saved;
       text = contactsText(saved);
     }
-    const m = addMessage(d, c, 'in', kind, text.slice(0, 4000), meta, { externalId: ev.externalId, at: now });
+    const m = addMessage(d, c, 'in', kind, text.slice(0, 4000), meta, { externalId: ev.externalId, at: now, instanceId: inst.id });
     c.lastInboundAt = now; c.lastInboundText = (kind === 'audio' ? `🎤 ${text}` : text).slice(0, 200); c.lastMessageAt = now; c.unread += 1;
     c.importedAt = null; // o cliente escreveu: conversa importada volta ao fluxo normal (IA, filas)
     c.instanceId = inst.id; // a resposta sai pelo chip em que o cliente falou

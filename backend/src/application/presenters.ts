@@ -23,12 +23,12 @@ export function conversationListItem(c: ConversationListRow, now: number, status
   };
 }
 
-export function messageDto(m: E.Message, now: number, tz: number, authorName?: string | null) {
+export function messageDto(m: E.Message, now: number, tz: number, authorName?: string | null, chipLabel?: string | null) {
   let label: string | null = null;
   if (m.direction === 'out_ai') label = m.meta.campaign ? `Disparo · ${String(m.meta.campaignName ?? '').slice(0, 40) || 'loja'}` : m.meta.optOut ? 'Confirmação de saída' : m.meta.followup ? `IA · Follow-up ${m.meta.followup}` : 'IA';
   else if (m.direction === 'out_agent') label = authorName ?? (m.meta.via === 'celular' ? 'Celular da loja' : 'Atendente');
   if (m.direction === 'in' && m.kind === 'audio') label = m.meta.audio && (m.meta.audio as any).transcribed ? 'Áudio transcrito' : 'Áudio';
-  return { id: m.id, direction: m.direction, kind: m.kind, text: m.text, time: hhmm(m.createdAt, tz), day: dayLabel(m.createdAt, now, tz), at: m.createdAt, label, meta: m.meta };
+  return { id: m.id, direction: m.direction, kind: m.kind, text: m.text, time: hhmm(m.createdAt, tz), day: dayLabel(m.createdAt, now, tz), at: m.createdAt, label, meta: m.meta, chip: chipLabel ?? null };
 }
 
 export function customerListItem(c: E.Customer, now: number, tz: number, avatar: string | null = null) {

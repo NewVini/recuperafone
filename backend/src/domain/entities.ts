@@ -100,6 +100,8 @@ export interface Message {
   id: string; tenantId: string; conversationId: string; direction: Direction;
   kind: 'text' | 'image' | 'notice' | 'sale' | 'followup' | 'reaction' | 'audio' | 'video' | 'contact' | 'document' | 'sticker';
   text: string; meta: Record<string, unknown>; createdAt: number; externalId: string | null; authorId: string | null;
+  /** chip (WhatsAppInstance.id) por onde a mensagem entrou ou saiu — usado pelo painel para marcar "via chip X" */
+  instanceId?: string | null;
 }
 export interface Conversation {
   id: string; tenantId: string; customerId: string; queueKey: string | null; assignedTo: string; // 'ai' | userId

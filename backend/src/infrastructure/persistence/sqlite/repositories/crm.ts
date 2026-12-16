@@ -81,7 +81,7 @@ function assignedSql(a: P.ConversationFilter['assigned'], userId: string | null 
   if (a === 'people') return { sql: ` AND ${p}assigned_to NOT IN ('ai','waiting') AND ${p}assigned_to <> ?`, params: [userId ?? ''] };
   return { sql: '', params: [] };
 }
-const msgRow = (r: any): E.Message => ({ id: r.id, tenantId: r.tenant_id, conversationId: r.conversation_id, direction: r.direction, kind: r.kind, text: r.text, meta: j(r.meta_json, {}), createdAt: r.created_at, externalId: r.external_id, authorId: r.author_id });
+const msgRow = (r: any): E.Message => ({ id: r.id, tenantId: r.tenant_id, conversationId: r.conversation_id, direction: r.direction, kind: r.kind, text: r.text, meta: j(r.meta_json, {}), createdAt: r.created_at, externalId: r.external_id, authorId: r.author_id, instanceId: r.instance_id ?? null });
 
 export class SqliteConversationRepository implements P.ConversationRepository {
   constructor(private db: DB) {}
@@ -131,8 +131,8 @@ export class SqliteConversationRepository implements P.ConversationRepository {
   deleteByCustomer(tenantId: string, customerId: string) { this.db.prepare('DELETE FROM conversations WHERE tenant_id = ? AND customer_id = ?').run(tenantId, customerId); }
   messages(tenantId: string, conversationId: string) { return (this.db.prepare('SELECT * FROM messages WHERE tenant_id = ? AND conversation_id = ? ORDER BY created_at ASC, rowid ASC').all(tenantId, conversationId) as any[]).map(msgRow); }
   addMessage(m: E.Message) {
-    this.db.prepare('INSERT INTO messages (id,tenant_id,conversation_id,direction,kind,text,meta_json,created_at,external_id,author_id) VALUES (?,?,?,?,?,?,?,?,?,?)')
-      .run(m.id, m.tenantId, m.conversationId, m.direction, m.kind, m.text, JSON.stringify(m.meta ?? {}), m.createdAt, m.externalId, m.authorId);
+    this.db.prepare('INSERT INTO messages (id,tenant_id,conversation_id,direction,kind,text,meta_json,created_at,external_id,author_id,instance_id) VALUES (?,?,?,?,?,?,?,?,?,?,?)')
+      .run(m.id, m.tenantId, m.conversationId, m.direction, m.kind, m.text, JSON.stringify(m.meta ?? {}), m.createdAt, m.externalId, m.authorId, m.instanceId ?? null);
   }
   inboundByHour(tenantId: string, from: number, to: number, tzOffsetMin: number) {
     const out = Array(24).fill(0);

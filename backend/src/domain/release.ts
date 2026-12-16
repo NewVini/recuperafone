@@ -1,0 +1,44 @@
+/**
+ * Versão atual do Recuperafone e histórico das últimas entregas. O painel mostra um modal "O que há de novo"
+ * toda vez que o usuário logado ainda não viu a versão atual (comparando com `prefs.releaseSeen`). O programa do
+ * Windows (desktop/build.mjs) usa o mesmo APP_VERSION para marcar o instalador.
+ *
+ * Como mexer: para marcar uma entrega, adicione um novo item no início de RELEASES e suba APP_VERSION. Mantenha
+ * `highlights` curtos (uma frase por item), em linguagem do usuário final (não técnico). Datas em ISO curto (yyyy-MM-dd).
+ */
+export const APP_VERSION = '2.2.0';
+
+export interface ReleaseNote {
+  version: string;
+  date: string;
+  title: string;
+  highlights: string[];
+}
+
+export const RELEASES: ReleaseNote[] = [
+  {
+    version: '2.2.0',
+    date: '2026-12-16',
+    title: 'Chip da equipe, IA sob medida e funil que vende por você',
+    highlights: [
+      'Cada chip tem um dono: a pessoa baixa o programa do Windows com o e-mail dela e já pega o chip dela.',
+      'Na conversa, dona ou admin escolhe por qual chip responder (botão em cima do campo de mensagem) sem splitar a conversa — tudo continua na mesma thread, em ordem de horário.',
+      'Dois interruptores por chip: a IA responde mensagem receptiva (cliente novo) e/ou mensagem de conversa (follow-ups).',
+      'Galeria aceita vídeo até 80 MB (antes 16 MB).',
+      'Loja Aurora (Forneceai): fluxograma persuasivo novo (lead quente, "vou pensar", "achei caro", silêncio) baseado em padrões de WhatsApp B2B que convertem.',
+      'Rate limiter global da IA pra caber no tier free do Gemini sem derrubar conversa.',
+    ],
+  },
+  {
+    version: '2.1.1',
+    date: '2026-12-10',
+    title: 'Programa do Windows: vários chips, áudio transcrito',
+    highlights: [
+      'Um computador roda vários chips do WhatsApp.',
+      'Áudio do cliente vira texto automaticamente pra IA entender.',
+    ],
+  },
+];
+
+/** A entrega mais recente — o painel usa para o modal e o rodapé. */
+export const LATEST_RELEASE: ReleaseNote = RELEASES[0]!;

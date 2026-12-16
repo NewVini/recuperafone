@@ -91,6 +91,16 @@ export function updatePreferences(d: Deps, actor: Actor, p: { theme?: string; no
   return { theme: u.prefs.theme, notifications: u.prefs.notifications, name: u.name };
 }
 
+/** POST /me/release-seen — usuário fechou o modal "O que há de novo" na versão atual. */
+export function markReleaseSeen(d: Deps, actor: Actor, version: string) {
+  const u = requireFound(d.repos.users.get(actor.userId), 'Usuário');
+  const v = String(version ?? '').trim().slice(0, 20);
+  if (!/^\d+\.\d+\.\d+$/.test(v)) throw invalid('Versão inválida');
+  (u.prefs as any).releaseSeen = v;
+  d.repos.users.update(u);
+  return { releaseSeen: v };
+}
+
 /** PUT /me/password */
 export async function changePassword(d: Deps, actor: Actor, current: string, next: string) {
   const { passwordPolicyError } = await import('../../domain/password');

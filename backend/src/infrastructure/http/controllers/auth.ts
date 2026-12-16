@@ -8,7 +8,7 @@ import { createHash } from 'node:crypto';
 import { rotateSession, revokeByRefresh, issueSession, type IssuedSession } from '../../../application/auth/session';
 import { requestOtp, verifyOtpUser } from '../../../application/auth/whatsappOtp';
 import { getMe } from '../../../application/auth/getMe';
-import { updatePreferences, changePassword } from '../../../application/settings/settings';
+import { updatePreferences, changePassword, markReleaseSeen } from '../../../application/settings/settings';
 import { DomainError } from '../../../domain/errors';
 import { actorOf, OWNER_AGENT, ADMIN } from './common';
 
@@ -85,6 +85,10 @@ export function authRoutes(r: Router, d: Deps) {
     const res = await changePassword(d, actorOf(ctx), b.current, b.next);
     clearSessionCookies(ctx);
     return res;
+  }, { roles: [...OWNER_AGENT, ...ADMIN] });
+  r.post('/me/release-seen', (ctx) => {
+    const b = parse(s.object({ version: s.string({ min: 5, max: 20 }) }), ctx.body);
+    return markReleaseSeen(d, actorOf(ctx), b.version);
   }, { roles: [...OWNER_AGENT, ...ADMIN] });
 
   // Login automático para QA visual — a rota só existe quando NODE_ENV=test.

@@ -74,6 +74,7 @@ export function WebSidebar({ active }: { active: string }) {
       <a className="sb-brand" href="/" target="_blank" rel="noopener noreferrer" aria-label="Recuperafone" title="Recuperafone">
         {collapsed ? <BrandMark size={22} /> : <BrandLogo height={24} />}
       </a>
+      {me?.release?.version && !collapsed ? <span className="ws-version" title={`Última entrega: ${me.release.title}`}>Versão <b>{me.release.version}</b></span> : null}
     </aside>
   );
 }

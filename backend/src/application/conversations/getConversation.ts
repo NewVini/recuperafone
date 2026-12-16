@@ -34,8 +34,13 @@ export function getConversation(d: Deps, actor: Actor, id: string) {
   const canAct = actor.role !== 'agent' || c.assignedTo === actor.userId;
   const canDownload = !!d.whatsapp.downloadMedia;
   const library = new Map(d.repos.media.listLibrary(tenantId).map((i) => [i.id, i]));
+  // quando a loja tem mais de um chip ativo, cada bolha ganha "via Chip Fulano" para deixar claro por onde passou
+  const chipsAll = d.repos.instances.listByTenant(tenantId);
+  const chipLabelById = new Map<string, string>();
+  if (chipsAll.length > 1) chipsAll.forEach((i, n) => chipLabelById.set(i.id, i.label || (n === 0 ? 'Chip principal' : `Chip ${n + 1}`)));
   const msgs = all.map((m) => {
-    const dto: any = messageDto(m, now, tz, m.authorId ? users.get(m.authorId)?.name.split(' ')[0] : null);
+    const chipLabel = m.instanceId ? chipLabelById.get(m.instanceId) ?? null : null;
+    const dto: any = messageDto(m, now, tz, m.authorId ? users.get(m.authorId)?.name.split(' ')[0] : null, chipLabel);
     if (m.meta.deleted) {
       // apagada para todos: como no WhatsApp, o conteúdo some do balão
       const del = m.meta.deleted as { byStore?: boolean; by?: string | null };

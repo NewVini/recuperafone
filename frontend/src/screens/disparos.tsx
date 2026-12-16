@@ -104,7 +104,7 @@ function Actions({ c, onChanged, onEdit }: { c: any; onChanged: () => void; onEd
     <div className="dp-acts">
       {c.status === 'running' ? <button type="button" className="sp-btn sm" disabled={a.busy} onClick={a.pause}>Pausar</button> : null}
       {c.status === 'paused' ? <button type="button" className="sp-btn sm pri" disabled={a.busy} onClick={a.resume}>Retomar</button> : null}
-      {c.status === 'paused' && onEdit ? <button type="button" className="sp-btn sm" onClick={onEdit}>Mudar mensagem e ritmo</button> : null}
+      {(c.status === 'paused' || c.status === 'running') && onEdit ? <button type="button" className="sp-btn sm" onClick={onEdit}>Mudar mensagem e ritmo</button> : null}
       {c.status === 'running' || c.status === 'paused' ? <button type="button" className="sp-link" disabled={a.busy} onClick={a.cancel}>Cancelar</button> : null}
       {c.status !== 'draft' ? <button type="button" className="sp-link" disabled={a.busy} onClick={a.duplicate}>Duplicar</button> : null}
       {c.status === 'draft' || c.status === 'done' || c.status === 'canceled' ? <button type="button" className="sp-link" disabled={a.busy} onClick={a.remove}>Apagar</button> : null}
@@ -305,6 +305,12 @@ function Editor({ c, opts, onChanged, onDone }: { c: any; opts: any; onChanged: 
 
   return (
     <div className="dp-editor">
+      {c.status === 'running' ? (
+        <div className="dp-running-note" role="status">
+          <span className="chm-spin" aria-hidden="true" />
+          <span><b>Disparo em andamento</b> — a mensagem e o ritmo valem já na próxima a sair; quem já recebeu fica como foi mandado.</span>
+        </div>
+      ) : null}
       <section className="sp-card" aria-label="Nome do disparo">
         <label className="tm-f"><span className="sp-label">Nome (só a loja vê)</span><input value={name} maxLength={80} onChange={(e: any) => setName(e.target.value)} /></label>
       </section>
@@ -436,7 +442,7 @@ function CampaignPage({ id }: { id: string }) {
 }
 function DetailWithOpts({ c, opts, reload }: { c: any; opts: any; reload: () => void }) {
   const [edit, setEdit] = useState(false);
-  if (edit && c.status === 'paused') return <Editor key={c.id + c.updatedAt} c={c} opts={opts} onChanged={() => { reload(); setEdit(false); }} onDone={() => setEdit(false)} />;
+  if (edit && (c.status === 'paused' || c.status === 'running')) return <Editor key={c.id + c.updatedAt} c={c} opts={opts} onChanged={() => { reload(); setEdit(false); }} onDone={() => setEdit(false)} />;
   return <DetailBody c={c} reload={reload} onEdit={() => setEdit(true)} />;
 }
 function DetailBody({ c, reload, onEdit }: { c: any; reload: () => void; onEdit: () => void }) {

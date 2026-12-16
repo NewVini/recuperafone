@@ -255,16 +255,17 @@ export function Messages({ items, web = false, convId, onChanged }: { items: any
       ) : (
         <div key={m.id} className="g" style={{ alignSelf: 'flex-start', maxWidth: '270px', padding: '10px 12px', borderRadius: '18px 18px 18px 6px', fontSize: '14px', lineHeight: '20px', overflowWrap: 'anywhere' }}>
           <InBody m={m} ctx={ctx} />
-          <span style={{ display: 'block', textAlign: 'right', fontSize: '11px', color: 'var(--mu)', marginTop: '2px' }}>{m.time}</span>
+          <span style={{ display: 'block', textAlign: 'right', fontSize: '11px', color: 'var(--mu)', marginTop: '2px' }}>{m.chip ? <span className="msg-chip" title={`Recebida pelo ${m.chip}`}>via {m.chip} · </span> : null}{m.time}</span>
         </div>
       ));
     } else if (m.direction === 'out_ai' || m.direction === 'out_agent') {
       const who = <span className="msg-who" style={web ? undefined : { fontWeight: '800', color: m.direction === 'out_ai' ? 'var(--act)' : 'var(--bl)' }}>{m.label}</span>;
+      const chipTag = m.chip ? <span className="msg-chip" title={`Enviada pelo ${m.chip}`}>via {m.chip}</span> : null;
       const failed = m.meta?.failed ? <span style={{ color: 'var(--rd)', fontWeight: 800 }} title="Não foi possível enviar pelo WhatsApp">!</span> : null;
       out.push(web ? (
         <div key={m.id} className={`msg-out${m.direction === 'out_agent' ? ' agent' : ''}${m.deleted ? ' gone' : ''}`}>
           <OutBody m={m} ctx={ctx} />
-          <span className="msg-t"><DeleteButton m={m} ctx={ctx} />{who}{failed}{m.time}</span>
+          <span className="msg-t"><DeleteButton m={m} ctx={ctx} />{who}{chipTag}{failed}{m.time}</span>
         </div>
       ) : (
         <div key={m.id} style={{ alignSelf: 'flex-end', maxWidth: '280px', padding: '10px 12px', borderRadius: '18px 18px 6px 18px', fontSize: '14px', lineHeight: '20px', background: 'var(--acs)', border: '1px solid var(--gb)', overflowWrap: 'anywhere' }}>

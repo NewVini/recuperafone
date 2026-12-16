@@ -279,11 +279,11 @@ export function createCampaign(d: Deps, actor: Actor, i: Input) {
   return dto(d, c);
 }
 
-/** PATCH /campaigns/:id — rascunho muda tudo; pausado muda a mensagem e o ritmo (o público já foi escolhido). */
+/** PATCH /campaigns/:id — rascunho muda tudo; pausado ou em andamento muda a mensagem e o ritmo. */
 export function updateCampaign(d: Deps, actor: Actor, id: string, i: Input) {
   const tenantId = tenantOf(actor);
   const c = campaignOf(d, tenantId, id);
-  if (c.status !== 'draft' && c.status !== 'paused') throw new DomainError('CONFLICT', c.status === 'running' ? 'Pause o disparo para mudar' : 'Este disparo já terminou: duplique para mandar de novo');
+  if (c.status !== 'draft' && c.status !== 'paused' && c.status !== 'running') throw new DomainError('CONFLICT', 'Este disparo já terminou: duplique para mandar de novo');
   if (i.name !== undefined) c.name = cleanName(i.name) || c.name;
   if (i.messages !== undefined) c.messages = cleanMessages(i.messages);
   if (i.optOutHint !== undefined) c.optOutHint = i.optOutHint;
@@ -292,7 +292,10 @@ export function updateCampaign(d: Deps, actor: Actor, id: string, i: Input) {
     if (c.status !== 'draft') throw new DomainError('CONFLICT', 'O público já foi escolhido quando o disparo começou');
     c.audience = sanitizeAudience({ ...c.audience, ...i.audience });
   }
-  if (c.status === 'paused') { const p = messageProblems(c.messages); if (p) throw invalid(p); }
+  if (c.status === 'paused' || c.status === 'running') {
+    const p = messageProblems(c.messages);
+    if (p) throw invalid(p);
+  }
   save(d, c);
   audit(d, actor, 'campaign.updated', c.id);
   return dto(d, c);

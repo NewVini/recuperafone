@@ -2,9 +2,10 @@ import React, { createContext, useContext, useEffect, useState, useCallback, use
 import { get, post, put, setToken, refreshSession, connectEvents, getToken } from './api';
 import { globalParam } from './router';
 import { NotificationAlerts } from '../components/Notifications';
+import { ReleaseModal } from '../components/ReleaseModal';
 
 /** Sessão: usuário, loja, tema e eventos em tempo real. */
-export interface Me { user: any; tenant: any }
+export interface Me { user: any; tenant: any; release?: { version: string; date: string; title: string; highlights: string[]; unseen: boolean } }
 interface Ctx {
   me: Me | null; ready: boolean; theme: 'escuro' | 'claro';
   setTheme(t: 'escuro' | 'claro', persist?: boolean): void;
@@ -69,6 +70,7 @@ export function SessionProvider({ children }: { children: any }) {
     <SessionCtx.Provider value={value}>
       {children}
       {me ? <NotificationAlerts /> : null}
+      {me ? <ReleaseModal /> : null}
       {toastMsg ? <div className={`rf toast${toastMsg.err ? ' err' : ''}`} role="status" aria-live="polite">{toastMsg.msg}</div> : null}
     </SessionCtx.Provider>
   );

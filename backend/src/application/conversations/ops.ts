@@ -8,8 +8,10 @@ import { typingMs } from '../../domain/humanize';
 import { activeMembers, attends } from '../team/access';
 
 /** Operações internas reutilizadas por vários casos de uso (não expostas na API). */
-export function addMessage(d: Deps, conv: E.Conversation, direction: E.Direction, kind: E.Message['kind'], text: string, meta: Record<string, unknown> = {}, extra: { externalId?: string | null; authorId?: string | null; at?: number } = {}): E.Message {
-  const m: E.Message = { id: d.ids.next('m'), tenantId: conv.tenantId, conversationId: conv.id, direction, kind, text, meta, createdAt: extra.at ?? d.clock.now(), externalId: extra.externalId ?? null, authorId: extra.authorId ?? null };
+export function addMessage(d: Deps, conv: E.Conversation, direction: E.Direction, kind: E.Message['kind'], text: string, meta: Record<string, unknown> = {}, extra: { externalId?: string | null; authorId?: string | null; at?: number; instanceId?: string | null } = {}): E.Message {
+  // mensagem de aviso do sistema não é de nenhum chip; as demais herdam o chip corrente da conversa, salvo quando o chamador passar outro
+  const instanceId = extra.instanceId !== undefined ? extra.instanceId : (direction === 'system' ? null : (conv.instanceId ?? null));
+  const m: E.Message = { id: d.ids.next('m'), tenantId: conv.tenantId, conversationId: conv.id, direction, kind, text, meta, createdAt: extra.at ?? d.clock.now(), externalId: extra.externalId ?? null, authorId: extra.authorId ?? null, instanceId };
   d.repos.conversations.addMessage(m);
   return m;
 }
@@ -34,7 +36,7 @@ export async function sendOutbound(d: Deps, conv: E.Conversation, text: string, 
   } else failed = true;
   const fresh = d.repos.conversations.get(conv.tenantId, conv.id)!;
   const msg = d.uow.transaction(() => {
-    const m = addMessage(d, fresh, by === 'ai' ? 'out_ai' : 'out_agent', meta.followup ? 'followup' : 'text', text, { ...meta, ...(failed ? { failed: true } : {}) }, { externalId, authorId });
+    const m = addMessage(d, fresh, by === 'ai' ? 'out_ai' : 'out_agent', meta.followup ? 'followup' : 'text', text, { ...meta, ...(failed ? { failed: true } : {}) }, { externalId, authorId, instanceId: inst?.id ?? null });
     fresh.lastMessageAt = m.createdAt;
     d.repos.conversations.update(fresh);
     // disparo e confirmação de SAIR não são respostas da IA (não entram na conta de atendimentos)
