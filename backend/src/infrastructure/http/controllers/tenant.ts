@@ -154,7 +154,7 @@ export function tenantRoutes(r: Router, d: Deps) {
   }
   // galeria de mídia (vídeo, foto, PDF + descrição): a IA e as etapas das filas enviam
   r.get('/media-library', (ctx) => listLibrary(d, actorOf(ctx)), A);
-  r.post('/media-library', (ctx) => { ctx.res.statusCode = 201; return uploadLibraryItem(d, actorOf(ctx), parse(s.object({ name: s.string({ min: 1, max: 80 }), description: s.optional(s.string({ max: 600 })), mime: s.string({ min: 1, max: 60 }), dataBase64: s.string({ min: 1, max: 22_000_000, trim: false }), aiEnabled: s.optional(s.boolean()) }), ctx.body) as any); }, { ...O, bodyLimit: 23 * 1024 * 1024 });
+  r.post('/media-library', (ctx) => { ctx.res.statusCode = 201; return uploadLibraryItem(d, actorOf(ctx), parse(s.object({ name: s.string({ min: 1, max: 80 }), description: s.optional(s.string({ max: 600 })), mime: s.string({ min: 1, max: 60 }), dataBase64: s.string({ min: 1, max: 110_000_000, trim: false }), aiEnabled: s.optional(s.boolean()) }), ctx.body) as any); }, { ...O, bodyLimit: 112 * 1024 * 1024 });
   r.patch('/media-library/:id', (ctx) => updateLibraryItem(d, actorOf(ctx), String(ctx.params.id).slice(0, 60), parse(s.object({ name: s.optional(s.string({ max: 80 })), description: s.optional(s.string({ max: 600 })), aiEnabled: s.optional(s.boolean()) }), ctx.body) as any), O);
   r.delete('/media-library/:id', (ctx) => deleteLibraryItem(d, actorOf(ctx), String(ctx.params.id).slice(0, 60)), O);
   r.post('/conversations/:id/library', (ctx) => { const b = parse(s.object({ mediaId: s.string({ min: 1, max: 60 }), caption: s.optional(s.string({ max: 1000 })) }), ctx.body); return sendLibraryFromPanel(d, guardConv(ctx), ctx.params.id, b.mediaId, b.caption ?? ''); }, A);

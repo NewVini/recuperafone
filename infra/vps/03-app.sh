@@ -200,14 +200,14 @@ cat > /etc/caddy/Caddyfile <<EOF
 
 $DOMAIN {
 	encode zstd gzip
-	# só a devolução da sessão do WhatsApp (programa do Windows) e a galeria de mídia (vídeo até 16 MB) podem ser maiores
+	# só a devolução da sessão do WhatsApp (programa do Windows) e a galeria de mídia (vídeo até 80 MB) podem ser maiores
 	@devolucao path /api/v1/bridge/return
 	request_body @devolucao {
 		max_size 20MB
 	}
 	@galeria path /api/v1/media-library
 	request_body @galeria {
-		max_size 24MB
+		max_size 120MB
 	}
 	@resto not path /api/v1/bridge/return /api/v1/media-library
 	request_body @resto {

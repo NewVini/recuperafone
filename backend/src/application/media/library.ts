@@ -15,7 +15,7 @@ export const LIBRARY_MIMES: Record<string, LibraryItem['kind']> = {
   'image/jpeg': 'image', 'image/png': 'image', 'image/webp': 'image',
   'application/pdf': 'document',
 };
-export const LIBRARY_MAX_BYTES: Record<LibraryItem['kind'], number> = { video: 16_000_000, image: 5_000_000, document: 16_000_000 };
+export const LIBRARY_MAX_BYTES: Record<LibraryItem['kind'], number> = { video: 80_000_000, image: 5_000_000, document: 16_000_000 };
 export const LIBRARY_MAX_ITEMS = 60;
 const KIND_LABEL: Record<LibraryItem['kind'], string> = { video: 'Vídeo', image: 'Foto', document: 'Documento' };
 
@@ -52,7 +52,7 @@ export function uploadLibraryItem(d: Deps, actor: Actor, i: { name: string; desc
   if (d.repos.media.listLibrary(tenantId).length >= LIBRARY_MAX_ITEMS) throw new DomainError('CONFLICT', `A galeria comporta até ${LIBRARY_MAX_ITEMS} arquivos: apague algum antes`);
   const data = Buffer.from(String(i.dataBase64).replace(/^data:[^,]+,/, ''), 'base64');
   if (!data.length) throw invalid('Arquivo vazio');
-  if (data.length > LIBRARY_MAX_BYTES[kind]) throw invalid(`${KIND_LABEL[kind]} maior que ${Math.round(LIBRARY_MAX_BYTES[kind] / 1_000_000)} MB (limite do WhatsApp)`);
+  if (data.length > LIBRARY_MAX_BYTES[kind]) throw invalid(`${KIND_LABEL[kind]} maior que ${Math.round(LIBRARY_MAX_BYTES[kind] / 1_000_000)} MB`);
   const name = String(i.name ?? '').trim().slice(0, 80);
   if (!name) throw invalid('Dê um nome ao arquivo');
   const now = d.clock.now();
