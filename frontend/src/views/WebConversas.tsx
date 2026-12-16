@@ -86,6 +86,19 @@ export function WebConversasView(v: any) {
             <div className="cv-body app-scroll" ref={v.listRef}>
               <Messages items={v.c.messages} web convId={v.c.id} onChanged={v.reloadDet} />
             </div>
+            {Array.isArray(v.chips) && v.chips.length > 1 ? (
+              <div className="cv-chippick" role="group" aria-label="Enviar pelo chip">
+                <span className="cv-chippick-l">Enviar por</span>
+                {v.chips.map((ch: any) => {
+                  const on = (v.instanceId ?? v.c?.defaultInstanceId) === ch.id;
+                  return (
+                    <button key={ch.id} type="button" role="radio" aria-checked={on} className={`cv-chippick-b${on ? ' on' : ''}${ch.connected ? '' : ' off'}`} onClick={() => v.pickChip && v.pickChip(ch.id)} title={ch.connected ? `Enviar pelo ${ch.label}${ch.ownerName ? ` (${ch.ownerName})` : ''}` : `${ch.label} está desconectado`}>
+                      <i aria-hidden="true" />{ch.label}{ch.ownerName ? <small>· {ch.ownerName.split(' ')[0]}</small> : null}
+                    </button>
+                  );
+                })}
+              </div>
+            ) : null}
             <form onSubmit={v.send} className="cv-compose" style={{ position: 'relative' }}>
               <GalleryButton convId={v.c.id} onSent={v.reloadDet} />
               <label className="cv-input">

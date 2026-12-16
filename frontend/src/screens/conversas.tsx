@@ -73,7 +73,9 @@ function useConversation(id: string | undefined) {
   const { toast } = useSession();
   const det = useAsync(() => (id ? get(`/conversations/${id}`) : Promise.resolve(null)), [id]);
   const [text, setText] = useState(''); const [sending, setSending] = useState(false); const [busy, setBusy] = useState(false);
+  const [instanceId, setInstanceId] = useState<string | null>(null);
   const listRef = useRef<any>(null);
+  useEffect(() => { if (det.data?.defaultInstanceId) setInstanceId(det.data.defaultInstanceId); }, [det.data?.defaultInstanceId, id]);
   useEffect(() => { if (id) void post(`/conversations/${id}/read`).catch(() => {}); }, [id]);
   useEventReload((e: any) => id && (e.data?.conversationId === id || (e.type === 'CustomerAvatarUpdated' && e.data?.customerId === det.data?.customer?.id)), () => { void det.reload(true); });
   const firstScroll = useRef(true);
@@ -89,7 +91,7 @@ function useConversation(id: string | undefined) {
   const send = async (e: any) => {
     e.preventDefault(); if (!text.trim() || !id) return;
     setSending(true);
-    try { await post(`/conversations/${id}/messages`, { text: text.trim() }); setText(''); await det.reload(true); }
+    try { await post(`/conversations/${id}/messages`, { text: text.trim(), ...(instanceId ? { instanceId } : {}) }); setText(''); await det.reload(true); }
     catch (x: any) { toast(x.message, true); } finally { setSending(false); }
   };
   const toggleAssign = async () => {
@@ -98,7 +100,7 @@ function useConversation(id: string | undefined) {
     try { await post(`/conversations/${id}/${take ? 'assume' : 'release'}`); await det.reload(true); toast(take ? (c.waiting ? 'Você puxou a conversa' : 'Você assumiu a conversa') : 'Conversa devolvida para a IA'); }
     catch (x: any) { toast(x.message, true); } finally { setBusy(false); }
   };
-  return { det, c, text, setText, send, sending, toggleAssign, busy, listRef, reload: () => det.reload(true) };
+  return { det, c, text, setText, send, sending, toggleAssign, busy, listRef, instanceId, setInstanceId, reload: () => det.reload(true) };
 }
 
 export function ChatScreen({ params }: { params: { id: string } }) {
@@ -141,5 +143,6 @@ export function WebConversasScreen({ params }: { params: { id?: string } }) {
       const qr = (quick.data?.items ?? []).find((r: any) => r.shortcut === val.trim());
       x.setText(qr ? qr.text : val);
     }, send: x.send, sending: x.sending, toggleAssign: x.toggleAssign, busy: x.busy, listRef: x.listRef, reload: x.reload, quick: quick.data?.items,
+    chips: x.c?.chips ?? [], instanceId: x.instanceId, pickChip: x.setInstanceId,
   });
 }

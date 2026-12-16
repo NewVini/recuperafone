@@ -87,7 +87,7 @@ export interface InstanceRepository {
   getByConnectorHash(hash: string): E.WhatsAppInstance | null;
   /** vários chips por loja: todos, na ordem (o primeiro é o principal) */
   listByTenant(tenantId: string): E.WhatsAppInstance[]; nextPosition(tenantId: string): number;
-  setPlacement(id: string, p: { deviceId?: string | null; moveTo?: string | null; handoffEnc?: string | null; label?: string | null; position?: number }): void;
+  setPlacement(id: string, p: { deviceId?: string | null; moveTo?: string | null; handoffEnc?: string | null; label?: string | null; position?: number; ownerUserId?: string | null; aiInbound?: boolean; aiOngoing?: boolean }): void;
   listForDevice(deviceId: string): E.WhatsAppInstance[]; delete(id: string): void;
 }
 export interface DeviceRepository {

@@ -49,7 +49,7 @@ export function ChipsManager({ inApp = false }: { inApp?: boolean }) {
   useEffect(() => { void load(); const t = setInterval(load, 15_000); return () => clearInterval(t); }, []);
   useLiveEvent((e) => { if (e.type === 'InstanceStatusChanged') void load(); });
   if (!data) return null;
-  const chips: any[] = data.chips; const devices: any[] = data.devices;
+  const chips: any[] = data.chips; const devices: any[] = data.devices; const members: any[] = data.members ?? [];
 
   const run = async (key: string, fn: () => Promise<any>, ok?: string) => {
     setBusy(key);
@@ -108,6 +108,26 @@ export function ChipsManager({ inApp = false }: { inApp?: boolean }) {
                   <button type="button" className="sp-link" onClick={() => void run('cm' + c.id, () => post(`/whatsapp/chips/${c.id}/cancel-move`), 'Mudança cancelada')}>Cancelar</button>
                 </div>
               ) : null}
+              <div className="chm-owner">
+                <label className="chm-owner-l">
+                  <span className="sp-label">Dono do chip</span>
+                  <select className="chm-owner-sel" value={c.ownerUserId ?? ''} disabled={!!busy} onChange={(e: any) => void run('ow' + c.id, () => patch(`/whatsapp/chips/${c.id}`, { ownerUserId: e.target.value || null }))}>
+                    <option value="">Sem dono (toda equipe envia)</option>
+                    {members.map((u) => <option key={u.id} value={u.id}>{u.name}{u.email ? ` · ${u.email}` : ''}</option>)}
+                  </select>
+                  <span className="sp-note">{'Quem baixa o programa do Windows com esse e-mail usa este chip, e ele vira o chip padrão de envio nas conversas.'}</span>
+                </label>
+              </div>
+              <div className="chm-ai" role="group" aria-label={`IA do ${c.label}`}>
+                <label className="chm-ai-opt">
+                  <input type="checkbox" checked={c.aiInbound !== false} disabled={!!busy} onChange={(e: any) => void run('ai1' + c.id, () => patch(`/whatsapp/chips/${c.id}`, { aiInbound: e.target.checked }))} />
+                  <span><b>Mensagem receptiva</b><small>A IA responde quando um cliente novo escreve pela 1ª vez.</small></span>
+                </label>
+                <label className="chm-ai-opt">
+                  <input type="checkbox" checked={c.aiOngoing !== false} disabled={!!busy} onChange={(e: any) => void run('ai2' + c.id, () => patch(`/whatsapp/chips/${c.id}`, { aiOngoing: e.target.checked }))} />
+                  <span><b>Mensagem de conversa</b><small>A IA continua as conversas em andamento (filas, follow-ups).</small></span>
+                </label>
+              </div>
               <div className="chm-actions">
                 {c.runner === 'server' && !c.moving ? (c.status === 'connected'
                   ? <button type="button" className="sp-btn sm" disabled={!!busy} onClick={() => disconnect(c)}>Desconectar</button>

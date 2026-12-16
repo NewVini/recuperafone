@@ -37,3 +37,4 @@ desktop/dist/
 
 # listas de leads (contatos de terceiros — nunca no repo)
 *.csv
+package-lock.json

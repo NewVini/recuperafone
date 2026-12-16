@@ -218,10 +218,17 @@ async function processInbound(d: Deps, tenant: E.Tenant, ev: Extract<WhatsAppEve
   // respondeu SAIR a um disparo: sai da lista e recebe uma confirmação curta (a IA não entra nessa)
   if (!ev.image && await handleOptOutReply(d, tenant.id, conv.id, customer.id, text)) return { kind: 'message', conversationId: conv.id, replied: false, optOut: true };
 
-  // 4) resposta da IA
+  // 4) resposta da IA — respeita os toggles do chip (receptiva pra nova conversa, ongoing pra continuação)
   const canReply = () => {
     const c = d.repos.conversations.get(tenant.id, conv.id)!;
-    return c.assignedTo === 'ai' && aiAllowed && profile.limits.autoReply && d.repos.tenants.get(tenant.id)!.status === 'active';
+    if (c.assignedTo !== 'ai' || !aiAllowed || !profile.limits.autoReply) return false;
+    if (d.repos.tenants.get(tenant.id)!.status !== 'active') return false;
+    const chip = inst ?? null;
+    if (chip) {
+      if (isNewConv && chip.aiInbound === false) return false;
+      if (!isNewConv && chip.aiOngoing === false) return false;
+    }
+    return true;
   };
   if (!canReply()) return { kind: 'message', conversationId: conv.id, replied: false };
   const reply = () => replyWithAI(d, tenant, conv.id, customer.id, inbound.id, text, images, profile, isNewConv, now, ev);

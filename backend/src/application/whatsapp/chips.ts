@@ -34,8 +34,8 @@ function deviceDto(d: Deps, x: E.Device, chips: E.WhatsAppInstance[]) {
     chips: chips.filter((c) => c.deviceId === x.id).map((c) => c.id) };
 }
 
-/** Situação de um chip para a tela: onde roda, se está mudando de lugar e para onde. */
-export function chipDto(d: Deps, i: E.WhatsAppInstance, n: number, devices: Map<string, E.Device>) {
+/** Situação de um chip para a tela: onde roda, se está mudando de lugar e para onde, dono do chip e toggles de IA. */
+export function chipDto(d: Deps, i: E.WhatsAppInstance, n: number, devices: Map<string, E.Device>, users?: Map<string, E.User>) {
   const base = instanceDto(i, d);
   const dev = i.deviceId ? devices.get(i.deviceId) ?? null : null;
   const runner = i.mode === 'server' ? 'server' : dev ? 'device' : i.connectorHash ? 'legacy' : 'none';
@@ -49,7 +49,10 @@ export function chipDto(d: Deps, i: E.WhatsAppInstance, n: number, devices: Map<
       : target ? (targetOnline ? `${target.name} está recebendo o chip` : `Esperando ${target.name} ligar para receber o chip`) : 'Voltando para o servidor';
     moving = { to: i.moveTo === 'server' ? 'server' : 'device', deviceId: target?.id ?? null, deviceName: target?.name ?? null, step };
   }
+  const owner = i.ownerUserId ? users?.get(i.ownerUserId) ?? d.repos.users.get(i.ownerUserId) : null;
   return { ...base, label: defaultLabel(i, n), primary: n === 0, position: n, runner, deviceId: dev?.id ?? null, deviceName: dev?.name ?? null, moving,
+    ownerUserId: owner?.id ?? null, ownerName: owner?.name ?? null, ownerEmail: owner?.email ?? null,
+    aiInbound: i.aiInbound !== false, aiOngoing: i.aiOngoing !== false,
     // o servidor já teve esta conexão: a sessão pode voltar para ele sem ler o QR de novo
     serverSession: !!i.tokenEnc };
 }
@@ -59,10 +62,17 @@ export function listChips(d: Deps, actor: Actor) {
   const tenantId = tenantOf(actor);
   const chips = d.repos.instances.listByTenant(tenantId);
   const devs = d.repos.devices.listByTenant(tenantId);
+  const users = d.repos.users.listByTenant(tenantId).filter((u) => !u.disabledAt && (u.role === 'owner' || u.role === 'agent'));
   const byId = new Map(devs.map((x) => [x.id, x]));
+  const userById = new Map(users.map((u) => [u.id, u]));
   for (const c of chips) if (c.mode === 'browser') refreshBrowserStatus(d, c.instanceName);
   const fresh = d.repos.instances.listByTenant(tenantId);
-  return { chips: fresh.map((c, n) => chipDto(d, c, n, byId)), devices: devs.map((x) => deviceDto(d, x, fresh)), limits: { chips: MAX_CHIPS, devices: MAX_DEVICES } };
+  return {
+    chips: fresh.map((c, n) => chipDto(d, c, n, byId, userById)),
+    devices: devs.map((x) => deviceDto(d, x, fresh)),
+    members: users.map((u) => ({ id: u.id, name: u.name, email: u.email, role: u.role })),
+    limits: { chips: MAX_CHIPS, devices: MAX_DEVICES },
+  };
 }
 
 function chipOfTenant(d: Deps, tenantId: string, id: string) {
@@ -96,8 +106,8 @@ export function createChip(d: Deps, actor: Actor, i: { label?: string; runner?: 
   return listChips(d, actor);
 }
 
-/** PATCH /whatsapp/chips/:id — nome e ordem (o primeiro da lista é o principal). */
-export function updateChip(d: Deps, actor: Actor, id: string, i: { label?: string; position?: number }) {
+/** PATCH /whatsapp/chips/:id — nome, ordem, dono (email do atendente) e toggles de IA (receptiva / ongoing). */
+export function updateChip(d: Deps, actor: Actor, id: string, i: { label?: string; position?: number; ownerUserId?: string | null; aiInbound?: boolean; aiOngoing?: boolean }) {
   const tenantId = tenantOf(actor);
   const inst = chipOfTenant(d, tenantId, id);
   if (i.label !== undefined) {
@@ -111,6 +121,26 @@ export function updateChip(d: Deps, actor: Actor, id: string, i: { label?: strin
     list.splice(at, 0, inst);
     list.forEach((c, n) => d.repos.instances.setPlacement(c.id, { position: n }));
   }
+  if (i.ownerUserId !== undefined) {
+    if (i.ownerUserId === null || i.ownerUserId === '') {
+      d.repos.instances.setPlacement(inst.id, { ownerUserId: null });
+    } else {
+      const u = d.repos.users.get(i.ownerUserId);
+      if (!u || u.tenantId !== tenantId || u.disabledAt) throw invalid('Esse atendente não é da sua loja ou está desativado');
+      if (u.role !== 'owner' && u.role !== 'agent') throw invalid('Só a dona ou um atendente podem ser dono do chip');
+      d.repos.instances.setPlacement(inst.id, { ownerUserId: u.id });
+      // garante que o atendente dono atende o próprio chip; sem apagar as outras filas/chips que já atende
+      if (u.role === 'agent') {
+        const perms = u.perms ?? { queues: null, chips: null, seeAll: false };
+        if (perms.chips && !perms.chips.includes(inst.id)) {
+          const next = { ...perms, chips: [...perms.chips, inst.id] };
+          d.repos.users.update({ ...u, perms: next });
+        }
+      }
+    }
+  }
+  if (i.aiInbound !== undefined) d.repos.instances.setPlacement(inst.id, { aiInbound: !!i.aiInbound });
+  if (i.aiOngoing !== undefined) d.repos.instances.setPlacement(inst.id, { aiOngoing: !!i.aiOngoing });
   audit(d, actor, 'whatsapp.chip.updated', inst.id);
   publishChip(d, inst);
   return listChips(d, actor);

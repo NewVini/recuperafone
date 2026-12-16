@@ -47,6 +47,13 @@ export interface WhatsAppInstance { id: string; tenantId: string; instanceName: 
   moveTo?: string | null;
   /** sessão em trânsito entre dois computadores (cifrada); some quando o destino recebe */
   handoffEnc?: string | null;
+  /** usuário dono do chip (email do login do programa do Windows): o chip aparece como padrão de envio dele e vira
+   * filtro padrão de conversas (como no Zendesk, cada atendente responde pelo chip dele por padrão). */
+  ownerUserId?: string | null;
+  /** a IA responde mensagens receptivas (cliente escreveu primeiro e não há conversa aberta) por este chip */
+  aiInbound?: boolean;
+  /** a IA continua as conversas em andamento (follow-ups das filas e respostas automáticas) por este chip */
+  aiOngoing?: boolean;
   createdAt?: number | null }
 /** Computador da loja com o programa do Windows (pode rodar vários chips). */
 export interface Device { id: string; tenantId: string; name: string; tokenHash: string; platform: string; version: string | null; ip: string | null; createdBy: string | null; createdAt: number; lastSeenAt: number | null; revokedAt: number | null }

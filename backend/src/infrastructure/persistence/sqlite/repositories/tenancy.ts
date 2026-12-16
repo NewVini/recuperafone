@@ -118,7 +118,9 @@ export class SqliteInvoiceRepository implements P.InvoiceRepository {
 }
 
 const instRow = (r: any): E.WhatsAppInstance => ({ id: r.id, tenantId: r.tenant_id, instanceName: r.instance_name, number: r.number, server: r.server, status: r.status, tokenEnc: r.token_enc, statusSince: r.status_since, msgsToday: r.msgs_today, qr: r.qr, uptimePermille: r.uptime_permille, lastSyncAt: r.last_sync_at ?? null, mode: r.mode === 'browser' ? 'browser' : 'server', connectorHash: r.connector_hash ?? null, connectorSeenAt: r.connector_seen_at ?? null, connectorIp: r.connector_ip ?? null, connectorVersion: r.connector_version ?? null,
-  label: r.label ?? null, position: r.position ?? 0, deviceId: r.device_id ?? null, moveTo: r.move_to ?? null, handoffEnc: r.handoff_enc ?? null, createdAt: r.created_at ?? null });
+  label: r.label ?? null, position: r.position ?? 0, deviceId: r.device_id ?? null, moveTo: r.move_to ?? null, handoffEnc: r.handoff_enc ?? null,
+  ownerUserId: r.owner_user_id ?? null, aiInbound: r.ai_inbound !== 0, aiOngoing: r.ai_ongoing !== 0,
+  createdAt: r.created_at ?? null });
 export class SqliteInstanceRepository implements P.InstanceRepository {
   constructor(private db: DB) {}
   /** o chip principal da loja (o primeiro da lista) */
@@ -143,10 +145,12 @@ export class SqliteInstanceRepository implements P.InstanceRepository {
     if (sets.length) this.db.prepare(`UPDATE whatsapp_instances SET ${sets.join(', ')} WHERE id = ?`).run(...args, id);
   }
   getByConnectorHash(hash: string) { const r = this.db.prepare('SELECT * FROM whatsapp_instances WHERE connector_hash = ?').get(hash); return r ? instRow(r) : null; }
-  setPlacement(id: string, p: { deviceId?: string | null; moveTo?: string | null; handoffEnc?: string | null; label?: string | null; position?: number }) {
-    const cols: [keyof typeof p, string][] = [['deviceId', 'device_id'], ['moveTo', 'move_to'], ['handoffEnc', 'handoff_enc'], ['label', 'label'], ['position', 'position']];
+  setPlacement(id: string, p: { deviceId?: string | null; moveTo?: string | null; handoffEnc?: string | null; label?: string | null; position?: number; ownerUserId?: string | null; aiInbound?: boolean; aiOngoing?: boolean }) {
+    const cols: [keyof typeof p, string][] = [['deviceId', 'device_id'], ['moveTo', 'move_to'], ['handoffEnc', 'handoff_enc'], ['label', 'label'], ['position', 'position'], ['ownerUserId', 'owner_user_id']];
     const sets: string[] = []; const args: any[] = [];
     for (const [k, col] of cols) if (p[k] !== undefined) { sets.push(`${col} = ?`); args.push(p[k]); }
+    if (p.aiInbound !== undefined) { sets.push('ai_inbound = ?'); args.push(p.aiInbound ? 1 : 0); }
+    if (p.aiOngoing !== undefined) { sets.push('ai_ongoing = ?'); args.push(p.aiOngoing ? 1 : 0); }
     if (sets.length) this.db.prepare(`UPDATE whatsapp_instances SET ${sets.join(', ')} WHERE id = ?`).run(...args, id);
   }
   /** chips que rodam no computador ou que estão indo para ele */

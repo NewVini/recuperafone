@@ -110,7 +110,7 @@ export function tenantRoutes(r: Router, d: Deps) {
   const chipId = (ctx: any) => String(ctx.params.id).slice(0, 60);
   r.get('/whatsapp/chips', (ctx) => listChips(d, actorOf(ctx)), O);
   r.post('/whatsapp/chips', (ctx) => { ctx.res.statusCode = 201; return createChip(d, actorOf(ctx), parse(s.object({ label: s.optional(s.string({ max: 40 })), runner: s.optional(s.string({ max: 60 })) }), ctx.body)); }, O);
-  r.patch('/whatsapp/chips/:id', (ctx) => updateChip(d, actorOf(ctx), chipId(ctx), parse(s.object({ label: s.optional(s.string({ min: 1, max: 40 })), position: s.optional(s.number({ int: true, min: 0, max: 50 })) }), ctx.body)), O);
+  r.patch('/whatsapp/chips/:id', (ctx) => updateChip(d, actorOf(ctx), chipId(ctx), parse(s.object({ label: s.optional(s.string({ min: 1, max: 40 })), position: s.optional(s.number({ int: true, min: 0, max: 50 })), ownerUserId: s.optional(s.nullable(s.string({ max: 60 }))), aiInbound: s.optional(s.boolean()), aiOngoing: s.optional(s.boolean()) }), ctx.body)), O);
   r.post('/whatsapp/chips/:id/place', (ctx) => placeChip(d, actorOf(ctx), chipId(ctx), parse(s.object({ runner: s.string({ min: 1, max: 60 }) }), ctx.body).runner), O);
   r.post('/whatsapp/chips/:id/cancel-move', (ctx) => cancelMove(d, actorOf(ctx), chipId(ctx)), O);
   r.delete('/whatsapp/chips/:id', (ctx) => deleteChip(d, actorOf(ctx), chipId(ctx)), O);
@@ -177,7 +177,7 @@ export function tenantRoutes(r: Router, d: Deps) {
   r.post('/conversations/:id/read', (ctx) => markRead(d, guardConv(ctx), ctx.params.id), A);
   r.post('/conversations/:id/transfer', (ctx) => { const b = parse(s.object({ to: s.string({ min: 1, max: 120 }), note: s.optional(s.string({ max: 140 })) }), ctx.body); return transferConversation(d, actorOf(ctx), ctx.params.id, b.to, b.note); }, A);
   r.post('/conversations/:id/audio', (ctx) => sendAgentAudio(d, actorOf(ctx), ctx.params.id, parse(s.object({ mime: s.string({ min: 1, max: 60 }), dataBase64: s.string({ min: 1, max: 4_100_000, trim: false }), durationMs: s.optional(s.number({ int: true, min: 0, max: 600_000 })) }), ctx.body) as any), { ...A, bodyLimit: 4 * 1024 * 1024 });
-  r.post('/conversations/:id/messages', (ctx) => sendAgentMessage(d, actorOf(ctx), ctx.params.id, parse(s.object({ text: s.string({ min: 1, max: 4000 }) }), ctx.body).text), A);
+  r.post('/conversations/:id/messages', (ctx) => { const b = parse(s.object({ text: s.string({ min: 1, max: 4000 }), instanceId: s.optional(s.string({ max: 60 })) }), ctx.body); return sendAgentMessage(d, actorOf(ctx), ctx.params.id, b.text, { instanceId: b.instanceId ?? null }); }, A);
   r.post('/conversations/:id/assume', (ctx) => assumeConversation(d, actorOf(ctx), ctx.params.id), A);
   r.post('/conversations/:id/release', (ctx) => releaseConversation(d, actorOf(ctx), ctx.params.id), A);
   r.post('/conversations/:id/mark-recovered', (ctx) => markRecovered(d, guardConv(ctx), ctx.params.id, parse(s.object({ amountCents: s.number({ int: true, min: 1, max: 100_000_000 }), items: s.optional(s.array(s.object({ productId: s.string({ max: 60 }), qty: s.number({ int: true, min: 1, max: 1000 }) }), { max: 20 })), paymentMethod: s.optional(s.string({ max: 30 })) }), ctx.body)), A);

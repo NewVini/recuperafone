@@ -81,6 +81,14 @@ export function getConversation(d: Deps, actor: Actor, id: string) {
   const chips = d.repos.instances.listByTenant(tenantId);
   const chipN = chips.findIndex((i) => i.id === c.instanceId);
   const mine = c.assignedTo === actor.userId || c.assignedTo === 'ai' || c.assignedTo === 'waiting';
+  // chips disponíveis pra atender/enviar nesta conversa (dona vê tudo; atendente, só os que ele atende)
+  const me = d.repos.users.get(actor.userId);
+  const myPerms = me?.perms ?? null;
+  const allowedChipIds = actor.role !== 'agent' || !myPerms?.chips ? null : new Set(myPerms.chips);
+  const visibleChips = chips.filter((i) => !allowedChipIds || allowedChipIds.has(i.id));
+  // chip padrão de envio: o dono logado tem chip próprio? senão, o chip do último contato do cliente
+  const myChip = visibleChips.find((i) => i.ownerUserId === actor.userId) ?? null;
+  const defaultInstanceId = (myChip?.id ?? c.instanceId ?? visibleChips[0]?.id ?? null);
   return {
     tags: (d.repos.tags.forConversations(tenantId, [id]).get(id) ?? []).map(tagDto),
     id: c.id, queue: c.queueKey, assignedTo: c.assignedTo, assignedName: assignedUser?.name ?? null, aiActive: c.assignedTo === 'ai',
@@ -97,6 +105,15 @@ export function getConversation(d: Deps, actor: Actor, id: string) {
     // reuniões marcadas nesta conversa (pela IA ou pela equipe)
     appointments: conversationAppointments(d, tenantId, c.id), agendaOn: loadAgenda(d, tenantId).rules.enabled,
     chip: chips.length > 1 && chipN >= 0 ? { id: chips[chipN].id, label: chips[chipN].label || (chipN === 0 ? 'Chip principal' : `Chip ${chipN + 1}`), number: chips[chipN].number ? formatIntl(chips[chipN].number!) : null } : null,
+    chips: visibleChips.length > 1 ? visibleChips.map((i, n) => ({
+      id: i.id,
+      label: i.label || (chips.findIndex((x) => x.id === i.id) === 0 ? 'Chip principal' : `Chip ${n + 1}`),
+      number: i.number ? formatIntl(i.number) : null,
+      connected: i.status === 'connected',
+      ownerUserId: i.ownerUserId ?? null,
+      ownerName: i.ownerUserId ? users.get(i.ownerUserId)?.name ?? null : null,
+    })) : [],
+    defaultInstanceId,
     recoveryStatus: c.recoveryStatus, recoveryLabel: RECOVERY_LABELS[c.recoveryStatus], everInRecovery: c.everInRecovery,
     canMarkRecovered: canTransition(c.recoveryStatus, 'recovered', { everInRecovery: c.everInRecovery }),
     canStartRecovery: canTransition(c.recoveryStatus, 'in_recovery', { everInRecovery: c.everInRecovery }),
