@@ -10,7 +10,7 @@ import { createHash } from 'node:crypto';
 import { deflateRawSync } from 'node:zlib';
 import { bundle, deps } from './engine/bundle.mjs';
 
-export const VERSION = '2.2.0';
+export const VERSION = '2.2.3';
 const NODE = { version: '24.19.0', sha256: '3602f2bb1a10f2cbab4c36886218a33c1ab3db87290e73b033c46c77147d0237' };
 const WV2 = { version: '1.0.3240.44', sha256: '8a8841b6d78c40010d7340287fd55e1355c717568aca7abcc3a14a86280babf7' };
 

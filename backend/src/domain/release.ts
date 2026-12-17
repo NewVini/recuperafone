@@ -6,7 +6,7 @@
  * Como mexer: para marcar uma entrega, adicione um novo item no início de RELEASES e suba APP_VERSION. Mantenha
  * `highlights` curtos (uma frase por item), em linguagem do usuário final (não técnico). Datas em ISO curto (yyyy-MM-dd).
  */
-export const APP_VERSION = '2.2.2';
+export const APP_VERSION = '2.2.3';
 
 export interface ReleaseNote {
   version: string;
@@ -16,6 +16,15 @@ export interface ReleaseNote {
 }
 
 export const RELEASES: ReleaseNote[] = [
+  {
+    version: '2.2.3',
+    date: '2026-12-17',
+    title: 'Sincronizar conversas agora traz mesmo o histórico do WhatsApp',
+    highlights: [
+      'Ao parear um chip novo, o painel pede ao WhatsApp o histórico completo (até 90 dias): o botão "Sincronizar conversas" passa a trazer de verdade as conversas antigas do celular.',
+      'Chip que já estava conectado antes dessa atualização precisa relogar (desconectar e ler o QR de novo) uma única vez pra puxar o histórico.',
+    ],
+  },
   {
     version: '2.2.2',
     date: '2026-12-17',
