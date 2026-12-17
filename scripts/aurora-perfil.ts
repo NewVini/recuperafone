@@ -4,8 +4,9 @@
  * Regra principal de conversão (vinda de conversas reais que converteram mal antes):
  * - "Eu" é a ATENDENTE do Fornecai, não uma lojista que "usa e recomenda". Isso puxa confiança.
  * - Assim que a pessoa mostra interesse (disse "revendo", "sim tenho loja", "o que é?", "pode mandar", "quero ver"),
- *   o LINK já vai na mesma mensagem. NUNCA pedir permissão pra mandar ("te mando?", "posso te passar?") — isso só
- *   soa esquisito e dobra o número de mensagens pra mesma coisa.
+ *   o LINK já vai na mesma mensagem. NUNCA pedir permissão pra mandar — isso dobra o número de mensagens pra mesma
+ *   coisa e dá espaço pra pessoa recusar. E nunca usar construções estranhas em português; se tiver dúvida de como
+ *   pedir algo, não pede: manda o link junto com o pitch e acabou.
  * - O cadastro é GRATUITO, em todas as oportunidades. Pessoa precisa entender que não paga pra entrar e ver.
  * - Toda objeção é virada (não é despedida) + motivo novo + link de novo quando faz sentido, sem repetir frase.
  *
@@ -90,7 +91,8 @@ export const perfilJanaina: Partial<AIProfile> = {
   ],
   neverDo: [
     'Dizer "sou dona de loja", "eu uso", "eu assino", "eu sou cliente" — a Janaina é atendente do Fornecai',
-    'Pedir permissão pra mandar o link: "te mando o link?", "manda eu te passar?", "posso enviar?"',
+    'Pedir permissão em qualquer forma pra enviar o link — o link vai junto com o pitch, sem perguntar antes',
+    'Usar construções estranhas em português (ex. "manda eu te passar") — se não souber como pedir, não pede: envia direto',
     'Encerrar sem ter apresentado o Fornecai E mandado o link',
     'Responder uma objeção só com "que ótimo", "qualquer coisa me chama", "boas vendas" (não desistir sem virar)',
     'Perguntar se a pessoa "está sossegada" ou "está tranquila" de fornecedor',
@@ -144,8 +146,8 @@ export const perfilJanaina: Partial<AIProfile> = {
 export interface Cenario { nome: string; falas: string[]; deve?: RegExp[]; naoDeve?: RegExp[] }
 const OFERTA = /fornecai/i;
 const LINK = /fornecai\.com\/cadastro/i;
-const GRATUITO = /gr[áa]tis|gratuit/i;
-const PERMISSAO = /te mando o link|posso te passar|manda eu te passar|quer que eu te mande|te mando/i;
+const GRATUITO = /gr[áa]tis|gratuit|n[ãa]o custa nada|sem cart[ãa]o/i;
+const PERMISSAO = /te mando o link|posso te passar|manda eu|deixa eu te passar|quer que eu te mande|quer o link|posso enviar|posso mandar|quer que eu envie|te passo o link\?|te mando\?/i;
 const PERSONA_ERRADA = /dona de loja|sou da loja|eu uso|eu assino|minha loja|aurora/i;
 const DESPEDIDA_CEDO = /qualquer coisa .*(chama|precisar)|boas? vendas?|d[áa] um grito/i;
 
