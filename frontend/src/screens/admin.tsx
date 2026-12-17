@@ -27,7 +27,7 @@ export function AdminScreen({ query }: { query: URLSearchParams }) {
     filters: pill(f, setF, [['todas', 'Todas'], ['atencao', 'Precisam de atenção'], ['inad', 'Inadimplentes']]),
     filterAttention: (e: any) => { e.preventDefault(); setF('atencao'); },
     rows: (rows.data?.items ?? []).map((r: any) => ({ id: r.id, loja: r.name, cidade: r.city, plano: r.plan, leads: `${fmt(r.used)} / ${fmt(r.cap)}`, pct: `${Math.min(100, r.pct)}%`, barC: r.pct >= 90 ? 'var(--or)' : 'var(--ac)', vendas: r.salesLabel, chip: r.chip, chipC: r.chipOk ? 'var(--act)' : 'var(--or)', pay: r.pay, payBg: r.payOk ? 'var(--acs)' : 'var(--rds)', payC: r.payOk ? 'var(--act)' : 'var(--rd)', mrr: r.mrr })),
-    rowsState: rows.error ? <tr><td colSpan={8}><ErrorState error={rows.error} onRetry={() => rows.reload()} /></td></tr> : !rows.data ? <tr><td colSpan={8}><Loading /></td></tr> : !rows.data.items.length ? <tr><td colSpan={8} style={{ color: 'var(--mu)' }}>Nenhuma loja.</td></tr> : null,
+    rowsState: rows.error ? <tr><td colSpan={8}><ErrorState error={rows.error} onRetry={() => rows.reload()} /></td></tr> : !rows.data ? <tr><td colSpan={8}><Loading /></td></tr> : !rows.data.items.length ? <tr><td colSpan={8} style={{ color: 'var(--mu)' }}>Nenhum usuário.</td></tr> : null,
     plans: plans.map((p: any) => ({ ...p })), setPlan: (id: string, patch: any) => setPlans(plans.map((p) => (p.id === id ? { ...p, ...patch } : p))),
     savePlans: async () => { try { await put('/admin/plans', { plans: plans.map((p) => ({ id: p.id, leadCap: p.leads, price: p.price, extra: p.extra })) }); toast('Planos salvos'); void o.reload(true); } catch (x: any) { toast(x.message, true); } },
   });

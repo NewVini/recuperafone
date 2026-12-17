@@ -32,10 +32,10 @@ export function AdminView(v: any) {
             </svg>
             {' '}
             <span style={{ position: "absolute", width: "1px", height: "1px", overflow: "hidden", clip: "rect(0 0 0 0)" }}>
-              {"Buscar loja"}
+              {"Buscar usuário"}
             </span>
             {' '}
-            <input type="search" placeholder="Buscar loja, CNPJ ou telefone" value={v.q} onChange={v.onSearch} style={{ flex: "1", border: "0", background: "transparent", outline: "none", fontSize: "14px", color: "var(--tx)" }} />
+            <input type="search" placeholder="Buscar usuário, CNPJ ou telefone" value={v.q} onChange={v.onSearch} style={{ flex: "1", border: "0", background: "transparent", outline: "none", fontSize: "14px", color: "var(--tx)" }} />
             {' '}
           </label>
           {' '}
@@ -57,7 +57,7 @@ export function AdminView(v: any) {
           {' '}
           <div className="g" style={{ borderRadius: "22px", padding: "18px", display: "flex", flexDirection: "column", gap: "8px" }}>
             <span style={{ fontSize: "13px", color: "var(--mu)", fontWeight: "600" }}>
-              {"Lojas ativas"}
+              {"Usuários ativos"}
             </span>
             <span className="num" style={{ fontSize: "30px", fontWeight: "800" }}>
               {v.o.activeStores}
@@ -99,7 +99,7 @@ export function AdminView(v: any) {
           {' '}
           <div className="g" style={{ borderRadius: "22px", padding: "18px", display: "flex", flexDirection: "column", gap: "8px" }}>
             <span style={{ fontSize: "13px", color: "var(--mu)", fontWeight: "600" }}>
-              {"Vendas recuperadas (todas as lojas)"}
+              {"Vendas recuperadas (todos os usuários)"}
             </span>
             <span className="num" style={{ fontSize: "30px", fontWeight: "800" }}>
               {v.o.recovered}
@@ -126,7 +126,7 @@ export function AdminView(v: any) {
           <div style={{ display: "flex", alignItems: "center", gap: "12px", padding: "14px 16px", borderRadius: "18px", background: "var(--acs)", border: "1px solid var(--gb)" }}>
             <span style={{ flex: "none", width: "10px", height: "10px", borderRadius: "50%", background: "var(--ac)" }} />
             <span style={{ flex: "1", fontSize: "13px", fontWeight: "700" }}>
-              {`${v.o.alerts.storesNearCap} lojas acima de 90% dos leads: oferecer upgrade`}
+              {`${v.o.alerts.storesNearCap} usuários acima de 90% dos leads: oferecer upgrade`}
             </span>
             <a href="#/admin/lojas" onClick={v.filterAttention} style={{ fontSize: "13px", fontWeight: "800", textDecoration: "none" }}>
               {"Ver"}
@@ -150,10 +150,10 @@ export function AdminView(v: any) {
           <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "10px", padding: "0 12px" }}>
             {' '}
             <h2 style={{ margin: "0", fontSize: "16px", fontWeight: "800" }}>
-              {"Lojas"}
+              {"Usuários"}
             </h2>
             {' '}
-            <div role="tablist" aria-label="Filtro de lojas" style={{ display: "flex", gap: "6px" }}>
+            <div role="tablist" aria-label="Filtro de usuários" style={{ display: "flex", gap: "6px" }}>
               {' '}
               {(v.filters as any[]).map((f: any, i7: number) => (
                 <React.Fragment key={i7}>
@@ -175,7 +175,7 @@ export function AdminView(v: any) {
               <thead>
                 <tr>
                   <th>
-                    {"Loja"}
+                    {"Usuário"}
                   </th>
                   <th>
                     {"Plano"}
@@ -291,7 +291,7 @@ export function AdminView(v: any) {
                 {"Lead extra"}
               </span>
               <span>
-                {"Lojas"}
+                {"Usuários"}
               </span>
             </div>
             {' '}

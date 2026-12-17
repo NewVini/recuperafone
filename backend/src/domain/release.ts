@@ -6,7 +6,7 @@
  * Como mexer: para marcar uma entrega, adicione um novo item no início de RELEASES e suba APP_VERSION. Mantenha
  * `highlights` curtos (uma frase por item), em linguagem do usuário final (não técnico). Datas em ISO curto (yyyy-MM-dd).
  */
-export const APP_VERSION = '2.2.4';
+export const APP_VERSION = '2.2.5';
 
 export interface ReleaseNote {
   version: string;
@@ -16,6 +16,14 @@ export interface ReleaseNote {
 }
 
 export const RELEASES: ReleaseNote[] = [
+  {
+    version: '2.2.5',
+    date: '2026-12-17',
+    title: 'Painel admin: a tela "Lojas" agora se chama "Usuários"',
+    highlights: [
+      'A tela do admin que mostra quem usa o Recuperafone agora se chama "Usuários" (antes era "Lojas"), refletindo melhor o que ela é na prática.',
+    ],
+  },
   {
     version: '2.2.4',
     date: '2026-12-17',
