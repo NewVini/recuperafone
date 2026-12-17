@@ -6,7 +6,7 @@
  * Como mexer: para marcar uma entrega, adicione um novo item no início de RELEASES e suba APP_VERSION. Mantenha
  * `highlights` curtos (uma frase por item), em linguagem do usuário final (não técnico). Datas em ISO curto (yyyy-MM-dd).
  */
-export const APP_VERSION = '2.2.3';
+export const APP_VERSION = '2.2.4';
 
 export interface ReleaseNote {
   version: string;
@@ -16,6 +16,17 @@ export interface ReleaseNote {
 }
 
 export const RELEASES: ReleaseNote[] = [
+  {
+    version: '2.2.4',
+    date: '2026-12-17',
+    title: 'Disparos como BI e Aurora com conversa de verdade',
+    highlights: [
+      'Tela de disparos virou um resumo tipo BI: total de mensagens enviadas, enviadas hoje, respostas (com %), pedidos de saída e disparos em andamento, tudo no topo.',
+      'Cada disparo em andamento ou pausado ganhou um ajuste rápido de "Limite por dia" nos cards — mude o ritmo sem precisar abrir o editor.',
+      'Loja Aurora: a Janaina agora começa toda conversa como pessoa, não como vendedora. Pede "1 minutinho", conversa 2 a 3 trocas antes de mencionar Fornecai, e só apresenta o link depois de admitir que divulga o site ("não vou te enrolar...").',
+      'Follow-up das filas da Aurora (lead quente, vai pensar, achei caro, silêncio) reescrito no tom de dica entre colegas, sem insistência.',
+    ],
+  },
   {
     version: '2.2.3',
     date: '2026-12-17',

@@ -112,6 +112,33 @@ function Actions({ c, onChanged, onEdit }: { c: any; onChanged: () => void; onEd
   );
 }
 
+// ---------- ajuste rápido do limite diário (sem abrir o editor) ----------
+function QuickLimit({ c, onChanged }: { c: any; onChanged: () => void }) {
+  const { toast } = useSession();
+  const [val, setVal] = useState<number>(c.pace.dailyLimit);
+  const [busy, setBusy] = useState(false);
+  useEffect(() => { setVal(c.pace.dailyLimit); }, [c.pace.dailyLimit]);
+  const apply = async (next: number) => {
+    const safe = Math.max(5, Math.min(300, Math.round(next)));
+    if (safe === c.pace.dailyLimit) return;
+    setVal(safe); setBusy(true);
+    try { await patch(`/campaigns/${c.id}`, { pace: { ...c.pace, dailyLimit: safe } }); toast(`Limite diário: ${safe}`); onChanged(); }
+    catch (x: any) { toast(x.message, true); setVal(c.pace.dailyLimit); }
+    finally { setBusy(false); }
+  };
+  return (
+    <div className="dp-quick" aria-label="Ajuste rápido do limite diário">
+      <span className="sp-label">Limite por dia</span>
+      <div className="dp-step">
+        <button type="button" className="sp-btn sm" aria-label="−5" disabled={busy} onClick={() => apply(val - 5)}>−</button>
+        <b className="num" aria-live="polite">{val}</b>
+        <button type="button" className="sp-btn sm" aria-label="+5" disabled={busy} onClick={() => apply(val + 5)}>+</button>
+      </div>
+      <small className="sp-muted">muda para a próxima mensagem</small>
+    </div>
+  );
+}
+
 // ---------- lista ----------
 function List({ data, reload }: { data: any; reload: () => void }) {
   const { toast } = useSession();
@@ -122,14 +149,24 @@ function List({ data, reload }: { data: any; reload: () => void }) {
   };
   const items: any[] = data.items;
   const live = items.filter((c) => c.status === 'running' || c.status === 'paused');
+  // BI somado: tudo que já saiu em qualquer disparo da loja (cumulativo) + hoje + taxas
+  const totalSent = items.reduce((n, c) => n + (c.stats.sent ?? 0), 0);
+  const totalRep = items.reduce((n, c) => n + (c.stats.replied ?? 0), 0);
+  const totalOpt = items.reduce((n, c) => n + (c.stats.optedOut ?? 0), 0);
+  const totalFail = items.reduce((n, c) => n + (c.stats.failed ?? 0), 0);
+  const sentToday = live.reduce((n, c) => n + (c.stats.sentToday ?? 0), 0);
+  const rate = (num: number, den: number) => (den > 0 ? Math.round((num / den) * 1000) / 10 : 0);
   return <>
-    <section className="sp-card dp-sum">
-      <div className="tm-stats">
-        <span><b className="num">{live.length}</b><small>{live.length === 1 ? 'disparo em andamento' : 'disparos em andamento'}</small></span>
-        <span><b className="num">{fmt(live.reduce((n, c) => n + c.stats.sentToday, 0))}</b><small>mensagens hoje</small></span>
-        <span><b className="num">{fmt(items.reduce((n, c) => n + c.stats.replied, 0))}</b><small>respostas</small></span>
+    <section className="sp-card dp-bi" aria-label="Resumo dos disparos">
+      <div className="dp-bi-head"><h2>Visão geral</h2><button type="button" className="sp-btn pri" disabled={busy} onClick={create}>+ Novo disparo</button></div>
+      <div className="dp-bi-grid">
+        <div className="dp-stat"><b className="num">{fmt(totalSent)}</b><small>mensagens enviadas no total</small></div>
+        <div className="dp-stat"><b className="num">{fmt(sentToday)}</b><small>enviadas hoje</small></div>
+        <div className="dp-stat"><b className="num">{fmt(totalRep)}</b><small>respostas</small><span className="sp-muted">{rate(totalRep, totalSent)}% de quem recebeu</span></div>
+        <div className="dp-stat"><b className="num">{fmt(totalOpt)}</b><small>pediram para sair</small><span className="sp-muted">{rate(totalOpt, totalSent)}% de quem recebeu</span></div>
+        <div className="dp-stat"><b className="num">{live.length}</b><small>{live.length === 1 ? 'disparo em andamento' : 'disparos em andamento'}</small></div>
+        {totalFail ? <div className="dp-stat dp-bad-stat"><b className="num">{fmt(totalFail)}</b><small>não foram</small></div> : null}
       </div>
-      <button type="button" className="sp-btn pri" disabled={busy} onClick={create}>+ Novo disparo</button>
     </section>
     {items.length ? (
       <ul className="dp-list" aria-label="Disparos">
@@ -142,6 +179,7 @@ function List({ data, reload }: { data: any; reload: () => void }) {
             {c.status === 'draft'
               ? <p className="sp-muted">{c.messages.length ? `${c.messages.length === 1 ? '1 versão' : `${c.messages.length} versões`} da mensagem · falta começar` : 'Rascunho sem mensagem'}</p>
               : <Progress c={c} />}
+            {c.status === 'running' || c.status === 'paused' ? <QuickLimit c={c} onChanged={reload} /> : null}
             <div className="dp-row"><a className="sp-btn sm" href={`#/disparos/${c.id}`}>{c.status === 'draft' ? 'Continuar' : 'Abrir'}</a><Actions c={c} onChanged={reload} /></div>
           </li>
         ))}
