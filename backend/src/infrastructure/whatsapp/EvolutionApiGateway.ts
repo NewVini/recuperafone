@@ -35,8 +35,9 @@ export class EvolutionApiGateway implements WhatsAppGateway {
     try {
       r = await this.call<any>('POST', '/instance/create', {
         instanceName: name, qrcode: true, integration: 'WHATSAPP-BAILEYS', ...(token ? { token } : {}),
-        // ritmo humano: não fica "online" o tempo todo, não lê tudo automaticamente, não sincroniza histórico antigo
-        alwaysOnline: false, readMessages: false, readStatus: false, syncFullHistory: false, groupsIgnore: true, rejectCall: false,
+        // ritmo humano: não fica "online" o tempo todo e não lê tudo automaticamente. O histórico completo é pedido
+        // uma vez no pareamento (syncFullHistory: true) para que "Sincronizar conversas" traga mesmo as conversas que o chip já tinha.
+        alwaysOnline: false, readMessages: false, readStatus: false, syncFullHistory: true, groupsIgnore: true, rejectCall: false,
         webhook,
       });
     } catch (e) {

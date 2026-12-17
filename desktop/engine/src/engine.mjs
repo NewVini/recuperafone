@@ -102,7 +102,7 @@ export class Engine {
         countryCode: 'BR',
         markOnlineOnConnect: false, // o celular da loja continua recebendo as notificações
         emitOwnEvents: false,
-        syncFullHistory: false,
+        syncFullHistory: true, // histórico completo no pareamento inicial, para "Sincronizar conversas" trazer o que o chip já tinha
         generateHighQualityLinkPreview: false,
         retryRequestDelayMs: 350, maxMsgRetryCount: 4, connectTimeoutMs: 30_000, keepAliveIntervalMs: 30_000, qrTimeout: 45_000,
         msgRetryCounterCache: this.retries, userDevicesCache: this.devices,
