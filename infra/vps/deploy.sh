@@ -15,7 +15,7 @@ npx -y tsc -p backend/tsconfig.json --noEmit --typeRoots "$G/@types"
 RF_APP_ORIGINS="https://$DOMAIN" node frontend/build.mjs | tail -1
 
 echo "== envio"
-tar --exclude='backend/tests' --exclude='*.db' --exclude='*.db-*' -czf - package.json backend frontend/dist scripts/bootstrap-production.ts scripts/grant-lifetime.ts \
+tar --exclude='backend/tests' --exclude='*.db' --exclude='*.db-*' -czf - package.json backend frontend/dist scripts/bootstrap-production.ts scripts/grant-lifetime.ts scripts/setup-aurora-disparo.ts scripts/aurora-perfil.ts scripts/atualizar-janaina.ts \
   | ssh "$HOST" 'set -e
     rm -rf /opt/recuperafone.new && mkdir -p /opt/recuperafone.new && tar -xzf - -C /opt/recuperafone.new
     chown -R root:root /opt/recuperafone.new

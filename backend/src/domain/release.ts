@@ -6,7 +6,7 @@
  * Como mexer: para marcar uma entrega, adicione um novo item no início de RELEASES e suba APP_VERSION. Mantenha
  * `highlights` curtos (uma frase por item), em linguagem do usuário final (não técnico). Datas em ISO curto (yyyy-MM-dd).
  */
-export const APP_VERSION = '2.2.1';
+export const APP_VERSION = '2.2.2';
 
 export interface ReleaseNote {
   version: string;
@@ -16,6 +16,17 @@ export interface ReleaseNote {
 }
 
 export const RELEASES: ReleaseNote[] = [
+  {
+    version: '2.2.2',
+    date: '2026-12-17',
+    title: 'Janaina agora fala como atendente do Fornecai e manda o link direto',
+    highlights: [
+      'A Janaina se apresenta como atendente do time do Fornecai (ganhou confiança) em vez de "dona de loja que usa".',
+      'Nada mais de "te mando o link?": quando a pessoa mostra interesse, o link já vai na mesma resposta.',
+      'Reforço explícito de que o cadastro é gratuito em cada ponto da conversa (ver fornecedores não paga nada).',
+      'Fluxograma das filas (lead quente, vou pensar, achei caro, silêncio) também atualizado: link direto e cadastro gratuito nas mensagens de follow-up.',
+    ],
+  },
   {
     version: '2.2.1',
     date: '2026-12-17',
