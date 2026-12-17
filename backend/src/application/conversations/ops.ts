@@ -137,7 +137,7 @@ export function assignToAgent(d: Deps, conv: E.Conversation, userId: string | nu
   if (!target) {
     const queue = conv.queueKey ? d.repos.queues.getByKey(conv.tenantId, conv.queueKey) : null;
     const team = activeMembers(d, conv.tenantId);
-    const agents = team.filter((u) => u.role === 'agent' && attends(u, conv));
+    const agents = team.filter((u) => u.role === 'agent' && attends(d, u, conv));
     if (queue?.handoff === 'pull' && agents.length) {
       conv.assignedTo = 'waiting';
       d.repos.conversations.update(conv);

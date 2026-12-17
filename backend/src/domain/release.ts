@@ -6,7 +6,7 @@
  * Como mexer: para marcar uma entrega, adicione um novo item no início de RELEASES e suba APP_VERSION. Mantenha
  * `highlights` curtos (uma frase por item), em linguagem do usuário final (não técnico). Datas em ISO curto (yyyy-MM-dd).
  */
-export const APP_VERSION = '2.2.0';
+export const APP_VERSION = '2.2.1';
 
 export interface ReleaseNote {
   version: string;
@@ -16,6 +16,16 @@ export interface ReleaseNote {
 }
 
 export const RELEASES: ReleaseNote[] = [
+  {
+    version: '2.2.1',
+    date: '2026-12-17',
+    title: 'Cada chip só pra quem é dono (sem misturar atendentes)',
+    highlights: [
+      'A lista de conversas de cada chip agora aparece só pra quem é dono do chip (dona ou atendente).',
+      'Transferir ou puxar uma conversa continua funcionando: ela entra na fila da pessoa que recebeu, mesmo que seja de outro chip.',
+      'Enquanto a dona não vincular um chip a alguém, ele continua com ela — nada de conversa órfã sumindo.',
+    ],
+  },
   {
     version: '2.2.0',
     date: '2026-12-16',

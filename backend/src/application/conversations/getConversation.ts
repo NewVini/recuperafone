@@ -10,7 +10,7 @@ import { ddmmyyyy, ddmm } from '../../domain/time';
 import { RECOVERY_LABELS, canTransition } from '../../domain/recovery';
 import { statusLine } from './statusLine';
 import { recoveryFlowState } from './sendToRecoveryFlow';
-import { requireConversation, activeMembers } from '../team/access';
+import { requireConversation, activeMembers, chipsOf } from '../team/access';
 import { transferQueues, flowState } from './transferConversation';
 import { conversationAppointments, loadAgenda } from '../agenda/agenda';
 import { missingMediaKind, canDeleteForEveryone } from './messageMedia';
@@ -86,14 +86,14 @@ export function getConversation(d: Deps, actor: Actor, id: string) {
   const chips = d.repos.instances.listByTenant(tenantId);
   const chipN = chips.findIndex((i) => i.id === c.instanceId);
   const mine = c.assignedTo === actor.userId || c.assignedTo === 'ai' || c.assignedTo === 'waiting';
-  // chips disponíveis pra atender/enviar nesta conversa (dona vê tudo; atendente, só os que ele atende)
-  const me = d.repos.users.get(actor.userId);
-  const myPerms = me?.perms ?? null;
-  const allowedChipIds = actor.role !== 'agent' || !myPerms?.chips ? null : new Set(myPerms.chips);
-  const visibleChips = chips.filter((i) => !allowedChipIds || allowedChipIds.has(i.id));
-  // chip padrão de envio: o dono logado tem chip próprio? senão, o chip do último contato do cliente
+  // chips que a pessoa logada pode usar pra enviar (os dela + os "sem dono" pra dona). Transferência ainda deixa
+  // responder pelo chip original, então inclui também o chip da conversa.
+  const myChipIds = new Set(chipsOf(d, actor));
+  if (c.instanceId && mine) myChipIds.add(c.instanceId); // quem assumiu pode seguir no chip original
+  const visibleChips = chips.filter((i) => myChipIds.has(i.id));
+  // chip padrão de envio: o chip do dono logado > o chip do último contato > primeiro da lista
   const myChip = visibleChips.find((i) => i.ownerUserId === actor.userId) ?? null;
-  const defaultInstanceId = (myChip?.id ?? c.instanceId ?? visibleChips[0]?.id ?? null);
+  const defaultInstanceId = myChip?.id ?? visibleChips.find((i) => i.id === c.instanceId)?.id ?? visibleChips[0]?.id ?? null;
   return {
     tags: (d.repos.tags.forConversations(tenantId, [id]).get(id) ?? []).map(tagDto),
     id: c.id, queue: c.queueKey, assignedTo: c.assignedTo, assignedName: assignedUser?.name ?? null, aiActive: c.assignedTo === 'ai',
