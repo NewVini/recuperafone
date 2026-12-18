@@ -148,3 +148,6 @@
   .rf .ds-head h1{font-size:var(--t7)}
   .rf .ds-btn{height:40px}
 }
+
+/* O menu do <select> é desenhado pelo sistema, não herda o tema: texto escuro sempre. */
+.rf .fld option,.rf .sel option,.rf .ui-sel option{color:#101513}

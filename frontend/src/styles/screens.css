@@ -34,7 +34,6 @@ body{margin:0}
 .s-Admin-Chips td{font-size:var(--t3);padding:var(--s3);border-top:1px solid var(--line);white-space:nowrap}
 .s-Admin-Chips .fld{height:42px;border-radius:var(--r1);border:1px solid var(--gb);background:var(--glass2);color:var(--tx);font:600 14px Manrope,system-ui,sans-serif;padding:0 var(--s3);outline:none;width:100%;box-sizing:border-box}
 .s-Admin-Chips textarea.fld{height:auto;padding:var(--s3);line-height:20px;resize:vertical;font-weight:var(--w0)}
-.s-Admin-Chips .fld option{color:#101513}
 .s-Admin-Chips .fld::placeholder{color:var(--mu)}
 .s-Admin-Chips .btn{height:42px;padding:0 var(--s4);border-radius:var(--r1);border:1px solid var(--gb);background:var(--glass2);color:var(--tx);font-size:var(--t3);font-weight:var(--w3);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);text-decoration:none}
 .s-Admin-Chips .btn.pri{background:var(--ac);color:var(--onac);border:0}
@@ -55,7 +54,6 @@ body{margin:0}
 .s-Admin-Faturas td{font-size:var(--t3);padding:var(--s3);border-top:1px solid var(--line);white-space:nowrap}
 .s-Admin-Faturas .fld{height:42px;border-radius:var(--r1);border:1px solid var(--gb);background:var(--glass2);color:var(--tx);font:600 14px Manrope,system-ui,sans-serif;padding:0 var(--s3);outline:none;width:100%;box-sizing:border-box}
 .s-Admin-Faturas textarea.fld{height:auto;padding:var(--s3);line-height:20px;resize:vertical;font-weight:var(--w0)}
-.s-Admin-Faturas .fld option{color:#101513}
 .s-Admin-Faturas .fld::placeholder{color:var(--mu)}
 .s-Admin-Faturas .btn{height:42px;padding:0 var(--s4);border-radius:var(--r1);border:1px solid var(--gb);background:var(--glass2);color:var(--tx);font-size:var(--t3);font-weight:var(--w3);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);text-decoration:none}
 .s-Admin-Faturas .btn.pri{background:var(--ac);color:var(--onac);border:0}
@@ -76,7 +74,6 @@ body{margin:0}
 .s-Admin-Loja td{font-size:var(--t3);padding:var(--s3);border-top:1px solid var(--line);white-space:nowrap}
 .s-Admin-Loja .fld{height:42px;border-radius:var(--r1);border:1px solid var(--gb);background:var(--glass2);color:var(--tx);font:600 14px Manrope,system-ui,sans-serif;padding:0 var(--s3);outline:none;width:100%;box-sizing:border-box}
 .s-Admin-Loja textarea.fld{height:auto;padding:var(--s3);line-height:20px;resize:vertical;font-weight:var(--w0)}
-.s-Admin-Loja .fld option{color:#101513}
 .s-Admin-Loja .fld::placeholder{color:var(--mu)}
 .s-Admin-Loja .btn{height:42px;padding:0 var(--s4);border-radius:var(--r1);border:1px solid var(--gb);background:var(--glass2);color:var(--tx);font-size:var(--t3);font-weight:var(--w3);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);text-decoration:none}
 .s-Admin-Loja .btn.pri{background:var(--ac);color:var(--onac);border:0}
@@ -96,7 +93,6 @@ body{margin:0}
 .s-Cadastro .glow{position:absolute;border-radius:50%;filter:blur(64px);pointer-events:none}
 .s-Cadastro .fld{height:48px;border-radius:var(--r2);border:1px solid var(--gb);background:var(--glass2);color:var(--tx);font:600 15px Manrope,system-ui,sans-serif;padding:0 var(--s4);outline:none;width:100%;box-sizing:border-box}
 .s-Cadastro .fld::placeholder{color:var(--mu)}
-.s-Cadastro .fld option{color:#101513}
 .s-Cadastro button,.s-Cadastro input,.s-Cadastro select{font-family:inherit}
 .s-Cadastro a{color:var(--act)}
 .s-Cadastro a:hover{color:var(--tx)}
@@ -130,7 +126,6 @@ body{margin:0}
 .s-Config .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .s-Config .fld{border-radius:var(--r1);border:1px solid var(--gb);background:var(--glass2);color:var(--tx);font:600 14px Manrope,system-ui,sans-serif;padding:var(--s3) var(--s3);outline:none;box-sizing:border-box;width:100%}
 .s-Config .sel{height:40px;border-radius:var(--r1);border:1px solid var(--gb);background:var(--glass2);color:var(--tx);font:700 13px Manrope,system-ui,sans-serif;padding:0 var(--s3)}
-.s-Config .sel option{color:#101513}
 .s-Config button,.s-Config input,.s-Config select,.s-Config textarea{font-family:inherit}
 .s-Config a{color:var(--act)}
 .s-Config a:hover{color:var(--tx)}
@@ -158,7 +153,6 @@ body{margin:0}
 .s-Filas .num{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .s-Filas .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .s-Filas .sel{height:36px;border-radius:var(--r1);border:1px solid var(--gb);background:var(--glass2);color:var(--tx);font:700 12px Manrope,system-ui,sans-serif;padding:0 var(--s2);min-width:0}
-.s-Filas .sel option{color:#101513}
 .s-Filas button,.s-Filas input,.s-Filas select{font-family:inherit}
 .s-Filas a{color:var(--act)}
 .s-Filas a:hover{color:var(--tx)}
@@ -235,7 +229,6 @@ body{margin:0}
 .s-Web-Assinatura td{font-size:var(--t3);padding:var(--s3);border-top:1px solid var(--line);white-space:nowrap}
 .s-Web-Assinatura .fld{height:42px;border-radius:var(--r1);border:1px solid var(--gb);background:var(--glass2);color:var(--tx);font:600 14px Manrope,system-ui,sans-serif;padding:0 var(--s3);outline:none;width:100%;box-sizing:border-box}
 .s-Web-Assinatura textarea.fld{height:auto;padding:var(--s3);line-height:20px;resize:vertical;font-weight:var(--w0)}
-.s-Web-Assinatura .fld option{color:#101513}
 .s-Web-Assinatura .fld::placeholder{color:var(--mu)}
 .s-Web-Assinatura .btn{height:42px;padding:0 var(--s4);border-radius:var(--r1);border:1px solid var(--gb);background:var(--glass2);color:var(--tx);font-size:var(--t3);font-weight:var(--w3);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);text-decoration:none}
 .s-Web-Assinatura .btn.pri{background:var(--ac);color:var(--onac);border:0}
@@ -256,7 +249,6 @@ body{margin:0}
 .s-Web-Cadastro td{font-size:var(--t3);padding:var(--s3);border-top:1px solid var(--line);white-space:nowrap}
 .s-Web-Cadastro .fld{height:42px;border-radius:var(--r1);border:1px solid var(--gb);background:var(--glass2);color:var(--tx);font:600 14px Manrope,system-ui,sans-serif;padding:0 var(--s3);outline:none;width:100%;box-sizing:border-box}
 .s-Web-Cadastro textarea.fld{height:auto;padding:var(--s3);line-height:20px;resize:vertical;font-weight:var(--w0)}
-.s-Web-Cadastro .fld option{color:#101513}
 .s-Web-Cadastro .fld::placeholder{color:var(--mu)}
 .s-Web-Cadastro .btn{height:42px;padding:0 var(--s4);border-radius:var(--r1);border:1px solid var(--gb);background:var(--glass2);color:var(--tx);font-size:var(--t3);font-weight:var(--w3);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);text-decoration:none}
 .s-Web-Cadastro .btn.pri{background:var(--ac);color:var(--onac);border:0}
@@ -277,7 +269,6 @@ body{margin:0}
 .s-Web-Cliente td{font-size:var(--t3);padding:var(--s3);border-top:1px solid var(--line);white-space:nowrap}
 .s-Web-Cliente .fld{height:42px;border-radius:var(--r1);border:1px solid var(--gb);background:var(--glass2);color:var(--tx);font:600 14px Manrope,system-ui,sans-serif;padding:0 var(--s3);outline:none;width:100%;box-sizing:border-box}
 .s-Web-Cliente textarea.fld{height:auto;padding:var(--s3);line-height:20px;resize:vertical;font-weight:var(--w0)}
-.s-Web-Cliente .fld option{color:#101513}
 .s-Web-Cliente .fld::placeholder{color:var(--mu)}
 .s-Web-Cliente .btn{height:42px;padding:0 var(--s4);border-radius:var(--r1);border:1px solid var(--gb);background:var(--glass2);color:var(--tx);font-size:var(--t3);font-weight:var(--w3);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);text-decoration:none}
 .s-Web-Cliente .btn.pri{background:var(--ac);color:var(--onac);border:0}
@@ -298,7 +289,6 @@ body{margin:0}
 .s-Web-Clientes td{font-size:var(--t3);padding:var(--s3);border-top:1px solid var(--line);white-space:nowrap}
 .s-Web-Clientes .fld{height:42px;border-radius:var(--r1);border:1px solid var(--gb);background:var(--glass2);color:var(--tx);font:600 14px Manrope,system-ui,sans-serif;padding:0 var(--s3);outline:none;width:100%;box-sizing:border-box}
 .s-Web-Clientes textarea.fld{height:auto;padding:var(--s3);line-height:20px;resize:vertical;font-weight:var(--w0)}
-.s-Web-Clientes .fld option{color:#101513}
 .s-Web-Clientes .fld::placeholder{color:var(--mu)}
 .s-Web-Clientes .btn{height:42px;padding:0 var(--s4);border-radius:var(--r1);border:1px solid var(--gb);background:var(--glass2);color:var(--tx);font-size:var(--t3);font-weight:var(--w3);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);text-decoration:none}
 .s-Web-Clientes .btn.pri{background:var(--ac);color:var(--onac);border:0}
@@ -319,7 +309,6 @@ body{margin:0}
 .s-Web-Config td{font-size:var(--t3);padding:var(--s3);border-top:1px solid var(--line);white-space:nowrap}
 .s-Web-Config .fld{height:42px;border-radius:var(--r1);border:1px solid var(--gb);background:var(--glass2);color:var(--tx);font:600 14px Manrope,system-ui,sans-serif;padding:0 var(--s3);outline:none;width:100%;box-sizing:border-box}
 .s-Web-Config textarea.fld{height:auto;padding:var(--s3);line-height:20px;resize:vertical;font-weight:var(--w0)}
-.s-Web-Config .fld option{color:#101513}
 .s-Web-Config .fld::placeholder{color:var(--mu)}
 .s-Web-Config .btn{height:42px;padding:0 var(--s4);border-radius:var(--r1);border:1px solid var(--gb);background:var(--glass2);color:var(--tx);font-size:var(--t3);font-weight:var(--w3);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);text-decoration:none}
 .s-Web-Config .btn.pri{background:var(--ac);color:var(--onac);border:0}
@@ -352,7 +341,6 @@ body{margin:0}
 .s-Web-Estoque td{font-size:var(--t3);padding:var(--s3);border-top:1px solid var(--line);white-space:nowrap}
 .s-Web-Estoque .fld{height:42px;border-radius:var(--r1);border:1px solid var(--gb);background:var(--glass2);color:var(--tx);font:600 14px Manrope,system-ui,sans-serif;padding:0 var(--s3);outline:none;width:100%;box-sizing:border-box}
 .s-Web-Estoque textarea.fld{height:auto;padding:var(--s3);line-height:20px;resize:vertical;font-weight:var(--w0)}
-.s-Web-Estoque .fld option{color:#101513}
 .s-Web-Estoque .fld::placeholder{color:var(--mu)}
 .s-Web-Estoque .btn{height:42px;padding:0 var(--s4);border-radius:var(--r1);border:1px solid var(--gb);background:var(--glass2);color:var(--tx);font-size:var(--t3);font-weight:var(--w3);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);text-decoration:none}
 .s-Web-Estoque .btn.pri{background:var(--ac);color:var(--onac);border:0}
@@ -373,7 +361,6 @@ body{margin:0}
 .s-Web-Filas td{font-size:var(--t3);padding:var(--s3);border-top:1px solid var(--line);white-space:nowrap}
 .s-Web-Filas .fld{height:42px;border-radius:var(--r1);border:1px solid var(--gb);background:var(--glass2);color:var(--tx);font:600 14px Manrope,system-ui,sans-serif;padding:0 var(--s3);outline:none;width:100%;box-sizing:border-box}
 .s-Web-Filas textarea.fld{height:auto;padding:var(--s3);line-height:20px;resize:vertical;font-weight:var(--w0)}
-.s-Web-Filas .fld option{color:#101513}
 .s-Web-Filas .fld::placeholder{color:var(--mu)}
 .s-Web-Filas .btn{height:42px;padding:0 var(--s4);border-radius:var(--r1);border:1px solid var(--gb);background:var(--glass2);color:var(--tx);font-size:var(--t3);font-weight:var(--w3);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);text-decoration:none}
 .s-Web-Filas .btn.pri{background:var(--ac);color:var(--onac);border:0}
@@ -394,7 +381,6 @@ body{margin:0}
 .s-Web-Login td{font-size:var(--t3);padding:var(--s3);border-top:1px solid var(--line);white-space:nowrap}
 .s-Web-Login .fld{height:42px;border-radius:var(--r1);border:1px solid var(--gb);background:var(--glass2);color:var(--tx);font:600 14px Manrope,system-ui,sans-serif;padding:0 var(--s3);outline:none;width:100%;box-sizing:border-box}
 .s-Web-Login textarea.fld{height:auto;padding:var(--s3);line-height:20px;resize:vertical;font-weight:var(--w0)}
-.s-Web-Login .fld option{color:#101513}
 .s-Web-Login .fld::placeholder{color:var(--mu)}
 .s-Web-Login .btn{height:42px;padding:0 var(--s4);border-radius:var(--r1);border:1px solid var(--gb);background:var(--glass2);color:var(--tx);font-size:var(--t3);font-weight:var(--w3);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);text-decoration:none}
 .s-Web-Login .btn.pri{background:var(--ac);color:var(--onac);border:0}
@@ -415,7 +401,6 @@ body{margin:0}
 .s-Web-Onboarding td{font-size:var(--t3);padding:var(--s3);border-top:1px solid var(--line);white-space:nowrap}
 .s-Web-Onboarding .fld{height:42px;border-radius:var(--r1);border:1px solid var(--gb);background:var(--glass2);color:var(--tx);font:600 14px Manrope,system-ui,sans-serif;padding:0 var(--s3);outline:none;width:100%;box-sizing:border-box}
 .s-Web-Onboarding textarea.fld{height:auto;padding:var(--s3);line-height:20px;resize:vertical;font-weight:var(--w0)}
-.s-Web-Onboarding .fld option{color:#101513}
 .s-Web-Onboarding .fld::placeholder{color:var(--mu)}
 .s-Web-Onboarding .btn{height:42px;padding:0 var(--s4);border-radius:var(--r1);border:1px solid var(--gb);background:var(--glass2);color:var(--tx);font-size:var(--t3);font-weight:var(--w3);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);text-decoration:none}
 .s-Web-Onboarding .btn.pri{background:var(--ac);color:var(--onac);border:0}
@@ -449,7 +434,6 @@ body{margin:0}
 .s-Web-Perfil td{font-size:var(--t3);padding:var(--s3);border-top:1px solid var(--line);white-space:nowrap}
 .s-Web-Perfil .fld{height:42px;border-radius:var(--r1);border:1px solid var(--gb);background:var(--glass2);color:var(--tx);font:600 14px Manrope,system-ui,sans-serif;padding:0 var(--s3);outline:none;width:100%;box-sizing:border-box}
 .s-Web-Perfil textarea.fld{height:auto;padding:var(--s3);line-height:20px;resize:vertical;font-weight:var(--w0)}
-.s-Web-Perfil .fld option{color:#101513}
 .s-Web-Perfil .fld::placeholder{color:var(--mu)}
 .s-Web-Perfil .btn{height:42px;padding:0 var(--s4);border-radius:var(--r1);border:1px solid var(--gb);background:var(--glass2);color:var(--tx);font-size:var(--t3);font-weight:var(--w3);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);text-decoration:none}
 .s-Web-Perfil .btn.pri{background:var(--ac);color:var(--onac);border:0}
