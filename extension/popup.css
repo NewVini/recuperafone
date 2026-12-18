@@ -1,10 +1,12 @@
-:root{--bg:#0d110f;--panel:#151a17;--line:#26302b;--tx:#eef3f0;--mu:#9aa5a0;--ac:#2bd97c;--or:#f5b544;--rd:#ff8a8a}
+/* Paleta copiada de frontend/src/styles/tokens.css — esta superfície não passa
+   pelo build do painel, então os valores vivem aqui. Mudou lá, copie aqui. */
+:root{--bg:#070908;--sf1:#101512;--sf2:#161C18;--sf3:#1D241F;--in:#0C100E;--edge:#222A25;--edge2:#2F3933;--line:#222A25;--tx:#F2F5F3;--mu:#9AA5A0;--fa:#6E7A75;--ac:#2BD97C;--acs:rgba(43,217,124,.14);--onac:#04140A;--or:#F5B544;--rd:#FF8A8A;--bl:#7AB8FF;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;width:320px;padding:14px;background:var(--bg);color:var(--tx);font:500 13px system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column;gap:12px}
 header{display:flex;align-items:center;gap:10px}
 header div{display:flex;flex-direction:column}
 header span{font-size:11px;color:var(--mu)}
-.status{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+.status{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:12px;background:var(--sf1);border:1px solid var(--line)}
 .status i{flex:none;width:10px;height:10px;margin-top:4px;border-radius:50%;background:var(--mu)}
 .status.ok i{background:var(--ac);box-shadow:0 0 0 4px rgba(43,217,124,.18)}
 .status.warn i{background:var(--or)}
@@ -13,10 +15,10 @@ header span{font-size:11px;color:var(--mu)}
 .status span{color:var(--mu);font-size:12px;line-height:1.35}
 dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:12px}
 dt{color:var(--mu)}dd{margin:0;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-button{height:36px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--tx);font:700 13px inherit;cursor:pointer}
-button.pri{background:var(--ac);border-color:transparent;color:#04140a}
+button{height:36px;border-radius:10px;border:1px solid var(--line);background:var(--sf1);color:var(--tx);font:700 13px inherit;cursor:pointer}
+button.pri{background:var(--ac);border-color:transparent;color:var(--onac)}
 button.link{height:auto;border:0;background:none;color:var(--mu);font-weight:600;text-decoration:underline}
-details{border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--panel)}
+details{border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--sf1)}
 summary{cursor:pointer;font-weight:700}
 details p{color:var(--mu);font-size:12px;margin:8px 0}
 label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mu);margin:8px 0}
