@@ -101,7 +101,7 @@ export function ChatView(v: any) {
         <form onSubmit={v.send} style={{ display: "flex", gap: "var(--s2)", margin: "0", position: "relative" }}>
           <label style={{ flex: "1", display: "flex", alignItems: "center", height: "48px", padding: "0 var(--s4)", borderRadius: "var(--r2)", background: "var(--line)", boxSizing: "border-box" }}>
             {' '}
-            <span style={{ position: "absolute", width: "1px", height: "1px", overflow: "hidden", clip: "rect(0 0 0 0)" }}>
+            <span className="sr">
               {"Mensagem"}
             </span>
             {' '}

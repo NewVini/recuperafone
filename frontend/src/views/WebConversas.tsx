@@ -13,7 +13,6 @@ import { GalleryButton } from '../components/MediaLibrary';
 import { SummarySection, NotesSection } from '../components/Notes';
 import { VoiceRecorder } from '../components/VoiceRecorder';
 
-const SrOnly = ({ children }: { children: any }) => <span style={{ position: 'absolute', width: '1px', height: '1px', overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>{children}</span>;
 
 export function WebConversasView(v: any) {
   return (
@@ -27,7 +26,7 @@ export function WebConversasView(v: any) {
         </div>
         <label className="cv-search">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
-          <SrOnly>{'Buscar conversa'}</SrOnly>
+          <span className="sr">{'Buscar conversa'}</span>
           <input type="search" placeholder="Buscar nome, telefone, produto" value={v.q} onChange={v.onSearch} />
         </label>
         <ListPicker options={v.lists} value={v.listKey} onPick={v.pickList} />
@@ -102,7 +101,7 @@ export function WebConversasView(v: any) {
             <form onSubmit={v.send} className="cv-compose" style={{ position: 'relative' }}>
               <GalleryButton convId={v.c.id} onSent={v.reloadDet} />
               <label className="cv-input">
-                <SrOnly>{'Mensagem'}</SrOnly>
+                <span className="sr">{'Mensagem'}</span>
                 <input type="text" list="quick-replies" placeholder="Escreva para intervir… ( / para respostas rápidas)" value={v.text} onChange={v.onText} maxLength={4000} />
               </label>
               {String(v.text ?? '').trim() ? (

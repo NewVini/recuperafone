@@ -52,7 +52,7 @@ export function OnbPlanoView(v: any) {
           </div>
           {' '}
           <label style={{ display: "flex", flexDirection: "column" }}>
-            <span style={{ position: "absolute", width: "1px", height: "1px", overflow: "hidden", clip: "rect(0 0 0 0)" }}>
+            <span className="sr">
               {"Leads por mês"}
             </span>
             <input type="range" min="100" max="4000" step="50" value={v.leads} onChange={v.onRange} style={{ width: "100%" }} />

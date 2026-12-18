@@ -31,7 +31,7 @@ export function AdminView(v: any) {
               <path d="M20 20l-3.5-3.5" />
             </svg>
             {' '}
-            <span style={{ position: "absolute", width: "1px", height: "1px", overflow: "hidden", clip: "rect(0 0 0 0)" }}>
+            <span className="sr">
               {"Buscar usuário"}
             </span>
             {' '}
@@ -196,7 +196,7 @@ export function AdminView(v: any) {
                     {"MRR"}
                   </th>
                   <th>
-                    <span style={{ position: "absolute", width: "1px", height: "1px", overflow: "hidden", clip: "rect(0 0 0 0)" }}>
+                    <span className="sr">
                       {"Ações"}
                     </span>
                   </th>
@@ -298,9 +298,9 @@ export function AdminView(v: any) {
             {(v.plans as any[]).map((p: any) => (
             <div key={p.id} style={{ display: "grid", gridTemplateColumns: "1.2fr 1fr 1fr 1fr 0.8fr", gap: "var(--s3)", alignItems: "center" }}>
               <span style={{ fontWeight: "var(--w3)" }}>{p.name}</span>
-              <label><span style={{ position: "absolute", width: "1px", height: "1px", overflow: "hidden", clip: "rect(0 0 0 0)" }}>{`Leads do ${p.name}`}</span><input className="fld" value={p.leads} onChange={(e: any) => v.setPlan(p.id, { leads: e.target.value })} /></label>
-              <label><span style={{ position: "absolute", width: "1px", height: "1px", overflow: "hidden", clip: "rect(0 0 0 0)" }}>{`Preço do ${p.name}`}</span><input className="fld" value={p.price} onChange={(e: any) => v.setPlan(p.id, { price: e.target.value })} /></label>
-              <label><span style={{ position: "absolute", width: "1px", height: "1px", overflow: "hidden", clip: "rect(0 0 0 0)" }}>{`Lead extra do ${p.name}`}</span><input className="fld" value={p.extra} onChange={(e: any) => v.setPlan(p.id, { extra: e.target.value })} /></label>
+              <label><span className="sr">{`Leads do ${p.name}`}</span><input className="fld" value={p.leads} onChange={(e: any) => v.setPlan(p.id, { leads: e.target.value })} /></label>
+              <label><span className="sr">{`Preço do ${p.name}`}</span><input className="fld" value={p.price} onChange={(e: any) => v.setPlan(p.id, { price: e.target.value })} /></label>
+              <label><span className="sr">{`Lead extra do ${p.name}`}</span><input className="fld" value={p.extra} onChange={(e: any) => v.setPlan(p.id, { extra: e.target.value })} /></label>
               <span className="num" style={{ fontWeight: "var(--w3)" }}>{p.stores}</span>
             </div>
           ))}
