@@ -162,9 +162,6 @@
 @media (max-width:1023px){.fb-pal{flex-basis:170px}.fb-canvas{min-height:60vh}}
 
 /* ===== UI mais 3D (todas as telas): borda iluminada, sombra em camadas, botões que afundam ao clicar ===== */
-.rf .btn,.rf .fb-btn,.rf .mbtn,.rf .hud-btn{transition:transform .12s ease,box-shadow .12s ease,filter .12s ease;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 3px 0 rgba(0,0,0,.28),0 8px 16px -10px rgba(0,0,0,.6)}
-.rf .btn:active,.rf .fb-btn:active:not(:disabled),.rf .mbtn:active,.rf .hud-btn:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 1px 0 rgba(0,0,0,.28)}
-.rf .btn.pri,.rf .fb-btn.pri,.rf .mbtn.pri{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 0 color-mix(in srgb,var(--ac) 55%,#000),0 10px 20px -10px color-mix(in srgb,var(--ac) 70%,transparent)}
 
 /* ===== Centro de comando (dashboard) ===== */
 .hud{--hud-a:#2BD97C;--hud-n:#fff;--hud-n2:rgba(255,255,255,.42);--hud-n3:rgba(255,255,255,.24);--hud-n4:rgba(255,255,255,.12);--hud-core:#07110c;position:relative;display:flex;flex-direction:column;gap:var(--s4);min-width:0}
@@ -647,15 +644,15 @@ body .rf .sb{transition:flex-basis .2s ease,width .2s ease,opacity .6s,filter .6
 .cv .msg-sale{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 2px 0 color-mix(in srgb,var(--ac) 55%,#000)}
 .cv-input{box-shadow:inset 0 2px 5px rgba(0,0,0,.4)}
 .rf.cv.claro .cv-input{box-shadow:inset 0 2px 4px rgba(16,21,19,.1)}
-.cv-send{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 0 color-mix(in srgb,var(--ac) 50%,#000),0 10px 18px -10px rgba(0,0,0,.6)}
-.cv-send:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 1px 0 color-mix(in srgb,var(--ac) 50%,#000)}
+.cv-send{box-shadow:none}
+.cv-send:active{filter:brightness(.94)}
 @media (prefers-reduced-motion:reduce){.cv .msg-in,.cv .msg-out{animation:none;transition:none}}
 
 /* ===== Conversas: seletor de listagem ===== */
 .lp{position:relative;flex-shrink:0}
 .lp-btn{width:100%;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;column-gap:var(--s3);align-items:center;padding:var(--s2) var(--s3) var(--s2);border-radius:var(--r1);border:1px solid var(--cv-border);background:linear-gradient(180deg,var(--cv-raise2),var(--cv-raise));color:var(--tx);font:inherit;text-align:left;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 3px 0 var(--cv-in-edge),0 10px 18px -12px rgba(0,0,0,.6);transition:border-color .15s,transform .1s,box-shadow .1s}
 .lp-btn:hover{border-color:color-mix(in srgb,var(--ac) 40%,var(--cv-border))}
-.lp-btn:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 1px 0 var(--cv-in-edge)}
+.lp-btn:active{filter:brightness(1.08)}
 .lp-btn[aria-expanded="true"]{border-color:color-mix(in srgb,var(--ac) 60%,var(--cv-border))}
 .lp-k{grid-column:1;font-size:var(--t1);font-weight:var(--w3);letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
 .lp-cur{grid-column:1;display:flex;align-items:center;gap:var(--s2);min-width:0}
@@ -681,7 +678,7 @@ body .rf .sb{transition:flex-basis .2s ease,width .2s ease,opacity .6s,filter .6
 /* ===== Ficha: enviar para o fluxo de recuperação ===== */
 .rc-flow{display:flex;align-items:center;justify-content:center;gap:var(--s2);min-height:42px;padding:var(--s2) var(--s3);border-radius:var(--r1);border:1px solid color-mix(in srgb,var(--or) 45%,var(--cv-border,var(--gb)));background:linear-gradient(180deg,color-mix(in srgb,var(--or) 16%,var(--cv-raise,var(--glass2))),color-mix(in srgb,var(--or) 9%,var(--cv-raise,var(--glass2))));color:var(--or);font:800 13px Manrope,system-ui,sans-serif;text-align:center;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 3px 0 color-mix(in srgb,var(--or) 30%,#000),0 10px 18px -12px rgba(0,0,0,.6);transition:transform .1s,box-shadow .1s,filter .15s}
 .rc-flow:hover:not(:disabled){filter:brightness(1.1)}
-.rc-flow:active:not(:disabled){transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 1px 0 color-mix(in srgb,var(--or) 30%,#000)}
+.rc-flow:active:not(:disabled){filter:brightness(1.08)}
 .rc-flow:disabled{opacity:.5;cursor:not-allowed}
 .rc-flow svg{flex:none}
 .rc-flow.on{justify-content:flex-start;text-align:left;cursor:default;font-weight:var(--w2);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}

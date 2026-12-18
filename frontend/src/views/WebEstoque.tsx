@@ -64,7 +64,7 @@ export function WebEstoqueView(v: any) {
                 <thead>
                   <tr>
                     <th>Produto</th><th>SKU</th><th className="num">Preço</th><th>Estoque</th>
-                    <th>Situação</th><th className="num">Saídas 7d</th><th><span className="sr">Ações</span></th>
+                    <th>Situação</th><th className="num">Saídas</th><th><span className="sr">Ações</span></th>
                   </tr>
                 </thead>
                 <tbody>
@@ -81,8 +81,8 @@ export function WebEstoqueView(v: any) {
                       <td className="num" style={{ color: 'var(--mu)', textAlign: 'left' }}>{p.sku}</td>
                       <td className="num">{p.price}</td>
                       <td>
-                        <span style={{ display: 'flex', alignItems: 'center', gap: 'var(--s3)' }}>
-                          <span className="ds-meter" style={{ width: '80px' }}><i className={p.variant} style={{ width: p.w }} /></span>
+                        <span style={{ display: 'flex', alignItems: 'center', gap: 'var(--s2)' }}>
+                          <span className="ds-meter" style={{ width: '56px' }}><i className={p.variant} style={{ width: p.w }} /></span>
                           <span className="num" style={{ fontWeight: 'var(--w2)' }}>{p.qty}</span>
                         </span>
                       </td>
