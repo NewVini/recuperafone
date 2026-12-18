@@ -30,7 +30,7 @@ copyDir(join(here, 'src/fonts'), join(out, 'fonts'));
 copyDir(join(here, 'landing/img'), join(out, 'img'));
 // instalador do Windows (gerado por node desktop/build.mjs), baixado na página de vendas em /downloads
 copyDir(join(here, '../desktop/dist'), join(out, 'downloads'));
-writeFileSync(join(out, 'landing.css'), readFileSync(join(here, 'src/styles/fonts.css'), 'utf8') + '\n' + readFileSync(join(here, 'landing/landing.css'), 'utf8'));
+writeFileSync(join(out, 'landing.css'), readFileSync(join(here, 'src/styles/fonts.css'), 'utf8') + '\n' + readFileSync(join(here, 'src/styles/tokens.css'), 'utf8') + '\n' + readFileSync(join(here, 'landing/landing.css'), 'utf8'));
 copyFileSync(join(here, 'landing/landing.js'), join(out, 'landing.js'));
 copyFileSync(join(here, 'landing/index.html'), join(out, 'index.html'));
 // marca: favicon e logos (fundo transparente; originais em design/marca/)
