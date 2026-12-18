@@ -39,6 +39,19 @@ export function WebSidebar({ active }: { active: string }) {
     m.addEventListener('change', f);
     return () => m.removeEventListener('change', f);
   }, []);
+  useEffect(() => {
+    const open = narrow && openNarrow;
+    document.body.classList.toggle('rf-sb-open', open);
+    if (!open) return;
+    const close = (e: MouseEvent) => {
+      const t = e.target as HTMLElement | null;
+      if (t && !t.closest?.('.sb')) setOpenNarrow(false);
+    };
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpenNarrow(false); };
+    document.addEventListener('mousedown', close);
+    document.addEventListener('keydown', esc);
+    return () => { document.body.classList.remove('rf-sb-open'); document.removeEventListener('mousedown', close); document.removeEventListener('keydown', esc); };
+  }, [narrow, openNarrow]);
   const leads = me?.tenant?.leads ?? { label: '—', pct: 0 };
   const chipOk = me?.tenant?.chip?.status === 'connected';
   const owner = me?.user?.role === 'owner';

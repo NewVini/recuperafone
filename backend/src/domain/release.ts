@@ -6,7 +6,7 @@
  * Como mexer: para marcar uma entrega, adicione um novo item no início de RELEASES e suba APP_VERSION. Mantenha
  * `highlights` curtos (uma frase por item), em linguagem do usuário final (não técnico). Datas em ISO curto (yyyy-MM-dd).
  */
-export const APP_VERSION = '2.2.5';
+export const APP_VERSION = '2.2.6';
 
 export interface ReleaseNote {
   version: string;
@@ -16,6 +16,16 @@ export interface ReleaseNote {
 }
 
 export const RELEASES: ReleaseNote[] = [
+  {
+    version: '2.2.6',
+    date: '2026-12-17',
+    title: 'Kanban mais bonito e menu lateral flutuante',
+    highlights: [
+      'A tela "Filas e regras" (funil) ganhou um visual mais moderno: colunas com cantos arredondados, cabeçalho colorido por fila, cards com mais respiro e sombra suave no hover.',
+      'A rolagem horizontal entre as colunas ficou mais clara (barra fina destacada) e cada card mostra melhor nome, telefone, resumo e quem está atendendo.',
+      'Menu lateral agora flutua com sombra e cantos bem arredondados; em telas de notebook pequeno ele abre por cima do conteúdo e fecha ao clicar fora ou apertar Esc.',
+    ],
+  },
   {
     version: '2.2.5',
     date: '2026-12-17',

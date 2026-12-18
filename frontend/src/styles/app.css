@@ -1824,3 +1824,97 @@ textarea.sa-in{height:auto;padding:8px 10px;resize:vertical;line-height:1.4}
 .msg-sticker{display:block;width:140px;height:140px;object-fit:contain}
 .int-agenda{border-radius:22px;padding:18px;margin-top:14px}
 .int-agenda h2{margin:0;font-size:16px;font-weight:800}
+
+/* ============================================================
+   Sidebar flutuante v2 (redondezas, sombra, overlay em narrow)
+   ============================================================ */
+.rf .sb{position:sticky;top:20px;align-self:flex-start;flex:0 0 244px;width:244px;border-radius:28px;padding:16px 12px;box-shadow:0 20px 60px -24px rgba(0,0,0,.65),0 6px 20px -10px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08);transition:flex-basis .25s cubic-bezier(.3,.8,.2,1),width .25s cubic-bezier(.3,.8,.2,1),box-shadow .25s,transform .25s;z-index:30}
+.rf .sb.min{flex-basis:76px;width:76px;box-shadow:0 10px 30px -14px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06)}
+.rf .sb:hover{box-shadow:0 26px 70px -22px rgba(0,0,0,.72),0 8px 24px -10px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.1)}
+.rf .sb-tog{margin-left:auto;flex:none;width:34px;height:34px;border-radius:12px;border:1px solid var(--gb);background:var(--glass2);color:var(--mu);cursor:pointer;transition:transform .2s,color .15s,background .15s}
+.rf .sb-tog:hover{color:var(--tx);background:var(--line);transform:scale(1.06)}
+.rf .sb.min .sb-tog{background:var(--acs);color:var(--act);border-color:transparent}
+.rf .sb .nav a{height:42px;border-radius:14px;transition:background .15s,color .15s,padding .2s}
+.rf .sb .nav a.on{background:var(--acs);color:var(--act);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--act) 30%,transparent)}
+.rf .sb-foot{margin-top:auto;padding:14px;border-radius:18px;background:color-mix(in srgb,var(--glass2) 70%,transparent);border:1px solid var(--line)}
+
+/* Sidebar overlay em notebook pequeno/mobile wide */
+@media (max-width:1279px){
+  .rf .sb{position:fixed;top:16px;left:16px;height:calc(100vh - 32px);max-height:none;min-height:0;z-index:60;box-shadow:0 30px 80px -20px rgba(0,0,0,.75),0 12px 30px -10px rgba(0,0,0,.5)}
+  .rf .sb.min{transform:translateX(calc(-100% + 60px))}
+  .rf .sb.min .sb-foot,.rf .sb.min .sb-brand,.rf .sb.min .ws-version{opacity:0;pointer-events:none;transition:opacity .15s}
+  body.rf-sb-open::after{content:"";position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);z-index:50;animation:rf-fadein .18s ease-out}
+}
+@keyframes rf-fadein{from{opacity:0}to{opacity:1}}
+
+/* ============================================================
+   Kanban (FlowBoard) v2 — colunas sólidas, cards com polish,
+   scroll com dicas visuais e headers coloridos.
+   ============================================================ */
+.fbd{gap:14px}
+.fbd-funnel{gap:8px;padding:2px 2px 6px;-webkit-overflow-scrolling:touch}
+.fbd-fun{min-width:140px;padding:12px 14px 14px;border-radius:14px;background:color-mix(in srgb,var(--glass2) 60%,transparent);border:1px solid var(--line);transition:border-color .15s,transform .15s,box-shadow .15s}
+.fbd-fun:hover{border-color:color-mix(in srgb,var(--act) 50%,var(--gb));transform:translateY(-1px);box-shadow:0 10px 20px -14px rgba(0,0,0,.5)}
+.fbd-fun-bar{left:0;right:0;bottom:0;height:3px;border-radius:0;opacity:.95}
+.fbd-fun-n{font-size:12.5px;font-weight:700}
+.fbd-fun b{font-size:20px}
+
+.fbd-tools{padding:4px 2px;gap:12px}
+.fbd-q{height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--gb);background:color-mix(in srgb,var(--glass2) 50%,transparent);font-weight:600;transition:border-color .15s,background .15s}
+.fbd-q:focus{border-color:var(--act);background:var(--glass2);outline:none}
+.fbd-mine{font-weight:700;color:var(--tx);padding:6px 10px;border-radius:10px;cursor:pointer;transition:background .15s}
+.fbd-mine:hover{background:var(--line)}
+.fbd-total{font-weight:700;color:var(--mu);font-size:12.5px}
+.fbd-ref{height:36px;padding:0 14px;border-radius:999px;background:var(--acs);color:var(--act);border:0;font-weight:800;font-size:12.5px;cursor:pointer;transition:background .15s,transform .15s}
+.fbd-ref:hover{background:color-mix(in srgb,var(--act) 20%,var(--acs));transform:translateY(-1px)}
+
+/* área das colunas com dica de scroll (sombras laterais) */
+.fbd-cols{position:relative;gap:14px;padding:2px 4px 12px;scroll-padding-left:8px;scrollbar-color:var(--gb) transparent;scrollbar-width:thin}
+.fbd-cols::-webkit-scrollbar{height:10px}
+.fbd-cols::-webkit-scrollbar-track{background:transparent}
+.fbd-cols::-webkit-scrollbar-thumb{background:var(--line);border-radius:10px;border:2px solid transparent;background-clip:padding-box}
+.fbd-cols::-webkit-scrollbar-thumb:hover{background:var(--gb);background-clip:padding-box;border:2px solid transparent}
+
+.fbd-col{flex:0 0 320px;border-radius:22px;border:1px solid var(--line);background:color-mix(in srgb,var(--glass2) 55%,transparent);box-shadow:0 14px 34px -22px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.04);transition:box-shadow .2s,transform .2s}
+.fbd-col:hover{box-shadow:0 20px 42px -20px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06)}
+.fbd-col-h{padding:14px 16px;border-top:0;border-radius:22px 22px 0 0;border-bottom:1px solid var(--line);background:linear-gradient(180deg,color-mix(in srgb,var(--col-c,var(--mu)) 14%,transparent),transparent)}
+.fbd-col-h b{font-size:14.5px;letter-spacing:-.01em}
+.fbd-dot{width:11px;height:11px;box-shadow:0 0 0 3px color-mix(in srgb,var(--col-c,var(--mu)) 18%,transparent)}
+.fbd-cnt{min-width:28px;height:24px;padding:0 9px;border-radius:999px;background:color-mix(in srgb,var(--col-c,var(--mu)) 20%,var(--line));color:var(--tx);font-weight:800;font-size:12px}
+
+.fbd-stages{padding:12px;gap:14px;scrollbar-color:var(--gb) transparent;scrollbar-width:thin}
+.fbd-stages::-webkit-scrollbar{width:8px}
+.fbd-stages::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px}
+.fbd-stage{gap:10px}
+.fbd-st-h{padding:2px 4px 6px;gap:10px}
+.fbd-step{width:24px;height:24px;background:var(--line);color:var(--mu);border:0;font-weight:900}
+.fbd-st-l b{font-size:12px;font-weight:800;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}
+.fbd-st-l span{font-size:11px}
+
+.fbd-card{padding:13px;border-radius:16px;border:1px solid var(--line);background:var(--bg,transparent);box-shadow:0 2px 8px -6px rgba(0,0,0,.4);transition:border-color .15s,transform .15s,box-shadow .18s}
+.fbd-card:hover,.fbd-card:focus-visible{border-color:color-mix(in srgb,var(--act) 55%,var(--gb));box-shadow:0 10px 24px -14px color-mix(in srgb,var(--act) 50%,rgba(0,0,0,.5));transform:translateY(-1px);outline:none}
+.fbd-card.unread{box-shadow:inset 3px 0 0 var(--act),0 8px 20px -14px rgba(0,0,0,.45)}
+.fbd-card-top{gap:10px}
+.fbd-av{width:34px;height:34px;border-radius:12px;font-weight:800;color:var(--tx);background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 30%,var(--line)),var(--line))}
+.fbd-id b{font-size:13.5px;letter-spacing:-.01em}
+.fbd-id .num{font-size:11.5px;font-weight:600}
+.fbd-time{font-size:10.5px;font-weight:700;color:var(--mu);background:var(--line);padding:3px 8px;border-radius:999px}
+.fbd-sum{font-size:12px;line-height:1.5;color:color-mix(in srgb,var(--tx) 78%,var(--mu));-webkit-line-clamp:3}
+.fbd-foot{gap:8px;padding-top:4px;border-top:1px dashed var(--line)}
+.fbd-who{padding:3px 9px;border-radius:999px;font-weight:800;font-size:10.5px}
+.fbd-who.ai{background:var(--acs);color:var(--act)}
+.fbd-who.person{background:color-mix(in srgb,var(--bl) 14%,transparent);color:var(--bl)}
+.fbd-who.waiting{background:color-mix(in srgb,var(--or) 14%,transparent);color:var(--or)}
+.fbd-unread{background:var(--act);color:var(--onac);padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:800;margin-left:auto}
+.fbd-next{font-size:11px;color:var(--mu)}
+.fbd-more,.fbd-empty{font-size:11.5px;font-weight:700;color:var(--mu);padding:4px 6px;text-align:center}
+
+/* Cores por fila: aplicadas quando o header recebe a cor via CSS var */
+.fbd-col:nth-child(1){--col-c:var(--bl)}
+.fbd-col:nth-child(2){--col-c:var(--or)}
+.fbd-col:nth-child(3){--col-c:var(--act)}
+.fbd-col:nth-child(4){--col-c:var(--or)}
+.fbd-col:nth-child(5){--col-c:var(--mu)}
+.fbd-col:nth-child(6){--col-c:var(--act)}
+
+@media (max-width:720px){.fbd-col{flex-basis:84vw;max-width:84vw}}

@@ -60,8 +60,8 @@ export function FlowBoard() {
       </div>
       <div className="fbd-cols app-scroll" ref={cols}>
         {filtered.map((col: any) => (
-          <section key={col.key || 'none'} className="fbd-col" aria-label={`Fila ${col.name}`}>
-            <header className="fbd-col-h" style={{ borderTopColor: col.color }}>
+          <section key={col.key || 'none'} className="fbd-col" aria-label={`Fila ${col.name}`} style={{ ['--col-c' as any]: col.color }}>
+            <header className="fbd-col-h">
               <span className="fbd-dot" style={{ background: col.color }} />
               <b>{col.name}</b>
               <span className="fbd-cnt num">{col.total}</span>
