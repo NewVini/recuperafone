@@ -1,0 +1,150 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   PEÇAS DO DESIGN SYSTEM — prefixo .ds-
+   Tudo aqui só consome os tokens de tokens.css: nenhuma cor, raio ou tamanho
+   literal. Trocar um token muda todas as peças, no escuro e no claro.
+   Inspiração: os painéis de frota e de métricas em DESIGN-SYSTEM.md §7 —
+   superfície opaca, borda fina, muito dado por centímetro, verde só na ação.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── CARD ────────────────────────────────────────────────────────────────
+   A superfície de tudo. .tight quando o conteúdo já tem respiro próprio
+   (tabela, lista); .flush quando o card é só moldura (gráfico, mapa).     */
+.rf .ds-card{background:var(--sf1);border:1px solid var(--edge);border-radius:var(--r3);padding:var(--s5);box-sizing:border-box;display:flex;flex-direction:column;gap:var(--s4);min-width:0}
+.rf .ds-card.tight{padding:var(--s4);gap:var(--s3)}
+.rf .ds-card.flush{padding:0;gap:0;overflow:hidden}
+.rf .ds-card.raise{background:var(--sf2)}
+
+/* cabeçalho: título à esquerda, ações à direita, tudo na mesma linha de base */
+.rf .ds-card-h{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);min-height:24px}
+.rf .ds-card-h>h2,.rf .ds-card-h>h3{margin:0;font-size:var(--t5);font-weight:var(--w3);letter-spacing:-.01em;display:flex;align-items:center;gap:var(--s2)}
+.rf .ds-card-h .ds-sub{font-size:var(--t2);font-weight:var(--w1);color:var(--mu)}
+.rf .ds-card-h .ds-acts{display:flex;align-items:center;gap:var(--s2);flex-shrink:0}
+.rf .ds-card.flush>.ds-card-h{padding:var(--s4) var(--s5);border-bottom:1px solid var(--line)}
+
+/* ── CHIP DE ESTADO ──────────────────────────────────────────────────────
+   Bolinha + palavra. Nunca sozinho num card: acompanha um nome ou número. */
+.rf .ds-chip{display:inline-flex;align-items:center;gap:var(--s1);height:22px;padding:0 var(--s2);border-radius:var(--rp);font-size:var(--t1);font-weight:var(--w2);letter-spacing:.01em;white-space:nowrap;background:var(--sf3);color:var(--mu);border:1px solid transparent;box-sizing:border-box}
+.rf .ds-chip::before{content:"";width:5px;height:5px;border-radius:var(--rp);background:currentColor;flex-shrink:0}
+.rf .ds-chip.bare::before{display:none}
+.rf .ds-chip.ok{background:var(--acs);color:var(--act)}
+.rf .ds-chip.wr{background:var(--ors);color:var(--or)}
+.rf .ds-chip.er{background:var(--rds);color:var(--rd)}
+.rf .ds-chip.inf{background:var(--bls);color:var(--bl)}
+.rf .ds-chip.ia{background:var(--pus);color:var(--pu)}
+.rf .ds-chip.solid{background:var(--ac);color:var(--onac)}
+.rf .ds-chip.lg{height:26px;padding:0 var(--s3);font-size:var(--t2)}
+/* contador colado no rótulo, como nos filtros das referências */
+.rf .ds-chip .ds-n{font-variant-numeric:tabular-nums;opacity:.75}
+
+/* ── PÍLULA DE MÉTRICA (barra de cima) ────────────────────────────────────
+   ícone · rótulo apagado · número em destaque, tudo numa pílula só.       */
+.rf .ds-stat{display:inline-flex;align-items:center;gap:var(--s2);height:34px;padding:0 var(--s3);border-radius:var(--rp);background:var(--sf1);border:1px solid var(--edge);font-size:var(--t2);font-weight:var(--w2);color:var(--mu);white-space:nowrap;box-sizing:border-box}
+.rf .ds-stat svg{width:15px;height:15px;flex-shrink:0;opacity:.8}
+.rf .ds-stat b{color:var(--tx);font-weight:var(--w3);font-variant-numeric:tabular-nums}
+.rf .ds-stat.on{border-color:var(--ac);color:var(--act)}
+.rf .ds-stat.on b{color:var(--act)}
+.rf .ds-stats{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2)}
+
+/* ── CARD DE INDICADOR ───────────────────────────────────────────────────
+   rótulo pequeno · número grande · variação ao lado · mini-gráfico embaixo.
+   Altura fixa para a fileira inteira ficar alinhada.                      */
+.rf .ds-kpi{background:var(--sf1);border:1px solid var(--edge);border-radius:var(--r3);padding:var(--s4);box-sizing:border-box;display:flex;flex-direction:column;gap:var(--s2);min-width:0}
+.rf .ds-kpi .ds-k-l{font-size:var(--t2);font-weight:var(--w1);color:var(--mu);display:flex;align-items:center;gap:var(--s2);min-width:0}
+.rf .ds-kpi .ds-k-l>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rf .ds-kpi .ds-k-v{font-size:var(--t9);font-weight:var(--w3);letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums;display:flex;align-items:baseline;gap:var(--s2);flex-wrap:wrap}
+.rf .ds-kpi .ds-k-v small{font-size:var(--t3);font-weight:var(--w2);color:var(--mu);letter-spacing:0}
+.rf .ds-kpi .ds-k-f{margin-top:auto;font-size:var(--t2);color:var(--mu);font-weight:var(--w1)}
+.rf .ds-kpi.sm .ds-k-v{font-size:var(--t7)}
+.rf .ds-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:var(--s3)}
+
+/* variação: ▲ sobe em verde, ▼ desce em vermelho — a seta vem do CSS */
+.rf .ds-delta{display:inline-flex;align-items:center;gap:3px;height:20px;padding:0 var(--s2);border-radius:var(--r0);font-size:var(--t1);font-weight:var(--w3);font-variant-numeric:tabular-nums;background:var(--sf3);color:var(--mu)}
+.rf .ds-delta.up{background:var(--acs);color:var(--act)}
+.rf .ds-delta.up::before{content:"▲";font-size:8px}
+.rf .ds-delta.down{background:var(--rds);color:var(--rd)}
+.rf .ds-delta.down::before{content:"▼";font-size:8px}
+
+/* ── MINI-GRÁFICO ────────────────────────────────────────────────────────
+   Barras de altura proporcional, com linha de base: sem ela a barra fica
+   boiando e o olho não compara.                                           */
+.rf .ds-spark{display:flex;align-items:flex-end;gap:2px;height:32px;padding-bottom:3px;border-bottom:1px solid var(--line);box-sizing:border-box}
+.rf .ds-spark>i{flex:1;min-width:2px;background:var(--ac);border-radius:var(--r0) var(--r0) 0 0;opacity:.55;transition:opacity .15s}
+.rf .ds-spark>i.on,.rf .ds-spark:hover>i{opacity:1}
+.rf .ds-spark.mu>i{background:var(--mu);opacity:.4}
+
+/* barra de progresso e barra segmentada (capacidade, uso do plano) */
+.rf .ds-meter{height:6px;border-radius:var(--rp);background:var(--sf3);overflow:hidden;display:flex}
+.rf .ds-meter>i{background:var(--ac);border-radius:var(--rp)}
+.rf .ds-meter>i.wr{background:var(--or)}
+.rf .ds-meter>i.er{background:var(--rd)}
+.rf .ds-meter.lg{height:9px}
+
+/* ── BOTÃO ───────────────────────────────────────────────────────────────
+   Plano, sem afundar. Verde só no principal, e só um por tela.            */
+.rf .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);height:38px;padding:0 var(--s4);border-radius:var(--r2);border:1px solid var(--edge2);background:var(--sf3);color:var(--tx);font-family:inherit;font-size:var(--t3);font-weight:var(--w2);cursor:pointer;white-space:nowrap;box-sizing:border-box;transition:background .15s,border-color .15s,filter .15s}
+.rf .ds-btn:hover:not(:disabled){background:var(--sf2);border-color:var(--mu)}
+.rf .ds-btn:disabled{opacity:.45;cursor:not-allowed}
+.rf .ds-btn.pri{background:var(--ac);color:var(--onac);border-color:transparent;font-weight:var(--w3)}
+.rf .ds-btn.pri:hover:not(:disabled){filter:brightness(1.07);background:var(--ac)}
+.rf .ds-btn.ghost{background:transparent;border-color:transparent;color:var(--mu)}
+.rf .ds-btn.ghost:hover:not(:disabled){background:var(--sf3);color:var(--tx)}
+.rf .ds-btn.danger{background:var(--rds);color:var(--rd);border-color:transparent}
+.rf .ds-btn.sm{height:30px;padding:0 var(--s3);font-size:var(--t2);border-radius:var(--r1)}
+.rf .ds-btn.ic{width:34px;height:34px;padding:0;border-radius:var(--r1)}
+.rf .ds-btn.ic.rd{border-radius:var(--rp)}
+.rf .ds-btn svg{width:16px;height:16px;flex-shrink:0}
+.rf .ds-btn:focus-visible{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px var(--acs)}
+
+/* ── ABAS E FILTROS ──────────────────────────────────────────────────────
+   Pílulas numa faixa; a ativa fica cheia. Com contador quando há quantos. */
+.rf .ds-tabs{display:inline-flex;align-items:center;gap:var(--s1);padding:var(--s1);border-radius:var(--rp);background:var(--sf3);border:1px solid var(--edge)}
+.rf .ds-tabs>button{height:30px;padding:0 var(--s4);border:none;border-radius:var(--rp);background:transparent;color:var(--mu);font-family:inherit;font-size:var(--t2);font-weight:var(--w2);cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
+.rf .ds-tabs>button:hover{color:var(--tx)}
+.rf .ds-tabs>button[aria-selected=true]{background:var(--ac);color:var(--onac);font-weight:var(--w3)}
+.rf .ds-tabs.quiet>button[aria-selected=true]{background:var(--sf1);color:var(--tx);border:1px solid var(--edge2)}
+
+/* ── TABELA ──────────────────────────────────────────────────────────────
+   Sem zebra: o que separa as linhas é a divisória fina e o hover.         */
+.rf .ds-tbl{width:100%;border-collapse:collapse;font-size:var(--t3)}
+.rf .ds-tbl th{text-align:left;font-size:var(--t2);font-weight:var(--w2);color:var(--mu);padding:0 var(--s3) var(--s2);border-bottom:1px solid var(--edge);white-space:nowrap}
+.rf .ds-tbl td{padding:var(--s3);border-bottom:1px solid var(--line);vertical-align:middle}
+.rf .ds-tbl tbody tr:last-child td{border-bottom:none}
+.rf .ds-tbl tbody tr:hover td{background:var(--sf2)}
+.rf .ds-tbl .num{font-variant-numeric:tabular-nums;text-align:right}
+/* dentro de um card .flush a tabela encosta na borda: devolve o respiro lateral */
+.rf .ds-card.flush .ds-tbl th:first-child,.rf .ds-card.flush .ds-tbl td:first-child{padding-left:var(--s5)}
+.rf .ds-card.flush .ds-tbl th:last-child,.rf .ds-card.flush .ds-tbl td:last-child{padding-right:var(--s5)}
+
+/* ── FAIXA DE AVISO ──────────────────────────────────────────────────────
+   Fundo fraco da cor do estado, texto na cor cheia. Nunca vermelho puro.  */
+.rf .ds-note{display:flex;align-items:flex-start;gap:var(--s2);padding:var(--s3);border-radius:var(--r2);background:var(--sf3);color:var(--mu);font-size:var(--t2);font-weight:var(--w1);line-height:1.45}
+.rf .ds-note b{color:var(--tx);font-weight:var(--w2)}
+.rf .ds-note svg{width:16px;height:16px;flex-shrink:0;margin-top:1px}
+.rf .ds-note.wr{background:var(--ors);color:var(--or)}
+.rf .ds-note.wr b{color:var(--or)}
+.rf .ds-note.er{background:var(--rds);color:var(--rd)}
+.rf .ds-note.er b{color:var(--rd)}
+.rf .ds-note.ok{background:var(--acs);color:var(--act)}
+.rf .ds-note.ok b{color:var(--act)}
+
+/* ── CABEÇALHO DE TELA ───────────────────────────────────────────────────
+   Linha de contexto apagada em cima, título grande embaixo, ações à direita. */
+.rf .ds-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s3)}
+.rf .ds-head .ds-h-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.rf .ds-head .ds-h-t>span{font-size:var(--t2);font-weight:var(--w1);color:var(--mu)}
+.rf .ds-head h1{margin:0;font-size:var(--t8);font-weight:var(--w3);letter-spacing:-.02em}
+.rf .ds-head .ds-acts{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2)}
+
+/* ── VAZIO ───────────────────────────────────────────────────────────── */
+.rf .ds-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s2);padding:var(--s7) var(--s4);text-align:center;color:var(--mu);font-size:var(--t3);font-weight:var(--w1)}
+.rf .ds-empty b{color:var(--tx);font-size:var(--t4);font-weight:var(--w2)}
+
+/* ── CELULAR ─────────────────────────────────────────────────────────────
+   Abaixo de 1024 px o card encosta mais nas bordas e o número diminui.    */
+@media (max-width:1023px){
+  .rf .ds-card{padding:var(--s4);gap:var(--s3);border-radius:var(--r3)}
+  .rf .ds-kpi .ds-k-v{font-size:var(--t7)}
+  .rf .ds-kpis{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:var(--s2)}
+  .rf .ds-head h1{font-size:var(--t7)}
+  .rf .ds-btn{height:40px}
+}

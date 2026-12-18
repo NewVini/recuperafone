@@ -20,7 +20,7 @@ const opts = {
 };
 // CSS: base + tokens do design system + layout das telas, num arquivo estático (CSP sem 'unsafe-inline')
 // A ordem importa: tokens.css define a paleta uma vez; o resto só consome.
-const css = [readFileSync(join(here, 'src/styles/fonts.css'), 'utf8'), readFileSync(join(here, 'src/styles/base.css'), 'utf8'), readFileSync(join(here, 'src/styles/tokens.css'), 'utf8'), readFileSync(join(here, 'src/styles/screens.css'), 'utf8'), readFileSync(join(here, 'src/styles/app.css'), 'utf8'), readFileSync(join(here, 'src/styles/ui.css'), 'utf8'), readFileSync(join(here, 'src/styles/fields.css'), 'utf8')].join('\n');
+const css = [readFileSync(join(here, 'src/styles/fonts.css'), 'utf8'), readFileSync(join(here, 'src/styles/base.css'), 'utf8'), readFileSync(join(here, 'src/styles/tokens.css'), 'utf8'), readFileSync(join(here, 'src/styles/screens.css'), 'utf8'), readFileSync(join(here, 'src/styles/app.css'), 'utf8'), readFileSync(join(here, 'src/styles/ui.css'), 'utf8'), readFileSync(join(here, 'src/styles/components.css'), 'utf8'), readFileSync(join(here, 'src/styles/fields.css'), 'utf8')].join('\n');
 writeFileSync(join(out, 'app.css'), css);
 // o painel (SPA) é servido em /app; a raiz (/) é a página de vendas
 copyFileSync(join(here, 'src/index.html'), join(out, 'app.html'));

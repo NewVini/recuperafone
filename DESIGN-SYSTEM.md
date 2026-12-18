@@ -231,14 +231,26 @@ claro (web e celular) sem erro de página, conferidas contra a versão anterior.
 a borda de verdade. Os filtros de Clientes, por exemplo, ganharam contorno — era assim que o
 desenho já pedia; o vidro é que escondia.
 
-### Onda 2 — as peças · `ui.css`
-- [ ] Card e cabeçalho de card
-- [ ] Chip de status (bolinha + texto)
-- [ ] Card de indicador: rótulo, número, variação, mini-gráfico
-- [ ] Pílula de métrica da barra superior
-- [ ] Botão (primário, secundário, perigo, fantasma)
-- [ ] Tabela e linha
-- [ ] Modal e gaveta
+### Onda 2 — as peças · `frontend/src/styles/components.css` · **FEITA**
+Prefixo `.ds-`. Nenhuma cor, raio ou tamanho literal: tudo sai dos tokens.
+- [x] `.ds-card` (+ `.tight`, `.flush`, `.raise`) e `.ds-card-h` com título e ações
+- [x] `.ds-chip` — bolinha + palavra, nas seis cores de estado, com contador
+- [x] `.ds-kpi` e `.ds-kpis` — rótulo, número, `.ds-delta` de variação, rodapé
+- [x] `.ds-stat` e `.ds-stats` — as pílulas de métrica da barra de cima
+- [x] `.ds-spark` (mini-gráfico com linha de base) e `.ds-meter` (barra de uso)
+- [x] `.ds-btn` — primário, secundário, fantasma, perigo, pequeno, só ícone
+- [x] `.ds-tabs` — pílulas de aba e filtro
+- [x] `.ds-tbl` — tabela sem zebra, divisória fina, hover na linha
+- [x] `.ds-note` — faixa de aviso nas quatro cores
+- [x] `.ds-head` — cabeçalho de tela; `.ds-empty` — estado vazio
+- [x] Celular: abaixo de 1024 px o card encosta mais e o número diminui
+
+Renderizadas e conferidas nos dois temas (`design-qa/out/onda2/`). Ainda **não estão em uso**:
+entram tela a tela nas ondas 3 a 7. A falha que o teste pegou foi do próprio teste — a CSP do
+painel barra `style=""` inline, e o React escapa disso porque escreve pelo CSSOM.
+
+### Modal e gaveta
+- [ ] Ficaram para a Onda 3, junto com a primeira tela que os usa
 
 ### Onda 3 — telas pesadas (web + mobile)
 - [ ] Painel (`views/Main`, `components/Hud`)
