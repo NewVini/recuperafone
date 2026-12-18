@@ -250,26 +250,55 @@ entram tela a tela nas ondas 3 a 7. A falha que o teste pegou foi do próprio te
 painel barra `style=""` inline, e o React escapa disso porque escreve pelo CSSOM.
 
 ### Modal e gaveta
-- [ ] Ficaram para a Onda 3, junto com a primeira tela que os usa
+- [ ] Ficam para a Onda 4, junto com a primeira tela que os usa
 
-### Onda 3 — telas pesadas (web + mobile)
+### Onda 3 — a varredura dos valores · **FEITA**
+A varredura não foi tela a tela: foi por codemod, no produto inteiro de uma vez. Era o único jeito
+honesto de tratar 3.763 estilos inline sem quebrar nada pelo caminho.
+
+| Passo | Valores | Resultado |
+|---|---|---|
+| Raio e tamanho de fonte | **1.881** em 43 arquivos | 12 raios → 6 degraus; 14 tamanhos → 9 |
+| Espaçamento (gap, padding, margin) | **2.151** em 46 arquivos | 6/7/9/10/11/13 px → escala de base 4 |
+| Peso da fonte | **1.110** em 48 arquivos | 500/600/700/800 → `--w0` a `--w3` |
+| **Total** | **5.142** | **8.636** usos de token no projeto |
+
+Regras que a varredura respeitou:
+- nenhum valor andou **mais de 2 px**;
+- raio e espaçamento de **até 3 px ficaram literais** — ali é barra fina, ponto e aperto de
+  propósito, e arredondar 2 px para 6 px viraria bolha;
+- peso 400 e 900 ficaram literais: são exceção, não escala;
+- `width`, `height`, `top` e `left` **não** foram tocados: são layout, não design system.
+
+Cada passo fechou com `tsc --noEmit`, `node frontend/build.mjs` e 19 capturas em escuro e claro,
+web e celular, comparadas pixel a pixel com o passo anterior. Nenhum erro de página.
+
+**Efeito colateral bom:** com a tipografia um pouco menor, a barra de cima do Painel passou a caber
+numa linha só, com as pílulas de métrica ao lado do título — exatamente o que as referências fazem.
+
+**Um defeito achado de quebra:** a amostra de cor do seletor de tema, em Perfil, mostrava `#DCE0DE`
+quando o fundo claro já era `#E6EAE8`. Quem escolhia o tema via uma cor que não era a da tela.
+
+---
+
+### Onda 4 — telas pesadas (web + mobile)
 - [ ] Painel (`views/Main`, `components/Hud`)
 - [ ] Conversas e Chat (`views/Conversas`, `WebConversas`, `Chat`, `Messages`)
 - [ ] Config, as 6 abas (`views/Config`, `WebConfig`, `AIConfigPanel`, `AudioLibrary`, `Agenda`)
 - [ ] Disparos (`screens/disparos.tsx`)
 
-### Onda 4 — telas de rotina
+### Onda 5 — telas de rotina
 - [ ] Clientes e Cliente · Estoque e ficha do produto · Filas (fluxograma e funil)
 - [ ] Galeria · Plano e cobrança · Equipe · Perfil
 
-### Onda 5 — entrada
+### Onda 6 — entrada
 - [ ] Login · Cadastro · os 5 passos do onboarding (mobile e web)
 
-### Onda 6 — admin
+### Onda 7 — admin
 - [ ] As 4 telas geradas (Admin, Loja, Chips, Faturas), pra alinhar com as 7 que já estão no padrão
 - [ ] Revisar `Shell`, `Drawer` e as classes `sa-*` contra as peças da Onda 2
 
-### Onda 7 — fora do painel
+### Onda 8 — fora do painel
 - [ ] Página de vendas · programa do Windows · popup da extensão
 
 Cada onda fecha com `npx tsc -p frontend/tsconfig.json --noEmit`, `node frontend/build.mjs` e
