@@ -16,22 +16,27 @@ export const GEMINI_DEFAULT_MODEL = 'gemini-3.5-flash-lite';
  * finishReason MAX_TOKENS): para atendimento por WhatsApp o raciocínio é desligado nesses modelos.
  */
 /**
- * Se o modelo escolhido estiver sobrecarregado ou sem cota, a mesma chave tenta estes (cada modelo tem cota própria).
- * A ordem importa: a lista é cortada (3 na mídia, MAX_MODELS no chat), então toda vaga tem que ser um balde DIFERENTE.
- * Medido na chave de produção em 18/12/2026, com o free tier do gemini-3.5-flash-lite já esgotado:
- *   gemini-flash-lite-latest  -> 429 dizendo "model: gemini-3.5-flash-lite": é apelido do primário, mesmo balde.
- *                                Não devolver para esta lista: "latest" parece reserva e não é.
- *   gemini-3-flash-preview    -> 429 com "limit: 20": o free tier dele é 20 por dia, não serve de reserva.
- *   gemini-3.1-flash-lite -> 200 em 0,7 s, com 500 por dia só seu.
- *   gemini-3.5-flash / 3.6-flash / 3.7-flash -> têm balde próprio, mas NÃO respondem com prompt de loja
- *                                de verdade (>40 s); o 3.8-flash leva 23 s. Acima do timeout de 20 s: de
- *                                reserva só serviam para gastar 20 s antes de desistir. Fora da lista.
- *   gemini-3.1-flash-lite-preview -> 200 em 0,7 s (se divide balde com o 3.1-flash-lite eu não consegui medir
- *                                sem esgotar os dois; entra por último, custa 0,7 s e não atrapalha).
- * Os dois primeiros ficavam nas vagas 2 e 3 e empurravam o único modelo que respondia para fora do corte da mídia:
- * era por isso que áudio e imagem falhavam (59 e 34 erros em dois dias) enquanto a conversa, que tenta 4, passava.
+ * Se o modelo escolhido estiver sobrecarregado ou sem cota, a mesma chave tenta estes.
+ * Uma reserva só vale se for (a) um balde de cota DIFERENTE e (b) rápida o bastante para o timeout de 20 s.
+ * Tudo abaixo foi medido na chave de produção em 18/12/2026, com o prompt real de uma loja (7,8 KB).
+ * No free tier só sobraram DOIS baldes utilizáveis — por isso a lista tem só dois nomes:
+ *
+ *   gemini-3.5-flash-lite          200 em 0,7 s   500/dia  balde próprio
+ *   gemini-3.1-flash-lite          200 em 0,7 s   500/dia  balde próprio
+ *
+ * Reprovados, para ninguém devolver à lista:
+ *   gemini-flash-lite-latest       429 dizendo "model: gemini-3.5-flash-lite"  -> apelido, mesmo balde
+ *   gemini-3.1-flash-lite-preview  429 dizendo "model: gemini-3.1-flash-lite"  -> apelido, mesmo balde
+ *   gemini-3-flash-preview         429 com "limit: 20"                         -> 20/dia, não é reserva
+ *   gemini-3.5-flash / 3.6-flash   sem resposta em 40 s                        -> estoura o timeout
+ *   gemini-3.7-flash               sem resposta em 25 s                        -> estoura o timeout
+ *   gemini-3.8-flash               200, mas em 23 s                            -> estoura o timeout
+ *   gemini-2.5-flash / -flash-lite 404 "no longer available to new users"
+ *
+ * Teto do free tier, somando os dois baldes: 1000 respostas por dia para a plataforma inteira. Acima disso a
+ * saída é chave própria por loja (cada projeto do Google tem os 500 dele), não mais modelo nesta lista.
  */
-export const GEMINI_FALLBACK_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.1-flash-lite-preview'];
+export const GEMINI_FALLBACK_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'];
 /** no máximo 4 modelos por resposta: o cliente não pode ficar esperando a fila inteira de reservas */
 const MAX_MODELS = 4;
 const overloaded = (e: unknown) => e instanceof DomainError && /respondeu (503|429)/.test(e.message);
