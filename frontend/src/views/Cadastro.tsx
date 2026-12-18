@@ -75,7 +75,7 @@ export function CadastroView(v: any) {
             <input className="fld" type="password" placeholder="Mínimo de 8 caracteres" autoComplete="new-password" required {...v.f('password')} />
           </label>
           <label style={{ display: "flex", alignItems: "flex-start", gap: "var(--s3)", fontSize: "var(--t3)", lineHeight: "19px", color: "var(--mu)", fontWeight: "var(--w1)", paddingTop: "var(--s1)" }}>
-            <input type="checkbox" checked={v.terms} onChange={(e: any) => v.setTerms(e.target.checked)} style={{ width: "20px", height: "20px", margin: "0", accentColor: "#2BD97C", flex: "none" }} />
+            <input type="checkbox" checked={v.terms} onChange={(e: any) => v.setTerms(e.target.checked)} style={{ width: "20px", height: "20px", margin: "0", accentColor: "var(--ac)", flex: "none" }} />
             {"Li e aceito os Termos de uso e a Política de privacidade (LGPD)."}
           </label>
           {v.error ? <p role="alert" style={{ margin: 0, color: "var(--rd)", fontSize: "var(--t3)", fontWeight: "var(--w2)" }}>{v.error}</p> : null}

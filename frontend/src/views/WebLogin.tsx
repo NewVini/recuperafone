@@ -69,7 +69,7 @@ export function WebLoginView(v: any) {
               <input className="fld" type="password" placeholder="•••••••••••" autoComplete="current-password" required {...v.f('password')} />
             </label>
             <label style={{ display: 'flex', alignItems: 'center', gap: 'var(--s3)', fontSize: 'var(--t3)', fontWeight: 'var(--w1)', color: 'var(--mu)' }}>
-              <input type="checkbox" defaultChecked style={{ width: '18px', height: '18px', margin: 0, accentColor: '#2BD97C' }} />
+              <input type="checkbox" defaultChecked style={{ width: '18px', height: '18px', margin: 0, accentColor: 'var(--ac)' }} />
               Manter conectado neste computador
             </label>
             {v.error ? <p role="alert" className="ds-note er">{v.error}</p> : null}

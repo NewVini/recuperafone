@@ -66,7 +66,7 @@ export function WebPerfilView(v: any) {
                 <React.Fragment key={i7}>
                   <button role="radio" aria-checked={t.on} onClick={t.pick} style={{ display: "flex", flexDirection: "column", gap: "var(--s2)", padding: "var(--s3)", borderRadius: "var(--r2)", border: `2px solid ${t.border}`, background: "var(--glass2)", color: "var(--tx)", cursor: "pointer", fontSize: "var(--t3)", fontWeight: "var(--w3)" }}>
                     <span style={{ height: "56px", borderRadius: "var(--r1)", background: t.sw, display: "flex", alignItems: "flex-end", padding: "var(--s2)", boxSizing: "border-box" }}>
-                      <span style={{ width: "40%", height: "8px", borderRadius: "var(--r0)", background: "#2BD97C" }} />
+                      <span style={{ width: "40%", height: "8px", borderRadius: "var(--r0)", background: "var(--ac)" }} />
                     </span>
                     {t.label}
                   </button>

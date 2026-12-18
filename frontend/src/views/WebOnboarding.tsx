@@ -220,7 +220,7 @@ export function WebOnboardingView(v: any) {
                     </span>
                   ))}
                 <label style={{ display: "flex", alignItems: "center", gap: "var(--s3)", fontSize: "var(--t3)", fontWeight: "var(--w2)", paddingTop: "var(--s2)", borderTop: "1px solid var(--line)" }}>
-                  <input type="checkbox" checked={v.auto} onChange={(e: any) => v.setAuto(e.target.checked)} style={{ width: "18px", height: "18px", margin: "0", accentColor: "#2BD97C" }} />
+                  <input type="checkbox" checked={v.auto} onChange={(e: any) => v.setAuto(e.target.checked)} style={{ width: "18px", height: "18px", margin: "0", accentColor: "var(--ac)" }} />
                   {"Dar baixa automática a cada venda"}
                 </label>
               </div>

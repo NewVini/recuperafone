@@ -73,7 +73,7 @@ body{margin:0}
 .s-OnbIA .fld{border-radius:var(--r2);border:1px solid var(--gb);background:var(--glass2);color:var(--tx);font:600 14px Manrope,system-ui,sans-serif;padding:var(--s3) var(--s4);outline:none;width:100%;box-sizing:border-box}
 .s-OnbIA button,.s-OnbIA input,.s-OnbIA textarea{font-family:inherit}
 /* OnbPlano */
-.s-OnbPlano input[type=range]{accent-color:#2BD97C}
+.s-OnbPlano input[type=range]{accent-color:var(--ac)}
 .s-OnbPlano button,.s-OnbPlano input{font-family:inherit}
 /* OnbPronto */
 .s-OnbPronto .ring{animation:ring 2.4s ease-out infinite}

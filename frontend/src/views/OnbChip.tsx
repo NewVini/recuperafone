@@ -35,7 +35,7 @@ export function OnbChipView(v: any) {
             <section className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s5)", display: "flex", flexDirection: "column", alignItems: "center", gap: "var(--s4)" }}>
               <div style={{ position: "relative", width: "224px", height: "224px", borderRadius: "var(--r3)", background: "#FFFFFF", padding: "var(--s3)", boxSizing: "border-box", overflow: "hidden" }}>
                 {v.qrImg ? <img src={v.qrImg} alt="QR code para conectar o WhatsApp" width={200} height={200} style={{ display: "block", imageRendering: "pixelated" }} /> : <span role="status" style={{ display: "flex", width: 200, height: 200, alignItems: "center", justifyContent: "center", color: "#4A5450", fontSize: 13, fontWeight: "var(--w2)" }}>{v.qrErr || "Gerando QR code…"}</span>}
-                <span className="scan" style={{ position: "absolute", left: "12px", right: "12px", height: "3px", borderRadius: "3px", background: "#2BD97C", boxShadow: "0 0 12px #2BD97C" }} />
+                <span className="scan" style={{ position: "absolute", left: "12px", right: "12px", height: "3px", borderRadius: "3px", background: "var(--ac)", boxShadow: "0 0 12px #2BD97C" }} />
               </div>
               <span style={{ display: "flex", alignItems: "center", gap: "var(--s2)", fontSize: "var(--t3)", fontWeight: "var(--w2)", color: "var(--mu)" }}>
                 <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: "var(--or)" }} />
