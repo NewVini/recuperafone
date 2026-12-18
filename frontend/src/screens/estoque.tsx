@@ -8,7 +8,8 @@ import { LoadMore } from '../components/LoadMore';
 import { EstoqueView } from '../views/Estoque';
 import { WebEstoqueView } from '../views/WebEstoque';
 
-const ST: Record<string, [string, string, string, string]> = { out: ['Esgotado', 'var(--rd)', 'var(--rds)', 'var(--rd)'], low: ['Em baixa', 'var(--or)', 'var(--ors)', 'var(--or)'], ok: ['Ok', 'var(--ac)', 'var(--acs)', 'var(--act)'] };
+// situação do estoque -> rótulo + variante das peças do design system (.ds-chip, .ds-meter)
+const ST: Record<string, [string, string]> = { out: ['Esgotado', 'er'], low: ['Em baixa', 'wr'], ok: ['Ok', ''] };
 
 function useEstoque(pageSize: number, append: boolean) {
   const { toast } = useSession();
@@ -46,13 +47,12 @@ function useEstoque(pageSize: number, append: boolean) {
   const stateEl = list.error && !list.data ? <ErrorState error={list.error} onRetry={() => list.reload()} /> : !list.data ? <Loading /> : !list.data.items.length ? <Empty>Nenhum produto aqui.</Empty>
     : append && more ? <LoadMore key={String(more)} onLoad={loadMore} /> : null;
   const start = (cursors.length - 1) * pageSize;
-  const btn = { height: 32, padding: '0 var(--s3)', borderRadius: 10, border: '1px solid var(--gb)', background: 'var(--glass2)', color: 'var(--tx)', fontWeight: "var(--w3)", fontSize: 12, cursor: 'pointer', fontFamily: 'inherit' };
   const pager = !append && list.data && (cursors.length > 1 || list.data.nextCursor)
-    ? <nav aria-label="Páginas do estoque" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: 'var(--s3) var(--s3) var(--s1)', fontSize: 12, color: 'var(--mu)', fontWeight: "var(--w2)" }}>
+    ? <nav aria-label="Páginas do estoque" className="ds-foot">
         <span>{`${start + 1}–${start + list.data.items.length} de ${list.data.summary.variantsLabel} variações`}</span>
-        <span style={{ display: 'flex', gap: 6 }}>
-          <button style={btn} disabled={cursors.length <= 1} onClick={() => setCursors(cursors.slice(0, -1))}>Anterior</button>
-          <button style={btn} disabled={!list.data.nextCursor} onClick={() => list.data?.nextCursor && setCursors([...cursors, list.data.nextCursor])}>Próxima</button>
+        <span className="ds-acts">
+          <button type="button" className="ds-btn sm" disabled={cursors.length <= 1} onClick={() => setCursors(cursors.slice(0, -1))}>Anterior</button>
+          <button type="button" className="ds-btn sm" disabled={!list.data.nextCursor} onClick={() => list.data?.nextCursor && setCursors([...cursors, list.data.nextCursor])}>Próxima</button>
         </span>
       </nav> : null;
   return {
@@ -70,8 +70,8 @@ export function EstoqueScreen() {
   const { theme } = useSession(); const x = useEstoque(7, true);
   return <>{EstoqueView({
     tema: theme, ...x.common, stateEl: x.stateEl, overlay: x.el,
-    filters: [['todos', 'Todos'], ['low', 'Em baixa'], ['out', 'Esgotados']].map(([k, label]) => { const on = x.f === k; return { label, on: on ? 'true' : 'false', bg: on ? 'var(--ac)' : 'var(--glass)', fg: on ? 'var(--onac)' : 'var(--tx)', pick: () => x.setFilter(k) }; }),
-    items: x.items.map((p: any) => ({ raw: p, id: p.id, image: p.image, name: p.name, sku: p.sku, price: p.price, qty: p.stock, w: `${p.fill}%`, state: ST[p.state][0], color: ST[p.state][1], tc: ST[p.state][3] })),
+    filters: [['todos', 'Todos'], ['low', 'Em baixa'], ['out', 'Esgotados']].map(([k, label]) => ({ label, on: x.f === k, pick: () => x.setFilter(k) })),
+    items: x.items.map((p: any) => ({ raw: p, id: p.id, image: p.image, name: p.name, sku: p.sku, price: p.price, qty: p.stock, w: `${p.fill}%`, state: ST[p.state][0], variant: ST[p.state][1] })),
   })}</>;
 }
 
@@ -79,7 +79,7 @@ export function WebEstoqueScreen() {
   const { theme } = useSession(); const x = useEstoque(7, false);
   return <>{WebEstoqueView({
     tema: theme, ...x.common, pager: x.pager, overlay: x.el,
-    filters: [['todos', 'Todos'], ['low', 'Em baixa'], ['out', 'Esgotados']].map(([k, label]) => { const on = x.f === k; return { label, on: on ? 'true' : 'false', bg: on ? 'var(--ac)' : 'transparent', fg: on ? 'var(--onac)' : 'var(--tx)', pick: () => x.setFilter(k) }; }),
-    rows: (x.list.data?.items ?? []).map((p: any) => ({ raw: p, image: p.image, name: p.name, sku: p.sku, price: p.price, qty: p.stock, w: `${p.fill}%`, color: ST[p.state][1], st: ST[p.state][0], sbg: ST[p.state][2], sfg: ST[p.state][3], out: p.sold30d })),
+    filters: [['todos', 'Todos'], ['low', 'Em baixa'], ['out', 'Esgotados']].map(([k, label]) => ({ label, on: x.f === k, pick: () => x.setFilter(k) })),
+    rows: (x.list.data?.items ?? []).map((p: any) => ({ raw: p, image: p.image, name: p.name, sku: p.sku, price: p.price, qty: p.stock, w: `${p.fill}%`, st: ST[p.state][0], variant: ST[p.state][1], out: p.sold30d })),
   })}</>;
 }
