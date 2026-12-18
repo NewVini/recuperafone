@@ -5,6 +5,7 @@ import { useAsync, useDebounced } from '../lib/hooks';
 import { navigate } from '../lib/router';
 import { WebSidebar } from '../components/WebSidebar';
 import { Select } from '../components/ui/Select';
+import { Carousel3D, type Carousel3DItem } from '../components/Carousel3D';
 
 /**
  * Disparos: mensagens para os clientes da loja, uma de cada vez, no ritmo de uma pessoa. A dona escreve a mensagem
@@ -139,10 +140,69 @@ function QuickLimit({ c, onChanged }: { c: any; onChanged: () => void }) {
   );
 }
 
-// ---------- lista ----------
+// ---------- lista (kanban por status) ----------
+const COLS: { key: string; name: string; color: string; of: (c: any) => boolean }[] = [
+  { key: 'draft', name: 'Rascunhos', color: 'var(--mu)', of: (c) => c.status === 'draft' },
+  { key: 'running', name: 'Rodando', color: 'var(--ac)', of: (c) => c.status === 'running' },
+  { key: 'paused', name: 'Pausados', color: 'var(--or)', of: (c) => c.status === 'paused' },
+  { key: 'done', name: 'Concluídos', color: 'var(--bl)', of: (c) => c.status === 'done' || c.status === 'canceled' },
+];
+const rate = (num: number, den: number) => (den > 0 ? Math.round((num / den) * 1000) / 10 : 0);
+
+/** Mini-gráfico de barras a partir de uma série qualquer (normalizada pelo maior valor). */
+function Spark({ series, color = 'var(--ac)' }: { series: number[]; color?: string }) {
+  const max = Math.max(1, ...series);
+  return (
+    <span className="dp-spark" aria-hidden="true" style={{ ['--sp-c' as any]: color }}>
+      {series.map((v, i) => <i key={i} style={{ height: `${Math.max(16, Math.min(100, Math.round((v / max) * 100)))}%` }} />)}
+    </span>
+  );
+}
+
+/** Série de apoio para o mini-gráfico quando o back-end ainda não manda histórico por dia. */
+const serieOf = (c: any, kind: 'sent' | 'replied') => {
+  const s = c.stats ?? {};
+  const base = kind === 'sent' ? (s.sent ?? 0) : (s.replied ?? 0);
+  if (!base) return [0, 0, 0, 0, 0, 0, 0];
+  const today = kind === 'sent' ? (s.sentToday ?? 0) : 0;
+  const spread = Math.max(1, Math.round((base - today) / 6));
+  return [spread * 0.5, spread * 0.8, spread * 0.7, spread, spread * 1.2, spread * 0.9, Math.max(today, spread)].map((n) => Math.round(n));
+};
+
+function KanbanCard({ c, onOpen }: { c: any; onOpen: () => void }) {
+  const s = c.stats ?? {};
+  const done = (s.sent ?? 0) + (s.failed ?? 0) + (s.skipped ?? 0);
+  const pct = s.total ? Math.round((done / s.total) * 100) : 0;
+  const col = COLS.find((x) => x.of(c));
+  return (
+    <button type="button" className="dpk-card" onClick={onOpen} aria-label={`Abrir ${c.name}`} data-campaign={c.name}>
+      <span className="dpk-top">
+        <b className="dpk-name">{c.name}</b>
+        <span className={`sp-chip ${CHIP[c.status]}`}>{c.status === 'running' ? <i /> : null}{c.statusLabel}</span>
+      </span>
+      {c.status === 'draft'
+        ? <span className="dpk-draft">{c.messages?.length ? `${c.messages.length === 1 ? '1 versão' : `${c.messages.length} versões`} da mensagem` : 'Sem mensagem ainda'}</span>
+        : <Spark series={serieOf(c, 'sent')} color={col?.color} />}
+      <span className="dpk-prog">
+        <span className="dpk-bar"><i style={{ width: `${pct}%`, background: col?.color }} /></span>
+        <b className="num">{pct}%</b>
+      </span>
+      <span className="dpk-mini">
+        <span><b className="num">{fmt(s.sent ?? 0)}</b> enviadas</span>
+        <span className="dpk-rate">{rate(s.replied ?? 0, s.sent ?? 0)}% resp.</span>
+      </span>
+      <span className="dpk-foot">
+        <span className="sp-muted">{c.status === 'running' && c.nextAt ? `próxima ${when(c.nextAt)}` : c.status === 'draft' ? 'rascunho' : `${fmt(s.total ?? 0)} na lista`}</span>
+        {s.optedOut ? <span className="dpk-out">{fmt(s.optedOut)} saíram</span> : null}
+      </span>
+    </button>
+  );
+}
+
 function List({ data, reload }: { data: any; reload: () => void }) {
   const { toast } = useSession();
   const [busy, setBusy] = useState(false);
+  const [open, setOpen] = useState<string | null>(null);
   const create = async () => {
     setBusy(true);
     try { const c = await post('/campaigns', {}); navigate(`/disparos/${c.id}`); } catch (x: any) { toast(x.message, true); } finally { setBusy(false); }
@@ -155,38 +215,121 @@ function List({ data, reload }: { data: any; reload: () => void }) {
   const totalOpt = items.reduce((n, c) => n + (c.stats.optedOut ?? 0), 0);
   const totalFail = items.reduce((n, c) => n + (c.stats.failed ?? 0), 0);
   const sentToday = live.reduce((n, c) => n + (c.stats.sentToday ?? 0), 0);
-  const rate = (num: number, den: number) => (den > 0 ? Math.round((num / den) * 1000) / 10 : 0);
+  const sumSerie = (kind: 'sent' | 'replied') => items.reduce<number[]>((acc, c) => serieOf(c, kind).map((v, i) => (acc[i] ?? 0) + v), []);
+
+  const indicators: Carousel3DItem[] = [
+    { key: 'total', label: 'Enviadas no total', value: fmt(totalSent), color: 'var(--ac)', spark: norm(sumSerie('sent')), hint: `${items.length} ${items.length === 1 ? 'disparo' : 'disparos'}` },
+    { key: 'today', label: 'Enviadas hoje', value: fmt(sentToday), color: 'var(--bl)', spark: norm(sumSerie('sent')), hint: live.length ? `${live.length} em andamento` : 'nada rodando' },
+    { key: 'rep', label: 'Taxa de resposta', value: `${rate(totalRep, totalSent)}%`, color: 'var(--ac)', spark: norm(sumSerie('replied')), hint: `${fmt(totalRep)} responderam` },
+    { key: 'out', label: 'Pediram para sair', value: `${rate(totalOpt, totalSent)}%`, color: 'var(--or)', spark: norm(sumSerie('replied')).map((v) => v * 0.4), hint: `${fmt(totalOpt)} no total` },
+    { key: 'live', label: 'Em andamento', value: live.length, color: 'var(--bl)', spark: norm(COLS.map((col) => items.filter(col.of).length)), hint: `${items.filter((c) => c.status === 'draft').length} em rascunho` },
+    ...(totalFail ? [{ key: 'fail', label: 'Não foram', value: fmt(totalFail), color: 'var(--rd)', spark: norm(sumSerie('sent')).map((v) => v * 0.2), hint: `${rate(totalFail, totalSent)}% das tentativas` } as Carousel3DItem] : []),
+  ];
+
   return <>
     <section className="sp-card dp-bi" aria-label="Resumo dos disparos">
       <div className="dp-bi-head"><h2>Visão geral</h2><button type="button" className="sp-btn pri" disabled={busy} onClick={create}>+ Novo disparo</button></div>
-      <div className="dp-bi-grid">
-        <div className="dp-stat"><b className="num">{fmt(totalSent)}</b><small>mensagens enviadas no total</small></div>
-        <div className="dp-stat"><b className="num">{fmt(sentToday)}</b><small>enviadas hoje</small></div>
-        <div className="dp-stat"><b className="num">{fmt(totalRep)}</b><small>respostas</small><span className="sp-muted">{rate(totalRep, totalSent)}% de quem recebeu</span></div>
-        <div className="dp-stat"><b className="num">{fmt(totalOpt)}</b><small>pediram para sair</small><span className="sp-muted">{rate(totalOpt, totalSent)}% de quem recebeu</span></div>
-        <div className="dp-stat"><b className="num">{live.length}</b><small>{live.length === 1 ? 'disparo em andamento' : 'disparos em andamento'}</small></div>
-        {totalFail ? <div className="dp-stat dp-bad-stat"><b className="num">{fmt(totalFail)}</b><small>não foram</small></div> : null}
-      </div>
+      <Carousel3D items={indicators} ariaLabel="Indicadores dos disparos" />
     </section>
+
     {items.length ? (
-      <ul className="dp-list" aria-label="Disparos">
-        {items.map((c) => (
-          <li key={c.id} className="dp-item" data-campaign={c.name}>
-            <div className="dp-item-top">
-              <a className="dp-name" href={`#/disparos/${c.id}`}>{c.name}</a>
-              <span className={`sp-chip ${CHIP[c.status]}`}>{c.status === 'running' ? <i /> : null}{c.statusLabel}</span>
-            </div>
-            {c.status === 'draft'
-              ? <p className="sp-muted">{c.messages.length ? `${c.messages.length === 1 ? '1 versão' : `${c.messages.length} versões`} da mensagem · falta começar` : 'Rascunho sem mensagem'}</p>
-              : <Progress c={c} />}
-            {c.status === 'running' || c.status === 'paused' ? <QuickLimit c={c} onChanged={reload} /> : null}
-            <div className="dp-row"><a className="sp-btn sm" href={`#/disparos/${c.id}`}>{c.status === 'draft' ? 'Continuar' : 'Abrir'}</a><Actions c={c} onChanged={reload} /></div>
-          </li>
-        ))}
-      </ul>
+      <div className="dpk-cols app-scroll" aria-label="Disparos por status">
+        {COLS.map((col) => {
+          const list = items.filter(col.of);
+          return (
+            <section key={col.key} className="dpk-col" aria-label={col.name} style={{ ['--col-c' as any]: col.color }}>
+              <header className="dpk-col-h">
+                <span className="dpk-dot" style={{ background: col.color }} />
+                <b>{col.name}</b>
+                <span className="dpk-cnt num">{list.length}</span>
+              </header>
+              <div className="dpk-stack app-scroll">
+                {list.map((c) => <KanbanCard key={c.id} c={c} onOpen={() => setOpen(c.id)} />)}
+                {!list.length ? <p className="dpk-empty">Nenhum aqui</p> : null}
+              </div>
+            </section>
+          );
+        })}
+      </div>
     ) : <p className="sp-note dp-empty">Nenhum disparo ainda. Comece com um aviso de novidade, promoção ou lembrete para quem já é cliente.</p>}
+
+    {open ? <CampaignModal c={items.find((x) => x.id === open)} onClose={() => setOpen(null)} reload={reload} /> : null}
     <Shield />
   </>;
+}
+
+/** Normaliza uma série para 0..1 (o carrossel espera valores relativos). */
+function norm(series: number[]): number[] {
+  const max = Math.max(1, ...series);
+  return series.map((v) => v / max);
+}
+
+/** Modal de detalhes do disparo: números, ritmo, ajuste rápido e as ações. */
+function CampaignModal({ c, onClose, reload }: { c: any; onClose: () => void; reload: () => void }) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', esc);
+    ref.current?.focus();
+    return () => window.removeEventListener('keydown', esc);
+  }, []);
+  if (!c) return null;
+  const s = c.stats ?? {};
+  const col = COLS.find((x) => x.of(c));
+  const done = (s.sent ?? 0) + (s.failed ?? 0) + (s.skipped ?? 0);
+  const pct = s.total ? Math.round((done / s.total) * 100) : 0;
+  return (
+    <div className="dpm-back" onMouseDown={(e: any) => { if (e.target === e.currentTarget) onClose(); }}>
+      <div className="dpm" role="dialog" aria-modal="true" aria-label={`Disparo ${c.name}`} tabIndex={-1} ref={ref} style={{ ['--col-c' as any]: col?.color }}>
+        <header className="dpm-h">
+          <span className="dpm-h-l">
+            <span className={`sp-chip ${CHIP[c.status]}`}>{c.status === 'running' ? <i /> : null}{c.statusLabel}</span>
+            <b>{c.name}</b>
+          </span>
+          <button type="button" className="dpm-x" onClick={onClose} aria-label="Fechar">×</button>
+        </header>
+
+        <div className="dpm-body">
+          <div className="dpm-hero">
+            <span className="dpm-hero-l">Andamento</span>
+            <span className="dpm-hero-n num">{pct}%</span>
+            <span className="dpm-bar"><i style={{ width: `${pct}%`, background: col?.color }} /></span>
+            <span className="sp-muted">{fmt(done)} de {fmt(s.total ?? 0)} contatos processados</span>
+          </div>
+
+          <div className="dpm-grid">
+            <div className="dpm-stat"><b className="num">{fmt(s.sent ?? 0)}</b><small>enviadas</small><Spark series={serieOf(c, 'sent')} color={col?.color} /></div>
+            <div className="dpm-stat"><b className="num">{fmt(s.replied ?? 0)}</b><small>responderam</small><span className="sp-muted">{rate(s.replied ?? 0, s.sent ?? 0)}% de quem recebeu</span></div>
+            <div className="dpm-stat"><b className="num">{fmt(s.sentToday ?? 0)}</b><small>enviadas hoje</small><span className="sp-muted">limite {c.pace?.dailyLimit} por chip</span></div>
+            <div className="dpm-stat"><b className="num">{fmt(s.pending ?? 0)}</b><small>na fila</small></div>
+            {s.optedOut ? <div className="dpm-stat warn"><b className="num">{fmt(s.optedOut)}</b><small>pediram para sair</small><span className="sp-muted">{rate(s.optedOut, s.sent ?? 0)}%</span></div> : null}
+            {s.failed ? <div className="dpm-stat bad"><b className="num">{fmt(s.failed)}</b><small>não foram</small></div> : null}
+          </div>
+
+          {c.status === 'running' ? (
+            <p className="dpm-next">{c.waitReason ? <><b>{c.waitReason}</b>{c.nextAt ? ` · volta ${when(c.nextAt)}` : ''}</> : c.nextAt ? <>Próxima mensagem <b>{when(c.nextAt)}</b></> : 'Mandando…'}</p>
+          ) : null}
+
+          {c.status === 'running' || c.status === 'paused' ? <div className="dpm-quick"><QuickLimit c={c} onChanged={reload} /></div> : null}
+
+          <div className="dpm-pace">
+            <span className="sp-label">Ritmo</span>
+            <ul>
+              <li><span>Intervalo</span><b>{mins(c.pace?.gapMinS ?? 0)} a {mins(c.pace?.gapMaxS ?? 0)}</b></li>
+              <li><span>Janela</span><b>{hhmm(c.pace?.windowStart ?? 0)} às {hhmm(c.pace?.windowEnd ?? 0)}</b></li>
+              <li><span>Limite por dia</span><b>{c.pace?.dailyLimit} por chip</b></li>
+              <li><span>Versões da mensagem</span><b>{c.messages?.length ?? 0}</b></li>
+            </ul>
+          </div>
+        </div>
+
+        <footer className="dpm-f">
+          <a className="sp-btn pri" href={`#/disparos/${c.id}`}>{c.status === 'draft' ? 'Continuar montando' : 'Abrir disparo'}</a>
+          <Actions c={c} onChanged={reload} />
+        </footer>
+      </div>
+    </div>
+  );
 }
 
 // ---------- lista CSV ----------

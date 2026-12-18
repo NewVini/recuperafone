@@ -7,6 +7,8 @@ import { TagChips, TagEditor } from './Tags';
 import { FlowSection } from './Flow';
 import { TransferMenu } from './Transfer';
 import { SummarySection, NotesSection } from './Notes';
+import { Carousel3D, type Carousel3DItem } from './Carousel3D';
+import { Accordion, Field, Toggle, PillPicker } from './Form';
 
 /**
  * Filas e regras → Visualizar: o fluxograma como funil horizontal (CRM). Cada fila é uma coluna, na ordem de
@@ -19,6 +21,7 @@ export function FlowBoard() {
   const [err, setErr] = useState<string | null>(null);
   const [q, setQ] = useState('');
   const [onlyMine, setOnlyMine] = useState(false);
+  const [hidden, setHidden] = useState<string[]>([]);
   const [open, setOpen] = useState<string | null>(null);
   const cols = useRef<HTMLDivElement | null>(null);
   const load = async () => { try { setData(await get('/flow/board')); setErr(null); } catch (e: any) { setErr(e.message); } };
@@ -38,28 +41,59 @@ export function FlowBoard() {
 
   if (err && !data) return <p role="alert" style={{ color: 'var(--rd)', fontWeight: 700 }}>{err}</p>;
   if (!filtered) return <p style={{ color: 'var(--mu)', fontWeight: 700 }}>Carregando o funil…</p>;
+
+  const shownCols = filtered.filter((c: any) => !hidden.includes(c.key || 'none'));
   const max = Math.max(1, ...filtered.map((c: any) => c.total));
-  const jump = (i: number) => (cols.current?.children[i] as HTMLElement | undefined)?.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
+  const jump = (key: string) => {
+    const i = shownCols.findIndex((c: any) => (c.key || 'none') === key);
+    (cols.current?.children[i] as HTMLElement | undefined)?.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
+  };
+  const indicators: Carousel3DItem[] = filtered.map((c: any) => ({
+    key: c.key || 'none',
+    label: c.name,
+    value: c.total,
+    color: c.color,
+    hint: `${Math.round((c.total / max) * 100)}% do maior`,
+    spark: (c.stages ?? []).slice(0, 7).map((s: any) => (c.total ? s.count / max : 0)),
+  }));
+  const colItems = filtered.map((c: any) => ({ id: c.key || 'none', name: c.name, color: c.color }));
+  const visibleKeys = colItems.filter((c: any) => !hidden.includes(c.id)).map((c: any) => c.id);
+  const activeFilters = (q ? 1 : 0) + (onlyMine ? 1 : 0) + (hidden.length ? 1 : 0);
 
   return (
     <div className="fbd" data-testid="flow-board">
-      <div className="fbd-funnel" role="list" aria-label="Clientes por fila">
-        {filtered.map((c: any, i: number) => (
-          <button key={c.key || 'none'} type="button" role="listitem" className="fbd-fun" onClick={() => jump(i)} title={`${c.name}: ${c.total} cliente(s)`}>
-            <span className="fbd-fun-bar" style={{ width: `${Math.max(6, Math.round((c.total / max) * 100))}%`, background: c.color }} />
-            <span className="fbd-fun-n">{c.name}</span>
-            <b className="num">{c.total}</b>
-          </button>
-        ))}
-      </div>
-      <div className="fbd-tools">
-        <input className="fbd-q" type="search" placeholder="Buscar por nome, número ou etiqueta" value={q} onChange={(e: any) => setQ(e.target.value)} aria-label="Buscar lead" />
-        <label className="fbd-mine"><input type="checkbox" checked={onlyMine} onChange={(e: any) => setOnlyMine(e.target.checked)} />{' Só as minhas'}</label>
-        <span className="fbd-total num">{`${data.total} conversa(s) abertas`}</span>
-        <button type="button" className="fbd-ref" onClick={() => void load()}>Atualizar</button>
-      </div>
+      <Carousel3D items={indicators} onPick={jump} ariaLabel="Clientes por fila" />
+
+      <Accordion
+        title="Filtrar e organizar"
+        summary={`${shownCols.reduce((n: number, c: any) => n + c.shown, 0)} de ${data.total} conversas`}
+        badge={activeFilters ? activeFilters : undefined}
+        defaultOpen={false}
+      >
+        <div className="fbd-filters">
+          <Field
+            label="Buscar por nome, número ou etiqueta"
+            value={q}
+            onChange={setQ}
+            icon={<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>}
+          />
+          <Toggle label="Só as minhas" checked={onlyMine} onChange={setOnlyMine} hint="Conversas atribuídas a você" />
+          <PillPicker
+            label="Colunas visíveis"
+            items={colItems}
+            value={visibleKeys}
+            onToggle={(id) => setHidden(hidden.includes(id) ? hidden.filter((k) => k !== id) : [...hidden, id])}
+            onAll={() => setHidden(hidden.length ? colItems.map((c: any) => c.id) : [])}
+          />
+          <div className="fbd-filters-foot">
+            <button type="button" className="mbtn" onClick={() => { setQ(''); setOnlyMine(false); setHidden([]); }}>Limpar filtros</button>
+            <button type="button" className="mbtn pri" onClick={() => void load()}>Atualizar</button>
+          </div>
+        </div>
+      </Accordion>
+
       <div className="fbd-cols app-scroll" ref={cols}>
-        {filtered.map((col: any) => (
+        {shownCols.map((col: any) => (
           <section key={col.key || 'none'} className="fbd-col" aria-label={`Fila ${col.name}`} style={{ ['--col-c' as any]: col.color }}>
             <header className="fbd-col-h">
               <span className="fbd-dot" style={{ background: col.color }} />
@@ -81,8 +115,8 @@ export function FlowBoard() {
                         <span className="fbd-id"><b>{c.name}</b><span className="num">{c.phone}</span></span>
                         <span className="fbd-time num">{c.time}</span>
                       </span>
-                      {c.summary || c.lastMessage ? <span className="fbd-sum">{c.summary ?? c.lastMessage}</span> : null}
-                      {c.tags?.length ? <span className="fbd-tags"><TagChips tags={c.tags} /></span> : null}
+                      <span className="fbd-sum">{c.summary ?? c.lastMessage ?? ''}</span>
+                      <span className="fbd-tags">{c.tags?.length ? <TagChips tags={c.tags} /> : null}</span>
                       <span className="fbd-foot">
                         <span className={`fbd-who ${c.who.kind}`}>{c.who.kind === 'person' ? `Com ${c.who.label}` : c.who.label}</span>
                         {c.next ? <span className="fbd-next">{`Próxima: ${c.next.what} · ${c.next.when}`}</span> : null}
@@ -97,7 +131,7 @@ export function FlowBoard() {
             </div>
           </section>
         ))}
-        {!filtered.length ? <p className="fbd-empty">{'Nenhuma fila ativa. Monte o fluxograma na aba Fluxograma.'}</p> : null}
+        {!shownCols.length ? <p className="fbd-empty">{filtered.length ? 'Todas as colunas estão escondidas. Marque alguma em "Filtrar e organizar".' : 'Nenhuma fila ativa. Monte o fluxograma na aba Fluxograma.'}</p> : null}
       </div>
       {open ? <LeadDrawer id={open} onClose={() => setOpen(null)} onChanged={() => void load()} me={me} /> : null}
     </div>

@@ -6,7 +6,7 @@
  * Como mexer: para marcar uma entrega, adicione um novo item no início de RELEASES e suba APP_VERSION. Mantenha
  * `highlights` curtos (uma frase por item), em linguagem do usuário final (não técnico). Datas em ISO curto (yyyy-MM-dd).
  */
-export const APP_VERSION = '2.2.6';
+export const APP_VERSION = '2.2.7';
 
 export interface ReleaseNote {
   version: string;
@@ -16,6 +16,18 @@ export interface ReleaseNote {
 }
 
 export const RELEASES: ReleaseNote[] = [
+  {
+    version: '2.2.7',
+    date: '2026-12-17',
+    title: 'Filas e Disparos mais fáceis de ler',
+    highlights: [
+      'Em Filas e regras os indicadores viraram um carrossel: clique e arraste para passar de um para outro.',
+      'Novo painel "Filtrar e organizar": busca por nome, número ou etiqueta e escolha de quais colunas aparecem.',
+      'Colunas e cartões do quadro ficaram sólidos, com borda e sempre na mesma altura.',
+      'Disparos agora é um quadro por situação (rascunho, rodando, pausado, concluído) com mini-gráficos nos indicadores.',
+      'Clicar em um disparo abre uma tela com todos os detalhes: andamento, respostas, ritmo e limite por chip.',
+    ],
+  },
   {
     version: '2.2.6',
     date: '2026-12-17',
