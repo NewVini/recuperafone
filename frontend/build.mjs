@@ -11,11 +11,19 @@ const esbuild = await import(pathToFileURL(esbuildPath).href);
 const out = join(here, 'dist');
 mkdirSync(out, { recursive: true });
 const watch = process.argv.includes('--watch');
+/** APP_VERSION de backend/src/domain/release.ts — a única fonte da versão. */
+function versaoDoApp() {
+  const src = readFileSync(join(here, '../backend/src/domain/release.ts'), 'utf8');
+  const m = /export const APP_VERSION = '([^']+)'/.exec(src);
+  if (!m) throw new Error('não achei APP_VERSION em backend/src/domain/release.ts');
+  return m[1];
+}
 const opts = {
   entryPoints: [join(here, 'src/main.tsx')],
   bundle: true, outfile: join(out, 'app.js'), format: 'esm', target: ['chrome110', 'safari16', 'firefox115'],
   jsx: 'automatic', minify: !watch, sourcemap: watch ? 'inline' : false, nodePaths: [globalRoot, '/opt/npm-tools/node_modules'],
-  define: { 'process.env.NODE_ENV': JSON.stringify(watch ? 'development' : 'production') }, logLevel: 'info',
+  // a versão entra no bundle: o painel compara com a que a API responde e se recarrega se ficou velho
+  define: { 'process.env.NODE_ENV': JSON.stringify(watch ? 'development' : 'production'), __RF_BUILD__: JSON.stringify(versaoDoApp()) }, logLevel: 'info',
   loader: { '.css': 'css' },
 };
 // CSS: base + tokens do design system + layout das telas, num arquivo estático (CSP sem 'unsafe-inline')

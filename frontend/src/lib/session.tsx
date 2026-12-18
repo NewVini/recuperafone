@@ -29,6 +29,23 @@ export const useSession = () => useContext<Ctx>(SessionCtx);
 
 function forcedTheme(): 'escuro' | 'claro' | null { const t = globalParam('tema'); return t === 'claro' || t === 'escuro' ? t : null; }
 
+/** Versão com que este bundle foi compilado (injetada pelo frontend/build.mjs). */
+declare const __RF_BUILD__: string;
+/**
+ * Depois de um deploy, a aba que já estava aberta continua rodando o JavaScript antigo: o app.html é `no-cache`,
+ * mas ninguém o relê enquanto a página não recarrega. Aqui o painel compara a versão que ele carregou com a que a
+ * API responde e, se ficou para trás, recarrega uma vez só — a recarga relê o app.html e pega o bundle novo.
+ */
+function atualizaSeVelho(doServidor?: string) {
+  if (!doServidor || doServidor === __RF_BUILD__) return;
+  // uma recarga por versão do servidor: se o dist publicado estiver atrasado em relação ao backend, não vira laço
+  try {
+    if (sessionStorage.getItem('rf.recarregou') === doServidor) return;
+    sessionStorage.setItem('rf.recarregou', doServidor);
+  } catch { return; }  // sem sessionStorage não dá para garantir a trava: melhor não recarregar
+  location.reload();
+}
+
 export function SessionProvider({ children }: { children: any }) {
   const [me, setMe] = useState<Me | null>(null);
   const [ready, setReady] = useState(false);
@@ -36,7 +53,7 @@ export function SessionProvider({ children }: { children: any }) {
   const [toastMsg, setToastMsg] = useState<{ msg: string; err: boolean } | null>(null);
 
   const toast = useCallback((msg: string, err = false) => { setToastMsg({ msg, err }); setTimeout(() => setToastMsg(null), 3200); }, []);
-  const applyMe = (m: Me) => { setMe(m); const f = forcedTheme(); if (!f && m.user?.theme) { setThemeState(m.user.theme); localStorage.setItem('rf_tema', m.user.theme); } };
+  const applyMe = (m: Me) => { atualizaSeVelho(m.release?.version); setMe(m); const f = forcedTheme(); if (!f && m.user?.theme) { setThemeState(m.user.theme); localStorage.setItem('rf_tema', m.user.theme); } };
   const reloadMe = useCallback(async () => { applyMe(await get('/me')); }, []);
 
   useEffect(() => {
