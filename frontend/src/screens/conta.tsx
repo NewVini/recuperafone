@@ -74,7 +74,7 @@ function usePerfil() {
 
 export function PerfilScreen() {
   const x = usePerfil(); const u = x.me.user; const t = x.me.tenant;
-  const sw = (on: boolean) => ({ aria: on ? 'true' : 'false', swBg: on ? 'var(--ac)' : 'var(--line)', knob: on ? '21px' : '3px' });
+    const sw = (on: boolean) => ({ on });  // a chave (.ds-sw) cuida da cor e da bolinha
   return <>{PerfilView({
     tema: x.theme, u, storeName: t?.name ?? '', edit: () => navigate('/perfil'), logout: x.doLogout, owner: u?.role === 'owner',
     planLine: t?.plan ? `${t.plan.name} · ${t.leads.used} de ${t.plan.cap ? fmtInt(t.plan.cap) : '∞'} leads` : '—',
@@ -86,7 +86,7 @@ export function PerfilScreen() {
 
 export function WebPerfilScreen() {
   const x = usePerfil(); const u = x.me.user; const t = x.me.tenant;
-  const sw = (on: boolean) => ({ aria: on ? 'true' : 'false', swBg: on ? 'var(--ac)' : 'var(--line)', knob: on ? '21px' : '3px' });
+    const sw = (on: boolean) => ({ on });  // a chave (.ds-sw) cuida da cor e da bolinha
   return <>{WebPerfilView({
     tema: x.theme, u, storeName: t?.name ?? '', logout: x.doLogout, name: x.name, setName: x.setName,
     saveName: async () => { if (x.name.trim() && x.name !== u.name) { try { await put('/me/preferences', { name: x.name }); await x.reloadMe(); x.toast('Nome atualizado'); } catch (e: any) { x.toast(e.message, true); } } },

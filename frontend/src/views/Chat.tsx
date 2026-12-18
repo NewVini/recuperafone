@@ -83,9 +83,7 @@ export function ChatView(v: any) {
           {' '}
           <span style={{ display: "flex", alignItems: "center", gap: "var(--s3)", fontSize: "var(--t3)", fontWeight: "var(--w2)" }}>
             {' '}
-            <button role="switch" aria-checked={v.iaAria} aria-label="IA atende automaticamente" onClick={v.toggle} style={{ position: "relative", width: "46px", height: "28px", borderRadius: "var(--r2)", border: "0", cursor: "pointer", padding: "0", background: v.swBg }}>
-              <span style={{ position: "absolute", top: "3px", left: v.knob, width: "22px", height: "22px", borderRadius: "50%", background: "#FFFFFF" }} />
-            </button>
+            <button type="button" role="switch" aria-checked={v.iaOn} aria-label="IA atende automaticamente" onClick={v.toggle} className="ds-sw" />
             {" "}{v.modo}{" "}
           </span>
           {' '}

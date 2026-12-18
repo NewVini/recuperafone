@@ -14,7 +14,7 @@ import { StoreLogoCard } from '../components/StoreLogoCard';
 import { AgendaPanel } from '../components/Agenda';
 
 const ONB = ['plano', 'chip', 'ia', 'estoque', 'pronto', 'done'];
-const sw = (on: boolean) => ({ aria: on ? 'true' : 'false', swBg: on ? 'var(--ac)' : 'var(--line)', knob: on ? '21px' : '3px' });
+const sw = (on: boolean) => ({ on });  // a chave (.ds-sw) cuida da cor e da bolinha
 
 function useConfig() {
   const { me, toast, reloadMe } = useSession();
@@ -115,7 +115,7 @@ export function WebConfigScreen() {
         <AgendaPanel owner={owner} />
       </section>
     ) : null,
-    tabs: [['wa', 'WhatsApp e horário'], ['ia', 'Assistente de IA'], ['aud', 'Áudios'], ['resp', 'Respostas rápidas'], ['int', 'Integrações'], ['loja', 'Logo da loja']].map(([k, label]) => { const on = t === k; return { label, on: on ? 'true' : 'false', bg: on ? 'var(--ac)' : 'transparent', fg: on ? 'var(--onac)' : 'var(--mu)', pick: () => setT(k) }; }),
+    tabs: [['wa', 'WhatsApp e horário'], ['ia', 'Assistente de IA'], ['aud', 'Áudios'], ['resp', 'Respostas rápidas'], ['int', 'Integrações'], ['loja', 'Logo da loja']].map(([k, label]) => ({ label, on: t === k, pick: () => setT(k) })),
     chipNumber: x.chip.number ? formatPhone(x.chip.number) : 'Nenhum chip conectado', chipSince: x.settings.data?.chipSince ?? since, chipLabel: x.chipOk ? 'Conectado' : 'Desconectado', chipOk: x.chipOk,
     showQr: () => x.setModal(x.chipOk ? 'qr' : 'qr-create'), disconnect: x.disconnect, sync: x.sync, syncing: x.syncing,
     hours, setHours: (p: any) => setHoursS({ ...hours, ...p }),

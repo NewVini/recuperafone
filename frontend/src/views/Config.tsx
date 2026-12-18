@@ -133,9 +133,7 @@ export function ConfigView(v: any) {
                   </span>
                 </span>
                 {' '}
-                <button role="switch" aria-checked={s.aria} aria-label={s.label} onClick={s.toggle} style={{ flex: "none", position: "relative", width: "44px", height: "26px", borderRadius: "var(--r2)", border: "0", cursor: "pointer", padding: "0", background: s.swBg }}>
-                  <span style={{ position: "absolute", top: "3px", left: s.knob, width: "20px", height: "20px", borderRadius: "50%", background: "#FFFFFF" }} />
-                </button>
+                <button type="button" role="switch" aria-checked={s.on} aria-label={s.label} onClick={s.toggle} className="ds-sw" />
                 {' '}
               </div>
               {' '}
@@ -189,9 +187,7 @@ export function ConfigView(v: any) {
                   </span>
                 </span>
                 {' '}
-                <button role="switch" aria-checked={s.aria} aria-label={s.label} onClick={s.toggle} style={{ flex: "none", position: "relative", width: "44px", height: "26px", borderRadius: "var(--r2)", border: "0", cursor: "pointer", padding: "0", background: s.swBg }}>
-                  <span style={{ position: "absolute", top: "3px", left: s.knob, width: "20px", height: "20px", borderRadius: "50%", background: "#FFFFFF" }} />
-                </button>
+                <button type="button" role="switch" aria-checked={s.on} aria-label={s.label} onClick={s.toggle} className="ds-sw" />
                 {' '}
               </div>
               {' '}

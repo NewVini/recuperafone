@@ -112,7 +112,7 @@ export function ChatScreen({ params }: { params: { id: string } }) {
   return ChatView({
     tema: theme, c: x.c, sale, reload: x.reload, listRef: x.listRef,
     saleLine: sale ? `${sale.product} · −${sale.items.reduce((a: number, i: any) => a + i.qty, 0)} un. no estoque` : '',
-    iaAria: ia ? 'true' : 'false', swBg: ia ? 'var(--ac)' : 'var(--mu)', knob: ia ? '21px' : '3px',
+    iaOn: ia,
     modo: x.c.mine ? 'Você está atendendo' : x.c.waiting ? 'Aguardando atendente' : x.c.aiActive ? 'IA atendendo' : `${x.c.assignedName?.split(' ')[0] ?? 'Equipe'} atendendo`, acao: x.c.mine ? 'Devolver para IA' : x.c.waiting ? 'Puxar para mim' : 'Assumir conversa',
     ph: ia ? 'Escreva para intervir…' : 'Escreva sua mensagem…', toggle: x.toggleAssign,
     transfer: <TransferMenu conv={x.c} onDone={x.reload} className="mtr-btn" />,

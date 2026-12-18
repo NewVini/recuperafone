@@ -97,6 +97,31 @@
 /* o mesmo botão como link: sem o sublinhado que o navegador põe */
 .rf a.ds-btn{text-decoration:none}
 
+/* ── CHAVE LIGA / DESLIGA ────────────────────────────────────────────────
+   A posição da bolinha e a cor saem do aria-checked, não de JavaScript:
+   antes cada tela calculava "left: 21px" e a cor de fundo na mão.         */
+.rf .ds-sw{flex:none;position:relative;width:44px;height:26px;border-radius:var(--rp);border:0;padding:0;cursor:pointer;background:var(--sf3);transition:background .18s}
+.rf .ds-sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:var(--rp);background:#fff;transition:left .18s}
+.rf .ds-sw[aria-checked=true]{background:var(--ac)}
+.rf .ds-sw[aria-checked=true]::after{left:21px}
+.rf .ds-sw:disabled{opacity:.45;cursor:not-allowed}
+.rf .ds-sw:focus-visible{outline:none;box-shadow:0 0 0 3px var(--acs)}
+
+/* linha de ajuste: rótulo, explicação e a chave à direita */
+.rf .ds-sw-row{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding-top:var(--s3);border-top:1px solid var(--line)}
+.rf .ds-sw-row.plain{padding-top:0;border-top:0}
+.rf .ds-sw-row>span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.rf .ds-sw-row>span>b{font-size:var(--t3);font-weight:var(--w2)}
+.rf .ds-sw-row>span>em{font-style:normal;font-size:var(--t2);color:var(--mu);font-weight:var(--w1)}
+
+/* ── LISTA DE LINKS ──────────────────────────────────────────────────────
+   "Estoque e catálogo  128" — a navegação secundária do celular.          */
+.rf .ds-nav{display:flex;flex-direction:column;background:var(--sf1);border:1px solid var(--edge);border-radius:var(--r3);padding:0 var(--s4)}
+.rf .ds-nav>a{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);height:52px;text-decoration:none;color:var(--tx);font-size:var(--t3);font-weight:var(--w2);border-bottom:1px solid var(--line)}
+.rf .ds-nav>a:last-child{border-bottom:0}
+.rf .ds-nav>a>span{color:var(--mu);font-size:var(--t2);font-weight:var(--w2)}
+
+
 /* ── ABAS E FILTROS ──────────────────────────────────────────────────────
    Pílulas numa faixa; a ativa fica cheia. Com contador quando há quantos. */
 .rf .ds-tabs{display:inline-flex;align-items:center;gap:var(--s1);padding:var(--s1);border-radius:var(--rp);background:var(--sf3);border:1px solid var(--edge)}
@@ -116,6 +141,23 @@
 /* dentro de um card .flush a tabela encosta na borda: devolve o respiro lateral */
 .rf .ds-card.flush .ds-tbl th:first-child,.rf .ds-card.flush .ds-tbl td:first-child{padding-left:var(--s5)}
 .rf .ds-card.flush .ds-tbl th:last-child,.rf .ds-card.flush .ds-tbl td:last-child{padding-right:var(--s5)}
+
+/* ── CAMPO COM RÓTULO ────────────────────────────────────────────────────
+   Rótulo pequeno e apagado em cima, campo embaixo. O rótulo é do <label>,
+   então clicar nele foca o campo.                                         */
+.rf .ds-field{display:flex;flex-direction:column;gap:var(--s2);font-size:var(--t2);font-weight:var(--w2);color:var(--mu);min-width:0}
+.rf .ds-field>em{font-style:normal;font-size:var(--t1);font-weight:var(--w1);color:var(--fa)}
+.rf .ds-field.wide{grid-column:1/-1}
+
+/* grade que se ajusta sozinha: cartões e campos lado a lado até caber */
+.rf .ds-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--s3)}
+.rf .ds-grid.lg{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--s4)}
+
+/* ── BALÃO DE TESTE ──────────────────────────────────────────────────────
+   O que o lojista escreve e o que a IA responde, na tela de Configuração.  */
+.rf .ds-bubble{align-self:flex-start;max-width:85%;padding:var(--s3);border-radius:var(--r2) var(--r2) var(--r2) var(--r0);font-size:var(--t3);line-height:1.5;background:var(--sf3);color:var(--tx)}
+.rf .ds-bubble.out{align-self:flex-end;border-radius:var(--r2) var(--r2) var(--r0) var(--r2);background:var(--acs);color:var(--tx)}
+
 
 /* ── FAIXA DE AVISO ──────────────────────────────────────────────────────
    Fundo fraco da cor do estado, texto na cor cheia. Nunca vermelho puro.  */
