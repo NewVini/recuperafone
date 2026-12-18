@@ -141,6 +141,21 @@ São ~20 superfícies. Hoje cada grupo tem o seu estilo (`modal`, `sa-drawer`, `
 | Abas internas que valem como tela | **~12** |
 | Modais e gavetas | **~20** |
 
+### Depois das oito ondas
+
+| | antes | depois |
+|---|---|---|
+| Paletas em paralelo | 5 (painel, `ui`, `sp`, `cv`, `sa`) + 3 fora do SPA | **1** (`tokens.css`) |
+| Linhas de CSS | 3.737 | **2.813** |
+| `screens.css` | 429 linhas, 387 regras por tela | **103 / 39** |
+| Estilos inline no `src` | 3.763 | **1.192** |
+| Usos de `var(--token)` | ~3.500 | **6.658** |
+| Botões diferentes | `.btn` + `.ds-btn` + relevo 3D em 3 camadas | **um** |
+| Famílias de chave liga/desliga | 7 marcações à mão | **`.ds-sw`** |
+
+Os 1.192 estilos inline que ficaram são **layout** — `flex`, `grid`, largura, `minWidth: 0` —,
+não aparência. Aparência saiu para as peças e para os tokens.
+
 ---
 
 ## 7. O que as referências pedem
@@ -249,9 +264,6 @@ Renderizadas e conferidas nos dois temas (`design-qa/out/onda2/`). Ainda **não 
 entram tela a tela nas ondas 3 a 7. A falha que o teste pegou foi do próprio teste — a CSP do
 painel barra `style=""` inline, e o React escapa disso porque escreve pelo CSSOM.
 
-### Modal e gaveta
-- [ ] Ficam para a Onda 4, junto com a primeira tela que os usa
-
 ### Onda 3 — a varredura dos valores · **FEITA**
 A varredura não foi tela a tela: foi por codemod, no produto inteiro de uma vez. Era o único jeito
 honesto de tratar 3.763 estilos inline sem quebrar nada pelo caminho.
@@ -281,25 +293,63 @@ quando o fundo claro já era `#E6EAE8`. Quem escolhia o tema via uma cor que nã
 
 ---
 
-### Onda 4 — telas pesadas (web + mobile)
-- [ ] Painel (`views/Main`, `components/Hud`)
-- [ ] Conversas e Chat (`views/Conversas`, `WebConversas`, `Chat`, `Messages`)
-- [ ] Config, as 6 abas (`views/Config`, `WebConfig`, `AIConfigPanel`, `AudioLibrary`, `Agenda`)
-- [ ] Disparos (`screens/disparos.tsx`)
+### Onda 3.5 — a última duplicação do CSS · **FEITA**
+O `screens.css` ainda carregava **23 peças genéricas repetidas em cada uma das 33 telas** —
+348 regras palavra por palavra iguais: link, tabela, `th`, `td`, campo, botão, pílula, item de
+menu. Viraram uma cópia só, num bloco no topo do arquivo; a tela que precisa de medida própria
+continua sobrescrevendo logo abaixo, no bloco dela.
 
-### Onda 5 — telas de rotina
-- [ ] Clientes e Cliente · Estoque e ficha do produto · Filas (fluxograma e funil)
-- [ ] Galeria · Plano e cobrança · Equipe · Perfil
+| | antes | depois |
+|---|---|---|
+| `screens.css` | 429 linhas | **103** |
+| regras `.s-<Tela>` | 387 | **39** |
 
-### Onda 6 — entrada
-- [ ] Login · Cadastro · os 5 passos do onboarding (mobile e web)
+No mesmo passo, `.btn` e `.pill` passaram a ter o corpo de `.ds-btn` e `.ds-chip`: **um botão só e
+uma pílula só** no produto inteiro. Com isso caiu o relevo 3D — a regra em `app.css` que levantava
+o botão e a de `ui.css` que a anulava saíram juntas, e `.cv-send`, `.lp-btn` e `.rc-flow` ficaram
+planos.
 
-### Onda 7 — admin
-- [ ] As 4 telas geradas (Admin, Loja, Chips, Faturas), pra alinhar com as 7 que já estão no padrão
-- [ ] Revisar `Shell`, `Drawer` e as classes `sa-*` contra as peças da Onda 2
+### Onda 4 — telas pesadas · **FEITA**
+- [x] **Painel** — era a única tela que ainda falava a linguagem antiga, e falava alto: prismas de
+      vidro, discos flutuando, plano de projeção inclinado, cartão que inclinava com o mouse,
+      linhas de scan, cintilação, varredura de luz. Três camadas de enfeite empilhadas (3D,
+      holograma e depois correções de desempenho para segurar o custo de tudo isso).
+      Agora: colunas em pé sobre grade tracejada, funil em barras deitadas num trilho inteiro,
+      minigráfico de área e linha, rosca de um arco por fatia, barras planas.
+      `app.css` 2.070 → 1.915 linhas; `Hud.tsx` 505 → 422.
+- [x] **Conversas e Chat** — o balão tinha degradê, reflexo no topo, 6 px de sombra, contorno
+      interno e subia 2 px no hover; entrava girando em 3D. Agora é cor cheia, borda e uma
+      entrada de 6 px
+- [x] **Configuração** (web e celular) nas peças; a chave liga/desliga virou `.ds-sw`, uma só
+- [x] **Disparos** já estava no padrão: conferido, nada a mudar
 
-### Onda 8 — fora do painel
-- [ ] Página de vendas · programa do Windows · popup da extensão
+### Onda 5 — telas de rotina · **FEITA**
+- [x] Clientes, Cliente, Estoque reescritos nas peças
+- [x] Filas (fluxograma e funil), Galeria, Plano e cobrança, Equipe, Perfil: conferidos nos dois
+      temas, já no padrão depois das ondas 1 a 3.5 — reescrever seria rotatividade sem ganho
+- [x] Tabela do Estoque (web) sobrava 28 px e cortava a coluna Ações
+
+### Onda 6 — entrada · **FEITA**
+- [x] Entrar (web e celular) reescrito nas peças
+- [x] Cadastro e os 5 passos do onboarding: a varredura das views geradas deu conta
+- [x] Varredura nas 20 views geradas: 20 `<div className="glow">` (o nó só ocupava DOM),
+      17 rótulos de campo inline → `.ds-field`, **920 `{' '}` soltos** — em contêiner flex cada
+      um vira um item anônimo e abre vão além do `gap`
+
+### Onda 7 — admin · **FEITA**
+- [x] As 11 telas de admin conferidas nos dois temas. Já estavam no padrão: cartão plano,
+      tabela, pílula de estado, menu lateral. Nada a reescrever
+- [x] `.btn` e `.pill` do admin passaram a ser os mesmos do resto (Onda 3.5)
+
+### Onda 8 — fora do painel · **FEITA**
+- [x] **Página de vendas**: tinha a própria paleta no `:root` — os mesmos valores com outros
+      nomes. Agora o build concatena `tokens.css` no `landing.css`, o `<body>` ganhou `.rf` e o
+      arquivo usa os nomes do sistema. Sobrou só `--f` no `:root`
+- [x] As 5 imagens de produto e o cartão social mostravam o painel holográfico: refeitas
+- [x] **Programa do Windows** e **popup da extensão**: não passam pelo build, então a paleta vive
+      no arquivo — mas é a mesma, com os mesmos nomes e um comentário dizendo de onde veio.
+      O popup estava *perto*, não igual (fundo `#0d110f` em vez de `#070908`, cartão `#151a17`
+      em vez de `#101512`)
 
 Cada onda fecha com `npx tsc -p frontend/tsconfig.json --noEmit`, `node frontend/build.mjs` e
 captura de tela no escuro e no claro.
