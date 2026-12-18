@@ -6,7 +6,7 @@
  * Como mexer: para marcar uma entrega, adicione um novo item no início de RELEASES e suba APP_VERSION. Mantenha
  * `highlights` curtos (uma frase por item), em linguagem do usuário final (não técnico). Datas em ISO curto (yyyy-MM-dd).
  */
-export const APP_VERSION = '2.2.8';
+export const APP_VERSION = '2.3.0';
 
 export interface ReleaseNote {
   version: string;
@@ -16,6 +16,18 @@ export interface ReleaseNote {
 }
 
 export const RELEASES: ReleaseNote[] = [
+  {
+    version: '2.3.0',
+    date: '2026-12-18',
+    title: 'Visual novo em todas as telas',
+    highlights: [
+      'Todas as telas ganharam o mesmo visual: quadros opacos e planos, sem vidro nem brilho, e o verde só onde tem ação ou situação.',
+      'Os gráficos do Painel saíram do 3D. A receita virou colunas em pé, o funil virou barras deitadas que mostram o número de cada etapa mesmo quando a barra é pequena, e as roscas ficaram planas.',
+      'Os balões da conversa perderam a espessura e o reflexo: só a cor, mais fáceis de ler.',
+      'A tabela do Estoque não corta mais a coluna de ações nas telas de notebook.',
+      'Página de vendas, programa do Windows e extensão do Chrome agora usam exatamente as mesmas cores do painel.',
+    ],
+  },
   {
     version: '2.2.8',
     date: '2026-12-18',
