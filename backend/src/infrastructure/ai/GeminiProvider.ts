@@ -10,8 +10,18 @@ export const GEMINI_DEFAULT_MODEL = 'gemini-3.5-flash';
  * Modelos "flash" pensam por padrão e o raciocínio consome o limite de saída (a resposta vinha cortada,
  * finishReason MAX_TOKENS): para atendimento por WhatsApp o raciocínio é desligado nesses modelos.
  */
-/** Se o modelo escolhido estiver sobrecarregado ou sem cota, a mesma chave tenta estes (cada modelo tem cota própria). */
-export const GEMINI_FALLBACK_MODELS = ['gemini-3.5-flash-lite', 'gemini-flash-lite-latest', 'gemini-3-flash-preview', 'gemini-3.1-flash-lite', 'gemini-3.5-flash'];
+/**
+ * Se o modelo escolhido estiver sobrecarregado ou sem cota, a mesma chave tenta estes (cada modelo tem cota própria).
+ * A ordem importa: a lista é cortada (3 na mídia, MAX_MODELS no chat), então toda vaga tem que ser um balde DIFERENTE.
+ * Medido na chave de produção em 18/12/2026, com o free tier do gemini-3.5-flash-lite já esgotado:
+ *   gemini-flash-lite-latest  -> 429 dizendo "model: gemini-3.5-flash-lite": é apelido do primário, mesmo balde.
+ *                                Não devolver para esta lista: "latest" parece reserva e não é.
+ *   gemini-3-flash-preview    -> 429 com "limit: 20": o free tier dele é 20 por dia, não serve de reserva.
+ *   gemini-3.1-flash-lite / gemini-3.5-flash / gemini-3.6-flash -> 200, cada um com 500 por dia só seu.
+ * Os dois primeiros ficavam nas vagas 2 e 3 e empurravam o único modelo que respondia para fora do corte da mídia:
+ * era por isso que áudio e imagem falhavam (59 e 34 erros em dois dias) enquanto a conversa, que tenta 4, passava.
+ */
+export const GEMINI_FALLBACK_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.5-flash', 'gemini-3.6-flash'];
 /** no máximo 4 modelos por resposta: o cliente não pode ficar esperando a fila inteira de reservas */
 const MAX_MODELS = 4;
 const overloaded = (e: unknown) => e instanceof DomainError && /respondeu (503|429)/.test(e.message);
