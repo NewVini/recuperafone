@@ -8,9 +8,9 @@ export function OnbPlanoView(v: any) {
       {' '}
       <div className="glow" style={{ width: "300px", height: "300px", left: "220px", top: "520px", background: "var(--glow2)" }} />
       {' '}
-      <main className="app-scroll" style={{ position: "absolute", inset: 0, overflowY: "auto", padding: "24px 24px 110px", display: "flex", flexDirection: "column", gap: "18px" }}>
+      <main className="app-scroll" style={{ position: "absolute", inset: 0, overflowY: "auto", padding: "var(--s6) var(--s6) 110px", display: "flex", flexDirection: "column", gap: "var(--s5)" }}>
         {' '}
-        <header style={{ display: "flex", alignItems: "center", gap: "12px", height: "44px" }}>
+        <header style={{ display: "flex", alignItems: "center", gap: "var(--s3)", height: "44px" }}>
           {' '}
           <a href="#/cadastro" aria-label="Voltar" className="g" style={{ width: "44px", height: "44px", borderRadius: "var(--r2)", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--tx)" }}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -18,7 +18,7 @@ export function OnbPlanoView(v: any) {
             </svg>
           </a>
           {' '}
-          <div style={{ flex: "1", display: "grid", gridTemplateColumns: "repeat(5, minmax(0, 1fr))", gap: "4px" }} aria-label="Etapa 2 de 5">
+          <div style={{ flex: "1", display: "grid", gridTemplateColumns: "repeat(5, minmax(0, 1fr))", gap: "var(--s1)" }} aria-label="Etapa 2 de 5">
             <span style={{ height: "4px", borderRadius: "var(--r0)", background: "var(--ac)" }} />
             <span style={{ height: "4px", borderRadius: "var(--r0)", background: "var(--ac)" }} />
             <span style={{ height: "4px", borderRadius: "var(--r0)", background: "var(--line)" }} />
@@ -28,7 +28,7 @@ export function OnbPlanoView(v: any) {
           {' '}
         </header>
         {' '}
-        <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
           {' '}
           <span style={{ fontSize: "var(--t2)", fontWeight: "800", color: "var(--act)", letterSpacing: ".06em" }}>
             {"ETAPA 2 DE 5"}
@@ -40,7 +40,7 @@ export function OnbPlanoView(v: any) {
           {' '}
         </div>
         {' '}
-        <section className="g" style={{ borderRadius: "var(--r4)", padding: "18px", display: "flex", flexDirection: "column", gap: "12px" }}>
+        <section className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s5)", display: "flex", flexDirection: "column", gap: "var(--s3)" }}>
           {' '}
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
             <span style={{ fontSize: "var(--t3)", fontWeight: "700", color: "var(--mu)" }}>
@@ -69,22 +69,22 @@ export function OnbPlanoView(v: any) {
           {' '}
         </section>
         {' '}
-        <div role="radiogroup" aria-label="Planos" style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+        <div role="radiogroup" aria-label="Planos" style={{ display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
           {' '}
           {(v.plans as any[]).map((p: any, i5: number) => (
             <React.Fragment key={i5}>
               {' '}
-              <button role="radio" aria-checked={p.on} onClick={p.pick} className="g" style={{ display: "flex", alignItems: "center", gap: "12px", padding: "14px", borderRadius: "var(--r3)", cursor: "pointer", textAlign: "left", color: "var(--tx)", outline: p.ring, outlineOffset: "-2px" }}>
+              <button role="radio" aria-checked={p.on} onClick={p.pick} className="g" style={{ display: "flex", alignItems: "center", gap: "var(--s3)", padding: "var(--s4)", borderRadius: "var(--r3)", cursor: "pointer", textAlign: "left", color: "var(--tx)", outline: p.ring, outlineOffset: "-2px" }}>
                 {' '}
                 <span style={{ flex: "1", display: "flex", flexDirection: "column", gap: "2px" }}>
                   {' '}
-                  <span style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                  <span style={{ display: "flex", alignItems: "center", gap: "var(--s2)" }}>
                     <span style={{ fontSize: "var(--t4)", fontWeight: "800" }}>
                       {p.name}
                     </span>
                     {p.rec ? (
                       <>
-                        <span style={{ fontSize: "var(--t1)", fontWeight: "800", padding: "2px 7px", borderRadius: "var(--rp)", background: "var(--ac)", color: "var(--onac)" }}>
+                        <span style={{ fontSize: "var(--t1)", fontWeight: "800", padding: "2px var(--s2)", borderRadius: "var(--rp)", background: "var(--ac)", color: "var(--onac)" }}>
                           {"Recomendado"}
                         </span>
                       </>

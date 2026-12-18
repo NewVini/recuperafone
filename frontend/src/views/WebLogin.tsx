@@ -4,20 +4,20 @@ import { BrandLogo } from '../components/Brand';
 
 export function WebLoginView(v: any) {
   return (
-    <div className={`rf s-Web-Login ${v.tema}`} style={{ position: "relative", minHeight: "100vh", overflow: "hidden", boxSizing: "border-box", padding: "20px", display: "flex", flexWrap: "wrap", gap: "20px", alignItems: "stretch" }}>
+    <div className={`rf s-Web-Login ${v.tema}`} style={{ position: "relative", minHeight: "100vh", overflow: "hidden", boxSizing: "border-box", padding: "var(--s5)", display: "flex", flexWrap: "wrap", gap: "var(--s5)", alignItems: "stretch" }}>
       {' '}
       {' '}
       <div className="glow" style={{ width: "520px", height: "520px", right: "-200px", bottom: "-200px", background: "var(--glow2)" }} />
       {' '}
-      <section className="g" style={{ position: "relative", flex: "1 1 520px", minWidth: "0", borderRadius: "28px", padding: "40px", display: "flex", flexDirection: "column", justifyContent: "space-between", gap: "40px", boxSizing: "border-box", minHeight: "820px" }}>
+      <section className="g" style={{ position: "relative", flex: "1 1 520px", minWidth: "0", borderRadius: "28px", padding: "var(--s8)", display: "flex", flexDirection: "column", justifyContent: "space-between", gap: "var(--s8)", boxSizing: "border-box", minHeight: "820px" }}>
         {' '}
-        <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "var(--s3)" }}>
           {' '}
           <BrandLogo height={64} />
           {' '}
         </div>
         {' '}
-        <div style={{ display: "flex", flexDirection: "column", gap: "18px", maxWidth: "560px" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: "var(--s5)", maxWidth: "560px" }}>
           {' '}
           <h1 style={{ margin: "0", fontSize: "52px", lineHeight: "58px", fontWeight: "800", letterSpacing: "-.035em" }}>
             {"Cada conversa parada no WhatsApp é uma venda esperando."}
@@ -29,11 +29,11 @@ export function WebLoginView(v: any) {
           {' '}
         </div>
         {' '}
-        <div style={{ display: "flex", flexWrap: "wrap", gap: "14px" }}>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--s4)" }}>
           {' '}
-          <div style={{ flex: "1 1 220px", borderRadius: "var(--r4)", padding: "18px", background: "var(--glass2)", border: "1px solid var(--gb)", display: "flex", flexDirection: "column", gap: "10px" }}>
+          <div style={{ flex: "1 1 220px", borderRadius: "var(--r4)", padding: "var(--s5)", background: "var(--glass2)", border: "1px solid var(--gb)", display: "flex", flexDirection: "column", gap: "var(--s3)" }}>
             {' '}
-            <span style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "var(--t3)", fontWeight: "800", color: "var(--act)" }}>
+            <span style={{ display: "flex", alignItems: "center", gap: "var(--s2)", fontSize: "var(--t3)", fontWeight: "800", color: "var(--act)" }}>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M5 12l5 5L20 7" />
               </svg>
@@ -54,14 +54,14 @@ export function WebLoginView(v: any) {
             {' '}
           </div>
           {' '}
-          <div style={{ flex: "1 1 220px", borderRadius: "var(--r4)", padding: "18px", background: "var(--glass2)", border: "1px solid var(--gb)", display: "flex", flexDirection: "column", gap: "12px" }}>
+          <div style={{ flex: "1 1 220px", borderRadius: "var(--r4)", padding: "var(--s5)", background: "var(--glass2)", border: "1px solid var(--gb)", display: "flex", flexDirection: "column", gap: "var(--s3)" }}>
             {' '}
             <span style={{ fontSize: "var(--t3)", fontWeight: "800", color: "var(--mu)" }}>
               {"Filas agora"}
             </span>
             {' '}
             <span style={{ display: "flex", justifyContent: "space-between", fontSize: "var(--t3)", fontWeight: "700" }}>
-              <span style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+              <span style={{ display: "flex", alignItems: "center", gap: "var(--s2)" }}>
                 <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: "var(--bl)" }} />
                 {"Novos"}
               </span>
@@ -71,7 +71,7 @@ export function WebLoginView(v: any) {
             </span>
             {' '}
             <span style={{ display: "flex", justifyContent: "space-between", fontSize: "var(--t3)", fontWeight: "700" }}>
-              <span style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+              <span style={{ display: "flex", alignItems: "center", gap: "var(--s2)" }}>
                 <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: "var(--or)" }} />
                 {"Em recuperação"}
               </span>
@@ -81,7 +81,7 @@ export function WebLoginView(v: any) {
             </span>
             {' '}
             <span style={{ display: "flex", justifyContent: "space-between", fontSize: "var(--t3)", fontWeight: "700" }}>
-              <span style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+              <span style={{ display: "flex", alignItems: "center", gap: "var(--s2)" }}>
                 <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: "var(--mu)" }} />
                 {"Sem resposta"}
               </span>
@@ -96,11 +96,11 @@ export function WebLoginView(v: any) {
         {' '}
       </section>
       {' '}
-      <section style={{ position: "relative", flex: "1 1 420px", maxWidth: "560px", minWidth: "0", display: "flex", alignItems: "center", justifyContent: "center", padding: "24px", boxSizing: "border-box" }}>
+      <section style={{ position: "relative", flex: "1 1 420px", maxWidth: "560px", minWidth: "0", display: "flex", alignItems: "center", justifyContent: "center", padding: "var(--s6)", boxSizing: "border-box" }}>
         {' '}
-        <div style={{ width: "100%", maxWidth: "400px", display: "flex", flexDirection: "column", gap: "22px" }}>
+        <div style={{ width: "100%", maxWidth: "400px", display: "flex", flexDirection: "column", gap: "var(--s6)" }}>
           {' '}
-          <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
             {' '}
             <h2 style={{ margin: "0", fontSize: "var(--t8)", fontWeight: "800", letterSpacing: "-.02em" }}>
               {"Entrar"}
@@ -112,14 +112,14 @@ export function WebLoginView(v: any) {
             {' '}
           </div>
           {' '}
-          <form onSubmit={v.onSubmit} noValidate style={{ display: "flex", flexDirection: "column", gap: "14px", margin: "0" }}>
+          <form onSubmit={v.onSubmit} noValidate style={{ display: "flex", flexDirection: "column", gap: "var(--s4)", margin: "0" }}>
             {' '}
-            <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "var(--t3)", fontWeight: "700", color: "var(--mu)" }}>
+            <label style={{ display: "flex", flexDirection: "column", gap: "var(--s2)", fontSize: "var(--t3)", fontWeight: "700", color: "var(--mu)" }}>
               {"E-mail"}
               <input className="fld" type="email" placeholder="voce@sualoja.com.br" autoComplete="email" required {...v.f('email')} style={{ height: "50px" }} />
             </label>
             {' '}
-            <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "var(--t3)", fontWeight: "700", color: "var(--mu)" }}>
+            <label style={{ display: "flex", flexDirection: "column", gap: "var(--s2)", fontSize: "var(--t3)", fontWeight: "700", color: "var(--mu)" }}>
               <span style={{ display: "flex", justifyContent: "space-between" }}>
                 {"Senha"}
                 <a href="#/login" onClick={v.forgot} style={{ textDecoration: "none", fontWeight: "800" }}>
@@ -129,7 +129,7 @@ export function WebLoginView(v: any) {
               <input className="fld" type="password" placeholder="•••••••••••" autoComplete="current-password" required {...v.f('password')} style={{ height: "50px" }} />
             </label>
             {' '}
-            <label style={{ display: "flex", alignItems: "center", gap: "10px", fontSize: "var(--t3)", fontWeight: "600", color: "var(--mu)" }}>
+            <label style={{ display: "flex", alignItems: "center", gap: "var(--s3)", fontSize: "var(--t3)", fontWeight: "600", color: "var(--mu)" }}>
               <input type="checkbox" defaultChecked style={{ width: "18px", height: "18px", margin: "0", accentColor: "#2BD97C" }} />
               {"Manter conectado neste computador"}
             </label>
@@ -141,13 +141,13 @@ export function WebLoginView(v: any) {
             {' '}
           </form>
           {' '}
-          <div style={{ display: "flex", alignItems: "center", gap: "12px", color: "var(--mu)", fontSize: "var(--t2)", fontWeight: "700" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "var(--s3)", color: "var(--mu)", fontSize: "var(--t2)", fontWeight: "700" }}>
             <span style={{ flex: "1", height: "1px", background: "var(--line)" }} />
             {"ou"}
             <span style={{ flex: "1", height: "1px", background: "var(--line)" }} />
           </div>
           {' '}
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "10px" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "var(--s3)" }}>
             {' '}
             <button type="button" onClick={v.emailLink} className="btn" style={{ height: "48px" }}>
               {"Link por e-mail"}

@@ -4,16 +4,16 @@ import { AdminSidebarDetail } from '../components/AdminSidebarDetail';
 
 export function AdminLojaView(v: any) {
   return (
-    <div className={`rf s-Admin-Loja ${v.tema}`} style={{ position: "relative", minHeight: "100vh", overflow: "hidden", boxSizing: "border-box", padding: "20px", display: "flex", flexWrap: "wrap", gap: "20px", alignItems: "flex-start" }}>
+    <div className={`rf s-Admin-Loja ${v.tema}`} style={{ position: "relative", minHeight: "100vh", overflow: "hidden", boxSizing: "border-box", padding: "var(--s5)", display: "flex", flexWrap: "wrap", gap: "var(--s5)", alignItems: "flex-start" }}>
       {' '}
       {' '}
       <div className="glow" style={{ width: "520px", height: "520px", right: "-200px", top: "460px", background: "var(--glow2)" }} />
       {' '}
       <AdminSidebarDetail active="#/admin/lojas" overdue={v.badges?.overdue} chipsOff={v.badges?.chipsOff} />
       {' '}
-      <main style={{ position: "relative", flex: "999 1 560px", minWidth: "0", display: "flex", flexDirection: "column", gap: "20px" }}>
+      <main style={{ position: "relative", flex: "999 1 560px", minWidth: "0", display: "flex", flexDirection: "column", gap: "var(--s5)" }}>
         {' '}
-        <header style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "12px", minHeight: "52px" }}>
+        <header style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "var(--s3)", minHeight: "52px" }}>
           {' '}
           <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
             {' '}
@@ -24,7 +24,7 @@ export function AdminLojaView(v: any) {
               {` › ${v.t.name}`}
             </nav>
             {' '}
-            <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "var(--s3)" }}>
               <h1 style={{ margin: "0", fontSize: "var(--t8)", fontWeight: "800", letterSpacing: "-.02em" }}>
                 {v.t.name}
               </h1>
@@ -39,7 +39,7 @@ export function AdminLojaView(v: any) {
             {' '}
           </div>
           {' '}
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--s2)" }}>
             <button className="btn" onClick={v.impersonate}>
               {"Acessar como a loja"}
             </button>
@@ -53,9 +53,9 @@ export function AdminLojaView(v: any) {
           {' '}
         </header>
         {' '}
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: "14px" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: "var(--s4)" }}>
           {' '}
-          <div className="g" style={{ borderRadius: "var(--r4)", padding: "18px", display: "flex", flexDirection: "column", gap: "6px" }}>
+          <div className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s5)", display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
             <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600" }}>
               {"Plano"}
             </span>
@@ -67,7 +67,7 @@ export function AdminLojaView(v: any) {
             </span>
           </div>
           {' '}
-          <div className="g" style={{ borderRadius: "var(--r4)", padding: "18px", display: "flex", flexDirection: "column", gap: "6px" }}>
+          <div className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s5)", display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
             <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600" }}>
               {"Leads no mês"}
             </span>
@@ -79,7 +79,7 @@ export function AdminLojaView(v: any) {
             </span>
           </div>
           {' '}
-          <div className="g" style={{ borderRadius: "var(--r4)", padding: "18px", display: "flex", flexDirection: "column", gap: "6px" }}>
+          <div className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s5)", display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
             <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600" }}>
               {"Vendas recuperadas"}
             </span>
@@ -91,7 +91,7 @@ export function AdminLojaView(v: any) {
             </span>
           </div>
           {' '}
-          <div className="g" style={{ borderRadius: "var(--r4)", padding: "18px", display: "flex", flexDirection: "column", gap: "6px" }}>
+          <div className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s5)", display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
             <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600" }}>
               {"Saúde da conta"}
             </span>
@@ -105,11 +105,11 @@ export function AdminLojaView(v: any) {
           {' '}
         </div>
         {' '}
-        <div style={{ display: "flex", flexWrap: "wrap", gap: "14px", alignItems: "flex-start" }}>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--s4)", alignItems: "flex-start" }}>
           {' '}
-          <div style={{ flex: "2 1 460px", minWidth: "0", display: "flex", flexDirection: "column", gap: "14px" }}>
+          <div style={{ flex: "2 1 460px", minWidth: "0", display: "flex", flexDirection: "column", gap: "var(--s4)" }}>
             {' '}
-            <section className="g" style={{ borderRadius: "var(--r4)", padding: "22px", display: "flex", flexDirection: "column", gap: "12px" }}>
+            <section className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s6)", display: "flex", flexDirection: "column", gap: "var(--s3)" }}>
               {' '}
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                 <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "800" }}>
@@ -120,7 +120,7 @@ export function AdminLojaView(v: any) {
                 </button>
               </div>
               {' '}
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", gap: "12px" }}>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", gap: "var(--s3)" }}>
                 {' '}
                 <span style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
                   <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "700" }}>
@@ -162,9 +162,9 @@ export function AdminLojaView(v: any) {
               {' '}
             </section>
             {' '}
-            <section className="g" style={{ borderRadius: "var(--r4)", padding: "18px 8px 8px", display: "flex", flexDirection: "column", gap: "10px" }}>
+            <section className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s5) var(--s2) var(--s2)", display: "flex", flexDirection: "column", gap: "var(--s3)" }}>
               {' '}
-              <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "800", padding: "0 12px" }}>
+              <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "800", padding: "0 var(--s3)" }}>
                 {"Faturas da loja"}
               </h2>
               {' '}
@@ -199,7 +199,7 @@ export function AdminLojaView(v: any) {
               {' '}
             </section>
             {' '}
-            <section className="g" style={{ borderRadius: "var(--r4)", padding: "22px", display: "flex", flexDirection: "column", gap: "10px" }}>
+            <section className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s6)", display: "flex", flexDirection: "column", gap: "var(--s3)" }}>
               {' '}
               <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "800" }}>
                 {"Notas internas"}
@@ -216,14 +216,14 @@ export function AdminLojaView(v: any) {
             {' '}
           </div>
           {' '}
-          <section className="g" style={{ flex: "1 1 300px", minWidth: "0", borderRadius: "var(--r4)", padding: "22px", display: "flex", flexDirection: "column", gap: "14px" }}>
+          <section className="g" style={{ flex: "1 1 300px", minWidth: "0", borderRadius: "var(--r4)", padding: "var(--s6)", display: "flex", flexDirection: "column", gap: "var(--s4)" }}>
             {' '}
             <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "800" }}>
               {"Linha do tempo"}
             </h2>
             {(v.t.timeline as any[]).map((e: any, k: number) => (
-              <div key={k} style={{ display: "flex", gap: "12px" }}>
-                <span style={{ flex: "none", marginTop: "5px", width: "8px", height: "8px", borderRadius: "50%", background: e.color }} />
+              <div key={k} style={{ display: "flex", gap: "var(--s3)" }}>
+                <span style={{ flex: "none", marginTop: "var(--s1)", width: "8px", height: "8px", borderRadius: "50%", background: e.color }} />
                 <span style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
                   <span style={{ fontSize: "var(--t3)", fontWeight: "700" }}>{e.text}</span>
                   <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "600" }}>{e.when}</span>

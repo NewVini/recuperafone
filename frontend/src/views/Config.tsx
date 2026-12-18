@@ -11,7 +11,7 @@ export function ConfigView(v: any) {
       {' '}
       <div className="glow" style={{ width: "300px", height: "300px", left: "-160px", top: "560px", background: "var(--glow2)" }} />
       {' '}
-      <main className="app-scroll" style={{ position: "absolute", inset: 0, overflowY: "auto", padding: "24px 20px 110px", display: "flex", flexDirection: "column", gap: "14px" }}>
+      <main className="app-scroll" style={{ position: "absolute", inset: 0, overflowY: "auto", padding: "var(--s6) var(--s5) 110px", display: "flex", flexDirection: "column", gap: "var(--s4)" }}>
         {' '}
         <header style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: "44px" }}>
           {' '}
@@ -19,16 +19,16 @@ export function ConfigView(v: any) {
             {"Configuração"}
           </h1>
           {' '}
-          <span style={{ fontSize: "var(--t2)", fontWeight: "800", color: "var(--act)", background: "var(--acs)", padding: "5px 10px", borderRadius: "var(--rp)" }}>
+          <span style={{ fontSize: "var(--t2)", fontWeight: "800", color: "var(--act)", background: "var(--acs)", padding: "var(--s1) var(--s3)", borderRadius: "var(--rp)" }}>
             {v.steps}
           </span>
           {' '}
         </header>
         {' '}
         {v.logoCard}
-        <section className="g" style={{ borderRadius: "var(--r4)", padding: "16px", display: "flex", flexDirection: "column", gap: "12px" }}>
+        <section className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s4)", display: "flex", flexDirection: "column", gap: "var(--s3)" }}>
           {' '}
-          <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "var(--s3)" }}>
             {' '}
             <span style={{ flex: "none", width: "44px", height: "44px", borderRadius: "var(--r2)", background: "var(--ac)", color: "var(--onac)", display: "flex", alignItems: "center", justifyContent: "center" }}>
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -46,14 +46,14 @@ export function ConfigView(v: any) {
               </span>
             </span>
             {' '}
-            <span style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "var(--t2)", fontWeight: "800", color: v.chipOk ? "var(--act)" : "var(--or)" }}>
+            <span style={{ display: "flex", alignItems: "center", gap: "var(--s2)", fontSize: "var(--t2)", fontWeight: "800", color: v.chipOk ? "var(--act)" : "var(--or)" }}>
               <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: v.chipOk ? "var(--ac)" : "var(--or)" }} />
               {v.chipLabel}
             </span>
             {' '}
           </div>
           {' '}
-          <div style={{ display: "flex", gap: "8px" }}>
+          <div style={{ display: "flex", gap: "var(--s2)" }}>
             {' '}
             <button onClick={v.showQr} style={{ flex: "1", height: "40px", borderRadius: "var(--r1)", border: "1px solid var(--gb)", background: "var(--glass2)", color: "var(--tx)", fontSize: "var(--t3)", fontWeight: "800", cursor: "pointer" }}>
               {"Ver QR code"}
@@ -67,28 +67,28 @@ export function ConfigView(v: any) {
           {' '}
         </section>
         {' '}
-        <section className="g" style={{ borderRadius: "var(--r4)", padding: "16px", display: "flex", flexDirection: "column", gap: "12px" }}>
+        <section className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s4)", display: "flex", flexDirection: "column", gap: "var(--s3)" }}>
           {' '}
-          <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "800", display: "flex", alignItems: "center", gap: "8px" }}>
-            <span style={{ fontSize: "var(--t1)", fontWeight: "800", padding: "3px 7px", borderRadius: "var(--r0)", background: "var(--acs)", color: "var(--act)" }}>
+          <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "800", display: "flex", alignItems: "center", gap: "var(--s2)" }}>
+            <span style={{ fontSize: "var(--t1)", fontWeight: "800", padding: "3px var(--s2)", borderRadius: "var(--r0)", background: "var(--acs)", color: "var(--act)" }}>
               {"IA"}
             </span>
             {"Assistente de atendimento"}
           </h2>
           {' '}
-          <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "var(--t2)", fontWeight: "700", color: "var(--mu)" }}>
+          <label style={{ display: "flex", flexDirection: "column", gap: "var(--s2)", fontSize: "var(--t2)", fontWeight: "700", color: "var(--mu)" }}>
             {"Nome do assistente "}
             <input className="fld" type="text" value={v.name} onChange={(e: any) => v.setName(e.target.value)} onBlur={v.saveBasics} />
             {' '}
           </label>
           {' '}
-          <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
             {' '}
             <span style={{ fontSize: "var(--t2)", fontWeight: "700", color: "var(--mu)" }}>
               {"Tom de voz"}
             </span>
             {' '}
-            <div role="radiogroup" aria-label="Tom de voz" style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "6px" }}>
+            <div role="radiogroup" aria-label="Tom de voz" style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "var(--s2)" }}>
               {' '}
               {(v.tons as any[]).map((t: any, i7: number) => (
                 <React.Fragment key={i7}>
@@ -104,7 +104,7 @@ export function ConfigView(v: any) {
             {' '}
           </div>
           {' '}
-          <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "var(--t2)", fontWeight: "700", color: "var(--mu)" }}>
+          <label style={{ display: "flex", flexDirection: "column", gap: "var(--s2)", fontSize: "var(--t2)", fontWeight: "700", color: "var(--mu)" }}>
             {"Contexto do negócio "}
             <textarea className="fld" rows="4" style={{ resize: "none", lineHeight: "20px", fontWeight: "500" }} value={v.context} onChange={(e: any) => v.setContext(e.target.value)} onBlur={v.saveBasics} />
             {' '}
@@ -114,7 +114,7 @@ export function ConfigView(v: any) {
             <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "600" }}>
               {"Anexar catálogo, FAQ ou políticas"}
             </span>
-            <button onClick={v.attach} style={{ height: "32px", padding: "0 10px", borderRadius: "var(--r1)", border: "1px dashed var(--gb)", background: "transparent", color: "var(--act)", fontSize: "var(--t2)", fontWeight: "800", cursor: "pointer" }}>
+            <button onClick={v.attach} style={{ height: "32px", padding: "0 var(--s3)", borderRadius: "var(--r1)", border: "1px dashed var(--gb)", background: "transparent", color: "var(--act)", fontSize: "var(--t2)", fontWeight: "800", cursor: "pointer" }}>
               {"+ Arquivo"}
             </button>
           </div>
@@ -122,7 +122,7 @@ export function ConfigView(v: any) {
           {(v.iaToggles as any[]).map((s: any, i5: number) => (
             <React.Fragment key={i5}>
               {' '}
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px", paddingTop: "10px", borderTop: "1px solid var(--line)" }}>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "var(--s3)", paddingTop: "var(--s3)", borderTop: "1px solid var(--line)" }}>
                 {' '}
                 <span style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
                   <span style={{ fontSize: "var(--t3)", fontWeight: "700" }}>
@@ -145,15 +145,15 @@ export function ConfigView(v: any) {
         <AIConfigPanel initialTab={null} allowNoTab onSaved={v.reloadAll} />
         </section>
         {' '}
-        <section className="g" style={{ borderRadius: "var(--r4)", padding: "16px", display: "flex", flexDirection: "column", gap: "12px" }}>
+        <section className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s4)", display: "flex", flexDirection: "column", gap: "var(--s3)" }}>
           {' '}
           <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "800" }}>
             {"Recuperação automática"}
           </h2>
           {' '}
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "8px" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "var(--s2)" }}>
             {' '}
-            <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "var(--t2)", fontWeight: "700", color: "var(--mu)" }}>
+            <label style={{ display: "flex", flexDirection: "column", gap: "var(--s2)", fontSize: "var(--t2)", fontWeight: "700", color: "var(--mu)" }}>
               {"1º follow-up "}
               <Select className="sel" value={v.firstFu} onChange={(e: any) => v.setRecovery({ firstFollowupHours: Number(e.target.value) })}>
                 <option value="24">{"após 24 horas"}</option>
@@ -163,7 +163,7 @@ export function ConfigView(v: any) {
               {' '}
             </label>
             {' '}
-            <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "var(--t2)", fontWeight: "700", color: "var(--mu)" }}>
+            <label style={{ display: "flex", flexDirection: "column", gap: "var(--s2)", fontSize: "var(--t2)", fontWeight: "700", color: "var(--mu)" }}>
               {"Máx. de tentativas "}
               <Select className="sel" value={v.maxAtt} onChange={(e: any) => v.setRecovery({ maxAttempts: Number(e.target.value) })}>
                 <option value="3">{"3 tentativas"}</option>
@@ -178,7 +178,7 @@ export function ConfigView(v: any) {
           {(v.recToggles as any[]).map((s: any, i5: number) => (
             <React.Fragment key={i5}>
               {' '}
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px", paddingTop: "10px", borderTop: "1px solid var(--line)" }}>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "var(--s3)", paddingTop: "var(--s3)", borderTop: "1px solid var(--line)" }}>
                 {' '}
                 <span style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
                   <span style={{ fontSize: "var(--t3)", fontWeight: "700" }}>
@@ -200,7 +200,7 @@ export function ConfigView(v: any) {
           {' '}
         </section>
         {' '}
-        <nav className="g" aria-label="Mais ajustes" style={{ borderRadius: "var(--r4)", padding: "4px 16px", display: "flex", flexDirection: "column" }}>
+        <nav className="g" aria-label="Mais ajustes" style={{ borderRadius: "var(--r4)", padding: "var(--s1) var(--s4)", display: "flex", flexDirection: "column" }}>
           {' '}
           <a href="#/estoque" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: "52px", textDecoration: "none", color: "var(--tx)", fontSize: "var(--t3)", fontWeight: "700", borderBottom: "1px solid var(--line)" }}>
             {"Estoque e catálogo"}

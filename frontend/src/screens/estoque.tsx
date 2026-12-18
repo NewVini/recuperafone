@@ -46,9 +46,9 @@ function useEstoque(pageSize: number, append: boolean) {
   const stateEl = list.error && !list.data ? <ErrorState error={list.error} onRetry={() => list.reload()} /> : !list.data ? <Loading /> : !list.data.items.length ? <Empty>Nenhum produto aqui.</Empty>
     : append && more ? <LoadMore key={String(more)} onLoad={loadMore} /> : null;
   const start = (cursors.length - 1) * pageSize;
-  const btn = { height: 32, padding: '0 12px', borderRadius: 10, border: '1px solid var(--gb)', background: 'var(--glass2)', color: 'var(--tx)', fontWeight: 800, fontSize: 12, cursor: 'pointer', fontFamily: 'inherit' };
+  const btn = { height: 32, padding: '0 var(--s3)', borderRadius: 10, border: '1px solid var(--gb)', background: 'var(--glass2)', color: 'var(--tx)', fontWeight: 800, fontSize: 12, cursor: 'pointer', fontFamily: 'inherit' };
   const pager = !append && list.data && (cursors.length > 1 || list.data.nextCursor)
-    ? <nav aria-label="Páginas do estoque" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 12px 4px', fontSize: 12, color: 'var(--mu)', fontWeight: 700 }}>
+    ? <nav aria-label="Páginas do estoque" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: 'var(--s3) var(--s3) var(--s1)', fontSize: 12, color: 'var(--mu)', fontWeight: 700 }}>
         <span>{`${start + 1}–${start + list.data.items.length} de ${list.data.summary.variantsLabel} variações`}</span>
         <span style={{ display: 'flex', gap: 6 }}>
           <button style={btn} disabled={cursors.length <= 1} onClick={() => setCursors(cursors.slice(0, -1))}>Anterior</button>

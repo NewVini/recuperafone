@@ -6,9 +6,9 @@ export function OnbProntoView(v: any) {
     <div className={`rf s-OnbPronto ${v.tema}`} style={{ position: "relative", width: "100%", height: "100vh", overflow: "hidden", boxSizing: "border-box" }}>
       {' '}
       {' '}
-      <main className="app-scroll" style={{ position: "absolute", inset: 0, overflowY: "auto", padding: "56px 24px 110px", display: "flex", flexDirection: "column", gap: "18px" }}>
+      <main className="app-scroll" style={{ position: "absolute", inset: 0, overflowY: "auto", padding: "56px var(--s6) 110px", display: "flex", flexDirection: "column", gap: "var(--s5)" }}>
         {' '}
-        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "14px", textAlign: "center" }}>
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "var(--s4)", textAlign: "center" }}>
           {' '}
           <span style={{ position: "relative", width: "88px", height: "88px", display: "flex", alignItems: "center", justifyContent: "center" }}>
             {' '}
@@ -32,37 +32,37 @@ export function OnbProntoView(v: any) {
           {' '}
         </div>
         {' '}
-        <section className="g" style={{ borderRadius: "var(--r4)", padding: "6px 16px", display: "flex", flexDirection: "column" }}>
+        <section className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s2) var(--s4)", display: "flex", flexDirection: "column" }}>
           {' '}
-          <span style={{ display: "flex", alignItems: "center", gap: "12px", height: "42px", fontSize: "var(--t3)", fontWeight: "700", borderBottom: "1px solid var(--line)" }}>
+          <span style={{ display: "flex", alignItems: "center", gap: "var(--s3)", height: "42px", fontSize: "var(--t3)", fontWeight: "700", borderBottom: "1px solid var(--line)" }}>
             <span style={{ color: "var(--act)", fontWeight: "800" }} aria-hidden="true">
               {"✓"}
             </span>
             {v.l1}
           </span>
           {' '}
-          <span style={{ display: "flex", alignItems: "center", gap: "12px", height: "42px", fontSize: "var(--t3)", fontWeight: "700", borderBottom: "1px solid var(--line)" }}>
+          <span style={{ display: "flex", alignItems: "center", gap: "var(--s3)", height: "42px", fontSize: "var(--t3)", fontWeight: "700", borderBottom: "1px solid var(--line)" }}>
             <span style={{ color: "var(--act)", fontWeight: "800" }} aria-hidden="true">
               {"✓"}
             </span>
             {v.l2}
           </span>
           {' '}
-          <span style={{ display: "flex", alignItems: "center", gap: "12px", height: "42px", fontSize: "var(--t3)", fontWeight: "700", borderBottom: "1px solid var(--line)" }}>
+          <span style={{ display: "flex", alignItems: "center", gap: "var(--s3)", height: "42px", fontSize: "var(--t3)", fontWeight: "700", borderBottom: "1px solid var(--line)" }}>
             <span style={{ color: "var(--act)", fontWeight: "800" }} aria-hidden="true">
               {"✓"}
             </span>
             {v.l3}
           </span>
           {' '}
-          <span style={{ display: "flex", alignItems: "center", gap: "12px", height: "42px", fontSize: "var(--t3)", fontWeight: "700", borderBottom: "1px solid var(--line)" }}>
+          <span style={{ display: "flex", alignItems: "center", gap: "var(--s3)", height: "42px", fontSize: "var(--t3)", fontWeight: "700", borderBottom: "1px solid var(--line)" }}>
             <span style={{ color: "var(--act)", fontWeight: "800" }} aria-hidden="true">
               {"✓"}
             </span>
             {v.l4}
           </span>
           {' '}
-          <span style={{ display: "flex", alignItems: "center", gap: "12px", height: "42px", fontSize: "var(--t3)", fontWeight: "700" }}>
+          <span style={{ display: "flex", alignItems: "center", gap: "var(--s3)", height: "42px", fontSize: "var(--t3)", fontWeight: "700" }}>
             <span style={{ color: "var(--act)", fontWeight: "800" }} aria-hidden="true">
               {"✓"}
             </span>
@@ -71,7 +71,7 @@ export function OnbProntoView(v: any) {
           {' '}
         </section>
         {' '}
-        <section style={{ borderRadius: "var(--r4)", padding: "16px", display: "flex", flexDirection: "column", gap: "10px", background: "var(--acs)", border: "1px solid var(--ac)" }}>
+        <section style={{ borderRadius: "var(--r4)", padding: "var(--s4)", display: "flex", flexDirection: "column", gap: "var(--s3)", background: "var(--acs)", border: "1px solid var(--ac)" }}>
           {' '}
           <span style={{ fontSize: "var(--t2)", fontWeight: "800", color: "var(--act)", letterSpacing: ".06em" }}>
             {"PRIMEIRA RECUPERAÇÃO"}

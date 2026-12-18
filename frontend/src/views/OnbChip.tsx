@@ -7,9 +7,9 @@ export function OnbChipView(v: any) {
       {' '}
       <div className="glow" style={{ width: "380px", height: "380px", left: "0px", top: "160px", background: "var(--glow)" }} />
       {' '}
-      <main className="app-scroll" style={{ position: "absolute", inset: 0, overflowY: "auto", padding: "24px 24px 110px", display: "flex", flexDirection: "column", gap: "18px" }}>
+      <main className="app-scroll" style={{ position: "absolute", inset: 0, overflowY: "auto", padding: "var(--s6) var(--s6) 110px", display: "flex", flexDirection: "column", gap: "var(--s5)" }}>
         {' '}
-        <header style={{ display: "flex", alignItems: "center", gap: "12px", height: "44px" }}>
+        <header style={{ display: "flex", alignItems: "center", gap: "var(--s3)", height: "44px" }}>
           {' '}
           <a href="#/onboarding/plano" aria-label="Voltar" className="g" style={{ width: "44px", height: "44px", borderRadius: "var(--r2)", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--tx)" }}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -17,7 +17,7 @@ export function OnbChipView(v: any) {
             </svg>
           </a>
           {' '}
-          <div style={{ flex: "1", display: "grid", gridTemplateColumns: "repeat(5, minmax(0, 1fr))", gap: "4px" }} aria-label="Etapa 3 de 5">
+          <div style={{ flex: "1", display: "grid", gridTemplateColumns: "repeat(5, minmax(0, 1fr))", gap: "var(--s1)" }} aria-label="Etapa 3 de 5">
             <span style={{ height: "4px", borderRadius: "var(--r0)", background: "var(--ac)" }} />
             <span style={{ height: "4px", borderRadius: "var(--r0)", background: "var(--ac)" }} />
             <span style={{ height: "4px", borderRadius: "var(--r0)", background: "var(--ac)" }} />
@@ -27,7 +27,7 @@ export function OnbChipView(v: any) {
           {' '}
         </header>
         {' '}
-        <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
           {' '}
           <span style={{ fontSize: "var(--t2)", fontWeight: "800", color: "var(--act)", letterSpacing: ".06em" }}>
             {"ETAPA 3 DE 5"}
@@ -46,9 +46,9 @@ export function OnbChipView(v: any) {
         {v.waiting ? (
           <>
             {' '}
-            <section className="g" style={{ borderRadius: "var(--r4)", padding: "20px", display: "flex", flexDirection: "column", alignItems: "center", gap: "14px" }}>
+            <section className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s5)", display: "flex", flexDirection: "column", alignItems: "center", gap: "var(--s4)" }}>
               {' '}
-              <div style={{ position: "relative", width: "224px", height: "224px", borderRadius: "var(--r3)", background: "#FFFFFF", padding: "12px", boxSizing: "border-box", overflow: "hidden" }}>
+              <div style={{ position: "relative", width: "224px", height: "224px", borderRadius: "var(--r3)", background: "#FFFFFF", padding: "var(--s3)", boxSizing: "border-box", overflow: "hidden" }}>
                 {' '}
                 {v.qrImg ? <img src={v.qrImg} alt="QR code para conectar o WhatsApp" width={200} height={200} style={{ display: "block", imageRendering: "pixelated" }} /> : <span role="status" style={{ display: "flex", width: 200, height: 200, alignItems: "center", justifyContent: "center", color: "#4A5450", fontSize: 13, fontWeight: 700 }}>{v.qrErr || "Gerando QR code…"}</span>}
                 {' '}
@@ -56,30 +56,30 @@ export function OnbChipView(v: any) {
                 {' '}
               </div>
               {' '}
-              <span style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "var(--t3)", fontWeight: "700", color: "var(--mu)" }}>
+              <span style={{ display: "flex", alignItems: "center", gap: "var(--s2)", fontSize: "var(--t3)", fontWeight: "700", color: "var(--mu)" }}>
                 <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: "var(--or)" }} />
                 {v.waitLabel}
               </span>
               {' '}
             </section>
             {' '}
-            <ol style={{ margin: "0", padding: "0", listStyle: "none", display: "flex", flexDirection: "column", gap: "10px", fontSize: "var(--t3)", lineHeight: "20px" }}>
+            <ol style={{ margin: "0", padding: "0", listStyle: "none", display: "flex", flexDirection: "column", gap: "var(--s3)", fontSize: "var(--t3)", lineHeight: "20px" }}>
               {' '}
-              <li style={{ display: "flex", gap: "12px", alignItems: "flex-start" }}>
+              <li style={{ display: "flex", gap: "var(--s3)", alignItems: "flex-start" }}>
                 <span style={{ flex: "none", width: "24px", height: "24px", borderRadius: "var(--r0)", background: "var(--acs)", color: "var(--act)", fontSize: "var(--t2)", fontWeight: "800", display: "flex", alignItems: "center", justifyContent: "center" }}>
                   {"1"}
                 </span>
                 {"Abra o WhatsApp no celular do chip"}
               </li>
               {' '}
-              <li style={{ display: "flex", gap: "12px", alignItems: "flex-start" }}>
+              <li style={{ display: "flex", gap: "var(--s3)", alignItems: "flex-start" }}>
                 <span style={{ flex: "none", width: "24px", height: "24px", borderRadius: "var(--r0)", background: "var(--acs)", color: "var(--act)", fontSize: "var(--t2)", fontWeight: "800", display: "flex", alignItems: "center", justifyContent: "center" }}>
                   {"2"}
                 </span>
                 {"Toque em Aparelhos conectados › Conectar aparelho"}
               </li>
               {' '}
-              <li style={{ display: "flex", gap: "12px", alignItems: "flex-start" }}>
+              <li style={{ display: "flex", gap: "var(--s3)", alignItems: "flex-start" }}>
                 <span style={{ flex: "none", width: "24px", height: "24px", borderRadius: "var(--r0)", background: "var(--acs)", color: "var(--act)", fontSize: "var(--t2)", fontWeight: "800", display: "flex", alignItems: "center", justifyContent: "center" }}>
                   {"3"}
                 </span>
@@ -94,7 +94,7 @@ export function OnbChipView(v: any) {
         {v.connected ? (
           <>
             {' '}
-            <section className="g" style={{ borderRadius: "var(--r4)", padding: "28px 20px", display: "flex", flexDirection: "column", alignItems: "center", gap: "12px", textAlign: "center" }}>
+            <section className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s7) var(--s5)", display: "flex", flexDirection: "column", alignItems: "center", gap: "var(--s3)", textAlign: "center" }}>
               {' '}
               <span style={{ width: "84px", height: "84px", borderRadius: "50%", background: "var(--ac)", color: "var(--onac)", display: "flex", alignItems: "center", justifyContent: "center" }}>
                 <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -121,7 +121,7 @@ export function OnbChipView(v: any) {
         {' '}
       </main>
       {' '}
-      <div style={{ position: "absolute", left: "24px", right: "24px", bottom: "36px", display: "flex", flexDirection: "column", gap: "10px" }}>
+      <div style={{ position: "absolute", left: "24px", right: "24px", bottom: "36px", display: "flex", flexDirection: "column", gap: "var(--s3)" }}>
         {' '}
         {v.waiting ? (
           <>

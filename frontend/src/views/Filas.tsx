@@ -10,7 +10,7 @@ export function FilasView(v: any) {
       {' '}
       <div className="glow" style={{ width: "300px", height: "300px", left: "220px", top: "420px", background: "var(--glow2)" }} />
       {' '}
-      <main className="app-scroll" style={{ position: "absolute", inset: 0, overflowY: "auto", padding: "24px 20px 110px", display: "flex", flexDirection: "column", gap: "12px" }}>
+      <main className="app-scroll" style={{ position: "absolute", inset: 0, overflowY: "auto", padding: "var(--s6) var(--s5) 110px", display: "flex", flexDirection: "column", gap: "var(--s3)" }}>
         {' '}
         <header style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: "44px" }}>
           {' '}
@@ -32,22 +32,22 @@ export function FilasView(v: any) {
           {' '}
         </header>
         {' '}
-        <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
           {' '}
           {(v.queues as any[]).map((q: any, i5: number) => (
             <React.Fragment key={i5}>
               {' '}
-              <div className="g" style={{ display: "flex", alignItems: "center", gap: "12px", padding: "12px 14px", borderRadius: "var(--r3)", opacity: q.op }}>
+              <div className="g" style={{ display: "flex", alignItems: "center", gap: "var(--s3)", padding: "var(--s3) var(--s4)", borderRadius: "var(--r3)", opacity: q.op }}>
                 {' '}
                 <span style={{ flex: "none", width: "10px", height: "10px", borderRadius: "50%", background: q.color }} />
                 {' '}
                 <span style={{ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", gap: "2px" }}>
                   {' '}
-                  <span style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                  <span style={{ display: "flex", alignItems: "center", gap: "var(--s2)" }}>
                     <span style={{ fontWeight: "800", fontSize: "var(--t3)" }}>
                       {q.name}
                     </span>
-                    <span className="num" style={{ fontSize: "var(--t1)", fontWeight: "800", padding: "2px 7px", borderRadius: "var(--rp)", background: "var(--line)" }}>
+                    <span className="num" style={{ fontSize: "var(--t1)", fontWeight: "800", padding: "2px var(--s2)", borderRadius: "var(--rp)", background: "var(--line)" }}>
                       {q.count}
                     </span>
                   </span>
@@ -69,31 +69,31 @@ export function FilasView(v: any) {
           {' '}
         </div>
         {' '}
-        <section className="g" style={{ borderRadius: "var(--r4)", padding: "16px", display: "flex", flexDirection: "column", gap: "12px" }}>
+        <section className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s4)", display: "flex", flexDirection: "column", gap: "var(--s3)" }}>
           {' '}
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "800" }}>
               {"Nova fila"}
             </h2>
-            <span style={{ fontSize: "var(--t1)", fontWeight: "800", padding: "3px 8px", borderRadius: "var(--rp)", background: "var(--acs)", color: "var(--act)" }}>
+            <span style={{ fontSize: "var(--t1)", fontWeight: "800", padding: "3px var(--s2)", borderRadius: "var(--rp)", background: "var(--acs)", color: "var(--act)" }}>
               {"Rascunho"}
             </span>
           </div>
           {' '}
-          <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "var(--t2)", fontWeight: "700", color: "var(--mu)" }}>
+          <label style={{ display: "flex", flexDirection: "column", gap: "var(--s2)", fontSize: "var(--t2)", fontWeight: "700", color: "var(--mu)" }}>
             {"Nome da fila "}
-            <input type="text" ref={v.nameRef} value={v.name} onChange={(e: any) => v.setName(e.target.value)} style={{ height: "40px", borderRadius: "var(--r1)", border: "1px solid var(--gb)", background: "var(--glass2)", color: "var(--tx)", fontSize: "var(--t3)", fontWeight: "700", padding: "0 12px", outline: "none" }} />
+            <input type="text" ref={v.nameRef} value={v.name} onChange={(e: any) => v.setName(e.target.value)} style={{ height: "40px", borderRadius: "var(--r1)", border: "1px solid var(--gb)", background: "var(--glass2)", color: "var(--tx)", fontSize: "var(--t3)", fontWeight: "700", padding: "0 var(--s3)", outline: "none" }} />
             {' '}
           </label>
           {' '}
-          <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
             {' '}
             <span style={{ fontSize: "var(--t2)", fontWeight: "700", color: "var(--mu)" }}>
               {"Entra na fila quando"}
             </span>
             {' '}
             {(v.conds as any[]).map((c: any, k: number) => (
-              <div key={k} style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+              <div key={k} style={{ display: "flex", alignItems: "center", gap: "var(--s2)" }}>
                 <span style={{ flex: "none", width: "26px", fontSize: "var(--t1)", fontWeight: "800", color: "var(--act)" }}>{k === 0 ? "SE" : "E"}</span>
                 <label style={{ flex: "1.3", display: "flex" }}>
                   <span className="sr">{"Campo"}</span>
@@ -114,19 +114,19 @@ export function FilasView(v: any) {
               </div>
             ))}
             {' '}
-            <button type="button" onClick={v.addCond} style={{ alignSelf: "flex-start", height: "32px", padding: "0 10px", borderRadius: "var(--r1)", border: "1px dashed var(--gb)", background: "transparent", color: "var(--act)", fontSize: "var(--t2)", fontWeight: "800", cursor: "pointer" }}>
+            <button type="button" onClick={v.addCond} style={{ alignSelf: "flex-start", height: "32px", padding: "0 var(--s3)", borderRadius: "var(--r1)", border: "1px dashed var(--gb)", background: "transparent", color: "var(--act)", fontSize: "var(--t2)", fontWeight: "800", cursor: "pointer" }}>
               {"+ Adicionar condição"}
             </button>
             {' '}
           </div>
           {' '}
-          <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
             {' '}
             <span style={{ fontSize: "var(--t2)", fontWeight: "700", color: "var(--mu)" }}>
               {"Então"}
             </span>
             {' '}
-            <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "var(--s2)" }}>
               {' '}
               <label style={{ flex: "1.6", display: "flex" }}>
                 <span className="sr">

@@ -8,7 +8,7 @@ export function AssinaturaView(v: any) {
       {' '}
       <div className="glow" style={{ width: "300px", height: "300px", left: "-160px", top: "520px", background: "var(--glow2)" }} />
       {' '}
-      <main className="app-scroll" style={{ position: "absolute", inset: 0, overflowY: "auto", padding: "24px 20px 110px", display: "flex", flexDirection: "column", gap: "14px" }}>
+      <main className="app-scroll" style={{ position: "absolute", inset: 0, overflowY: "auto", padding: "var(--s6) var(--s5) 110px", display: "flex", flexDirection: "column", gap: "var(--s4)" }}>
         <header style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: "44px" }}>
           {' '}
           <a href="#/perfil" aria-label="Voltar para o perfil" className="g" style={{ width: "44px", height: "44px", borderRadius: "var(--r2)", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--tx)" }}>
@@ -26,18 +26,18 @@ export function AssinaturaView(v: any) {
         </header>
         {v.billingPanel}
         {' '}
-        <section className="g" style={{ borderRadius: "var(--r4)", padding: "18px", display: "flex", flexDirection: "column", gap: "10px" }}>
+        <section className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s5)", display: "flex", flexDirection: "column", gap: "var(--s3)" }}>
           {' '}
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "700" }}>
               {"Uso deste mês"}
             </span>
-            <span style={{ fontSize: "var(--t2)", fontWeight: "800", color: "var(--act)", background: "var(--acs)", padding: "4px 8px", borderRadius: "var(--rp)" }}>
+            <span style={{ fontSize: "var(--t2)", fontWeight: "800", color: "var(--act)", background: "var(--acs)", padding: "var(--s1) var(--s2)", borderRadius: "var(--rp)" }}>
               {`Plano ${v.s.plan.name}`}
             </span>
           </div>
           {' '}
-          <div style={{ display: "flex", alignItems: "baseline", gap: "6px" }}>
+          <div style={{ display: "flex", alignItems: "baseline", gap: "var(--s2)" }}>
             <span className="num" style={{ fontSize: "var(--t9)", fontWeight: "800" }}>
               {v.s.usage.usedLabel}
             </span>
@@ -59,24 +59,24 @@ export function AssinaturaView(v: any) {
             </span>
           </div>
           {' '}
-          <p style={{ margin: "0", paddingTop: "10px", borderTop: "1px solid var(--line)", fontSize: "var(--t2)", lineHeight: "17px", color: "var(--mu)" }}>
+          <p style={{ margin: "0", paddingTop: "var(--s3)", borderTop: "1px solid var(--line)", fontSize: "var(--t2)", lineHeight: "17px", color: "var(--mu)" }}>
             {"Lead é cada número novo que conversa com sua loja no mês. Clientes que voltam no mesmo mês não contam de novo."}
           </p>
           {' '}
         </section>
         {' '}
-        <section style={{ display: v.legacy ? "flex" : "none", flexDirection: "column", gap: "8px" }}>
+        <section style={{ display: v.legacy ? "flex" : "none", flexDirection: "column", gap: "var(--s2)" }}>
           {' '}
           <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "800" }}>
             {"Planos por lead"}
           </h2>
           {' '}
-          <div role="radiogroup" aria-label="Planos" style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+          <div role="radiogroup" aria-label="Planos" style={{ display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
             {' '}
             {(v.plans as any[]).map((p: any, i6: number) => (
               <React.Fragment key={i6}>
                 {' '}
-                <button role="radio" aria-checked={p.on} onClick={p.pick} className="g" style={{ display: "flex", alignItems: "center", gap: "12px", padding: "14px", borderRadius: "var(--r3)", cursor: "pointer", textAlign: "left", color: "var(--tx)", outline: p.ring, outlineOffset: "-2px" }}>
+                <button role="radio" aria-checked={p.on} onClick={p.pick} className="g" style={{ display: "flex", alignItems: "center", gap: "var(--s3)", padding: "var(--s4)", borderRadius: "var(--r3)", cursor: "pointer", textAlign: "left", color: "var(--tx)", outline: p.ring, outlineOffset: "-2px" }}>
                   {' '}
                   <span style={{ flex: "none", width: "20px", height: "20px", borderRadius: "50%", border: `2px solid ${p.dotB}`, display: "flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box" }}>
                     <span style={{ width: "10px", height: "10px", borderRadius: "50%", background: p.dot }} />
@@ -84,13 +84,13 @@ export function AssinaturaView(v: any) {
                   {' '}
                   <span style={{ flex: "1", display: "flex", flexDirection: "column", gap: "2px" }}>
                     {' '}
-                    <span style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                    <span style={{ display: "flex", alignItems: "center", gap: "var(--s2)" }}>
                       <span style={{ fontSize: "var(--t4)", fontWeight: "800" }}>
                         {p.name}
                       </span>
                       {p.tag ? (
                         <>
-                          <span style={{ fontSize: "var(--t1)", fontWeight: "800", padding: "2px 7px", borderRadius: "var(--rp)", background: "var(--line)", color: "var(--mu)" }}>
+                          <span style={{ fontSize: "var(--t1)", fontWeight: "800", padding: "2px var(--s2)", borderRadius: "var(--rp)", background: "var(--line)", color: "var(--mu)" }}>
                             {p.tag}
                           </span>
                         </>
@@ -125,13 +125,13 @@ export function AssinaturaView(v: any) {
           {' '}
         </section>
         {' '}
-        <section className="g" style={{ borderRadius: "var(--r4)", padding: "16px", display: "flex", flexDirection: "column", gap: "10px" }}>
+        <section className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s4)", display: "flex", flexDirection: "column", gap: "var(--s3)" }}>
           {' '}
           <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "800" }}>
             {v.legacy ? "Pagamento" : "Faturas"}
           </h2>
           {' '}
-          <div style={{ display: v.legacy ? "flex" : "none", alignItems: "center", gap: "12px" }}>
+          <div style={{ display: v.legacy ? "flex" : "none", alignItems: "center", gap: "var(--s3)" }}>
             {' '}
             <span style={{ flex: "none", width: "44px", height: "30px", borderRadius: "var(--r0)", background: "var(--line)", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--mu)" }}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
@@ -149,7 +149,7 @@ export function AssinaturaView(v: any) {
               </span>
             </span>
             {' '}
-            <button onClick={v.changeCard} style={{ height: "34px", padding: "0 10px", borderRadius: "var(--r1)", border: "1px solid var(--gb)", background: "var(--glass2)", color: "var(--tx)", fontSize: "var(--t2)", fontWeight: "800", cursor: "pointer" }}>
+            <button onClick={v.changeCard} style={{ height: "34px", padding: "0 var(--s3)", borderRadius: "var(--r1)", border: "1px solid var(--gb)", background: "var(--glass2)", color: "var(--tx)", fontSize: "var(--t2)", fontWeight: "800", cursor: "pointer" }}>
               {"Trocar"}
             </button>
             {' '}
@@ -160,7 +160,7 @@ export function AssinaturaView(v: any) {
             {(v.invoices as any[]).slice(0, 2).map((i: any, k: number) => (
             <div key={i.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", height: "44px", fontSize: "var(--t3)", ...(k === 0 ? { borderBottom: "1px solid var(--line)" } : {}) }}>
               <span style={{ fontWeight: "700" }}>{i.month}</span>
-              <span style={{ display: "flex", gap: "10px", alignItems: "center" }}>
+              <span style={{ display: "flex", gap: "var(--s3)", alignItems: "center" }}>
                 <span className="num" style={{ fontWeight: "800" }}>{i.amount}</span>
                 <span style={{ fontSize: "var(--t1)", fontWeight: "800", color: i.status === "paid" ? "var(--act)" : i.status === "overdue" ? "var(--rd)" : "var(--or)" }}>{i.statusLabel}</span>
               </span>
@@ -171,7 +171,7 @@ export function AssinaturaView(v: any) {
         {' '}
       </main>
       {' '}
-      <footer className="g" style={{ position: "absolute", left: "0", right: "0", bottom: "0", padding: "14px 20px 28px", borderRadius: "var(--r4) var(--r4) 0 0", borderBottom: "0", display: v.legacy ? "flex" : "none", alignItems: "center", gap: "12px", boxSizing: "border-box" }}>
+      <footer className="g" style={{ position: "absolute", left: "0", right: "0", bottom: "0", padding: "var(--s4) var(--s5) var(--s7)", borderRadius: "var(--r4) var(--r4) 0 0", borderBottom: "0", display: v.legacy ? "flex" : "none", alignItems: "center", gap: "var(--s3)", boxSizing: "border-box" }}>
         {' '}
         <span style={{ flex: "1", display: "flex", flexDirection: "column" }}>
           <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "700" }}>
@@ -182,7 +182,7 @@ export function AssinaturaView(v: any) {
           </span>
         </span>
         {' '}
-        <button onClick={v.cta} disabled={v.busy} style={{ height: "50px", padding: "0 20px", borderRadius: "var(--r2)", border: "0", background: "var(--ac)", color: "var(--onac)", fontSize: "var(--t4)", fontWeight: "800", cursor: "pointer" }}>
+        <button onClick={v.cta} disabled={v.busy} style={{ height: "50px", padding: "0 var(--s5)", borderRadius: "var(--r2)", border: "0", background: "var(--ac)", color: "var(--onac)", fontSize: "var(--t4)", fontWeight: "800", cursor: "pointer" }}>
           {v.ctaLabel}
         </button>
         {' '}

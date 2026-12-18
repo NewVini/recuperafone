@@ -4,16 +4,16 @@ import { AdminSidebarDetail } from '../components/AdminSidebarDetail';
 
 export function AdminChipsView(v: any) {
   return (
-    <div className={`rf s-Admin-Chips ${v.tema}`} style={{ position: "relative", minHeight: "100vh", overflow: "hidden", boxSizing: "border-box", padding: "20px", display: "flex", flexWrap: "wrap", gap: "20px", alignItems: "flex-start" }}>
+    <div className={`rf s-Admin-Chips ${v.tema}`} style={{ position: "relative", minHeight: "100vh", overflow: "hidden", boxSizing: "border-box", padding: "var(--s5)", display: "flex", flexWrap: "wrap", gap: "var(--s5)", alignItems: "flex-start" }}>
       {' '}
       {' '}
       <div className="glow" style={{ width: "520px", height: "520px", right: "-200px", top: "460px", background: "var(--glow2)" }} />
       {' '}
       <AdminSidebarDetail active="#/admin/chips" overdue={v.badges?.overdue} chipsOff={v.badges?.chipsOff} />
       {' '}
-      <main style={{ position: "relative", flex: "999 1 560px", minWidth: "0", display: "flex", flexDirection: "column", gap: "20px" }}>
+      <main style={{ position: "relative", flex: "999 1 560px", minWidth: "0", display: "flex", flexDirection: "column", gap: "var(--s5)" }}>
         {' '}
-        <header style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "12px", minHeight: "52px" }}>
+        <header style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "var(--s3)", minHeight: "52px" }}>
           {' '}
           <div style={{ display: "flex", flexDirection: "column" }}>
             <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600" }}>
@@ -30,9 +30,9 @@ export function AdminChipsView(v: any) {
           {' '}
         </header>
         {' '}
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: "14px" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: "var(--s4)" }}>
           {' '}
-          <div className="g" style={{ borderRadius: "var(--r4)", padding: "18px", display: "flex", flexDirection: "column", gap: "6px" }}>
+          <div className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s5)", display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
             <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600" }}>
               {"Conectados"}
             </span>
@@ -41,7 +41,7 @@ export function AdminChipsView(v: any) {
             </span>
           </div>
           {' '}
-          <div className="g" style={{ borderRadius: "var(--r4)", padding: "18px", display: "flex", flexDirection: "column", gap: "6px" }}>
+          <div className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s5)", display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
             <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600" }}>
               {"Desconectados"}
             </span>
@@ -50,7 +50,7 @@ export function AdminChipsView(v: any) {
             </span>
           </div>
           {' '}
-          <div className="g" style={{ borderRadius: "var(--r4)", padding: "18px", display: "flex", flexDirection: "column", gap: "6px" }}>
+          <div className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s5)", display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
             <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600" }}>
               {"Mensagens por minuto"}
             </span>
@@ -59,7 +59,7 @@ export function AdminChipsView(v: any) {
             </span>
           </div>
           {' '}
-          <div className="g" style={{ borderRadius: "var(--r4)", padding: "18px", display: "flex", flexDirection: "column", gap: "6px" }}>
+          <div className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s5)", display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
             <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600" }}>
               {"Disponibilidade (30 d)"}
             </span>
@@ -70,9 +70,9 @@ export function AdminChipsView(v: any) {
           {' '}
         </div>
         {' '}
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "14px" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "var(--s4)" }}>
           {(v.servers as any[]).map((sv: any) => (
-            <div key={sv.name} className="g" style={{ borderRadius: "var(--r3)", padding: "16px", display: "flex", flexDirection: "column", gap: "8px" }}>
+            <div key={sv.name} className="g" style={{ borderRadius: "var(--r3)", padding: "var(--s4)", display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
               <span style={{ display: "flex", justifyContent: "space-between", fontSize: "var(--t3)", fontWeight: "800" }}>{sv.name}{' '}<span className="num" style={{ color: "var(--mu)", fontSize: "var(--t2)" }}>{`${sv.instances} instâncias`}</span></span>
               <span style={{ height: "6px", borderRadius: "var(--r0)", background: "var(--line)" }}><span style={{ display: "block", height: "6px", borderRadius: "var(--r0)", width: `${sv.cpu}%`, background: sv.cpu >= 80 ? "var(--or)" : "var(--ac)" }} /></span>
               <span style={{ fontSize: "var(--t2)", color: sv.cpu >= 80 ? "var(--or)" : "var(--mu)", fontWeight: "700" }}>{sv.cpu >= 80 ? `CPU ${sv.cpu}% · rebalancear` : `CPU ${sv.cpu}%`}</span>
@@ -81,20 +81,20 @@ export function AdminChipsView(v: any) {
           {' '}
         </div>
         {' '}
-        <section className="g" style={{ borderRadius: "var(--r4)", padding: "18px 8px 8px", display: "flex", flexDirection: "column", gap: "12px" }}>
+        <section className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s5) var(--s2) var(--s2)", display: "flex", flexDirection: "column", gap: "var(--s3)" }}>
           {' '}
-          <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "10px", padding: "0 12px" }}>
+          <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "var(--s3)", padding: "0 var(--s3)" }}>
             {' '}
             <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "800" }}>
               {"Instâncias"}
             </h2>
             {' '}
-            <div role="tablist" aria-label="Filtro" style={{ display: "flex", gap: "6px" }}>
+            <div role="tablist" aria-label="Filtro" style={{ display: "flex", gap: "var(--s2)" }}>
               {' '}
               {(v.filters as any[]).map((f: any, i7: number) => (
                 <React.Fragment key={i7}>
                   {' '}
-                  <button role="tab" aria-selected={f.on} onClick={f.pick} style={{ height: "34px", padding: "0 12px", borderRadius: "var(--r1)", border: "1px solid var(--gb)", cursor: "pointer", fontSize: "var(--t2)", fontWeight: "800", background: f.bg, color: f.fg }}>
+                  <button role="tab" aria-selected={f.on} onClick={f.pick} style={{ height: "34px", padding: "0 var(--s3)", borderRadius: "var(--r1)", border: "1px solid var(--gb)", cursor: "pointer", fontSize: "var(--t2)", fontWeight: "800", background: f.bg, color: f.fg }}>
                     {f.label}
                   </button>
                   {' '}
@@ -149,7 +149,7 @@ export function AdminChipsView(v: any) {
                         {r.srv}
                       </td>
                       <td>
-                        <span style={{ display: "flex", alignItems: "center", gap: "6px", fontWeight: "800", color: r.c }}>
+                        <span style={{ display: "flex", alignItems: "center", gap: "var(--s2)", fontWeight: "800", color: r.c }}>
                           <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: r.c }} />
                           {r.st}
                         </span>
@@ -163,11 +163,11 @@ export function AdminChipsView(v: any) {
                       <td>
                         {r.off ? (
                           <>
-                            <span style={{ display: "flex", gap: "6px" }}>
-                              <button onClick={r.fix} className="btn pri" style={{ height: "32px", padding: "0 12px", fontSize: "var(--t2)" }}>
+                            <span style={{ display: "flex", gap: "var(--s2)" }}>
+                              <button onClick={r.fix} className="btn pri" style={{ height: "32px", padding: "0 var(--s3)", fontSize: "var(--t2)" }}>
                                 {"Reconectar"}
                               </button>
-                              <button className="btn" onClick={r.notify} style={{ height: "32px", padding: "0 12px", fontSize: "var(--t2)" }}>
+                              <button className="btn" onClick={r.notify} style={{ height: "32px", padding: "0 var(--s3)", fontSize: "var(--t2)" }}>
                                 {"Avisar loja"}
                               </button>
                             </span>

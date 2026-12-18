@@ -8,9 +8,9 @@ export function OnbEstoqueView(v: any) {
       {' '}
       <div className="glow" style={{ width: "300px", height: "300px", left: "220px", top: "540px", background: "var(--glow2)" }} />
       {' '}
-      <main className="app-scroll" style={{ position: "absolute", inset: 0, overflowY: "auto", padding: "24px 24px 110px", display: "flex", flexDirection: "column", gap: "14px" }}>
+      <main className="app-scroll" style={{ position: "absolute", inset: 0, overflowY: "auto", padding: "var(--s6) var(--s6) 110px", display: "flex", flexDirection: "column", gap: "var(--s4)" }}>
         {' '}
-        <header style={{ display: "flex", alignItems: "center", gap: "12px", height: "44px" }}>
+        <header style={{ display: "flex", alignItems: "center", gap: "var(--s3)", height: "44px" }}>
           {' '}
           <a href="#/onboarding/ia" aria-label="Voltar" className="g" style={{ width: "44px", height: "44px", borderRadius: "var(--r2)", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--tx)" }}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -18,7 +18,7 @@ export function OnbEstoqueView(v: any) {
             </svg>
           </a>
           {' '}
-          <div style={{ flex: "1", display: "grid", gridTemplateColumns: "repeat(5, minmax(0, 1fr))", gap: "4px" }} aria-label="Etapa 5 de 5">
+          <div style={{ flex: "1", display: "grid", gridTemplateColumns: "repeat(5, minmax(0, 1fr))", gap: "var(--s1)" }} aria-label="Etapa 5 de 5">
             <span style={{ height: "4px", borderRadius: "var(--r0)", background: "var(--ac)" }} />
             <span style={{ height: "4px", borderRadius: "var(--r0)", background: "var(--ac)" }} />
             <span style={{ height: "4px", borderRadius: "var(--r0)", background: "var(--ac)" }} />
@@ -28,7 +28,7 @@ export function OnbEstoqueView(v: any) {
           {' '}
         </header>
         {' '}
-        <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
           {' '}
           <span style={{ fontSize: "var(--t2)", fontWeight: "800", color: "var(--act)", letterSpacing: ".06em" }}>
             {"ETAPA 5 DE 5"}
@@ -44,7 +44,7 @@ export function OnbEstoqueView(v: any) {
           {' '}
         </div>
         {' '}
-        <div role="radiogroup" aria-label="Como importar" style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "6px" }}>
+        <div role="radiogroup" aria-label="Como importar" style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "var(--s2)" }}>
           {' '}
           {(v.modes as any[]).map((m: any, i5: number) => (
             <React.Fragment key={i5}>
@@ -61,7 +61,7 @@ export function OnbEstoqueView(v: any) {
         {v.isCsv ? (
           <>
             {' '}
-            <section className="g" style={{ borderRadius: "var(--r3)", padding: "14px", display: "flex", alignItems: "center", gap: "12px" }}>
+            <section className="g" style={{ borderRadius: "var(--r3)", padding: "var(--s4)", display: "flex", alignItems: "center", gap: "var(--s3)" }}>
               {' '}
               <span style={{ flex: "none", width: "44px", height: "44px", borderRadius: "var(--r1)", background: "var(--acs)", color: "var(--act)", display: "flex", alignItems: "center", justifyContent: "center" }}>
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -80,13 +80,13 @@ export function OnbEstoqueView(v: any) {
                 </span>
               </span>
               {' '}
-              <button onClick={v.pickFile} style={{ height: "34px", padding: "0 10px", borderRadius: "var(--r1)", border: "1px solid var(--gb)", background: "var(--glass2)", color: "var(--tx)", fontSize: "var(--t2)", fontWeight: "800", cursor: "pointer" }}>
+              <button onClick={v.pickFile} style={{ height: "34px", padding: "0 var(--s3)", borderRadius: "var(--r1)", border: "1px solid var(--gb)", background: "var(--glass2)", color: "var(--tx)", fontSize: "var(--t2)", fontWeight: "800", cursor: "pointer" }}>
                 {v.hasFile ? "Trocar" : "Escolher"}
               </button>
               {' '}
             </section>
             {' '}
-            <section className="g" style={{ borderRadius: "var(--r3)", padding: "14px 16px", display: "flex", flexDirection: "column", gap: "8px" }}>
+            <section className="g" style={{ borderRadius: "var(--r3)", padding: "var(--s4) var(--s4)", display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
               {' '}
               <span style={{ fontSize: "var(--t1)", fontWeight: "800", color: "var(--mu)", letterSpacing: ".06em" }}>
                 {"COLUNAS RECONHECIDAS"}
@@ -106,7 +106,7 @@ export function OnbEstoqueView(v: any) {
         {v.isManual ? (
           <>
             {' '}
-            <section className="g" style={{ borderRadius: "var(--r3)", padding: "18px", display: "flex", flexDirection: "column", gap: "8px" }}>
+            <section className="g" style={{ borderRadius: "var(--r3)", padding: "var(--s5)", display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
               {' '}
               <span style={{ fontSize: "var(--t4)", fontWeight: "800" }}>
                 {"Cadastro manual"}
@@ -124,7 +124,7 @@ export function OnbEstoqueView(v: any) {
         {v.isSkip ? (
           <>
             {' '}
-            <section style={{ borderRadius: "var(--r3)", padding: "18px", display: "flex", flexDirection: "column", gap: "8px", background: "var(--ors)", border: "1px solid var(--gb)" }}>
+            <section style={{ borderRadius: "var(--r3)", padding: "var(--s5)", display: "flex", flexDirection: "column", gap: "var(--s2)", background: "var(--ors)", border: "1px solid var(--gb)" }}>
               {' '}
               <span style={{ fontSize: "var(--t4)", fontWeight: "800", color: "var(--or)" }}>
                 {"Sem estoque, a IA não confirma disponibilidade"}
@@ -139,7 +139,7 @@ export function OnbEstoqueView(v: any) {
           </>
         ) : null}
         {' '}
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px" }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "var(--s3)" }}>
           {' '}
           <span style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
             <span style={{ fontSize: "var(--t3)", fontWeight: "700" }}>

@@ -10,11 +10,11 @@ export function ClientesView(v: any) {
       {' '}
       <div className="glow" style={{ width: "280px", height: "280px", left: "-160px", top: "480px", background: "var(--glow2)" }} />
       {' '}
-      <main className="app-scroll" style={{ position: "absolute", inset: 0, overflowY: "auto", padding: "24px 20px 110px", display: "flex", flexDirection: "column", gap: "14px" }}>
+      <main className="app-scroll" style={{ position: "absolute", inset: 0, overflowY: "auto", padding: "var(--s6) var(--s5) 110px", display: "flex", flexDirection: "column", gap: "var(--s4)" }}>
         {' '}
         <header style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: "44px" }}>
           {' '}
-          <div style={{ display: "flex", alignItems: "baseline", gap: "8px" }}>
+          <div style={{ display: "flex", alignItems: "baseline", gap: "var(--s2)" }}>
             <h1 style={{ margin: "0", fontSize: "var(--t7)", fontWeight: "800", letterSpacing: "-.02em" }}>
               {"Clientes"}
             </h1>
@@ -33,7 +33,7 @@ export function ClientesView(v: any) {
           {' '}
         </header>
         {' '}
-        <label className="g" style={{ display: "flex", alignItems: "center", gap: "10px", height: "46px", padding: "0 14px", borderRadius: "var(--r2)", boxSizing: "border-box", color: "var(--mu)" }}>
+        <label className="g" style={{ display: "flex", alignItems: "center", gap: "var(--s3)", height: "46px", padding: "0 var(--s4)", borderRadius: "var(--r2)", boxSizing: "border-box", color: "var(--mu)" }}>
           {' '}
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7" />
@@ -48,12 +48,12 @@ export function ClientesView(v: any) {
           {' '}
         </label>
         {' '}
-        <div className="chips" role="tablist" aria-label="Segmentos" style={{ display: "flex", gap: "8px", overflowX: "auto", margin: "0 -20px", padding: "0 20px" }}>
+        <div className="chips" role="tablist" aria-label="Segmentos" style={{ display: "flex", gap: "var(--s2)", overflowX: "auto", margin: "0 -20px", padding: "0 var(--s5)" }}>
           {' '}
           {(v.segs as any[]).map((s: any, i5: number) => (
             <React.Fragment key={i5}>
               {' '}
-              <button role="tab" aria-selected={s.on} onClick={s.pick} style={{ flex: "none", height: "38px", padding: "0 12px", borderRadius: "var(--r1)", border: "1px solid var(--gb)", cursor: "pointer", fontSize: "var(--t3)", fontWeight: "700", background: s.bg, color: s.fg }}>
+              <button role="tab" aria-selected={s.on} onClick={s.pick} style={{ flex: "none", height: "38px", padding: "0 var(--s3)", borderRadius: "var(--r1)", border: "1px solid var(--gb)", cursor: "pointer", fontSize: "var(--t3)", fontWeight: "700", background: s.bg, color: s.fg }}>
                 {s.label}
               </button>
               {' '}
@@ -62,12 +62,12 @@ export function ClientesView(v: any) {
           {' '}
         </div>
         {' '}
-        <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
           {' '}
           {(v.items as any[]).map((c: any, i5: number) => (
             <React.Fragment key={i5}>
               {' '}
-              <a href={`#/clientes/${c.id}`} className="g" style={{ display: "flex", alignItems: "center", gap: "12px", padding: "12px", borderRadius: "var(--r3)", textDecoration: "none", color: "var(--tx)" }}>
+              <a href={`#/clientes/${c.id}`} className="g" style={{ display: "flex", alignItems: "center", gap: "var(--s3)", padding: "var(--s3)", borderRadius: "var(--r3)", textDecoration: "none", color: "var(--tx)" }}>
                 {' '}
                 <span style={{ flex: "none", width: "44px", height: "44px", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: "800", fontSize: "var(--t3)", background: c.avBg, color: c.avFg }}>
                   <Face src={c.avatar} initials={c.ini} />
@@ -83,8 +83,8 @@ export function ClientesView(v: any) {
                     {c.last}
                   </span>
                   {' '}
-                  <span style={{ display: "flex", gap: "6px" }}>
-                    <span style={{ fontSize: "var(--t1)", fontWeight: "700", padding: "2px 8px", borderRadius: "var(--rp)", background: c.tBg, color: c.tFg }}>
+                  <span style={{ display: "flex", gap: "var(--s2)" }}>
+                    <span style={{ fontSize: "var(--t1)", fontWeight: "700", padding: "2px var(--s2)", borderRadius: "var(--rp)", background: c.tBg, color: c.tFg }}>
                       {c.tag}
                     </span>
                   </span>

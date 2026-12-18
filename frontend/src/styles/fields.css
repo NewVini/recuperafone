@@ -17,7 +17,7 @@
 
 /* todos os campos de texto, número, data e hora, área de texto, select nativo e o Select próprio */
 .rf :is(input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=color],[type=hidden],[type=submit],[type=button],[type=image]),textarea,select,.ui-select):not([style*="background: transparent"]):not(.cv-input *):not(.cv-search *){
-  box-sizing:border-box;height:var(--f-h);min-height:0;padding:0 14px;
+  box-sizing:border-box;height:var(--f-h);min-height:0;padding:0 var(--s4);
   border:1px solid var(--f-bd);border-radius:var(--f-r);background:var(--f-bg);background-image:none;
   color:var(--f-tx);font:600 14px/1.25 Manrope,system-ui,sans-serif;letter-spacing:0;
   box-shadow:none;outline:none;
@@ -33,12 +33,12 @@
 .rf :is(input,textarea)::placeholder{color:var(--f-ph);font-weight:500;opacity:1}
 
 /* área de texto: altura pelo conteúdo (rows), com respiro (vence a altura fixa dos campos de uma linha) */
-.rf textarea:not([style*="background: transparent"]){height:auto!important;min-height:72px;padding:11px 14px!important;line-height:1.5!important;font-weight:500;resize:vertical}
+.rf textarea:not([style*="background: transparent"]){height:auto!important;min-height:72px;padding:var(--s3) var(--s4)!important;line-height:1.5!important;font-weight:500;resize:vertical}
 
 /* campos densos: admin, barras de filtro e blocos do fluxograma */
-.rf :is(.sa-in,.fb-in,.s-Admin .fld,.sel.sm,.fbd-q,.dense):not(textarea){--f-h:var(--f-h-dense);padding:0 12px;font-size:var(--t3)}
-.rf .fb-in:not(textarea){--f-h:36px;padding:0 10px;border-radius:var(--r1)}
-.rf textarea.fb-in,.rf textarea.sa-in{min-height:56px;font-size:var(--t3);padding:8px 10px!important}
+.rf :is(.sa-in,.fb-in,.s-Admin .fld,.sel.sm,.fbd-q,.dense):not(textarea){--f-h:var(--f-h-dense);padding:0 var(--s3);font-size:var(--t3)}
+.rf .fb-in:not(textarea){--f-h:36px;padding:0 var(--s3);border-radius:var(--r1)}
+.rf textarea.fb-in,.rf textarea.sa-in{min-height:56px;font-size:var(--t3);padding:var(--s2) var(--s3)!important}
 
 /* número: sem as setinhas (o teclado continua funcionando), alinhado como texto */
 .rf input[type=number]{-moz-appearance:textfield;appearance:textfield}
@@ -56,7 +56,7 @@
 .rf input:-webkit-autofill:focus{-webkit-box-shadow:0 0 0 1000px var(--f-bg) inset,0 0 0 3px var(--f-ring)}
 
 /* select nativo que sobrar: mesma seta do Select próprio e lista escura */
-.rf select:not([multiple]){appearance:none;-webkit-appearance:none;padding-right:38px;cursor:pointer;
+.rf select:not([multiple]){appearance:none;-webkit-appearance:none;padding-right:var(--s8);cursor:pointer;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%239AA5A0' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")!important;
   background-repeat:no-repeat!important;background-position:right 12px center!important}
 .rf select option{background:var(--ui-panel);color:var(--tx)}
@@ -69,17 +69,17 @@
 .rf :is(.cv-search,.cv-input):focus-within,.rf :has(> input[style*="background: transparent"]):focus-within{border-color:var(--f-focus)!important;box-shadow:0 0 0 3px var(--f-ring)}
 
 /* rótulos acima do campo: um só estilo */
-.rf label.f,.rf .aip label.f,.modal label.f{display:flex;flex-direction:column;gap:6px;font-size:12.5px;font-weight:700;color:var(--mu);min-width:0}
+.rf label.f,.rf .aip label.f,.modal label.f{display:flex;flex-direction:column;gap:var(--s2);font-size:12.5px;font-weight:700;color:var(--mu);min-width:0}
 
 /* ---------- Select próprio (.ui-select) ---------- */
-.rf .ui-select{display:inline-flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-width:0;padding-right:10px;text-align:left;cursor:pointer}
+.rf .ui-select{display:inline-flex;align-items:center;justify-content:space-between;gap:var(--s2);width:100%;min-width:0;padding-right:var(--s3);text-align:left;cursor:pointer}
 .rf .ui-select:disabled{cursor:not-allowed}
 .rf .ui-select .ui-sel-val{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rf .ui-select.empty .ui-sel-val{color:var(--f-ph);font-weight:500}
 .rf .ui-select .ui-sel-chev{flex:none;color:var(--mu);transition:transform .18s ease}
 .rf .ui-select.open .ui-sel-chev{transform:rotate(180deg);color:var(--tx)}
 /* o menu */
-.ui-menu{position:fixed;z-index:400;margin:0;padding:6px;list-style:none;overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;
+.ui-menu{position:fixed;z-index:400;margin:0;padding:var(--s2);list-style:none;overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;
   background:var(--ui-panel,#101512);border:1px solid var(--ui-border2,#2f3933);border-radius:var(--r2);
   box-shadow:0 18px 44px -12px rgba(0,0,0,.6),0 2px 6px rgba(0,0,0,.25);
   color:var(--tx,#F2F5F3);font:600 14px/1.25 Manrope,system-ui,sans-serif;
@@ -88,7 +88,7 @@
 @keyframes ui-menu-in{from{opacity:0;transform:translateY(-4px) scale(.98)}to{opacity:1;transform:none}}
 .ui-menu.up{animation-name:ui-menu-up}
 @keyframes ui-menu-up{from{opacity:0;transform:translateY(4px) scale(.98)}to{opacity:1;transform:none}}
-.ui-opt{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:40px;padding:8px 12px;border-radius:var(--r1);cursor:pointer;user-select:none}
+.ui-opt{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);min-height:40px;padding:var(--s2) var(--s3);border-radius:var(--r1);cursor:pointer;user-select:none}
 .ui-opt-t{flex:1;min-width:0;overflow-wrap:anywhere}
 .ui-opt.active{background:var(--ui-raise2,#1d241f)}
 .ui-opt.sel{color:var(--act,#2BD97C);font-weight:800}
@@ -123,7 +123,7 @@ html,body{background:#070908}
 body:has(.rf.claro){background:#E6EAE8}
 /* celular: logo da loja em linha (não ocupa meia tela) */
 @media (max-width:600px){
-  .rf .slc{flex-wrap:nowrap;align-items:flex-start;gap:14px;padding:16px}
+  .rf .slc{flex-wrap:nowrap;align-items:flex-start;gap:var(--s4);padding:var(--s4)}
   .rf .slc-prev{width:72px;height:72px}
   .rf .slc-tx p{font-size:12.5px}
 }
@@ -132,12 +132,12 @@ body:has(.rf.claro){background:#E6EAE8}
   .modal{width:calc(100vw - 24px)!important;max-width:none!important;max-height:calc(100dvh - 32px);overflow-y:auto;box-sizing:border-box}
 }
 
-.rf .ag-warn{margin:0;padding:10px 12px;border-radius:var(--r1);border:1px solid color-mix(in srgb,var(--or) 45%,transparent);background:color-mix(in srgb,var(--or) 10%,transparent);color:var(--tx);font-size:var(--t3);font-weight:600;line-height:1.45}
+.rf .ag-warn{margin:0;padding:var(--s3) var(--s3);border-radius:var(--r1);border:1px solid color-mix(in srgb,var(--or) 45%,transparent);background:color-mix(in srgb,var(--or) 10%,transparent);color:var(--tx);font-size:var(--t3);font-weight:600;line-height:1.45}
 
 /* ---------- gravar áudio na conversa (como no WhatsApp Web) ---------- */
 .rf .vr-mic{flex:none}
 .rf .vr-mob{flex:none;width:48px;height:48px;border-radius:var(--r2);border:0;background:var(--ac);color:var(--onac);display:flex;align-items:center;justify-content:center;cursor:pointer}
-.rf .vr-bar{position:absolute;inset:8px 12px;z-index:3;display:flex;align-items:center;gap:12px;padding:0 6px 0 8px;border-radius:var(--r2);background:var(--ui-raise,#161c18);border:1px solid var(--ui-border2,#2f3933)}
+.rf .vr-bar{position:absolute;inset:8px 12px;z-index:3;display:flex;align-items:center;gap:var(--s3);padding:0 var(--s2) 0 var(--s2);border-radius:var(--r2);background:var(--ui-raise,#161c18);border:1px solid var(--ui-border2,#2f3933)}
 .rf .vr-del,.rf .vr-send{flex:none;width:40px;height:40px;border-radius:var(--r1);border:0;display:grid;place-items:center;cursor:pointer}
 .rf .vr-del{background:transparent;color:var(--mu)}
 .rf .vr-del:hover{color:var(--rd);background:color-mix(in srgb,var(--rd) 12%,transparent)}
@@ -152,33 +152,33 @@ body:has(.rf.claro){background:#E6EAE8}
 @media (prefers-reduced-motion:reduce){.rf .vr-dot{animation:none}.rf .vr-wave i{transition:none}}
 
 /* ---------- tela Galeria de mídia ---------- */
-.rf .mg{display:flex;flex-direction:column;gap:16px}
-.rf .mg-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:26px 16px;border:1.5px dashed var(--ui-border2);border-radius:var(--r3);background:var(--ui-raise);text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
+.rf .mg{display:flex;flex-direction:column;gap:var(--s4)}
+.rf .mg-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s2);padding:var(--s6) var(--s4);border:1.5px dashed var(--ui-border2);border-radius:var(--r3);background:var(--ui-raise);text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
 .rf .mg-drop:hover,.rf .mg-drop.on,.rf .mg-drop:focus-within{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 7%,var(--ui-raise))}
 .rf .mg-drop b{font-size:var(--t4)}
 .rf .mg-drop span{font-size:12.5px;color:var(--mu);max-width:560px;line-height:1.45}
 .rf .mg-drop-ic{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--ui-raise2);color:var(--act)}
-.rf .mg-tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.rf .mg-tools{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3)}
 .rf .mg-tools input[type=search]{flex:1 1 240px;max-width:360px}
-.rf .mg-kinds{display:inline-flex;gap:4px;padding:3px;border-radius:var(--r1);border:1px solid var(--ui-border);background:var(--ui-raise)}
-.rf .mg-kind{height:30px;padding:0 12px;border:0;border-radius:var(--r1);background:transparent;color:var(--mu);font-size:12.5px;font-weight:800;cursor:pointer}
+.rf .mg-kinds{display:inline-flex;gap:var(--s1);padding:3px;border-radius:var(--r1);border:1px solid var(--ui-border);background:var(--ui-raise)}
+.rf .mg-kind{height:30px;padding:0 var(--s3);border:0;border-radius:var(--r1);background:transparent;color:var(--mu);font-size:12.5px;font-weight:800;cursor:pointer}
 .rf .mg-kind.on{background:var(--ui-raise2);color:var(--tx)}
 .rf .mg-kind:focus-visible{outline:2px solid var(--act);outline-offset:2px}
 .rf .mg-count{margin-left:auto;font-size:var(--t2);color:var(--mu)}
-.rf .mg-empty{margin:0;padding:24px 8px;text-align:center;color:var(--mu);font-size:13.5px}
-.rf .mg-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.rf .mg-empty{margin:0;padding:var(--s6) var(--s2);text-align:center;color:var(--mu);font-size:13.5px}
+.rf .mg-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:var(--s4)}
 .rf .mg-card{display:flex;flex-direction:column;border:1px solid var(--ui-border);border-radius:var(--r2);background:var(--ui-panel);overflow:hidden;min-width:0}
 .rf .mg-pv{aspect-ratio:16/10;background:#000;display:block}
 .rf .mg-pv .ml-pv{width:100%;height:100%;border-radius:0}
-.rf .mg-body{display:flex;flex-direction:column;gap:4px;padding:12px 14px 10px;min-width:0;flex:1}
+.rf .mg-body{display:flex;flex-direction:column;gap:var(--s1);padding:var(--s3) var(--s4) var(--s3);min-width:0;flex:1}
 .rf .mg-name{font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rf .mg-meta{font-size:11.5px;color:var(--mu)}
 .rf .mg-desc{font-size:12.5px;line-height:1.45;color:var(--tx);overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
-.rf .mg-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
-.rf .mg-tag{font-size:var(--t1);font-weight:800;padding:3px 8px;border-radius:var(--rp);background:var(--ui-raise2);color:var(--mu)}
+.rf .mg-tags{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s1)}
+.rf .mg-tag{font-size:var(--t1);font-weight:800;padding:3px var(--s2);border-radius:var(--rp);background:var(--ui-raise2);color:var(--mu)}
 .rf .mg-tag.on{color:var(--act)}
 .rf .mg-tag.flow{color:var(--bl)}
-.rf .mg-acts{display:flex;gap:8px;padding:0 14px 14px}
+.rf .mg-acts{display:flex;gap:var(--s2);padding:0 var(--s4) var(--s4)}
 .rf .mg-acts .rf-btn{flex:1;height:34px;font-size:12.5px}
 @media (max-width:600px){.rf .mg-grid{grid-template-columns:1fr}.rf .mg-count{margin-left:0}}
 

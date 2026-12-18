@@ -243,7 +243,7 @@ export function Messages({ items, web = false, convId, onChanged }: { items: any
       lastDay = m.day;
       out.push(web
         ? <span key={'d' + m.id} className="msg-day">{m.day}</span>
-        : <span key={'d' + m.id} className="g" style={{ alignSelf: 'center', fontSize: 'var(--t1)', fontWeight: '700', color: 'var(--mu)', padding: '4px 10px', borderRadius: 'var(--rp)' }}>{m.day}</span>);
+        : <span key={'d' + m.id} className="g" style={{ alignSelf: 'center', fontSize: 'var(--t1)', fontWeight: '700', color: 'var(--mu)', padding: 'var(--s1) var(--s3)', borderRadius: 'var(--rp)' }}>{m.day}</span>);
     } else if (m.direction === 'system' && !lastDay) lastDay = m.day;
 
     if (m.direction === 'in') {
@@ -253,7 +253,7 @@ export function Messages({ items, web = false, convId, onChanged }: { items: any
           <span className="msg-t">{m.time}</span>
         </div>
       ) : (
-        <div key={m.id} className="g" style={{ alignSelf: 'flex-start', maxWidth: '270px', padding: '10px 12px', borderRadius: 'var(--r3) var(--r3) var(--r3) var(--r0)', fontSize: 'var(--t3)', lineHeight: '20px', overflowWrap: 'anywhere' }}>
+        <div key={m.id} className="g" style={{ alignSelf: 'flex-start', maxWidth: '270px', padding: 'var(--s3) var(--s3)', borderRadius: 'var(--r3) var(--r3) var(--r3) var(--r0)', fontSize: 'var(--t3)', lineHeight: '20px', overflowWrap: 'anywhere' }}>
           <InBody m={m} ctx={ctx} />
           <span style={{ display: 'block', textAlign: 'right', fontSize: 'var(--t1)', color: 'var(--mu)', marginTop: '2px' }}>{m.chip ? <span className="msg-chip" title={`Recebida pelo ${m.chip}`}>via {m.chip} · </span> : null}{m.time}</span>
         </div>
@@ -268,14 +268,14 @@ export function Messages({ items, web = false, convId, onChanged }: { items: any
           <span className="msg-t"><DeleteButton m={m} ctx={ctx} />{who}{chipTag}{failed}{m.time}</span>
         </div>
       ) : (
-        <div key={m.id} style={{ alignSelf: 'flex-end', maxWidth: '280px', padding: '10px 12px', borderRadius: 'var(--r3) var(--r3) var(--r0) var(--r3)', fontSize: 'var(--t3)', lineHeight: '20px', background: 'var(--acs)', border: '1px solid var(--gb)', overflowWrap: 'anywhere' }}>
+        <div key={m.id} style={{ alignSelf: 'flex-end', maxWidth: '280px', padding: 'var(--s3) var(--s3)', borderRadius: 'var(--r3) var(--r3) var(--r0) var(--r3)', fontSize: 'var(--t3)', lineHeight: '20px', background: 'var(--acs)', border: '1px solid var(--gb)', overflowWrap: 'anywhere' }}>
           <OutBody m={m} ctx={ctx} />
-          <span style={{ display: 'flex', justifyContent: 'flex-end', gap: '6px', alignItems: 'center', marginTop: '2px', fontSize: 'var(--t1)', color: 'var(--mu)' }}><DeleteButton m={m} ctx={ctx} />{who}{failed}{m.time}</span>
+          <span style={{ display: 'flex', justifyContent: 'flex-end', gap: 'var(--s2)', alignItems: 'center', marginTop: '2px', fontSize: 'var(--t1)', color: 'var(--mu)' }}><DeleteButton m={m} ctx={ctx} />{who}{failed}{m.time}</span>
         </div>
       ));
     } else if (m.kind === 'sale') {
       out.push(
-        <span key={m.id} role="status" className={web ? 'msg-sale' : undefined} style={web ? undefined : { alignSelf: 'center', display: 'flex', alignItems: 'center', gap: '6px', fontSize: 'var(--t1)', fontWeight: '800', color: 'var(--onac)', background: 'var(--ac)', padding: '5px 10px', borderRadius: 'var(--rp)' }}>
+        <span key={m.id} role="status" className={web ? 'msg-sale' : undefined} style={web ? undefined : { alignSelf: 'center', display: 'flex', alignItems: 'center', gap: 'var(--s2)', fontSize: 'var(--t1)', fontWeight: '800', color: 'var(--onac)', background: 'var(--ac)', padding: 'var(--s1) var(--s3)', borderRadius: 'var(--rp)' }}>
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7" /></svg>
           {web ? `Pagamento confirmado · estoque atualizado (−${m.meta?.units ?? 0})` : m.text}
         </span>,
@@ -285,8 +285,8 @@ export function Messages({ items, web = false, convId, onChanged }: { items: any
       out.push(web
         ? <span key={m.id} className={`msg-sys${rec ? ' rec' : ''}`}>{m.text}</span>
         : rec
-          ? <span key={m.id} style={{ alignSelf: 'center', fontSize: 'var(--t1)', fontWeight: '700', color: 'var(--or)', background: 'var(--ors)', padding: '5px 10px', borderRadius: 'var(--rp)', textAlign: 'center' }}>{m.text}</span>
-          : <span key={m.id} style={{ alignSelf: 'center', fontSize: 'var(--t1)', fontWeight: '700', color: 'var(--mu)', background: 'var(--line)', padding: '5px 10px', borderRadius: 'var(--rp)', textAlign: 'center' }}>{m.text}</span>);
+          ? <span key={m.id} style={{ alignSelf: 'center', fontSize: 'var(--t1)', fontWeight: '700', color: 'var(--or)', background: 'var(--ors)', padding: 'var(--s1) var(--s3)', borderRadius: 'var(--rp)', textAlign: 'center' }}>{m.text}</span>
+          : <span key={m.id} style={{ alignSelf: 'center', fontSize: 'var(--t1)', fontWeight: '700', color: 'var(--mu)', background: 'var(--line)', padding: 'var(--s1) var(--s3)', borderRadius: 'var(--rp)', textAlign: 'center' }}>{m.text}</span>);
     }
   }
   return <>{out}</>;

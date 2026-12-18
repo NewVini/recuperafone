@@ -11,11 +11,11 @@ export function MainView(v: any) {
       {' '}
       <div className="glow" style={{ width: "300px", height: "300px", left: "230px", top: "380px", background: "var(--glow2)" }} />
       {' '}
-      <main className="app-scroll" style={{ position: "absolute", inset: 0, overflowY: "auto", padding: "24px 20px 110px", display: "flex", flexDirection: "column", gap: "14px" }}>
+      <main className="app-scroll" style={{ position: "absolute", inset: 0, overflowY: "auto", padding: "var(--s6) var(--s5) 110px", display: "flex", flexDirection: "column", gap: "var(--s4)" }}>
         {' '}
         <header style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: "44px" }}>
           {' '}
-          <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "var(--s3)" }}>
             {' '}
             <StoreLogo height={44} compact />
             {' '}
@@ -33,7 +33,7 @@ export function MainView(v: any) {
             {' '}
           </div>
           {' '}
-          <div style={{ display: "flex", gap: "8px" }}>
+          <div style={{ display: "flex", gap: "var(--s2)" }}>
             {' '}
             <NotificationBell className="ntf-mob" placement="left" />
             {' '}
@@ -45,14 +45,14 @@ export function MainView(v: any) {
           {' '}
         </header>
         {' '}
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "10px" }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "var(--s3)" }}>
           {' '}
-          <div className="g" role="group" aria-label="Período" style={{ display: "flex", padding: "4px", borderRadius: "var(--r2)", gap: "2px" }}>
+          <div className="g" role="group" aria-label="Período" style={{ display: "flex", padding: "var(--s1)", borderRadius: "var(--r2)", gap: "2px" }}>
             {' '}
             {(v.periods as any[]).map((p: any, i6: number) => (
               <React.Fragment key={i6}>
                 {' '}
-                <button onClick={p.pick} aria-pressed={p.on} style={{ border: "0", cursor: "pointer", height: "34px", padding: "0 14px", borderRadius: "var(--r1)", fontSize: "var(--t3)", fontWeight: "700", background: p.bg, color: p.fg }}>
+                <button onClick={p.pick} aria-pressed={p.on} style={{ border: "0", cursor: "pointer", height: "34px", padding: "0 var(--s4)", borderRadius: "var(--r1)", fontSize: "var(--t3)", fontWeight: "700", background: p.bg, color: p.fg }}>
                   {p.label}
                 </button>
                 {' '}
@@ -61,7 +61,7 @@ export function MainView(v: any) {
             {' '}
           </div>
           {' '}
-          <a href="#/assinatura" className="g" style={{ height: "42px", padding: "0 12px", borderRadius: "var(--r2)", display: "flex", flexDirection: "column", justifyContent: "center", textDecoration: "none", color: "var(--tx)", fontSize: "var(--t1)", fontWeight: "600" }}>
+          <a href="#/assinatura" className="g" style={{ height: "42px", padding: "0 var(--s3)", borderRadius: "var(--r2)", display: "flex", flexDirection: "column", justifyContent: "center", textDecoration: "none", color: "var(--tx)", fontSize: "var(--t1)", fontWeight: "600" }}>
             <span style={{ color: "var(--mu)" }}>
               {"Leads do mês"}
             </span>
@@ -72,7 +72,7 @@ export function MainView(v: any) {
           {' '}
         </div>
         {' '}
-        <section className="g" style={{ borderRadius: "var(--r4)", padding: "18px", display: "flex", flexDirection: "column", gap: "6px", height: "132px", boxSizing: "border-box" }}>
+        <section className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s5)", display: "flex", flexDirection: "column", gap: "var(--s2)", height: "132px", boxSizing: "border-box" }}>
           {' '}
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             {' '}
@@ -80,7 +80,7 @@ export function MainView(v: any) {
               {"Receita recuperada"}
             </span>
             {' '}
-            <span style={{ fontSize: "var(--t2)", fontWeight: "800", color: "var(--act)", background: "var(--acs)", padding: "4px 8px", borderRadius: "var(--rp)" }}>
+            <span style={{ fontSize: "var(--t2)", fontWeight: "800", color: "var(--act)", background: "var(--acs)", padding: "var(--s1) var(--s2)", borderRadius: "var(--rp)" }}>
               {v.d.delta}
             </span>
             {' '}
@@ -96,9 +96,9 @@ export function MainView(v: any) {
           {' '}
         </section>
         {' '}
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "10px" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "var(--s3)" }}>
           {' '}
-          <div className="g" style={{ borderRadius: "var(--r3)", padding: "14px", height: "88px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+          <div className="g" style={{ borderRadius: "var(--r3)", padding: "var(--s4)", height: "88px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
             {' '}
             <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "600" }}>
               {"Mensagens recebidas"}
@@ -110,7 +110,7 @@ export function MainView(v: any) {
             {' '}
           </div>
           {' '}
-          <div className="g" style={{ borderRadius: "var(--r3)", padding: "14px", height: "88px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+          <div className="g" style={{ borderRadius: "var(--r3)", padding: "var(--s4)", height: "88px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
             {' '}
             <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "600" }}>
               {"Conversas recuperadas"}
@@ -122,7 +122,7 @@ export function MainView(v: any) {
             {' '}
           </div>
           {' '}
-          <div className="g" style={{ borderRadius: "var(--r3)", padding: "14px", height: "88px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+          <div className="g" style={{ borderRadius: "var(--r3)", padding: "var(--s4)", height: "88px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
             {' '}
             <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "600" }}>
               {"Vendas recuperadas"}
@@ -134,7 +134,7 @@ export function MainView(v: any) {
             {' '}
           </div>
           {' '}
-          <div className="g" style={{ borderRadius: "var(--r3)", padding: "14px", height: "88px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+          <div className="g" style={{ borderRadius: "var(--r3)", padding: "var(--s4)", height: "88px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
             {' '}
             <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "600" }}>
               {"Taxa de recuperação"}
@@ -148,7 +148,7 @@ export function MainView(v: any) {
           {' '}
         </div>
         {' '}
-        <section className="g" style={{ borderRadius: "var(--r4)", padding: "16px 18px", display: "flex", flexDirection: "column", gap: "10px" }}>
+        <section className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s4) var(--s5)", display: "flex", flexDirection: "column", gap: "var(--s3)" }}>
           {' '}
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             {' '}
@@ -162,7 +162,7 @@ export function MainView(v: any) {
             {' '}
           </div>
           {' '}
-          <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: "var(--s1)" }}>
             {' '}
             <div style={{ display: "flex", justifyContent: "space-between", fontSize: "var(--t2)" }}>
               <span style={{ color: "var(--mu)", fontWeight: "600" }}>
@@ -179,7 +179,7 @@ export function MainView(v: any) {
             {' '}
           </div>
           {' '}
-          <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: "var(--s1)" }}>
             {' '}
             <div style={{ display: "flex", justifyContent: "space-between", fontSize: "var(--t2)" }}>
               <span style={{ color: "var(--mu)", fontWeight: "600" }}>
@@ -196,7 +196,7 @@ export function MainView(v: any) {
             {' '}
           </div>
           {' '}
-          <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: "var(--s1)" }}>
             {' '}
             <div style={{ display: "flex", justifyContent: "space-between", fontSize: "var(--t2)" }}>
               <span style={{ color: "var(--mu)", fontWeight: "600" }}>

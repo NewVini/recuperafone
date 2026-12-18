@@ -4,15 +4,15 @@ import { WebSidebar } from '../components/WebSidebar';
 
 export function WebAssinaturaView(v: any) {
   return (
-    <div className={`rf s-Web-Assinatura ${v.tema}`} style={{ position: "relative", minHeight: "100vh", overflow: "hidden", boxSizing: "border-box", padding: "20px", display: "flex", flexWrap: "wrap", gap: "20px", alignItems: "flex-start" }}>
+    <div className={`rf s-Web-Assinatura ${v.tema}`} style={{ position: "relative", minHeight: "100vh", overflow: "hidden", boxSizing: "border-box", padding: "var(--s5)", display: "flex", flexWrap: "wrap", gap: "var(--s5)", alignItems: "flex-start" }}>
       {' '}
       {' '}
       <div className="glow" style={{ width: "520px", height: "520px", right: "-200px", top: "460px", background: "var(--glow2)" }} />
       {' '}
       <WebSidebar active="assinatura" />
       {' '}
-      <main style={{ position: "relative", flex: "999 1 560px", minWidth: "0", display: "flex", flexDirection: "column", gap: "20px" }}>
-        <header style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "12px", minHeight: "52px" }}>
+      <main style={{ position: "relative", flex: "999 1 560px", minWidth: "0", display: "flex", flexDirection: "column", gap: "var(--s5)" }}>
+        <header style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "var(--s3)", minHeight: "52px" }}>
           {' '}
           <div style={{ display: "flex", flexDirection: "column" }}>
             <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600" }}>
@@ -26,11 +26,11 @@ export function WebAssinaturaView(v: any) {
         </header>
         {v.billingPanel}
         {' '}
-        <div style={{ display: "flex", flexWrap: "wrap", gap: "14px" }}>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--s4)" }}>
           {' '}
-          <section className="g" style={{ flex: "2 1 460px", minWidth: "0", borderRadius: "var(--r4)", padding: "22px", display: "flex", flexDirection: "column", gap: "12px" }}>
+          <section className="g" style={{ flex: "2 1 460px", minWidth: "0", borderRadius: "var(--r4)", padding: "var(--s6)", display: "flex", flexDirection: "column", gap: "var(--s3)" }}>
             {' '}
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "8px" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "var(--s2)" }}>
               <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "700" }}>
                 {`Uso de ${v.s.usage.monthName} · Plano ${v.s.plan.name}`}
               </span>
@@ -39,7 +39,7 @@ export function WebAssinaturaView(v: any) {
               </span>
             </div>
             {' '}
-            <div style={{ display: "flex", alignItems: "baseline", gap: "8px" }}>
+            <div style={{ display: "flex", alignItems: "baseline", gap: "var(--s2)" }}>
               <span className="num" style={{ fontSize: "44px", fontWeight: "800" }}>
                 {v.s.usage.usedLabel}
               </span>
@@ -67,18 +67,18 @@ export function WebAssinaturaView(v: any) {
             {' '}
           </section>
           {' '}
-          <section className="g" style={{ flex: "1 1 280px", minWidth: "0", borderRadius: "var(--r4)", padding: "22px", display: "flex", flexDirection: "column", gap: "12px" }}>
+          <section className="g" style={{ flex: "1 1 280px", minWidth: "0", borderRadius: "var(--r4)", padding: "var(--s6)", display: "flex", flexDirection: "column", gap: "var(--s3)" }}>
             {' '}
             <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "800" }}>
               {"Se passar do limite"}
             </h2>
             {' '}
-            <div role="radiogroup" aria-label="Política de excedente" style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+            <div role="radiogroup" aria-label="Política de excedente" style={{ display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
               {' '}
               {(v.pols as any[]).map((p: any, i7: number) => (
                 <React.Fragment key={i7}>
                   {' '}
-                  <button role="radio" aria-checked={p.on} onClick={p.pick} style={{ display: "flex", gap: "10px", alignItems: "flex-start", padding: "12px", borderRadius: "var(--r2)", border: `1px solid ${p.border}`, background: p.bg, color: "var(--tx)", textAlign: "left", cursor: "pointer" }}>
+                  <button role="radio" aria-checked={p.on} onClick={p.pick} style={{ display: "flex", gap: "var(--s3)", alignItems: "flex-start", padding: "var(--s3)", borderRadius: "var(--r2)", border: `1px solid ${p.border}`, background: p.bg, color: "var(--tx)", textAlign: "left", cursor: "pointer" }}>
                     <span style={{ flex: "none", marginTop: "2px", width: "16px", height: "16px", borderRadius: "50%", border: `2px solid ${p.border}`, boxSizing: "border-box", background: p.dot }} />
                     <span style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
                       <span style={{ fontSize: "var(--t3)", fontWeight: "800" }}>
@@ -99,12 +99,12 @@ export function WebAssinaturaView(v: any) {
           {' '}
         </div>
         {' '}
-        <div role="radiogroup" aria-label="Planos" style={{ display: v.legacy ? "grid" : "none", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "14px" }}>
+        <div role="radiogroup" aria-label="Planos" style={{ display: v.legacy ? "grid" : "none", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "var(--s4)" }}>
           {' '}
           {(v.plans as any[]).map((p: any, i5: number) => (
             <React.Fragment key={i5}>
               {' '}
-              <button role="radio" aria-checked={p.on} onClick={p.pick} className="g" style={{ borderRadius: "var(--r4)", padding: "20px", display: "flex", flexDirection: "column", gap: "10px", textAlign: "left", color: "var(--tx)", cursor: "pointer", outline: p.ring, outlineOffset: "-2px" }}>
+              <button role="radio" aria-checked={p.on} onClick={p.pick} className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s5)", display: "flex", flexDirection: "column", gap: "var(--s3)", textAlign: "left", color: "var(--tx)", cursor: "pointer", outline: p.ring, outlineOffset: "-2px" }}>
                 {' '}
                 <span style={{ display: "flex", justifyContent: "space-between", alignItems: "center", width: "100%" }}>
                   <span style={{ fontSize: "var(--t5)", fontWeight: "800" }}>
@@ -141,15 +141,15 @@ export function WebAssinaturaView(v: any) {
           {' '}
         </div>
         {' '}
-        <div style={{ display: "flex", flexWrap: "wrap", gap: "14px", alignItems: "flex-start" }}>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--s4)", alignItems: "flex-start" }}>
           {' '}
-          <section className="g" style={{ flex: "1 1 300px", minWidth: "0", borderRadius: "var(--r4)", padding: "22px", display: v.legacy ? "flex" : "none", flexDirection: "column", gap: "12px" }}>
+          <section className="g" style={{ flex: "1 1 300px", minWidth: "0", borderRadius: "var(--r4)", padding: "var(--s6)", display: v.legacy ? "flex" : "none", flexDirection: "column", gap: "var(--s3)" }}>
             {' '}
             <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "800" }}>
               {"Forma de pagamento"}
             </h2>
             {' '}
-            <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "var(--s3)" }}>
               <span style={{ width: "48px", height: "32px", borderRadius: "var(--r0)", background: "var(--line)", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--mu)" }}>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
                   <rect x="2" y="5" width="20" height="14" rx="2" />
@@ -175,9 +175,9 @@ export function WebAssinaturaView(v: any) {
             {' '}
           </section>
           {' '}
-          <section className="g" style={{ flex: "2 1 460px", minWidth: "0", borderRadius: "var(--r4)", padding: "18px 8px 8px", display: "flex", flexDirection: "column", gap: "10px" }}>
+          <section className="g" style={{ flex: "2 1 460px", minWidth: "0", borderRadius: "var(--r4)", padding: "var(--s5) var(--s2) var(--s2)", display: "flex", flexDirection: "column", gap: "var(--s3)" }}>
             {' '}
-            <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "800", padding: "0 12px" }}>
+            <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "800", padding: "0 var(--s3)" }}>
               {"Faturas"}
             </h2>
             {' '}

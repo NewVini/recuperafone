@@ -4,25 +4,25 @@ import { BrandLogo } from '../components/Brand';
 
 export function WebOnboardingView(v: any) {
   return (
-    <div className={`rf s-Web-Onboarding ${v.tema}`} style={{ position: "relative", minHeight: "100vh", overflow: "hidden", boxSizing: "border-box", padding: "20px", display: "flex", flexWrap: "wrap", gap: "20px", alignItems: "stretch" }}>
+    <div className={`rf s-Web-Onboarding ${v.tema}`} style={{ position: "relative", minHeight: "100vh", overflow: "hidden", boxSizing: "border-box", padding: "var(--s5)", display: "flex", flexWrap: "wrap", gap: "var(--s5)", alignItems: "stretch" }}>
       {' '}
       {' '}
       <div className="glow" style={{ width: "520px", height: "520px", right: "-200px", bottom: "-200px", background: "var(--glow2)" }} />
       {' '}
-      <aside className="g" style={{ position: "relative", flex: "1 1 260px", maxWidth: "320px", borderRadius: "28px", padding: "28px 20px", display: "flex", flexDirection: "column", gap: "24px", boxSizing: "border-box" }}>
+      <aside className="g" style={{ position: "relative", flex: "1 1 260px", maxWidth: "320px", borderRadius: "28px", padding: "var(--s7) var(--s5)", display: "flex", flexDirection: "column", gap: "var(--s6)", boxSizing: "border-box" }}>
         {' '}
-        <div style={{ display: "flex", alignItems: "center", gap: "10px", padding: "0 4px" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "var(--s3)", padding: "0 var(--s1)" }}>
           {' '}
           <BrandLogo height={56} />
           {' '}
         </div>
         {' '}
-        <nav aria-label="Etapas" style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
+        <nav aria-label="Etapas" style={{ display: "flex", flexDirection: "column", gap: "var(--s1)" }}>
           {' '}
           {(v.steps as any[]).map((s: any, i5: number) => (
             <React.Fragment key={i5}>
               {' '}
-              <button onClick={s.go} aria-current={s.cur} style={{ display: "flex", alignItems: "center", gap: "12px", padding: "10px", borderRadius: "var(--r2)", border: "0", background: s.bg, color: "var(--tx)", cursor: "pointer", textAlign: "left" }}>
+              <button onClick={s.go} aria-current={s.cur} style={{ display: "flex", alignItems: "center", gap: "var(--s3)", padding: "var(--s3)", borderRadius: "var(--r2)", border: "0", background: s.bg, color: "var(--tx)", cursor: "pointer", textAlign: "left" }}>
                 {' '}
                 <span style={{ flex: "none", width: "32px", height: "32px", borderRadius: "var(--r1)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "var(--t3)", fontWeight: "800", background: s.dotBg, color: s.dotFg }}>
                   {s.mark}
@@ -44,15 +44,15 @@ export function WebOnboardingView(v: any) {
           {' '}
         </nav>
         {' '}
-        <div style={{ marginTop: "auto", padding: "14px", borderRadius: "var(--r2)", background: "var(--line)", fontSize: "var(--t3)", lineHeight: "19px", color: "var(--mu)" }}>
+        <div style={{ marginTop: "auto", padding: "var(--s4)", borderRadius: "var(--r2)", background: "var(--line)", fontSize: "var(--t3)", lineHeight: "19px", color: "var(--mu)" }}>
           {"Precisa de ajuda? Nossa equipe configura com você por vídeo, sem custo."}
         </div>
         {' '}
       </aside>
       {' '}
-      <section className="g" style={{ position: "relative", flex: "999 1 560px", minWidth: "0", borderRadius: "28px", padding: "36px", display: "flex", flexDirection: "column", gap: "24px", boxSizing: "border-box", minHeight: "820px" }}>
+      <section className="g" style={{ position: "relative", flex: "999 1 560px", minWidth: "0", borderRadius: "28px", padding: "var(--s8)", display: "flex", flexDirection: "column", gap: "var(--s6)", boxSizing: "border-box", minHeight: "820px" }}>
         {' '}
-        <div style={{ display: "flex", flexDirection: "column", gap: "8px", maxWidth: "720px" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: "var(--s2)", maxWidth: "720px" }}>
           {' '}
           <span style={{ fontSize: "var(--t2)", fontWeight: "800", color: "var(--act)", letterSpacing: ".06em" }}>
             {v.kicker}
@@ -71,12 +71,12 @@ export function WebOnboardingView(v: any) {
         {v.is2 ? (
           <>
             {' '}
-            <div role="radiogroup" aria-label="Planos" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "14px" }}>
+            <div role="radiogroup" aria-label="Planos" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "var(--s4)" }}>
               {' '}
               {(v.plans as any[]).map((p: any, i7: number) => (
                 <React.Fragment key={i7}>
                   {' '}
-                  <button role="radio" aria-checked={p.on} onClick={p.pick} style={{ borderRadius: "var(--r4)", padding: "22px", display: "flex", flexDirection: "column", gap: "10px", textAlign: "left", color: "var(--tx)", cursor: "pointer", background: "var(--glass2)", border: `2px solid ${p.border}` }}>
+                  <button role="radio" aria-checked={p.on} onClick={p.pick} style={{ borderRadius: "var(--r4)", padding: "var(--s6)", display: "flex", flexDirection: "column", gap: "var(--s3)", textAlign: "left", color: "var(--tx)", cursor: "pointer", background: "var(--glass2)", border: `2px solid ${p.border}` }}>
                     {' '}
                     <span style={{ display: "flex", justifyContent: "space-between", width: "100%", alignItems: "center" }}>
                       <span style={{ fontSize: "var(--t5)", fontWeight: "800" }}>
@@ -119,12 +119,12 @@ export function WebOnboardingView(v: any) {
         {v.is3 ? (
           <>
             {' '}
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "32px", alignItems: "center" }}>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--s7)", alignItems: "center" }}>
               {' '}
               {v.waiting ? (
                 <>
                   {' '}
-                  <div style={{ flex: "none", width: "260px", height: "260px", borderRadius: "var(--r4)", background: "#FFFFFF", padding: "14px", boxSizing: "border-box" }}>
+                  <div style={{ flex: "none", width: "260px", height: "260px", borderRadius: "var(--r4)", background: "#FFFFFF", padding: "var(--s4)", boxSizing: "border-box" }}>
                     {v.qrImg ? <img src={v.qrImg} alt="QR code para conectar o WhatsApp" width={232} height={232} style={{ display: "block", imageRendering: "pixelated" }} /> : <span role="status" style={{ display: "flex", width: 232, height: 232, alignItems: "center", justifyContent: "center", color: "#4A5450", fontSize: 13, fontWeight: 700 }}>{v.qrErr || "Gerando QR code…"}</span>}
                   </div>
                   {' '}
@@ -134,7 +134,7 @@ export function WebOnboardingView(v: any) {
               {v.connected ? (
                 <>
                   {' '}
-                  <div style={{ flex: "none", width: "260px", height: "260px", borderRadius: "var(--r4)", background: "var(--acs)", border: "1px solid var(--ac)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "10px", textAlign: "center" }}>
+                  <div style={{ flex: "none", width: "260px", height: "260px", borderRadius: "var(--r4)", background: "var(--acs)", border: "1px solid var(--ac)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "var(--s3)", textAlign: "center" }}>
                     <span style={{ width: "76px", height: "76px", borderRadius: "50%", background: "var(--ac)", color: "var(--onac)", display: "flex", alignItems: "center", justifyContent: "center" }}>
                       <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <path d="M5 12l5 5L20 7" />
@@ -151,25 +151,25 @@ export function WebOnboardingView(v: any) {
                 </>
               ) : null}
               {' '}
-              <div style={{ flex: "1 1 300px", display: "flex", flexDirection: "column", gap: "14px" }}>
+              <div style={{ flex: "1 1 300px", display: "flex", flexDirection: "column", gap: "var(--s4)" }}>
                 {' '}
-                <ol style={{ margin: "0", padding: "0", listStyle: "none", display: "flex", flexDirection: "column", gap: "12px", fontSize: "var(--t4)", lineHeight: "22px" }}>
+                <ol style={{ margin: "0", padding: "0", listStyle: "none", display: "flex", flexDirection: "column", gap: "var(--s3)", fontSize: "var(--t4)", lineHeight: "22px" }}>
                   {' '}
-                  <li style={{ display: "flex", gap: "12px" }}>
+                  <li style={{ display: "flex", gap: "var(--s3)" }}>
                     <span style={{ flex: "none", width: "26px", height: "26px", borderRadius: "var(--r0)", background: "var(--acs)", color: "var(--act)", fontSize: "var(--t2)", fontWeight: "800", display: "flex", alignItems: "center", justifyContent: "center" }}>
                       {"1"}
                     </span>
                     {"Abra o WhatsApp no celular do chip da loja"}
                   </li>
                   {' '}
-                  <li style={{ display: "flex", gap: "12px" }}>
+                  <li style={{ display: "flex", gap: "var(--s3)" }}>
                     <span style={{ flex: "none", width: "26px", height: "26px", borderRadius: "var(--r0)", background: "var(--acs)", color: "var(--act)", fontSize: "var(--t2)", fontWeight: "800", display: "flex", alignItems: "center", justifyContent: "center" }}>
                       {"2"}
                     </span>
                     {"Toque em Aparelhos conectados › Conectar aparelho"}
                   </li>
                   {' '}
-                  <li style={{ display: "flex", gap: "12px" }}>
+                  <li style={{ display: "flex", gap: "var(--s3)" }}>
                     <span style={{ flex: "none", width: "26px", height: "26px", borderRadius: "var(--r0)", background: "var(--acs)", color: "var(--act)", fontSize: "var(--t2)", fontWeight: "800", display: "flex", alignItems: "center", justifyContent: "center" }}>
                       {"3"}
                     </span>
@@ -204,25 +204,25 @@ export function WebOnboardingView(v: any) {
         {v.is4 ? (
           <>
             {' '}
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "24px", alignItems: "flex-start" }}>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--s6)", alignItems: "flex-start" }}>
               {' '}
-              <div style={{ flex: "1 1 360px", display: "flex", flexDirection: "column", gap: "14px" }}>
+              <div style={{ flex: "1 1 360px", display: "flex", flexDirection: "column", gap: "var(--s4)" }}>
                 {' '}
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "12px" }}>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "var(--s3)" }}>
                   {' '}
-                  <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "var(--t3)", fontWeight: "700", color: "var(--mu)" }}>
+                  <label style={{ display: "flex", flexDirection: "column", gap: "var(--s2)", fontSize: "var(--t3)", fontWeight: "700", color: "var(--mu)" }}>
                     {"Nome do assistente"}
                     <input className="fld" value={v.name} onChange={(e: any) => v.setName(e.target.value)} />
                   </label>
                   {' '}
-                  <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "var(--t3)", fontWeight: "700", color: "var(--mu)" }}>
+                  <label style={{ display: "flex", flexDirection: "column", gap: "var(--s2)", fontSize: "var(--t3)", fontWeight: "700", color: "var(--mu)" }}>
                     {"Desconto máximo"}
                     <input className="fld" value={v.discount} onChange={(e: any) => v.setDiscount(e.target.value)} />
                   </label>
                   {' '}
                 </div>
                 {' '}
-                <div role="radiogroup" aria-label="Tom de voz" style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "8px" }}>
+                <div role="radiogroup" aria-label="Tom de voz" style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "var(--s2)" }}>
                   {' '}
                   {(v.tons as any[]).map((t: any, i9: number) => (
                     <React.Fragment key={i9}>
@@ -236,24 +236,24 @@ export function WebOnboardingView(v: any) {
                   {' '}
                 </div>
                 {' '}
-                <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "var(--t3)", fontWeight: "700", color: "var(--mu)" }}>
+                <label style={{ display: "flex", flexDirection: "column", gap: "var(--s2)", fontSize: "var(--t3)", fontWeight: "700", color: "var(--mu)" }}>
                   {"O que a IA precisa saber"}
                   <textarea className="fld" rows={5} value={v.context} onChange={(e: any) => v.setContext(e.target.value)} />
                 </label>
                 {' '}
               </div>
               {' '}
-              <div style={{ flex: "1 1 300px", borderRadius: "var(--r4)", padding: "18px", background: "var(--glass2)", border: "1px solid var(--gb)", display: "flex", flexDirection: "column", gap: "10px" }}>
+              <div style={{ flex: "1 1 300px", borderRadius: "var(--r4)", padding: "var(--s5)", background: "var(--glass2)", border: "1px solid var(--gb)", display: "flex", flexDirection: "column", gap: "var(--s3)" }}>
                 {' '}
                 <span style={{ fontSize: "var(--t1)", fontWeight: "800", color: "var(--mu)", letterSpacing: ".06em" }}>
                   {"PRÉVIA"}
                 </span>
                 {' '}
-                <div style={{ alignSelf: "flex-start", maxWidth: "85%", padding: "10px 12px", borderRadius: "var(--r2) var(--r2) var(--r2) var(--r0)", fontSize: "var(--t3)", lineHeight: "20px", background: "var(--line)" }}>
+                <div style={{ alignSelf: "flex-start", maxWidth: "85%", padding: "var(--s3) var(--s3)", borderRadius: "var(--r2) var(--r2) var(--r2) var(--r0)", fontSize: "var(--t3)", lineHeight: "20px", background: "var(--line)" }}>
                   {"Oi, tem o Runner Pro no 38?"}
                 </div>
                 {' '}
-                <div style={{ alignSelf: "flex-end", maxWidth: "90%", padding: "10px 12px", borderRadius: "var(--r2) var(--r2) var(--r0) var(--r2)", fontSize: "var(--t3)", lineHeight: "20px", background: "var(--acs)", border: "1px solid var(--gb)" }}>
+                <div style={{ alignSelf: "flex-end", maxWidth: "90%", padding: "var(--s3) var(--s3)", borderRadius: "var(--r2) var(--r2) var(--r0) var(--r2)", fontSize: "var(--t3)", lineHeight: "20px", background: "var(--acs)", border: "1px solid var(--gb)" }}>
                   {v.preview}
                 </div>
                 {' '}
@@ -267,9 +267,9 @@ export function WebOnboardingView(v: any) {
         {v.is5 ? (
           <>
             {' '}
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "20px", alignItems: "stretch" }}>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--s5)", alignItems: "stretch" }}>
               {' '}
-              <div style={{ flex: "1 1 320px", borderRadius: "var(--r4)", border: "2px dashed var(--gb)", padding: "28px", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "10px", textAlign: "center" }}>
+              <div style={{ flex: "1 1 320px", borderRadius: "var(--r4)", border: "2px dashed var(--gb)", padding: "var(--s7)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "var(--s3)", textAlign: "center" }}>
                 {' '}
                 <span style={{ width: "56px", height: "56px", borderRadius: "var(--r2)", background: "var(--acs)", color: "var(--act)", display: "flex", alignItems: "center", justifyContent: "center" }}>
                   <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -293,7 +293,7 @@ export function WebOnboardingView(v: any) {
                 {' '}
               </div>
               {' '}
-              <div style={{ flex: "1 1 320px", borderRadius: "var(--r4)", padding: "18px", background: "var(--glass2)", border: "1px solid var(--gb)", display: "flex", flexDirection: "column", gap: "10px" }}>
+              <div style={{ flex: "1 1 320px", borderRadius: "var(--r4)", padding: "var(--s5)", background: "var(--glass2)", border: "1px solid var(--gb)", display: "flex", flexDirection: "column", gap: "var(--s3)" }}>
                 {' '}
                 <span style={{ fontSize: "var(--t1)", fontWeight: "800", color: "var(--mu)", letterSpacing: ".06em" }}>
                   {"COLUNAS RECONHECIDAS"}
@@ -305,7 +305,7 @@ export function WebOnboardingView(v: any) {
                     </span>
                   ))}
                 {' '}
-                <label style={{ display: "flex", alignItems: "center", gap: "10px", fontSize: "var(--t3)", fontWeight: "700", paddingTop: "8px", borderTop: "1px solid var(--line)" }}>
+                <label style={{ display: "flex", alignItems: "center", gap: "var(--s3)", fontSize: "var(--t3)", fontWeight: "700", paddingTop: "var(--s2)", borderTop: "1px solid var(--line)" }}>
                   <input type="checkbox" checked={v.auto} onChange={(e: any) => v.setAuto(e.target.checked)} style={{ width: "18px", height: "18px", margin: "0", accentColor: "#2BD97C" }} />
                   {"Dar baixa automática a cada venda"}
                 </label>
@@ -320,39 +320,39 @@ export function WebOnboardingView(v: any) {
         {v.is6 ? (
           <>
             {' '}
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "20px", alignItems: "stretch" }}>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--s5)", alignItems: "stretch" }}>
               {' '}
-              <div style={{ flex: "1 1 320px", borderRadius: "var(--r4)", padding: "8px 20px", background: "var(--glass2)", border: "1px solid var(--gb)", display: "flex", flexDirection: "column" }}>
+              <div style={{ flex: "1 1 320px", borderRadius: "var(--r4)", padding: "var(--s2) var(--s5)", background: "var(--glass2)", border: "1px solid var(--gb)", display: "flex", flexDirection: "column" }}>
                 {' '}
-                <span style={{ display: "flex", gap: "12px", alignItems: "center", height: "48px", fontSize: "var(--t4)", fontWeight: "700", borderBottom: "1px solid var(--line)" }}>
+                <span style={{ display: "flex", gap: "var(--s3)", alignItems: "center", height: "48px", fontSize: "var(--t4)", fontWeight: "700", borderBottom: "1px solid var(--line)" }}>
                   <span style={{ color: "var(--act)", fontWeight: "800" }} aria-hidden="true">
                     {"✓"}
                   </span>
                   {"Plano "}{v.planName}
                 </span>
                 {' '}
-                <span style={{ display: "flex", gap: "12px", alignItems: "center", height: "48px", fontSize: "var(--t4)", fontWeight: "700", borderBottom: "1px solid var(--line)" }}>
+                <span style={{ display: "flex", gap: "var(--s3)", alignItems: "center", height: "48px", fontSize: "var(--t4)", fontWeight: "700", borderBottom: "1px solid var(--line)" }}>
                   <span style={{ color: "var(--act)", fontWeight: "800" }} aria-hidden="true">
                     {"✓"}
                   </span>
                   {v.l2}
                 </span>
                 {' '}
-                <span style={{ display: "flex", gap: "12px", alignItems: "center", height: "48px", fontSize: "var(--t4)", fontWeight: "700", borderBottom: "1px solid var(--line)" }}>
+                <span style={{ display: "flex", gap: "var(--s3)", alignItems: "center", height: "48px", fontSize: "var(--t4)", fontWeight: "700", borderBottom: "1px solid var(--line)" }}>
                   <span style={{ color: "var(--act)", fontWeight: "800" }} aria-hidden="true">
                     {"✓"}
                   </span>
                   {v.l3}
                 </span>
                 {' '}
-                <span style={{ display: "flex", gap: "12px", alignItems: "center", height: "48px", fontSize: "var(--t4)", fontWeight: "700", borderBottom: "1px solid var(--line)" }}>
+                <span style={{ display: "flex", gap: "var(--s3)", alignItems: "center", height: "48px", fontSize: "var(--t4)", fontWeight: "700", borderBottom: "1px solid var(--line)" }}>
                   <span style={{ color: "var(--act)", fontWeight: "800" }} aria-hidden="true">
                     {"✓"}
                   </span>
                   {v.l4}
                 </span>
                 {' '}
-                <span style={{ display: "flex", gap: "12px", alignItems: "center", height: "48px", fontSize: "var(--t4)", fontWeight: "700" }}>
+                <span style={{ display: "flex", gap: "var(--s3)", alignItems: "center", height: "48px", fontSize: "var(--t4)", fontWeight: "700" }}>
                   <span style={{ color: "var(--act)", fontWeight: "800" }} aria-hidden="true">
                     {"✓"}
                   </span>
@@ -361,7 +361,7 @@ export function WebOnboardingView(v: any) {
                 {' '}
               </div>
               {' '}
-              <div style={{ flex: "1 1 320px", borderRadius: "var(--r4)", padding: "22px", background: "var(--acs)", border: "1px solid var(--ac)", display: "flex", flexDirection: "column", gap: "10px" }}>
+              <div style={{ flex: "1 1 320px", borderRadius: "var(--r4)", padding: "var(--s6)", background: "var(--acs)", border: "1px solid var(--ac)", display: "flex", flexDirection: "column", gap: "var(--s3)" }}>
                 {' '}
                 <span style={{ fontSize: "var(--t2)", fontWeight: "800", color: "var(--act)", letterSpacing: ".06em" }}>
                   {"PRIMEIRA RECUPERAÇÃO"}
@@ -386,7 +386,7 @@ export function WebOnboardingView(v: any) {
           </>
         ) : null}
         {' '}
-        <div style={{ marginTop: "auto", display: "flex", justifyContent: "space-between", gap: "12px", paddingTop: "20px", borderTop: "1px solid var(--line)" }}>
+        <div style={{ marginTop: "auto", display: "flex", justifyContent: "space-between", gap: "var(--s3)", paddingTop: "var(--s5)", borderTop: "1px solid var(--line)" }}>
           {' '}
           {v.canBack ? (
             <>

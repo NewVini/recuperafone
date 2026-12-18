@@ -5,16 +5,16 @@ import { WebSidebar } from '../components/WebSidebar';
 
 export function WebClientesView(v: any) {
   return (
-    <div className={`rf s-Web-Clientes ${v.tema}`} style={{ position: "relative", minHeight: "100vh", overflow: "hidden", boxSizing: "border-box", padding: "20px", display: "flex", flexWrap: "wrap", gap: "20px", alignItems: "flex-start" }}>
+    <div className={`rf s-Web-Clientes ${v.tema}`} style={{ position: "relative", minHeight: "100vh", overflow: "hidden", boxSizing: "border-box", padding: "var(--s5)", display: "flex", flexWrap: "wrap", gap: "var(--s5)", alignItems: "flex-start" }}>
       {' '}
       {' '}
       <div className="glow" style={{ width: "520px", height: "520px", right: "-200px", top: "460px", background: "var(--glow2)" }} />
       {' '}
       <WebSidebar active="clientes" />
       {' '}
-      <main style={{ position: "relative", flex: "999 1 560px", minWidth: "0", display: "flex", flexDirection: "column", gap: "20px" }}>
+      <main style={{ position: "relative", flex: "999 1 560px", minWidth: "0", display: "flex", flexDirection: "column", gap: "var(--s5)" }}>
         {' '}
-        <header style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "12px", minHeight: "52px" }}>
+        <header style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "var(--s3)", minHeight: "52px" }}>
           {' '}
           <div style={{ display: "flex", flexDirection: "column" }}>
             <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600" }}>
@@ -25,7 +25,7 @@ export function WebClientesView(v: any) {
             </h1>
           </div>
           {' '}
-          <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
+          <div style={{ display: "flex", gap: "var(--s3)", flexWrap: "wrap" }}>
             <button className="btn" onClick={v.importContacts}>
               {"Importar contatos"}
             </button>
@@ -36,9 +36,9 @@ export function WebClientesView(v: any) {
           {' '}
         </header>
         {' '}
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "14px" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "var(--s4)" }}>
           {' '}
-          <div className="g" style={{ borderRadius: "var(--r4)", padding: "18px", display: "flex", flexDirection: "column", gap: "6px" }}>
+          <div className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s5)", display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
             <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600" }}>
               {"Clientes na base"}
             </span>
@@ -47,7 +47,7 @@ export function WebClientesView(v: any) {
             </span>
           </div>
           {' '}
-          <div className="g" style={{ borderRadius: "var(--r4)", padding: "18px", display: "flex", flexDirection: "column", gap: "6px" }}>
+          <div className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s5)", display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
             <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600" }}>
               {"Novos neste mês"}
             </span>
@@ -56,7 +56,7 @@ export function WebClientesView(v: any) {
             </span>
           </div>
           {' '}
-          <div className="g" style={{ borderRadius: "var(--r4)", padding: "18px", display: "flex", flexDirection: "column", gap: "6px" }}>
+          <div className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s5)", display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
             <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600" }}>
               {"Recuperados no mês"}
             </span>
@@ -65,7 +65,7 @@ export function WebClientesView(v: any) {
             </span>
           </div>
           {' '}
-          <div className="g" style={{ borderRadius: "var(--r4)", padding: "18px", display: "flex", flexDirection: "column", gap: "6px" }}>
+          <div className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s5)", display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
             <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600" }}>
               {"Taxa de recompra"}
             </span>
@@ -76,11 +76,11 @@ export function WebClientesView(v: any) {
           {' '}
         </div>
         {' '}
-        <section className="g" style={{ borderRadius: "var(--r4)", padding: "18px 8px 8px", display: "flex", flexDirection: "column", gap: "14px" }}>
+        <section className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s5) var(--s2) var(--s2)", display: "flex", flexDirection: "column", gap: "var(--s4)" }}>
           {' '}
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", alignItems: "center", padding: "0 12px" }}>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--s3)", alignItems: "center", padding: "0 var(--s3)" }}>
             {' '}
-            <label style={{ flex: "1 1 260px", display: "flex", alignItems: "center", gap: "10px", height: "42px", padding: "0 12px", borderRadius: "var(--r1)", background: "var(--line)", color: "var(--mu)" }}>
+            <label style={{ flex: "1 1 260px", display: "flex", alignItems: "center", gap: "var(--s3)", height: "42px", padding: "0 var(--s3)", borderRadius: "var(--r1)", background: "var(--line)", color: "var(--mu)" }}>
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
                 <circle cx="11" cy="11" r="7" />
                 <path d="M20 20l-3.5-3.5" />
@@ -91,12 +91,12 @@ export function WebClientesView(v: any) {
               <input type="search" value={v.q} onChange={v.onSearch} placeholder="Buscar por nome ou telefone" style={{ flex: "1", border: "0", background: "transparent", outline: "none", fontSize: "var(--t3)", color: "var(--tx)" }} />
             </label>
             {' '}
-            <div role="tablist" aria-label="Segmentos" style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
+            <div role="tablist" aria-label="Segmentos" style={{ display: "flex", flexWrap: "wrap", gap: "var(--s2)" }}>
               {' '}
               {(v.segs as any[]).map((s: any, i7: number) => (
                 <React.Fragment key={i7}>
                   {' '}
-                  <button role="tab" aria-selected={s.on} onClick={s.pick} style={{ height: "36px", padding: "0 12px", borderRadius: "var(--r1)", border: "1px solid var(--gb)", cursor: "pointer", fontSize: "var(--t2)", fontWeight: "800", background: s.bg, color: s.fg }}>
+                  <button role="tab" aria-selected={s.on} onClick={s.pick} style={{ height: "36px", padding: "0 var(--s3)", borderRadius: "var(--r1)", border: "1px solid var(--gb)", cursor: "pointer", fontSize: "var(--t2)", fontWeight: "800", background: s.bg, color: s.fg }}>
                     {s.label}
                   </button>
                   {' '}
@@ -146,7 +146,7 @@ export function WebClientesView(v: any) {
                     {' '}
                     <tr>
                       <td>
-                        <span style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                        <span style={{ display: "flex", alignItems: "center", gap: "var(--s3)" }}>
                           <span style={{ width: "34px", height: "34px", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "var(--t2)", fontWeight: "800", background: c.bg, color: c.fg }}>
                             <Face src={c.avatar} initials={c.ini} />
                           </span>
@@ -176,7 +176,7 @@ export function WebClientesView(v: any) {
                         {c.total}
                       </td>
                       <td>
-                        <a href={c.conv ? `#/conversas/${c.conv}` : "#/conversas"} className="btn" style={{ height: "32px", padding: "0 12px", fontSize: "var(--t2)" }}>
+                        <a href={c.conv ? `#/conversas/${c.conv}` : "#/conversas"} className="btn" style={{ height: "32px", padding: "0 var(--s3)", fontSize: "var(--t2)" }}>
                           {"Abrir conversa"}
                         </a>
                       </td>
@@ -189,11 +189,11 @@ export function WebClientesView(v: any) {
             {' '}
           </div>
           {' '}
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "6px 12px 10px", fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "700" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "var(--s2) var(--s3) var(--s3)", fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "700" }}>
             <span>
               {`Mostrando ${v.count} de ${v.totalLabel}`}
             </span>
-            <span style={{ display: "flex", gap: "6px" }}>
+            <span style={{ display: "flex", gap: "var(--s2)" }}>
               <button className="btn" onClick={v.prev} disabled={!v.hasPrev} style={{ height: "34px" }}>
                 {"Anterior"}
               </button>

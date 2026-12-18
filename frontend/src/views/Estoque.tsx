@@ -10,7 +10,7 @@ export function EstoqueView(v: any) {
       {' '}
       <div className="glow" style={{ width: "300px", height: "300px", left: "220px", top: "480px", background: "var(--glow2)" }} />
       {' '}
-      <main className="app-scroll" style={{ position: "absolute", inset: 0, overflowY: "auto", padding: "24px 20px 110px", display: "flex", flexDirection: "column", gap: "12px" }}>
+      <main className="app-scroll" style={{ position: "absolute", inset: 0, overflowY: "auto", padding: "var(--s6) var(--s5) 110px", display: "flex", flexDirection: "column", gap: "var(--s3)" }}>
         {' '}
         <header style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: "44px" }}>
           {' '}
@@ -18,9 +18,9 @@ export function EstoqueView(v: any) {
             {"Estoque"}
           </h1>
           {' '}
-          <div style={{ display: "flex", gap: "8px" }}>
+          <div style={{ display: "flex", gap: "var(--s2)" }}>
             {' '}
-            <button className="g" onClick={v.importCsv} aria-label="Importar planilha CSV" style={{ height: "44px", padding: "0 12px", borderRadius: "var(--r2)", color: "var(--tx)", fontSize: "var(--t3)", fontWeight: "800", cursor: "pointer", display: "flex", alignItems: "center", gap: "6px" }}>
+            <button className="g" onClick={v.importCsv} aria-label="Importar planilha CSV" style={{ height: "44px", padding: "0 var(--s3)", borderRadius: "var(--r2)", color: "var(--tx)", fontSize: "var(--t3)", fontWeight: "800", cursor: "pointer", display: "flex", alignItems: "center", gap: "var(--s2)" }}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M12 3v12" />
                 <path d="M7 8l5-5 5 5" />
@@ -39,9 +39,9 @@ export function EstoqueView(v: any) {
           {' '}
         </header>
         {' '}
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "8px" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "var(--s2)" }}>
           {' '}
-          <div className="g" style={{ borderRadius: "var(--r3)", padding: "12px", display: "flex", flexDirection: "column", gap: "4px" }}>
+          <div className="g" style={{ borderRadius: "var(--r3)", padding: "var(--s3)", display: "flex", flexDirection: "column", gap: "var(--s1)" }}>
             <span style={{ fontSize: "var(--t1)", color: "var(--mu)", fontWeight: "600" }}>
               {"Produtos"}
             </span>
@@ -50,7 +50,7 @@ export function EstoqueView(v: any) {
             </span>
           </div>
           {' '}
-          <div className="g" style={{ borderRadius: "var(--r3)", padding: "12px", display: "flex", flexDirection: "column", gap: "4px" }}>
+          <div className="g" style={{ borderRadius: "var(--r3)", padding: "var(--s3)", display: "flex", flexDirection: "column", gap: "var(--s1)" }}>
             <span style={{ fontSize: "var(--t1)", color: "var(--mu)", fontWeight: "600" }}>
               {"Em baixa"}
             </span>
@@ -59,7 +59,7 @@ export function EstoqueView(v: any) {
             </span>
           </div>
           {' '}
-          <div className="g" style={{ borderRadius: "var(--r3)", padding: "12px", display: "flex", flexDirection: "column", gap: "4px" }}>
+          <div className="g" style={{ borderRadius: "var(--r3)", padding: "var(--s3)", display: "flex", flexDirection: "column", gap: "var(--s1)" }}>
             <span style={{ fontSize: "var(--t1)", color: "var(--mu)", fontWeight: "600" }}>
               {"Saídas via IA"}
             </span>
@@ -70,7 +70,7 @@ export function EstoqueView(v: any) {
           {' '}
         </div>
         {' '}
-        {v.lastSale ? <div style={{ display: "flex", alignItems: "center", gap: "10px", padding: "10px 12px", borderRadius: "var(--r2)", background: "var(--acs)", border: "1px solid var(--gb)" }}>
+        {v.lastSale ? <div style={{ display: "flex", alignItems: "center", gap: "var(--s3)", padding: "var(--s3) var(--s3)", borderRadius: "var(--r2)", background: "var(--acs)", border: "1px solid var(--gb)" }}>
           {' '}
           <span style={{ flex: "none", width: "30px", height: "30px", borderRadius: "var(--r1)", background: "var(--ac)", color: "var(--onac)", display: "flex", alignItems: "center", justifyContent: "center" }}>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
@@ -89,7 +89,7 @@ export function EstoqueView(v: any) {
           {' '}
         </div> : null}
         {' '}
-        <label className="g" style={{ display: "flex", alignItems: "center", gap: "10px", height: "44px", padding: "0 14px", borderRadius: "var(--r2)", boxSizing: "border-box", color: "var(--mu)" }}>
+        <label className="g" style={{ display: "flex", alignItems: "center", gap: "var(--s3)", height: "44px", padding: "0 var(--s4)", borderRadius: "var(--r2)", boxSizing: "border-box", color: "var(--mu)" }}>
           {' '}
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7" />
@@ -104,12 +104,12 @@ export function EstoqueView(v: any) {
           {' '}
         </label>
         {' '}
-        <div role="tablist" aria-label="Filtro de estoque" style={{ display: "flex", gap: "8px" }}>
+        <div role="tablist" aria-label="Filtro de estoque" style={{ display: "flex", gap: "var(--s2)" }}>
           {' '}
           {(v.filters as any[]).map((f: any, i5: number) => (
             <React.Fragment key={i5}>
               {' '}
-              <button role="tab" aria-selected={f.on} onClick={f.pick} style={{ height: "36px", padding: "0 12px", borderRadius: "var(--r1)", border: "1px solid var(--gb)", cursor: "pointer", fontSize: "var(--t3)", fontWeight: "700", background: f.bg, color: f.fg }}>
+              <button role="tab" aria-selected={f.on} onClick={f.pick} style={{ height: "36px", padding: "0 var(--s3)", borderRadius: "var(--r1)", border: "1px solid var(--gb)", cursor: "pointer", fontSize: "var(--t3)", fontWeight: "700", background: f.bg, color: f.fg }}>
                 {f.label}
               </button>
               {' '}
@@ -118,12 +118,12 @@ export function EstoqueView(v: any) {
           {' '}
         </div>
         {' '}
-        <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
           {' '}
           {(v.items as any[]).map((p: any, i5: number) => (
             <React.Fragment key={i5}>
               {' '}
-              <button type="button" onClick={() => v.adjust(p)} aria-label={`Editar ${p.name}`} className="g" style={{ display: "flex", alignItems: "center", gap: "12px", padding: "12px", borderRadius: "var(--r2)", width: "100%", textAlign: "left", color: "var(--tx)", cursor: "pointer", fontFamily: "inherit" }}>
+              <button type="button" onClick={() => v.adjust(p)} aria-label={`Editar ${p.name}`} className="g" style={{ display: "flex", alignItems: "center", gap: "var(--s3)", padding: "var(--s3)", borderRadius: "var(--r2)", width: "100%", textAlign: "left", color: "var(--tx)", cursor: "pointer", fontFamily: "inherit" }}>
                 {' '}
                 <span className={`pe-thumb lg${p.image ? '' : ' empty'}`} aria-hidden="true">
                   {p.image ? <img src={p.image} alt="" loading="lazy" width={46} height={46} /> : <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5" /><circle cx="9" cy="10" r="2" /><path d="m21 16-5-5-9 9" /></svg>}

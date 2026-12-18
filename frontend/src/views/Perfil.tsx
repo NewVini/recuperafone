@@ -9,7 +9,7 @@ export function PerfilView(v: any) {
       {' '}
       <div className="glow" style={{ width: "280px", height: "280px", left: "220px", top: "520px", background: "var(--glow2)" }} />
       {' '}
-      <main className="app-scroll" style={{ position: "absolute", inset: 0, overflowY: "auto", padding: "24px 20px 110px", display: "flex", flexDirection: "column", gap: "14px" }}>
+      <main className="app-scroll" style={{ position: "absolute", inset: 0, overflowY: "auto", padding: "var(--s6) var(--s5) 110px", display: "flex", flexDirection: "column", gap: "var(--s4)" }}>
         {' '}
         <header style={{ display: "flex", alignItems: "center", height: "44px" }}>
           {' '}
@@ -19,7 +19,7 @@ export function PerfilView(v: any) {
           {' '}
         </header>
         {' '}
-        <section className="g" style={{ borderRadius: "var(--r4)", padding: "18px", display: "flex", alignItems: "center", gap: "14px" }}>
+        <section className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s5)", display: "flex", alignItems: "center", gap: "var(--s4)" }}>
           {' '}
           <span style={{ flex: "none", width: "60px", height: "60px", borderRadius: "var(--r3)", background: "var(--ac)", color: "var(--onac)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: "800", fontSize: "var(--t6)" }}>
             {v.u.initials}
@@ -50,18 +50,18 @@ export function PerfilView(v: any) {
           {' '}
         </section>
         {' '}
-        <section className="g" style={{ borderRadius: "var(--r4)", padding: "16px", display: "flex", flexDirection: "column", gap: "10px" }}>
+        <section className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s4)", display: "flex", flexDirection: "column", gap: "var(--s3)" }}>
           {' '}
           <h2 style={{ margin: "0", fontSize: "var(--t3)", fontWeight: "800" }}>
             {"Aparência"}
           </h2>
           {' '}
-          <div role="radiogroup" aria-label="Tema" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "8px" }}>
+          <div role="radiogroup" aria-label="Tema" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "var(--s2)" }}>
             {' '}
             {(v.temas as any[]).map((t: any, i6: number) => (
               <React.Fragment key={i6}>
                 {' '}
-                <button role="radio" aria-checked={t.on} onClick={t.pick} style={{ height: "44px", borderRadius: "var(--r2)", border: "1px solid var(--gb)", cursor: "pointer", fontSize: "var(--t3)", fontWeight: "800", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", background: t.bg, color: t.fg }}>
+                <button role="radio" aria-checked={t.on} onClick={t.pick} style={{ height: "44px", borderRadius: "var(--r2)", border: "1px solid var(--gb)", cursor: "pointer", fontSize: "var(--t3)", fontWeight: "800", display: "flex", alignItems: "center", justifyContent: "center", gap: "var(--s2)", background: t.bg, color: t.fg }}>
                   <span style={{ width: "16px", height: "16px", borderRadius: "50%", border: "1px solid var(--gb)", background: t.sw }} />
                   {t.label}
                 </button>
@@ -73,7 +73,7 @@ export function PerfilView(v: any) {
           {' '}
         </section>
         {' '}
-        <nav className="g" aria-label="Conta" style={{ borderRadius: "var(--r4)", padding: "4px 16px", display: "flex", flexDirection: "column" }}>
+        <nav className="g" aria-label="Conta" style={{ borderRadius: "var(--r4)", padding: "var(--s1) var(--s4)", display: "flex", flexDirection: "column" }}>
           {' '}
           <a href="#/assinatura" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: "56px", textDecoration: "none", color: "var(--tx)", borderBottom: "1px solid var(--line)" }}>
             <span style={{ display: "flex", flexDirection: "column" }}>
@@ -132,12 +132,12 @@ export function PerfilView(v: any) {
           </a> : null}
         </nav>
         {' '}
-        <section className="g" style={{ borderRadius: "var(--r4)", padding: "6px 16px", display: "flex", flexDirection: "column" }}>
+        <section className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s2) var(--s4)", display: "flex", flexDirection: "column" }}>
           {' '}
           {(v.notifs as any[]).map((s: any, i5: number) => (
             <React.Fragment key={i5}>
               {' '}
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px", height: "52px", borderBottom: "1px solid var(--line)" }}>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "var(--s3)", height: "52px", borderBottom: "1px solid var(--line)" }}>
                 {' '}
                 <span style={{ fontSize: "var(--t3)", fontWeight: "700" }}>
                   {s.label}

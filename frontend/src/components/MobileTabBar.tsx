@@ -6,7 +6,7 @@ export function MobileTabBar({ active }: { active: string }) {
   const c = (k: string) => (k === active ? 'var(--act)' : 'var(--mu)');
   const bg = (k: string) => (k === active ? 'var(--acs)' : undefined);
   return (
-<nav className="g" aria-label="Navegação principal" style={{ position: "fixed", left: "12px", right: "12px", bottom: "20px", zIndex: 20, height: "68px", borderRadius: "var(--r4)", display: "flex", alignItems: "center", padding: "0 6px", boxSizing: "border-box" }}>
+<nav className="g" aria-label="Navegação principal" style={{ position: "fixed", left: "12px", right: "12px", bottom: "20px", zIndex: 20, height: "68px", borderRadius: "var(--r4)", display: "flex", alignItems: "center", padding: "0 var(--s2)", boxSizing: "border-box" }}>
   {' '}
   <a href="#/painel" {...on('painel')} style={{ flex: "1", height: "56px", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "3px", textDecoration: "none", color: c('painel'), fontSize: "var(--t1)", fontWeight: "700" }}>
     <span style={{ display: "flex", alignItems: "center", justifyContent: "center", width: "46px", height: "30px", borderRadius: "var(--r1)", background: bg('painel') }}>

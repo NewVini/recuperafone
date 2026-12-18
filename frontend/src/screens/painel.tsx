@@ -58,7 +58,7 @@ export function WebPainelScreen() {
   };
   if (q.error && !q.data) return <div className={`rf s-Web-Painel ${theme}`} style={{ minHeight: '100vh' }}><ErrorState error={q.error} onRetry={() => q.reload()} /></div>;
   return (
-    <div className={`rf s-Web-Painel ${theme}`} style={{ position: 'relative', minHeight: '100vh', boxSizing: 'border-box', padding: '20px', display: 'flex', gap: '20px', alignItems: 'flex-start' }}>
+    <div className={`rf s-Web-Painel ${theme}`} style={{ position: 'relative', minHeight: '100vh', boxSizing: 'border-box', padding: 'var(--s5)', display: 'flex', gap: 'var(--s5)', alignItems: 'flex-start' }}>
       <WebSidebar active="painel" />
       <main style={{ position: 'relative', flex: '1 1 0', minWidth: 0 }}>
         <Hud data={q.data} period={period} setPeriod={setPeriod} userName={(me?.user?.name ?? '').split(' ')[0]} storeName={me?.tenant?.name ?? ''} onExport={exportCsv} />

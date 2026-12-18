@@ -10,14 +10,14 @@ export function WebGaleriaScreen() {
   const { theme, me } = useSession();
   const owner = me?.user?.role === 'owner';
   return (
-    <div className={`rf s-Web-Filas s-Web-Galeria ${theme}`} style={{ position: 'relative', minHeight: '100vh', boxSizing: 'border-box', padding: '20px', display: 'flex', gap: '20px', alignItems: 'flex-start' }}>
+    <div className={`rf s-Web-Filas s-Web-Galeria ${theme}`} style={{ position: 'relative', minHeight: '100vh', boxSizing: 'border-box', padding: 'var(--s5)', display: 'flex', gap: 'var(--s5)', alignItems: 'flex-start' }}>
       <WebSidebar active="galeria" />
-      <main style={{ position: 'relative', flex: '1 1 0', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '16px' }}>
+      <main style={{ position: 'relative', flex: '1 1 0', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 'var(--s4)' }}>
         <header style={{ display: 'flex', flexDirection: 'column' }}>
           <span style={{ fontSize: 'var(--t3)', color: 'var(--mu)', fontWeight: 600 }}>{'Vídeos, fotos e PDFs que o fluxograma e a IA enviam no WhatsApp'}</span>
           <h1 style={{ margin: 0, fontSize: 'var(--t8)', fontWeight: 800, letterSpacing: '-.02em' }}>Galeria de mídia</h1>
         </header>
-        <section className="g" style={{ borderRadius: 'var(--r4)', padding: '20px' }}><MediaGallery owner={owner} /></section>
+        <section className="g" style={{ borderRadius: 'var(--r4)', padding: 'var(--s5)' }}><MediaGallery owner={owner} /></section>
       </main>
     </div>
   );
@@ -27,7 +27,7 @@ export function GaleriaScreen() {
   const { theme, me } = useSession();
   const owner = me?.user?.role === 'owner';
   return (
-    <div className={`rf s-Filas s-Galeria ${theme}`} style={{ position: 'relative', minHeight: '100vh', boxSizing: 'border-box', padding: '16px 16px 110px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+    <div className={`rf s-Filas s-Galeria ${theme}`} style={{ position: 'relative', minHeight: '100vh', boxSizing: 'border-box', padding: 'var(--s4) var(--s4) 110px', display: 'flex', flexDirection: 'column', gap: 'var(--s3)' }}>
       <h1 style={{ margin: 0, fontSize: 'var(--t7)', fontWeight: 800, letterSpacing: '-.02em' }}>Galeria de mídia</h1>
       <MediaGallery owner={owner} />
       <MobileTabBar active="config" />

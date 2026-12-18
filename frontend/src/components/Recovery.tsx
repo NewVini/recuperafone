@@ -74,7 +74,7 @@ export function RecoveryControl({ conv, onChanged, compact = false }: { conv: an
     return (
       <button type="button" role="radio" aria-checked={on ? 'true' : 'false'} disabled={on || (key === 'in_recovery' ? status !== 'none' : !conv.canMarkRecovered)}
         onClick={() => (key === 'in_recovery' ? startRecovery() : setOpen(true))}
-        style={{ flex: 1, minHeight: 34, padding: '4px 8px', borderRadius: 10, border: 0, cursor: on ? 'default' : 'pointer', background: bg, color, fontSize: 12, fontWeight: 800, fontFamily: 'inherit' }}>{label}</button>
+        style={{ flex: 1, minHeight: 34, padding: 'var(--s1) var(--s2)', borderRadius: 10, border: 0, cursor: on ? 'default' : 'pointer', background: bg, color, fontSize: 12, fontWeight: 800, fontFamily: 'inherit' }}>{label}</button>
     );
   };
   return (

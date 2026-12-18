@@ -43,11 +43,11 @@ export function WebFilasScreen() {
   const { theme, builder } = useFlow();
   const { tab, tabs } = useTab();
   return (
-    <div className={`rf s-Web-Filas ${theme}`} style={{ position: 'relative', minHeight: '100vh', boxSizing: 'border-box', padding: '20px', display: 'flex', gap: '20px', alignItems: 'flex-start' }}>
+    <div className={`rf s-Web-Filas ${theme}`} style={{ position: 'relative', minHeight: '100vh', boxSizing: 'border-box', padding: 'var(--s5)', display: 'flex', gap: 'var(--s5)', alignItems: 'flex-start' }}>
       <div className="glow" style={{ width: '520px', height: '520px', right: '-200px', top: '460px', background: 'var(--glow2)' }} />
       <WebSidebar active="filas" />
-      <main style={{ position: 'relative', flex: '1 1 0', minWidth: 0, height: 'calc(100vh - 40px)', display: 'flex', flexDirection: 'column', gap: '14px' }}>
-        <header style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: '12px' }}>
+      <main style={{ position: 'relative', flex: '1 1 0', minWidth: 0, height: 'calc(100vh - 40px)', display: 'flex', flexDirection: 'column', gap: 'var(--s4)' }}>
+        <header style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: 'var(--s3)' }}>
           <span style={{ display: 'flex', flexDirection: 'column' }}>
             <span style={{ fontSize: 'var(--t3)', color: 'var(--mu)', fontWeight: 600 }}>Quem entra em cada fila e o que acontece depois</span>
             <h1 style={{ margin: 0, fontSize: 'var(--t8)', fontWeight: 800, letterSpacing: '-.02em' }}>Filas e regras</h1>
@@ -64,7 +64,7 @@ export function FilasScreen() {
   const { theme, builder } = useFlow();
   const { tab, tabs } = useTab();
   return (
-    <div className={`rf s-Filas ${theme}`} style={{ position: 'relative', minHeight: '100vh', boxSizing: 'border-box', padding: '16px 16px 92px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+    <div className={`rf s-Filas ${theme}`} style={{ position: 'relative', minHeight: '100vh', boxSizing: 'border-box', padding: 'var(--s4) var(--s4) 92px', display: 'flex', flexDirection: 'column', gap: 'var(--s3)' }}>
       <h1 style={{ margin: 0, fontSize: 'var(--t7)', fontWeight: 800, letterSpacing: '-.02em' }}>Filas e regras</h1>
       {tabs}
       <div style={{ height: 'calc(100vh - 190px)', display: 'flex', flexDirection: 'column' }}>{tab === 'board' ? <FlowBoard /> : builder}</div>
