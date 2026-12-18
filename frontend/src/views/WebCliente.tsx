@@ -18,25 +18,25 @@ export function WebClienteView(v: any) {
           {' '}
           <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
             {' '}
-            <span style={{ width: "72px", height: "72px", borderRadius: "50%", background: "var(--acs)", color: "var(--act)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: "800", fontSize: "24px" }}>
+            <span style={{ width: "72px", height: "72px", borderRadius: "50%", background: "var(--acs)", color: "var(--act)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: "800", fontSize: "var(--t7)" }}>
               <Face src={v.c.avatar} initials={v.c.initials} />
             </span>
             {' '}
             <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
               {' '}
-              <nav aria-label="Trilha" style={{ fontSize: "13px", fontWeight: "700", color: "var(--mu)" }}>
+              <nav aria-label="Trilha" style={{ fontSize: "var(--t3)", fontWeight: "700", color: "var(--mu)" }}>
                 <a href="#/clientes" style={{ textDecoration: "none" }}>
                   {"Clientes"}
                 </a>
                 {` › ${v.c.name}`}
               </nav>
               {' '}
-              <h1 style={{ margin: "0", fontSize: "28px", fontWeight: "800", letterSpacing: "-.02em" }}>
+              <h1 style={{ margin: "0", fontSize: "var(--t8)", fontWeight: "800", letterSpacing: "-.02em" }}>
                 {v.c.name}
               </h1>
               {' '}
               <span style={{ display: "flex", flexWrap: "wrap", gap: "6px", alignItems: "center" }}>
-                <span className="num" style={{ fontSize: "14px", color: "var(--mu)", fontWeight: "600", marginRight: "6px" }}>
+                <span className="num" style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600", marginRight: "6px" }}>
                   {v.c.phone}
                 </span>
                 <span className="pill" style={{ background: v.segBg, color: v.segFg }}>{v.segLabel}</span>
@@ -60,38 +60,38 @@ export function WebClienteView(v: any) {
         {' '}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: "14px" }}>
           {' '}
-          <div className="g" style={{ borderRadius: "22px", padding: "18px", display: "flex", flexDirection: "column", gap: "6px" }}>
-            <span style={{ fontSize: "13px", color: "var(--mu)", fontWeight: "600" }}>
+          <div className="g" style={{ borderRadius: "var(--r4)", padding: "18px", display: "flex", flexDirection: "column", gap: "6px" }}>
+            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600" }}>
               {"Total gasto"}
             </span>
-            <span className="num" style={{ fontSize: "28px", fontWeight: "800" }}>
+            <span className="num" style={{ fontSize: "var(--t8)", fontWeight: "800" }}>
               {v.c.total}
             </span>
           </div>
           {' '}
-          <div className="g" style={{ borderRadius: "22px", padding: "18px", display: "flex", flexDirection: "column", gap: "6px" }}>
-            <span style={{ fontSize: "13px", color: "var(--mu)", fontWeight: "600" }}>
+          <div className="g" style={{ borderRadius: "var(--r4)", padding: "18px", display: "flex", flexDirection: "column", gap: "6px" }}>
+            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600" }}>
               {"Pedidos"}
             </span>
-            <span className="num" style={{ fontSize: "28px", fontWeight: "800" }}>
+            <span className="num" style={{ fontSize: "var(--t8)", fontWeight: "800" }}>
               {v.c.orders}
             </span>
           </div>
           {' '}
-          <div className="g" style={{ borderRadius: "22px", padding: "18px", display: "flex", flexDirection: "column", gap: "6px" }}>
-            <span style={{ fontSize: "13px", color: "var(--mu)", fontWeight: "600" }}>
+          <div className="g" style={{ borderRadius: "var(--r4)", padding: "18px", display: "flex", flexDirection: "column", gap: "6px" }}>
+            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600" }}>
               {"Recuperado pela IA"}
             </span>
-            <span className="num" style={{ fontSize: "28px", fontWeight: "800", color: "var(--act)" }}>
+            <span className="num" style={{ fontSize: "var(--t8)", fontWeight: "800", color: "var(--act)" }}>
               {v.c.recoveredByAi}
             </span>
           </div>
           {' '}
-          <div className="g" style={{ borderRadius: "22px", padding: "18px", display: "flex", flexDirection: "column", gap: "6px" }}>
-            <span style={{ fontSize: "13px", color: "var(--mu)", fontWeight: "600" }}>
+          <div className="g" style={{ borderRadius: "var(--r4)", padding: "18px", display: "flex", flexDirection: "column", gap: "6px" }}>
+            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600" }}>
               {"Cliente desde"}
             </span>
-            <span className="num" style={{ fontSize: "28px", fontWeight: "800" }}>
+            <span className="num" style={{ fontSize: "var(--t8)", fontWeight: "800" }}>
               {v.c.since}
             </span>
           </div>
@@ -102,36 +102,36 @@ export function WebClienteView(v: any) {
           {' '}
           <div style={{ flex: "2 1 460px", minWidth: "0", display: "flex", flexDirection: "column", gap: "14px" }}>
             {' '}
-            <section className="g" style={{ borderRadius: "24px", padding: "22px", display: "flex", flexDirection: "column", gap: "10px" }}>
+            <section className="g" style={{ borderRadius: "var(--r4)", padding: "22px", display: "flex", flexDirection: "column", gap: "10px" }}>
               {' '}
-              <h2 style={{ margin: "0", fontSize: "16px", fontWeight: "800", display: "flex", alignItems: "center", gap: "8px" }}>
+              <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "800", display: "flex", alignItems: "center", gap: "8px" }}>
                 <span className="pill" style={{ background: "var(--acs)", color: "var(--act)" }}>
                   {"IA"}
                 </span>
                 {"Resumo do cliente"}
               </h2>
               {' '}
-              <p style={{ margin: "0", fontSize: "15px", lineHeight: "23px" }}>
+              <p style={{ margin: "0", fontSize: "var(--t4)", lineHeight: "23px" }}>
                 {v.c.aiSummary ?? "A IA ainda está conhecendo este cliente."}
               </p>
               {' '}
-              <span style={{ fontSize: "12px", color: "var(--mu)", fontWeight: "600" }}>
+              <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "600" }}>
                 {v.c.aiSuggestion ?? ""}
               </span>
               {' '}
             </section>
             {' '}
-            <section className="g" style={{ borderRadius: "24px", padding: "22px", display: "flex", flexDirection: "column", gap: "14px" }}>
+            <section className="g" style={{ borderRadius: "var(--r4)", padding: "22px", display: "flex", flexDirection: "column", gap: "14px" }}>
               {' '}
-              <h2 style={{ margin: "0", fontSize: "16px", fontWeight: "800" }}>
+              <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "800" }}>
                 {"Jornada nas filas"}
               </h2>
               {' '}
-              <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "10px", fontSize: "13px", fontWeight: "700" }}>
+              <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "10px", fontSize: "var(--t3)", fontWeight: "700" }}>
                 {(v.c.journey as any[]).map((j: any, k: number) => (
                   <React.Fragment key={k}>
                     {k ? <span aria-hidden="true" style={{ color: "var(--mu)" }}>{"→"}</span> : null}{k ? ' ' : null}
-                    <span style={{ display: "flex", flexDirection: "column", gap: "2px", padding: "10px 12px", borderRadius: "14px", background: v.jbg(j.key), ...(j.key === 'recovered' ? { color: "var(--onac)" } : {}) }}>
+                    <span style={{ display: "flex", flexDirection: "column", gap: "2px", padding: "10px 12px", borderRadius: "var(--r2)", background: v.jbg(j.key), ...(j.key === 'recovered' ? { color: "var(--onac)" } : {}) }}>
                       <span style={{ fontWeight: "800", ...(v.jfg(j.key) ? { color: v.jfg(j.key) } : {}) }}>{j.label}</span>
                       <span style={j.key === 'recovered' ? {} : { color: "var(--mu)" }}>{j.detail}</span>
                     </span>{' '}
@@ -141,9 +141,9 @@ export function WebClienteView(v: any) {
               {' '}
             </section>
             {' '}
-            <section className="g" style={{ borderRadius: "24px", padding: "18px 8px 8px", display: "flex", flexDirection: "column", gap: "10px" }}>
+            <section className="g" style={{ borderRadius: "var(--r4)", padding: "18px 8px 8px", display: "flex", flexDirection: "column", gap: "10px" }}>
               {' '}
-              <h2 style={{ margin: "0", fontSize: "16px", fontWeight: "800", padding: "0 12px" }}>
+              <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "800", padding: "0 12px" }}>
                 {"Pedidos"}
               </h2>
               {' '}
@@ -188,13 +188,13 @@ export function WebClienteView(v: any) {
           {' '}
           <div style={{ flex: "1 1 300px", minWidth: "0", display: "flex", flexDirection: "column", gap: "14px" }}>
             {' '}
-            <section className="g" style={{ borderRadius: "24px", padding: "22px", display: "flex", flexDirection: "column", gap: "10px" }}>
+            <section className="g" style={{ borderRadius: "var(--r4)", padding: "22px", display: "flex", flexDirection: "column", gap: "10px" }}>
               {' '}
-              <h2 style={{ margin: "0 0 4px", fontSize: "16px", fontWeight: "800" }}>
+              <h2 style={{ margin: "0 0 4px", fontSize: "var(--t4)", fontWeight: "800" }}>
                 {"Dados"}
               </h2>
               {' '}
-              <span style={{ display: "flex", justifyContent: "space-between", gap: "10px", fontSize: "14px" }}>
+              <span style={{ display: "flex", justifyContent: "space-between", gap: "10px", fontSize: "var(--t3)" }}>
                 <span style={{ color: "var(--mu)", fontWeight: "600" }}>
                   {"Fila atual"}
                 </span>
@@ -203,7 +203,7 @@ export function WebClienteView(v: any) {
                 </span>
               </span>
               {' '}
-              <span style={{ display: "flex", justifyContent: "space-between", gap: "10px", fontSize: "14px" }}>
+              <span style={{ display: "flex", justifyContent: "space-between", gap: "10px", fontSize: "var(--t3)" }}>
                 <span style={{ color: "var(--mu)", fontWeight: "600" }}>
                   {"Origem"}
                 </span>
@@ -212,7 +212,7 @@ export function WebClienteView(v: any) {
                 </span>
               </span>
               {' '}
-              <span style={{ display: "flex", justifyContent: "space-between", gap: "10px", fontSize: "14px" }}>
+              <span style={{ display: "flex", justifyContent: "space-between", gap: "10px", fontSize: "var(--t3)" }}>
                 <span style={{ color: "var(--mu)", fontWeight: "600" }}>
                   {"Cidade"}
                 </span>
@@ -221,7 +221,7 @@ export function WebClienteView(v: any) {
                 </span>
               </span>
               {' '}
-              <span style={{ display: "flex", justifyContent: "space-between", gap: "10px", fontSize: "14px" }}>
+              <span style={{ display: "flex", justifyContent: "space-between", gap: "10px", fontSize: "var(--t3)" }}>
                 <span style={{ color: "var(--mu)", fontWeight: "600" }}>
                   {"E-mail"}
                 </span>
@@ -230,7 +230,7 @@ export function WebClienteView(v: any) {
                 </span>
               </span>
               {' '}
-              <span style={{ display: "flex", justifyContent: "space-between", gap: "10px", fontSize: "14px" }}>
+              <span style={{ display: "flex", justifyContent: "space-between", gap: "10px", fontSize: "var(--t3)" }}>
                 <span style={{ color: "var(--mu)", fontWeight: "600" }}>
                   {"Atendente"}
                 </span>
@@ -241,9 +241,9 @@ export function WebClienteView(v: any) {
               {' '}
             </section>
             {' '}
-            <section className="g" style={{ borderRadius: "24px", padding: "22px", display: "flex", flexDirection: "column", gap: "14px" }}>
+            <section className="g" style={{ borderRadius: "var(--r4)", padding: "22px", display: "flex", flexDirection: "column", gap: "14px" }}>
               {' '}
-              <h2 style={{ margin: "0", fontSize: "16px", fontWeight: "800" }}>
+              <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "800" }}>
                 {"Conversas"}
               </h2>
               {' '}
@@ -251,17 +251,17 @@ export function WebClienteView(v: any) {
               <a key={x.id} href={x.open ? `#/conversas/${x.id}` : undefined} style={{ display: "flex", gap: "12px", textDecoration: "none", color: "var(--tx)" }}>
                 <span style={{ flex: "none", marginTop: "5px", width: "8px", height: "8px", borderRadius: "50%", background: x.highlight ? "var(--ac)" : "var(--mu)" }} />
                 <span style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
-                  <span style={{ fontSize: "14px", fontWeight: "800" }}>{x.title}</span>
-                  <span style={{ fontSize: "12px", color: "var(--mu)", fontWeight: "600" }}>{x.meta}</span>
+                  <span style={{ fontSize: "var(--t3)", fontWeight: "800" }}>{x.title}</span>
+                  <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "600" }}>{x.meta}</span>
                 </span>
               </a>
             ))}
               {' '}
             </section>
             {' '}
-            <section className="g" style={{ borderRadius: "24px", padding: "22px", display: "flex", flexDirection: "column", gap: "10px" }}>
+            <section className="g" style={{ borderRadius: "var(--r4)", padding: "22px", display: "flex", flexDirection: "column", gap: "10px" }}>
               {' '}
-              <h2 style={{ margin: "0", fontSize: "16px", fontWeight: "800" }}>
+              <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "800" }}>
                 {"Notas da equipe"}
               </h2>
               {' '}
@@ -272,7 +272,7 @@ export function WebClienteView(v: any) {
                 <textarea className="fld" rows={3} placeholder="Escreva uma nota sobre este cliente…" value={v.note} onChange={(e: any) => v.setNote(e.target.value)} />
               </label>
               {' '}
-              {(v.c.notes as any[]).map((n: any) => <p key={n.id} style={{ margin: 0, fontSize: "13px", lineHeight: "19px" }}><strong>{n.author}</strong>{` · ${n.date}: `}{n.text}</p>)}
+              {(v.c.notes as any[]).map((n: any) => <p key={n.id} style={{ margin: 0, fontSize: "var(--t3)", lineHeight: "19px" }}><strong>{n.author}</strong>{` · ${n.date}: `}{n.text}</p>)}
               <button className="btn" onClick={v.saveNote} disabled={!v.note.trim()} style={{ alignSelf: "flex-end", height: "36px" }}>
                 {"Salvar nota"}
               </button>

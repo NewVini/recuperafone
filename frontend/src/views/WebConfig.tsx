@@ -18,10 +18,10 @@ export function WebConfigView(v: any) {
         <header style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "12px", minHeight: "52px" }}>
           {' '}
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <span style={{ fontSize: "13px", color: "var(--mu)", fontWeight: "600" }}>
+            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600" }}>
               {"Chip, assistente de IA, respostas e integrações"}
             </span>
-            <h1 style={{ margin: "0", fontSize: "28px", fontWeight: "800", letterSpacing: "-.02em" }}>
+            <h1 style={{ margin: "0", fontSize: "var(--t8)", fontWeight: "800", letterSpacing: "-.02em" }}>
               {"Configuração"}
             </h1>
           </div>
@@ -32,12 +32,12 @@ export function WebConfigView(v: any) {
           {' '}
         </header>
         {' '}
-        <div className="g" role="tablist" aria-label="Seções" style={{ display: "flex", flexWrap: "wrap", gap: "4px", padding: "4px", borderRadius: "16px", alignSelf: "flex-start" }}>
+        <div className="g" role="tablist" aria-label="Seções" style={{ display: "flex", flexWrap: "wrap", gap: "4px", padding: "4px", borderRadius: "var(--r2)", alignSelf: "flex-start" }}>
           {' '}
           {(v.tabs as any[]).map((t: any, i5: number) => (
             <React.Fragment key={i5}>
               {' '}
-              <button role="tab" aria-selected={t.on} onClick={t.pick} style={{ height: "38px", padding: "0 16px", borderRadius: "12px", border: "0", cursor: "pointer", fontSize: "13px", fontWeight: "800", background: t.bg, color: t.fg }}>
+              <button role="tab" aria-selected={t.on} onClick={t.pick} style={{ height: "38px", padding: "0 16px", borderRadius: "var(--r1)", border: "0", cursor: "pointer", fontSize: "var(--t3)", fontWeight: "800", background: t.bg, color: t.fg }}>
                 {t.label}
               </button>
               {' '}
@@ -53,9 +53,9 @@ export function WebConfigView(v: any) {
             {v.isWa ? (
               <>
                 {v.waModePanel}
-                {v.multiChip ? null : <section className="g" style={{ borderRadius: "24px", padding: "22px", display: "flex", flexWrap: "wrap", gap: "20px", alignItems: "center" }}>
+                {v.multiChip ? null : <section className="g" style={{ borderRadius: "var(--r4)", padding: "22px", display: "flex", flexWrap: "wrap", gap: "20px", alignItems: "center" }}>
                   {' '}
-                  <span style={{ flex: "none", width: "56px", height: "56px", borderRadius: "18px", background: "var(--ac)", color: "var(--onac)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <span style={{ flex: "none", width: "56px", height: "56px", borderRadius: "var(--r3)", background: "var(--ac)", color: "var(--onac)", display: "flex", alignItems: "center", justifyContent: "center" }}>
                     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <rect x="6" y="2" width="12" height="20" rx="3" />
                       <path d="M11 18h2" />
@@ -63,10 +63,10 @@ export function WebConfigView(v: any) {
                   </span>
                   {' '}
                   <span style={{ flex: "1 1 220px", display: "flex", flexDirection: "column", gap: "4px" }}>
-                    <span style={{ fontSize: "17px", fontWeight: "800" }}>
+                    <span style={{ fontSize: "var(--t5)", fontWeight: "800" }}>
                       {v.chipNumber}
                     </span>
-                    <span style={{ fontSize: "13px", color: "var(--mu)", fontWeight: "600" }}>
+                    <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600" }}>
                       {v.chipSince}
                     </span>
                   </span>
@@ -95,25 +95,25 @@ export function WebConfigView(v: any) {
                   {' '}
                 </section>}
                 {' '}
-                <section className="g" style={{ borderRadius: "24px", padding: "22px", display: "flex", flexDirection: "column", gap: "14px" }}>
+                <section className="g" style={{ borderRadius: "var(--r4)", padding: "22px", display: "flex", flexDirection: "column", gap: "14px" }}>
                   {' '}
-                  <h2 style={{ margin: "0", fontSize: "16px", fontWeight: "800" }}>
+                  <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "800" }}>
                     {"Horário de atendimento"}
                   </h2>
                   {' '}
                   <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "12px" }}>
                     {' '}
-                    <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "12px", fontWeight: "700", color: "var(--mu)" }}>
+                    <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "var(--t2)", fontWeight: "700", color: "var(--mu)" }}>
                       {"Segunda a sexta"}
                       <input className="fld" value={v.hours.weekdays} onChange={(e: any) => v.setHours({ weekdays: e.target.value })} />
                     </label>
                     {' '}
-                    <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "12px", fontWeight: "700", color: "var(--mu)" }}>
+                    <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "var(--t2)", fontWeight: "700", color: "var(--mu)" }}>
                       {"Sábado"}
                       <input className="fld" value={v.hours.saturday} onChange={(e: any) => v.setHours({ saturday: e.target.value })} />
                     </label>
                     {' '}
-                    <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "12px", fontWeight: "700", color: "var(--mu)" }}>
+                    <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "var(--t2)", fontWeight: "700", color: "var(--mu)" }}>
                       {"Fora do horário"}
                       <Select className="fld" value={v.hours.outOfHours} onChange={(e: any) => v.setHours({ outOfHours: e.target.value })}>
                         <option value="normal">{"IA responde normalmente"}</option>
@@ -132,7 +132,7 @@ export function WebConfigView(v: any) {
             {v.isIa ? (
               <>
                 {' '}
-                <section className="g" style={{ borderRadius: "24px", padding: "22px", display: "flex", flexDirection: "column", gap: "14px" }}>
+                <section className="g" style={{ borderRadius: "var(--r4)", padding: "22px", display: "flex", flexDirection: "column", gap: "14px" }}>
                   <AIConfigPanel initialTab="id" showSandbox={false} />
                 </section>
                 {' '}
@@ -142,10 +142,10 @@ export function WebConfigView(v: any) {
             {v.isResp ? (
               <>
                 {' '}
-                <section className="g" style={{ borderRadius: "24px", padding: "18px 8px 8px", display: "flex", flexDirection: "column", gap: "12px" }}>
+                <section className="g" style={{ borderRadius: "var(--r4)", padding: "18px 8px 8px", display: "flex", flexDirection: "column", gap: "12px" }}>
                   {' '}
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0 12px" }}>
-                    <h2 style={{ margin: "0", fontSize: "16px", fontWeight: "800" }}>
+                    <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "800" }}>
                       {"Respostas rápidas"}
                     </h2>
                     <button className="btn pri" onClick={v.newQuick} style={{ height: "36px" }}>
@@ -190,11 +190,11 @@ export function WebConfigView(v: any) {
                 {' '}
                 <section style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "14px" }}>
                   {' '}
-                  <div className="g" style={{ borderRadius: "22px", padding: "18px", display: "flex", flexDirection: "column", gap: "8px" }}>
-                    <span style={{ fontSize: "15px", fontWeight: "800" }}>
+                  <div className="g" style={{ borderRadius: "var(--r4)", padding: "18px", display: "flex", flexDirection: "column", gap: "8px" }}>
+                    <span style={{ fontSize: "var(--t4)", fontWeight: "800" }}>
                       {"Pagamento por pix"}
                     </span>
-                    <span style={{ fontSize: "13px", color: "var(--mu)", lineHeight: "19px" }}>
+                    <span style={{ fontSize: "var(--t3)", color: "var(--mu)", lineHeight: "19px" }}>
                       {"A IA envia a chave e confirma o pagamento para marcar a venda."}
                     </span>
                     <button className="btn pri" onClick={v.integration} style={{ alignSelf: "flex-start" }}>
@@ -202,11 +202,11 @@ export function WebConfigView(v: any) {
                     </button>
                   </div>
                   {' '}
-                  <div className="g" style={{ borderRadius: "22px", padding: "18px", display: "flex", flexDirection: "column", gap: "8px" }}>
-                    <span style={{ fontSize: "15px", fontWeight: "800" }}>
+                  <div className="g" style={{ borderRadius: "var(--r4)", padding: "18px", display: "flex", flexDirection: "column", gap: "8px" }}>
+                    <span style={{ fontSize: "var(--t4)", fontWeight: "800" }}>
                       {"Link de pagamento"}
                     </span>
-                    <span style={{ fontSize: "13px", color: "var(--mu)", lineHeight: "19px" }}>
+                    <span style={{ fontSize: "var(--t3)", color: "var(--mu)", lineHeight: "19px" }}>
                       {"Gera link de cartão dentro da conversa."}
                     </span>
                     <button className="btn" onClick={v.integration} style={{ alignSelf: "flex-start" }}>
@@ -214,11 +214,11 @@ export function WebConfigView(v: any) {
                     </button>
                   </div>
                   {' '}
-                  <div className="g" style={{ borderRadius: "22px", padding: "18px", display: "flex", flexDirection: "column", gap: "8px" }}>
-                    <span style={{ fontSize: "15px", fontWeight: "800" }}>
+                  <div className="g" style={{ borderRadius: "var(--r4)", padding: "18px", display: "flex", flexDirection: "column", gap: "8px" }}>
+                    <span style={{ fontSize: "var(--t4)", fontWeight: "800" }}>
                       {"Loja virtual"}
                     </span>
-                    <span style={{ fontSize: "13px", color: "var(--mu)", lineHeight: "19px" }}>
+                    <span style={{ fontSize: "var(--t3)", color: "var(--mu)", lineHeight: "19px" }}>
                       {"Sincroniza estoque e carrinhos abandonados."}
                     </span>
                     <button className="btn" onClick={v.integration} style={{ alignSelf: "flex-start" }}>
@@ -226,11 +226,11 @@ export function WebConfigView(v: any) {
                     </button>
                   </div>
                   {' '}
-                  <div className="g" style={{ borderRadius: "22px", padding: "18px", display: "flex", flexDirection: "column", gap: "8px" }}>
-                    <span style={{ fontSize: "15px", fontWeight: "800" }}>
+                  <div className="g" style={{ borderRadius: "var(--r4)", padding: "18px", display: "flex", flexDirection: "column", gap: "8px" }}>
+                    <span style={{ fontSize: "var(--t4)", fontWeight: "800" }}>
                       {"Webhook / API"}
                     </span>
-                    <span style={{ fontSize: "13px", color: "var(--mu)", lineHeight: "19px" }}>
+                    <span style={{ fontSize: "var(--t3)", color: "var(--mu)", lineHeight: "19px" }}>
                       {"Envia eventos de venda recuperada para o seu sistema."}
                     </span>
                     <button className="btn" onClick={v.integration} style={{ alignSelf: "flex-start" }}>
@@ -246,10 +246,10 @@ export function WebConfigView(v: any) {
             {' '}
           </div>
           {' '}
-          <section className="g" style={{ flex: "1 1 300px", minWidth: "0", borderRadius: "24px", padding: "18px", display: "flex", flexDirection: "column", gap: "12px" }}>
+          <section className="g" style={{ flex: "1 1 300px", minWidth: "0", borderRadius: "var(--r4)", padding: "18px", display: "flex", flexDirection: "column", gap: "12px" }}>
             {' '}
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <h2 style={{ margin: "0", fontSize: "16px", fontWeight: "800" }}>
+              <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "800" }}>
                 {"Teste a IA"}
               </h2>
               <span className="pill" style={{ background: "var(--acs)", color: "var(--act)" }}>
@@ -258,9 +258,9 @@ export function WebConfigView(v: any) {
             </div>
             {' '}
             {v.sb.res ? <>
-            <div style={{ alignSelf: "flex-start", maxWidth: "85%", padding: "10px 12px", borderRadius: "16px 16px 16px 6px", fontSize: "14px", lineHeight: "20px", background: "var(--line)" }}>{v.sb.q}</div>
-            <div data-testid="ai-reply" style={{ alignSelf: "flex-end", maxWidth: "85%", padding: "10px 12px", borderRadius: "16px 16px 6px 16px", fontSize: "14px", lineHeight: "20px", background: "var(--acs)", border: "1px solid var(--gb)" }}>{v.sb.res.reply}</div>
-            <span data-testid="ai-sources" style={{ fontSize: "12px", color: "var(--mu)", fontWeight: "600" }}>{`Usou: ${v.sb.res.sourcesSummary ?? v.sb.res.sources.join(" · ")}`}</span>
+            <div style={{ alignSelf: "flex-start", maxWidth: "85%", padding: "10px 12px", borderRadius: "var(--r2) var(--r2) var(--r2) var(--r0)", fontSize: "var(--t3)", lineHeight: "20px", background: "var(--line)" }}>{v.sb.q}</div>
+            <div data-testid="ai-reply" style={{ alignSelf: "flex-end", maxWidth: "85%", padding: "10px 12px", borderRadius: "var(--r2) var(--r2) var(--r0) var(--r2)", fontSize: "var(--t3)", lineHeight: "20px", background: "var(--acs)", border: "1px solid var(--gb)" }}>{v.sb.res.reply}</div>
+            <span data-testid="ai-sources" style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "600" }}>{`Usou: ${v.sb.res.sourcesSummary ?? v.sb.res.sources.join(" · ")}`}</span>
           </> : null}
           <form onSubmit={v.sb.send} style={{ display: "flex", gap: "8px", marginTop: "4px" }}>
             <label style={{ display: "flex", gap: "8px", flex: "1" }}>

@@ -16,10 +16,10 @@ export function AdminFaturasView(v: any) {
         <header style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "12px", minHeight: "52px" }}>
           {' '}
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <span style={{ fontSize: "13px", color: "var(--mu)", fontWeight: "600" }}>
+            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600" }}>
               {`Cobranças de ${v.month}`}
             </span>
-            <h1 style={{ margin: "0", fontSize: "28px", fontWeight: "800", letterSpacing: "-.02em" }}>
+            <h1 style={{ margin: "0", fontSize: "var(--t8)", fontWeight: "800", letterSpacing: "-.02em" }}>
               {"Faturas"}
             </h1>
           </div>
@@ -37,54 +37,54 @@ export function AdminFaturasView(v: any) {
         {' '}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: "14px" }}>
           {' '}
-          <div className="g" style={{ borderRadius: "22px", padding: "18px", display: "flex", flexDirection: "column", gap: "6px" }}>
-            <span style={{ fontSize: "13px", color: "var(--mu)", fontWeight: "600" }}>
+          <div className="g" style={{ borderRadius: "var(--r4)", padding: "18px", display: "flex", flexDirection: "column", gap: "6px" }}>
+            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600" }}>
               {"Faturado no mês"}
             </span>
-            <span className="num" style={{ fontSize: "28px", fontWeight: "800" }}>
+            <span className="num" style={{ fontSize: "var(--t8)", fontWeight: "800" }}>
               {v.p.billed}
             </span>
-            <span style={{ fontSize: "12px", color: "var(--mu)", fontWeight: "700" }}>
+            <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "700" }}>
               {`inclui ${v.p.overage} de excedente`}
             </span>
           </div>
           {' '}
-          <div className="g" style={{ borderRadius: "22px", padding: "18px", display: "flex", flexDirection: "column", gap: "6px" }}>
-            <span style={{ fontSize: "13px", color: "var(--mu)", fontWeight: "600" }}>
+          <div className="g" style={{ borderRadius: "var(--r4)", padding: "18px", display: "flex", flexDirection: "column", gap: "6px" }}>
+            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600" }}>
               {"Recebido"}
             </span>
-            <span className="num" style={{ fontSize: "28px", fontWeight: "800", color: "var(--act)" }}>
+            <span className="num" style={{ fontSize: "var(--t8)", fontWeight: "800", color: "var(--act)" }}>
               {v.p.received}
             </span>
           </div>
           {' '}
-          <div className="g" style={{ borderRadius: "22px", padding: "18px", display: "flex", flexDirection: "column", gap: "6px" }}>
-            <span style={{ fontSize: "13px", color: "var(--mu)", fontWeight: "600" }}>
+          <div className="g" style={{ borderRadius: "var(--r4)", padding: "18px", display: "flex", flexDirection: "column", gap: "6px" }}>
+            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600" }}>
               {"Pendentes"}
             </span>
-            <span className="num" style={{ fontSize: "28px", fontWeight: "800" }}>
+            <span className="num" style={{ fontSize: "var(--t8)", fontWeight: "800" }}>
               {v.p.dueSoon}
             </span>
-            <span style={{ fontSize: "12px", color: "var(--mu)", fontWeight: "700" }}>
+            <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "700" }}>
               {"vencem nos próximos 5 dias"}
             </span>
           </div>
           {' '}
-          <div className="g" style={{ borderRadius: "22px", padding: "18px", display: "flex", flexDirection: "column", gap: "6px" }}>
-            <span style={{ fontSize: "13px", color: "var(--mu)", fontWeight: "600" }}>
+          <div className="g" style={{ borderRadius: "var(--r4)", padding: "18px", display: "flex", flexDirection: "column", gap: "6px" }}>
+            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600" }}>
               {"Vencidas"}
             </span>
-            <span className="num" style={{ fontSize: "28px", fontWeight: "800", color: "var(--rd)" }}>
+            <span className="num" style={{ fontSize: "var(--t8)", fontWeight: "800", color: "var(--rd)" }}>
               {v.overdueTotal}
             </span>
-            <span style={{ fontSize: "12px", color: "var(--mu)", fontWeight: "700" }}>
+            <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "700" }}>
               {`${v.overdueCount} lojas · inadimplência ${v.p.delinquency}`}
             </span>
           </div>
           {' '}
         </div>
         {' '}
-        <section className="g" style={{ borderRadius: "24px", padding: "18px 8px 8px", display: "flex", flexDirection: "column", gap: "12px" }}>
+        <section className="g" style={{ borderRadius: "var(--r4)", padding: "18px 8px 8px", display: "flex", flexDirection: "column", gap: "12px" }}>
           {' '}
           <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "10px", padding: "0 12px" }}>
             {' '}
@@ -93,7 +93,7 @@ export function AdminFaturasView(v: any) {
               {(v.filters as any[]).map((f: any, i7: number) => (
                 <React.Fragment key={i7}>
                   {' '}
-                  <button role="tab" aria-selected={f.on} onClick={f.pick} style={{ height: "34px", padding: "0 12px", borderRadius: "10px", border: "1px solid var(--gb)", cursor: "pointer", fontSize: "12px", fontWeight: "800", background: f.bg, color: f.fg }}>
+                  <button role="tab" aria-selected={f.on} onClick={f.pick} style={{ height: "34px", padding: "0 12px", borderRadius: "var(--r1)", border: "1px solid var(--gb)", cursor: "pointer", fontSize: "var(--t2)", fontWeight: "800", background: f.bg, color: f.fg }}>
                     {f.label}
                   </button>
                   {' '}
@@ -102,7 +102,7 @@ export function AdminFaturasView(v: any) {
               {' '}
             </div>
             {' '}
-            <span style={{ fontSize: "13px", color: "var(--mu)", fontWeight: "700" }}>
+            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "700" }}>
               {"Cobrança automática: cartão no dia 1º, pix e boleto com 5 dias de prazo"}
             </span>
             {' '}
@@ -172,10 +172,10 @@ export function AdminFaturasView(v: any) {
                         {r.late ? (
                           <>
                             <span style={{ display: "flex", gap: "6px" }}>
-                              <button onClick={r.pay} className="btn" style={{ height: "32px", padding: "0 12px", fontSize: "12px" }}>
+                              <button onClick={r.pay} className="btn" style={{ height: "32px", padding: "0 12px", fontSize: "var(--t2)" }}>
                                 {"Marcar como paga"}
                               </button>
-                              <button className="btn" onClick={r.resend} style={{ height: "32px", padding: "0 12px", fontSize: "12px" }}>
+                              <button className="btn" onClick={r.resend} style={{ height: "32px", padding: "0 12px", fontSize: "var(--t2)" }}>
                                 {"Reenviar cobrança"}
                               </button>
                             </span>

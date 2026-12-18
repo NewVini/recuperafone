@@ -16,15 +16,15 @@ export function AdminView(v: any) {
         <header style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "12px", minHeight: "52px" }}>
           {' '}
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <span style={{ fontSize: "13px", color: "var(--mu)", fontWeight: "600" }}>
+            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600" }}>
               {v.o.month}
             </span>
-            <h1 style={{ margin: "0", fontSize: "28px", fontWeight: "800", letterSpacing: "-.02em" }}>
+            <h1 style={{ margin: "0", fontSize: "var(--t8)", fontWeight: "800", letterSpacing: "-.02em" }}>
               {"Visão geral da plataforma"}
             </h1>
           </div>
           {' '}
-          <label className="g" style={{ display: "flex", alignItems: "center", gap: "10px", height: "44px", padding: "0 14px", borderRadius: "14px", color: "var(--mu)", minWidth: "280px", boxSizing: "border-box" }}>
+          <label className="g" style={{ display: "flex", alignItems: "center", gap: "10px", height: "44px", padding: "0 14px", borderRadius: "var(--r2)", color: "var(--mu)", minWidth: "280px", boxSizing: "border-box" }}>
             {' '}
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
               <circle cx="11" cy="11" r="7" />
@@ -35,7 +35,7 @@ export function AdminView(v: any) {
               {"Buscar usuário"}
             </span>
             {' '}
-            <input type="search" placeholder="Buscar usuário, CNPJ ou telefone" value={v.q} onChange={v.onSearch} style={{ flex: "1", border: "0", background: "transparent", outline: "none", fontSize: "14px", color: "var(--tx)" }} />
+            <input type="search" placeholder="Buscar usuário, CNPJ ou telefone" value={v.q} onChange={v.onSearch} style={{ flex: "1", border: "0", background: "transparent", outline: "none", fontSize: "var(--t3)", color: "var(--tx)" }} />
             {' '}
           </label>
           {' '}
@@ -43,26 +43,26 @@ export function AdminView(v: any) {
         {' '}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "14px" }}>
           {' '}
-          <div className="g" style={{ borderRadius: "22px", padding: "18px", display: "flex", flexDirection: "column", gap: "8px" }}>
-            <span style={{ fontSize: "13px", color: "var(--mu)", fontWeight: "600" }}>
+          <div className="g" style={{ borderRadius: "var(--r4)", padding: "18px", display: "flex", flexDirection: "column", gap: "8px" }}>
+            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600" }}>
               {"MRR"}
             </span>
-            <span className="num" style={{ fontSize: "30px", fontWeight: "800" }}>
+            <span className="num" style={{ fontSize: "var(--t8)", fontWeight: "800" }}>
               {v.o.mrr}
             </span>
-            <span style={{ fontSize: "12px", fontWeight: "800", color: "var(--act)" }}>
+            <span style={{ fontSize: "var(--t2)", fontWeight: "800", color: "var(--act)" }}>
               {v.o.mrrDelta}
             </span>
           </div>
           {' '}
-          <div className="g" style={{ borderRadius: "22px", padding: "18px", display: "flex", flexDirection: "column", gap: "8px" }}>
-            <span style={{ fontSize: "13px", color: "var(--mu)", fontWeight: "600" }}>
+          <div className="g" style={{ borderRadius: "var(--r4)", padding: "18px", display: "flex", flexDirection: "column", gap: "8px" }}>
+            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600" }}>
               {"Usuários ativos"}
             </span>
-            <span className="num" style={{ fontSize: "30px", fontWeight: "800" }}>
+            <span className="num" style={{ fontSize: "var(--t8)", fontWeight: "800" }}>
               {v.o.activeStores}
             </span>
-            <span style={{ fontSize: "12px", fontWeight: "700", color: "var(--mu)" }}>
+            <span style={{ fontSize: "var(--t2)", fontWeight: "700", color: "var(--mu)" }}>
               <span style={{ color: "var(--act)" }}>
                 {`+${v.o.newStores}`}
               </span>
@@ -70,41 +70,41 @@ export function AdminView(v: any) {
             </span>
           </div>
           {' '}
-          <div className="g" style={{ borderRadius: "22px", padding: "18px", display: "flex", flexDirection: "column", gap: "8px" }}>
-            <span style={{ fontSize: "13px", color: "var(--mu)", fontWeight: "600" }}>
+          <div className="g" style={{ borderRadius: "var(--r4)", padding: "18px", display: "flex", flexDirection: "column", gap: "8px" }}>
+            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600" }}>
               {"Leads processados"}
             </span>
-            <span className="num" style={{ fontSize: "30px", fontWeight: "800" }}>
+            <span className="num" style={{ fontSize: "var(--t8)", fontWeight: "800" }}>
               {v.o.leads}
             </span>
-            <span style={{ fontSize: "12px", fontWeight: "700", color: "var(--mu)" }}>
+            <span style={{ fontSize: "var(--t2)", fontWeight: "700", color: "var(--mu)" }}>
               {v.o.capacityPct}
             </span>
           </div>
           {' '}
-          <div className="g" style={{ borderRadius: "22px", padding: "18px", display: "flex", flexDirection: "column", gap: "8px" }}>
-            <span style={{ fontSize: "13px", color: "var(--mu)", fontWeight: "600" }}>
+          <div className="g" style={{ borderRadius: "var(--r4)", padding: "18px", display: "flex", flexDirection: "column", gap: "8px" }}>
+            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600" }}>
               {"Chips conectados"}
             </span>
-            <span className="num" style={{ fontSize: "30px", fontWeight: "800" }}>
+            <span className="num" style={{ fontSize: "var(--t8)", fontWeight: "800" }}>
               {`${v.o.chips.connected} `}
-              <span style={{ fontSize: "16px", color: "var(--mu)" }}>
+              <span style={{ fontSize: "var(--t4)", color: "var(--mu)" }}>
                 {`/ ${v.o.chips.total}`}
               </span>
             </span>
-            <span style={{ fontSize: "12px", fontWeight: "800", color: "var(--or)" }}>
+            <span style={{ fontSize: "var(--t2)", fontWeight: "800", color: "var(--or)" }}>
               {`${v.o.chips.disconnected} desconectados`}
             </span>
           </div>
           {' '}
-          <div className="g" style={{ borderRadius: "22px", padding: "18px", display: "flex", flexDirection: "column", gap: "8px" }}>
-            <span style={{ fontSize: "13px", color: "var(--mu)", fontWeight: "600" }}>
+          <div className="g" style={{ borderRadius: "var(--r4)", padding: "18px", display: "flex", flexDirection: "column", gap: "8px" }}>
+            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600" }}>
               {"Vendas recuperadas (todos os usuários)"}
             </span>
-            <span className="num" style={{ fontSize: "30px", fontWeight: "800" }}>
+            <span className="num" style={{ fontSize: "var(--t8)", fontWeight: "800" }}>
               {v.o.recovered}
             </span>
-            <span style={{ fontSize: "12px", fontWeight: "700", color: "var(--mu)" }}>
+            <span style={{ fontSize: "var(--t2)", fontWeight: "700", color: "var(--mu)" }}>
               {`${v.o.recoveredSales} vendas no mês`}
             </span>
           </div>
@@ -113,43 +113,43 @@ export function AdminView(v: any) {
         {' '}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "12px" }}>
           {' '}
-          <div style={{ display: "flex", alignItems: "center", gap: "12px", padding: "14px 16px", borderRadius: "18px", background: "var(--ors)", border: "1px solid var(--gb)" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "12px", padding: "14px 16px", borderRadius: "var(--r3)", background: "var(--ors)", border: "1px solid var(--gb)" }}>
             <span style={{ flex: "none", width: "10px", height: "10px", borderRadius: "50%", background: "var(--or)" }} />
-            <span style={{ flex: "1", fontSize: "13px", fontWeight: "700" }}>
+            <span style={{ flex: "1", fontSize: "var(--t3)", fontWeight: "700" }}>
               {`${v.o.chips.disconnected} chips desconectados há mais de 1h`}
             </span>
-            <a href="#/admin/chips" style={{ fontSize: "13px", fontWeight: "800", color: "var(--or)", textDecoration: "none" }}>
+            <a href="#/admin/chips" style={{ fontSize: "var(--t3)", fontWeight: "800", color: "var(--or)", textDecoration: "none" }}>
               {"Ver"}
             </a>
           </div>
           {' '}
-          <div style={{ display: "flex", alignItems: "center", gap: "12px", padding: "14px 16px", borderRadius: "18px", background: "var(--acs)", border: "1px solid var(--gb)" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "12px", padding: "14px 16px", borderRadius: "var(--r3)", background: "var(--acs)", border: "1px solid var(--gb)" }}>
             <span style={{ flex: "none", width: "10px", height: "10px", borderRadius: "50%", background: "var(--ac)" }} />
-            <span style={{ flex: "1", fontSize: "13px", fontWeight: "700" }}>
+            <span style={{ flex: "1", fontSize: "var(--t3)", fontWeight: "700" }}>
               {`${v.o.alerts.storesNearCap} usuários acima de 90% dos leads: oferecer upgrade`}
             </span>
-            <a href="#/admin/lojas" onClick={v.filterAttention} style={{ fontSize: "13px", fontWeight: "800", textDecoration: "none" }}>
+            <a href="#/admin/lojas" onClick={v.filterAttention} style={{ fontSize: "var(--t3)", fontWeight: "800", textDecoration: "none" }}>
               {"Ver"}
             </a>
           </div>
           {' '}
-          <div style={{ display: "flex", alignItems: "center", gap: "12px", padding: "14px 16px", borderRadius: "18px", background: "var(--rds)", border: "1px solid var(--gb)" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "12px", padding: "14px 16px", borderRadius: "var(--r3)", background: "var(--rds)", border: "1px solid var(--gb)" }}>
             <span style={{ flex: "none", width: "10px", height: "10px", borderRadius: "50%", background: "var(--rd)" }} />
-            <span style={{ flex: "1", fontSize: "13px", fontWeight: "700" }}>
+            <span style={{ flex: "1", fontSize: "var(--t3)", fontWeight: "700" }}>
               {`${v.o.alerts.overdueCount} faturas vencidas · ${v.o.alerts.overdueTotal}`}
             </span>
-            <a href="#/admin/faturas" style={{ fontSize: "13px", fontWeight: "800", color: "var(--rd)", textDecoration: "none" }}>
+            <a href="#/admin/faturas" style={{ fontSize: "var(--t3)", fontWeight: "800", color: "var(--rd)", textDecoration: "none" }}>
               {"Ver"}
             </a>
           </div>
           {' '}
         </div>
         {' '}
-        <section className="g" style={{ borderRadius: "24px", padding: "20px 8px 8px", display: "flex", flexDirection: "column", gap: "12px" }}>
+        <section className="g" style={{ borderRadius: "var(--r4)", padding: "20px 8px 8px", display: "flex", flexDirection: "column", gap: "12px" }}>
           {' '}
           <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "10px", padding: "0 12px" }}>
             {' '}
-            <h2 style={{ margin: "0", fontSize: "16px", fontWeight: "800" }}>
+            <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "800" }}>
               {"Usuários"}
             </h2>
             {' '}
@@ -158,7 +158,7 @@ export function AdminView(v: any) {
               {(v.filters as any[]).map((f: any, i7: number) => (
                 <React.Fragment key={i7}>
                   {' '}
-                  <button role="tab" aria-selected={f.on} onClick={f.pick} style={{ height: "34px", padding: "0 12px", borderRadius: "10px", border: "1px solid var(--gb)", cursor: "pointer", fontSize: "12px", fontWeight: "800", background: f.bg, color: f.fg }}>
+                  <button role="tab" aria-selected={f.on} onClick={f.pick} style={{ height: "34px", padding: "0 12px", borderRadius: "var(--r1)", border: "1px solid var(--gb)", cursor: "pointer", fontSize: "var(--t2)", fontWeight: "800", background: f.bg, color: f.fg }}>
                     {f.label}
                   </button>
                   {' '}
@@ -212,7 +212,7 @@ export function AdminView(v: any) {
                           <span style={{ fontWeight: "800" }}>
                             {r.loja}
                           </span>
-                          <span style={{ fontSize: "12px", color: "var(--mu)" }}>
+                          <span style={{ fontSize: "var(--t2)", color: "var(--mu)" }}>
                             {r.cidade}
                           </span>
                         </span>
@@ -222,10 +222,10 @@ export function AdminView(v: any) {
                       </td>
                       <td>
                         <span style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                          <span style={{ width: "90px", height: "6px", borderRadius: "6px", background: "var(--line)" }}>
-                            <span style={{ display: "block", height: "6px", borderRadius: "6px", width: r.pct, background: r.barC }} />
+                          <span style={{ width: "90px", height: "6px", borderRadius: "var(--r0)", background: "var(--line)" }}>
+                            <span style={{ display: "block", height: "6px", borderRadius: "var(--r0)", width: r.pct, background: r.barC }} />
                           </span>
-                          <span className="num" style={{ fontSize: "13px", fontWeight: "700" }}>
+                          <span className="num" style={{ fontSize: "var(--t3)", fontWeight: "700" }}>
                             {r.leads}
                           </span>
                         </span>
@@ -234,13 +234,13 @@ export function AdminView(v: any) {
                         {r.vendas}
                       </td>
                       <td>
-                        <span style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "13px", fontWeight: "700", color: r.chipC }}>
+                        <span style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "var(--t3)", fontWeight: "700", color: r.chipC }}>
                           <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: r.chipC }} />
                           {r.chip}
                         </span>
                       </td>
                       <td>
-                        <span style={{ fontSize: "12px", fontWeight: "800", padding: "3px 8px", borderRadius: "999px", background: r.payBg, color: r.payC }}>
+                        <span style={{ fontSize: "var(--t2)", fontWeight: "800", padding: "3px 8px", borderRadius: "var(--rp)", background: r.payBg, color: r.payC }}>
                           {r.pay}
                         </span>
                       </td>
@@ -248,7 +248,7 @@ export function AdminView(v: any) {
                         {r.mrr}
                       </td>
                       <td>
-                        <a href={`#/admin/lojas/${r.id}`} style={{ display: "inline-flex", alignItems: "center", height: "32px", padding: "0 12px", borderRadius: "10px", border: "1px solid var(--gb)", background: "var(--glass2)", color: "var(--tx)", fontSize: "12px", fontWeight: "800", textDecoration: "none" }}>
+                        <a href={`#/admin/lojas/${r.id}`} style={{ display: "inline-flex", alignItems: "center", height: "32px", padding: "0 12px", borderRadius: "var(--r1)", border: "1px solid var(--gb)", background: "var(--glass2)", color: "var(--tx)", fontSize: "var(--t2)", fontWeight: "800", textDecoration: "none" }}>
                           {"Abrir"}
                         </a>
                       </td>
@@ -266,18 +266,18 @@ export function AdminView(v: any) {
         {' '}
         <div style={{ display: "flex", flexWrap: "wrap", gap: "14px" }}>
           {' '}
-          <section className="g" style={{ flex: "2 1 460px", minWidth: "0", borderRadius: "24px", padding: "20px", display: "flex", flexDirection: "column", gap: "12px" }}>
+          <section className="g" style={{ flex: "2 1 460px", minWidth: "0", borderRadius: "var(--r4)", padding: "20px", display: "flex", flexDirection: "column", gap: "12px" }}>
             {' '}
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <h2 style={{ margin: "0", fontSize: "16px", fontWeight: "800" }}>
+              <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "800" }}>
                 {"Planos e preços"}
               </h2>
-              <button onClick={v.savePlans} style={{ height: "36px", padding: "0 14px", borderRadius: "12px", border: "0", background: "var(--ac)", color: "var(--onac)", fontSize: "13px", fontWeight: "800", cursor: "pointer" }}>
+              <button onClick={v.savePlans} style={{ height: "36px", padding: "0 14px", borderRadius: "var(--r1)", border: "0", background: "var(--ac)", color: "var(--onac)", fontSize: "var(--t3)", fontWeight: "800", cursor: "pointer" }}>
                 {"Salvar alterações"}
               </button>
             </div>
             {' '}
-            <div style={{ display: "grid", gridTemplateColumns: "1.2fr 1fr 1fr 1fr 0.8fr", gap: "10px", fontSize: "12px", fontWeight: "700", color: "var(--mu)" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "1.2fr 1fr 1fr 1fr 0.8fr", gap: "10px", fontSize: "var(--t2)", fontWeight: "700", color: "var(--mu)" }}>
               <span>
                 {"Plano"}
               </span>
@@ -307,13 +307,13 @@ export function AdminView(v: any) {
             {' '}
           </section>
           {' '}
-          <section className="g" style={{ flex: "1 1 280px", minWidth: "0", borderRadius: "24px", padding: "20px", display: "flex", flexDirection: "column", gap: "12px" }}>
+          <section className="g" style={{ flex: "1 1 280px", minWidth: "0", borderRadius: "var(--r4)", padding: "20px", display: "flex", flexDirection: "column", gap: "12px" }}>
             {' '}
-            <h2 style={{ margin: "0", fontSize: "16px", fontWeight: "800" }}>
+            <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "800" }}>
               {"Uso de IA no mês"}
             </h2>
             {' '}
-            <div style={{ display: "flex", justifyContent: "space-between", fontSize: "13px", fontWeight: "700" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", fontSize: "var(--t3)", fontWeight: "700" }}>
               <span style={{ color: "var(--mu)" }}>
                 {"Mensagens geradas"}
               </span>
@@ -322,7 +322,7 @@ export function AdminView(v: any) {
               </span>
             </div>
             {' '}
-            <div style={{ display: "flex", justifyContent: "space-between", fontSize: "13px", fontWeight: "700" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", fontSize: "var(--t3)", fontWeight: "700" }}>
               <span style={{ color: "var(--mu)" }}>
                 {"Custo estimado"}
               </span>
@@ -331,7 +331,7 @@ export function AdminView(v: any) {
               </span>
             </div>
             {' '}
-            <div style={{ display: "flex", justifyContent: "space-between", fontSize: "13px", fontWeight: "700" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", fontSize: "var(--t3)", fontWeight: "700" }}>
               <span style={{ color: "var(--mu)" }}>
                 {"Margem bruta"}
               </span>
@@ -340,7 +340,7 @@ export function AdminView(v: any) {
               </span>
             </div>
             {' '}
-            <div style={{ display: "flex", justifyContent: "space-between", fontSize: "13px", fontWeight: "700" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", fontSize: "var(--t3)", fontWeight: "700" }}>
               <span style={{ color: "var(--mu)" }}>
                 {"Transferidas para humano"}
               </span>

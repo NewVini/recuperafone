@@ -16,10 +16,10 @@ export function WebPerfilView(v: any) {
         <header style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "12px", minHeight: "52px" }}>
           {' '}
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <span style={{ fontSize: "13px", color: "var(--mu)", fontWeight: "600" }}>
+            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600" }}>
               {"Seus dados, aparência, equipe e segurança"}
             </span>
-            <h1 style={{ margin: "0", fontSize: "28px", fontWeight: "800", letterSpacing: "-.02em" }}>
+            <h1 style={{ margin: "0", fontSize: "var(--t8)", fontWeight: "800", letterSpacing: "-.02em" }}>
               {"Meu perfil"}
             </h1>
           </div>
@@ -32,19 +32,19 @@ export function WebPerfilView(v: any) {
         {' '}
         <div style={{ display: "flex", flexWrap: "wrap", gap: "14px", alignItems: "flex-start" }}>
           {' '}
-          <section className="g" style={{ flex: "2 1 460px", minWidth: "0", borderRadius: "24px", padding: "22px", display: "flex", flexDirection: "column", gap: "16px" }}>
+          <section className="g" style={{ flex: "2 1 460px", minWidth: "0", borderRadius: "var(--r4)", padding: "22px", display: "flex", flexDirection: "column", gap: "16px" }}>
             {' '}
             <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
               {' '}
-              <span style={{ width: "72px", height: "72px", borderRadius: "22px", background: "var(--ac)", color: "var(--onac)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: "800", fontSize: "24px" }}>
+              <span style={{ width: "72px", height: "72px", borderRadius: "var(--r4)", background: "var(--ac)", color: "var(--onac)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: "800", fontSize: "var(--t7)" }}>
                 {v.u.initials}
               </span>
               {' '}
               <span style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
-                <span style={{ fontSize: "20px", fontWeight: "800" }}>
+                <span style={{ fontSize: "var(--t6)", fontWeight: "800" }}>
                   {v.u.name}
                 </span>
-                <span style={{ fontSize: "13px", color: "var(--mu)", fontWeight: "600" }}>
+                <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600" }}>
                   {`${v.u.title ?? ""} · ${v.storeName}`}
                 </span>
               </span>
@@ -57,22 +57,22 @@ export function WebPerfilView(v: any) {
             {' '}
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "12px" }}>
               {' '}
-              <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "12px", fontWeight: "700", color: "var(--mu)" }}>
+              <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "var(--t2)", fontWeight: "700", color: "var(--mu)" }}>
                 {"Nome"}
                 <input className="fld" value={v.name} onChange={(e: any) => v.setName(e.target.value)} onBlur={v.saveName} />
               </label>
               {' '}
-              <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "12px", fontWeight: "700", color: "var(--mu)" }}>
+              <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "var(--t2)", fontWeight: "700", color: "var(--mu)" }}>
                 {"E-mail"}
                 <input className="fld" type="email" value={v.u.email} readOnly />
               </label>
               {' '}
-              <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "12px", fontWeight: "700", color: "var(--mu)" }}>
+              <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "var(--t2)", fontWeight: "700", color: "var(--mu)" }}>
                 {"WhatsApp pessoal"}
                 <input className="fld" value={v.phone} readOnly />
               </label>
               {' '}
-              <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "12px", fontWeight: "700", color: "var(--mu)" }}>
+              <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "var(--t2)", fontWeight: "700", color: "var(--mu)" }}>
                 {"CNPJ da loja"}
                 <input className="fld" value={v.cnpj} readOnly />
               </label>
@@ -81,9 +81,9 @@ export function WebPerfilView(v: any) {
             {' '}
           </section>
           {' '}
-          <section className="g" style={{ flex: "1 1 280px", minWidth: "0", borderRadius: "24px", padding: "22px", display: "flex", flexDirection: "column", gap: "14px" }}>
+          <section className="g" style={{ flex: "1 1 280px", minWidth: "0", borderRadius: "var(--r4)", padding: "22px", display: "flex", flexDirection: "column", gap: "14px" }}>
             {' '}
-            <h2 style={{ margin: "0", fontSize: "16px", fontWeight: "800" }}>
+            <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "800" }}>
               {"Aparência"}
             </h2>
             {' '}
@@ -92,9 +92,9 @@ export function WebPerfilView(v: any) {
               {(v.temas as any[]).map((t: any, i7: number) => (
                 <React.Fragment key={i7}>
                   {' '}
-                  <button role="radio" aria-checked={t.on} onClick={t.pick} style={{ display: "flex", flexDirection: "column", gap: "8px", padding: "10px", borderRadius: "16px", border: `2px solid ${t.border}`, background: "var(--glass2)", color: "var(--tx)", cursor: "pointer", fontSize: "13px", fontWeight: "800" }}>
-                    <span style={{ height: "56px", borderRadius: "10px", background: t.sw, display: "flex", alignItems: "flex-end", padding: "8px", boxSizing: "border-box" }}>
-                      <span style={{ width: "40%", height: "8px", borderRadius: "4px", background: "#2BD97C" }} />
+                  <button role="radio" aria-checked={t.on} onClick={t.pick} style={{ display: "flex", flexDirection: "column", gap: "8px", padding: "10px", borderRadius: "var(--r2)", border: `2px solid ${t.border}`, background: "var(--glass2)", color: "var(--tx)", cursor: "pointer", fontSize: "var(--t3)", fontWeight: "800" }}>
+                    <span style={{ height: "56px", borderRadius: "var(--r1)", background: t.sw, display: "flex", alignItems: "flex-end", padding: "8px", boxSizing: "border-box" }}>
+                      <span style={{ width: "40%", height: "8px", borderRadius: "var(--r0)", background: "#2BD97C" }} />
                     </span>
                     {t.label}
                   </button>
@@ -104,16 +104,16 @@ export function WebPerfilView(v: any) {
               {' '}
             </div>
             {' '}
-            <h2 style={{ margin: "4px 0 0", fontSize: "16px", fontWeight: "800" }}>
+            <h2 style={{ margin: "4px 0 0", fontSize: "var(--t4)", fontWeight: "800" }}>
               {"Segurança"}
             </h2>
             {' '}
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "10px" }}>
               <span style={{ display: "flex", flexDirection: "column" }}>
-                <span style={{ fontSize: "14px", fontWeight: "700" }}>
+                <span style={{ fontSize: "var(--t3)", fontWeight: "700" }}>
                   {"Verificação em 2 etapas"}
                 </span>
-                <span style={{ fontSize: "12px", color: "var(--act)", fontWeight: "700" }}>
+                <span style={{ fontSize: "var(--t2)", color: "var(--act)", fontWeight: "700" }}>
                   {"Ativa por WhatsApp"}
                 </span>
               </span>
@@ -123,7 +123,7 @@ export function WebPerfilView(v: any) {
             </div>
             {' '}
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "10px" }}>
-              <span style={{ fontSize: "14px", fontWeight: "700" }}>
+              <span style={{ fontSize: "var(--t3)", fontWeight: "700" }}>
                 {"Senha"}
               </span>
               <button className="btn" onClick={v.changePw} style={{ height: "34px" }}>
@@ -137,10 +137,10 @@ export function WebPerfilView(v: any) {
         {' '}
         <div style={{ display: "flex", flexWrap: "wrap", gap: "14px", alignItems: "flex-start" }}>
           {' '}
-          <section className="g" style={{ flex: "2 1 460px", minWidth: "0", borderRadius: "24px", padding: "18px 8px 8px", display: "flex", flexDirection: "column", gap: "10px" }}>
+          <section className="g" style={{ flex: "2 1 460px", minWidth: "0", borderRadius: "var(--r4)", padding: "18px 8px 8px", display: "flex", flexDirection: "column", gap: "10px" }}>
             {' '}
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0 12px" }}>
-              <h2 style={{ margin: "0", fontSize: "16px", fontWeight: "800" }}>
+              <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "800" }}>
                 {"Equipe"}
               </h2>
               <button className="btn pri" onClick={v.invite} style={{ height: "36px" }}>
@@ -182,9 +182,9 @@ export function WebPerfilView(v: any) {
             {' '}
           </section>
           {' '}
-          <section className="g" style={{ flex: "1 1 280px", minWidth: "0", borderRadius: "24px", padding: "22px", display: "flex", flexDirection: "column", gap: "4px" }}>
+          <section className="g" style={{ flex: "1 1 280px", minWidth: "0", borderRadius: "var(--r4)", padding: "22px", display: "flex", flexDirection: "column", gap: "4px" }}>
             {' '}
-            <h2 style={{ margin: "0 0 8px", fontSize: "16px", fontWeight: "800" }}>
+            <h2 style={{ margin: "0 0 8px", fontSize: "var(--t4)", fontWeight: "800" }}>
               {"Notificações"}
             </h2>
             {' '}
@@ -193,11 +193,11 @@ export function WebPerfilView(v: any) {
                 {' '}
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px", minHeight: "48px", borderTop: "1px solid var(--line)" }}>
                   {' '}
-                  <span style={{ fontSize: "14px", fontWeight: "700" }}>
+                  <span style={{ fontSize: "var(--t3)", fontWeight: "700" }}>
                     {s.label}
                   </span>
                   {' '}
-                  <button role="switch" aria-checked={s.aria} aria-label={s.label} onClick={s.toggle} style={{ flex: "none", position: "relative", width: "44px", height: "26px", borderRadius: "13px", border: "0", cursor: "pointer", padding: "0", background: s.swBg }}>
+                  <button role="switch" aria-checked={s.aria} aria-label={s.label} onClick={s.toggle} style={{ flex: "none", position: "relative", width: "44px", height: "26px", borderRadius: "var(--r2)", border: "0", cursor: "pointer", padding: "0", background: s.swBg }}>
                     <span style={{ position: "absolute", top: "3px", left: s.knob, width: "20px", height: "20px", borderRadius: "50%", background: "#FFFFFF" }} />
                   </button>
                   {' '}

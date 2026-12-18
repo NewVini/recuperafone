@@ -79,8 +79,8 @@ export function Sandbox({ compact = false }: { compact?: boolean }) {
     <div className="aip" data-testid="ai-sandbox">
       {compact ? <span style={{ fontSize: 13, fontWeight: 800 }}>Teste a IA <span className="chip" style={{ background: 'var(--acs)', color: 'var(--act)' }}>Sandbox</span></span> : null}
       {res ? <>
-        <div className="bubble" style={{ alignSelf: 'flex-start', maxWidth: '85%', background: 'var(--line)', borderRadius: '16px 16px 16px 6px' }}>{q}</div>
-        <div className="bubble" style={{ alignSelf: 'flex-end', maxWidth: '85%', background: 'var(--acs)', border: '1px solid var(--gb)', borderRadius: '16px 16px 6px 16px' }} data-testid="ai-reply">{res.reply}</div>
+        <div className="bubble" style={{ alignSelf: 'flex-start', maxWidth: '85%', background: 'var(--line)', borderRadius: 'var(--r2) var(--r2) var(--r2) var(--r0)' }}>{q}</div>
+        <div className="bubble" style={{ alignSelf: 'flex-end', maxWidth: '85%', background: 'var(--acs)', border: '1px solid var(--gb)', borderRadius: 'var(--r2) var(--r2) var(--r0) var(--r2)' }} data-testid="ai-reply">{res.reply}</div>
         <span className="hint" data-testid="ai-sources">Usou: {res.sources.join(' · ')}{res.transfer ? ' · transferiria para humano' : ''}{res.blocked ? ' · saída bloqueada pelo validador' : ''} · provedor {res.provider}</span>
       </> : null}
       {err ? <span className="hint" style={{ color: 'var(--rd)' }}>{err}</span> : null}

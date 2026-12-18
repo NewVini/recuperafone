@@ -22,47 +22,47 @@ export function OnbProntoView(v: any) {
             {' '}
           </span>
           {' '}
-          <h1 style={{ margin: "0", fontSize: "28px", lineHeight: "34px", fontWeight: "800", letterSpacing: "-.02em" }}>
+          <h1 style={{ margin: "0", fontSize: "var(--t8)", lineHeight: "34px", fontWeight: "800", letterSpacing: "-.02em" }}>
             {`Tudo pronto, ${v.firstName}!`}
           </h1>
           {' '}
-          <p style={{ margin: "0", fontSize: "14px", lineHeight: "20px", color: "var(--mu)" }}>
+          <p style={{ margin: "0", fontSize: "var(--t3)", lineHeight: "20px", color: "var(--mu)" }}>
             {`A ${v.assistant} já está atendendo no seu WhatsApp.`}
           </p>
           {' '}
         </div>
         {' '}
-        <section className="g" style={{ borderRadius: "22px", padding: "6px 16px", display: "flex", flexDirection: "column" }}>
+        <section className="g" style={{ borderRadius: "var(--r4)", padding: "6px 16px", display: "flex", flexDirection: "column" }}>
           {' '}
-          <span style={{ display: "flex", alignItems: "center", gap: "12px", height: "42px", fontSize: "14px", fontWeight: "700", borderBottom: "1px solid var(--line)" }}>
+          <span style={{ display: "flex", alignItems: "center", gap: "12px", height: "42px", fontSize: "var(--t3)", fontWeight: "700", borderBottom: "1px solid var(--line)" }}>
             <span style={{ color: "var(--act)", fontWeight: "800" }} aria-hidden="true">
               {"✓"}
             </span>
             {v.l1}
           </span>
           {' '}
-          <span style={{ display: "flex", alignItems: "center", gap: "12px", height: "42px", fontSize: "14px", fontWeight: "700", borderBottom: "1px solid var(--line)" }}>
+          <span style={{ display: "flex", alignItems: "center", gap: "12px", height: "42px", fontSize: "var(--t3)", fontWeight: "700", borderBottom: "1px solid var(--line)" }}>
             <span style={{ color: "var(--act)", fontWeight: "800" }} aria-hidden="true">
               {"✓"}
             </span>
             {v.l2}
           </span>
           {' '}
-          <span style={{ display: "flex", alignItems: "center", gap: "12px", height: "42px", fontSize: "14px", fontWeight: "700", borderBottom: "1px solid var(--line)" }}>
+          <span style={{ display: "flex", alignItems: "center", gap: "12px", height: "42px", fontSize: "var(--t3)", fontWeight: "700", borderBottom: "1px solid var(--line)" }}>
             <span style={{ color: "var(--act)", fontWeight: "800" }} aria-hidden="true">
               {"✓"}
             </span>
             {v.l3}
           </span>
           {' '}
-          <span style={{ display: "flex", alignItems: "center", gap: "12px", height: "42px", fontSize: "14px", fontWeight: "700", borderBottom: "1px solid var(--line)" }}>
+          <span style={{ display: "flex", alignItems: "center", gap: "12px", height: "42px", fontSize: "var(--t3)", fontWeight: "700", borderBottom: "1px solid var(--line)" }}>
             <span style={{ color: "var(--act)", fontWeight: "800" }} aria-hidden="true">
               {"✓"}
             </span>
             {v.l4}
           </span>
           {' '}
-          <span style={{ display: "flex", alignItems: "center", gap: "12px", height: "42px", fontSize: "14px", fontWeight: "700" }}>
+          <span style={{ display: "flex", alignItems: "center", gap: "12px", height: "42px", fontSize: "var(--t3)", fontWeight: "700" }}>
             <span style={{ color: "var(--act)", fontWeight: "800" }} aria-hidden="true">
               {"✓"}
             </span>
@@ -71,24 +71,24 @@ export function OnbProntoView(v: any) {
           {' '}
         </section>
         {' '}
-        <section style={{ borderRadius: "22px", padding: "16px", display: "flex", flexDirection: "column", gap: "10px", background: "var(--acs)", border: "1px solid var(--ac)" }}>
+        <section style={{ borderRadius: "var(--r4)", padding: "16px", display: "flex", flexDirection: "column", gap: "10px", background: "var(--acs)", border: "1px solid var(--ac)" }}>
           {' '}
-          <span style={{ fontSize: "12px", fontWeight: "800", color: "var(--act)", letterSpacing: ".06em" }}>
+          <span style={{ fontSize: "var(--t2)", fontWeight: "800", color: "var(--act)", letterSpacing: ".06em" }}>
             {"PRIMEIRA RECUPERAÇÃO"}
           </span>
           {' '}
-          <span style={{ fontSize: "16px", lineHeight: "22px", fontWeight: "800" }}>
+          <span style={{ fontSize: "var(--t4)", lineHeight: "22px", fontWeight: "800" }}>
             <span className="num">
               {v.pending}
             </span>
             {" conversas ficaram sem resposta nos últimos 30 dias"}
           </span>
           {' '}
-          <span style={{ fontSize: "13px", lineHeight: "19px", color: "var(--mu)" }}>
+          <span style={{ fontSize: "var(--t3)", lineHeight: "19px", color: "var(--mu)" }}>
             {"A IA pode retomar essas conversas agora, com base no que cada cliente pediu."}
           </span>
           {' '}
-          <button onClick={v.start} aria-pressed={v.startedAria} style={{ height: "44px", borderRadius: "12px", border: "0", background: v.btnBg, color: v.btnFg, fontSize: "14px", fontWeight: "800", cursor: "pointer" }}>
+          <button onClick={v.start} aria-pressed={v.startedAria} style={{ height: "44px", borderRadius: "var(--r1)", border: "0", background: v.btnBg, color: v.btnFg, fontSize: "var(--t3)", fontWeight: "800", cursor: "pointer" }}>
             {v.btnTxt}
           </button>
           {' '}
@@ -98,7 +98,7 @@ export function OnbProntoView(v: any) {
       {' '}
       <div style={{ position: "absolute", left: "24px", right: "24px", bottom: "36px" }}>
         {' '}
-        <button onClick={v.finish} style={{ padding: "0", border: "0", width: "100%", cursor: "pointer", fontFamily: "inherit", height: "54px", borderRadius: "16px", background: "var(--ac)", color: "var(--onac)", fontSize: "16px", fontWeight: "800", textDecoration: "none", display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <button onClick={v.finish} style={{ padding: "0", border: "0", width: "100%", cursor: "pointer", fontFamily: "inherit", height: "54px", borderRadius: "var(--r2)", background: "var(--ac)", color: "var(--onac)", fontSize: "var(--t4)", fontWeight: "800", textDecoration: "none", display: "flex", alignItems: "center", justifyContent: "center" }}>
           {"Ir para o painel"}
         </button>
         {' '}

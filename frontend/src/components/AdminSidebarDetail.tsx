@@ -7,13 +7,13 @@ import { LogoutButton } from './LogoutButton';
 export function AdminSidebarDetail({ active, overdue, chipsOff }: { active: string; overdue?: number; chipsOff?: number }) {
   const on = (k: string) => (k === active ? { className: 'on', 'aria-current': 'page' } : {});
   return (
-<aside className="g" style={{ position: "relative", flex: "1 1 220px", maxWidth: "260px", borderRadius: "24px", padding: "20px 14px", display: "flex", flexDirection: "column", gap: "20px", boxSizing: "border-box" }}>
+<aside className="g" style={{ position: "relative", flex: "1 1 220px", maxWidth: "260px", borderRadius: "var(--r4)", padding: "20px 14px", display: "flex", flexDirection: "column", gap: "20px", boxSizing: "border-box" }}>
   {' '}
   <div style={{ display: "flex", alignItems: "center", gap: "10px", padding: "0 6px" }}>
     {' '}
     <BrandLogo height={46} />
     {' '}
-    <span style={{ fontSize: "11px", fontWeight: "800", color: "var(--act)" }}>{"ADMIN"}</span>
+    <span style={{ fontSize: "var(--t1)", fontWeight: "800", color: "var(--act)" }}>{"ADMIN"}</span>
     {' '}
   </div>
   {' '}
@@ -43,7 +43,7 @@ export function AdminSidebarDetail({ active, overdue, chipsOff }: { active: stri
         <path d="M9 13h6M9 17h6" />
       </svg>
       {"Faturas"}
-      <span className="num" style={{ marginLeft: "auto", fontSize: "11px", fontWeight: "800", padding: "2px 7px", borderRadius: "999px", background: "var(--rds)", color: "var(--rd)" }}>
+      <span className="num" style={{ marginLeft: "auto", fontSize: "var(--t1)", fontWeight: "800", padding: "2px 7px", borderRadius: "var(--rp)", background: "var(--rds)", color: "var(--rd)" }}>
         {overdue ?? 0}
       </span>
     </a>
@@ -54,7 +54,7 @@ export function AdminSidebarDetail({ active, overdue, chipsOff }: { active: stri
         <path d="M11 18h2" />
       </svg>
       {"Chips e instâncias"}
-      <span className="num" style={{ marginLeft: "auto", fontSize: "11px", fontWeight: "800", padding: "2px 7px", borderRadius: "999px", background: "var(--ors)", color: "var(--or)" }}>
+      <span className="num" style={{ marginLeft: "auto", fontSize: "var(--t1)", fontWeight: "800", padding: "2px 7px", borderRadius: "var(--rp)", background: "var(--ors)", color: "var(--or)" }}>
         {chipsOff ?? 0}
       </span>
     </a>

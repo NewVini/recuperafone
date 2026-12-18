@@ -49,8 +49,8 @@ export function WebFilasScreen() {
       <main style={{ position: 'relative', flex: '1 1 0', minWidth: 0, height: 'calc(100vh - 40px)', display: 'flex', flexDirection: 'column', gap: '14px' }}>
         <header style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: '12px' }}>
           <span style={{ display: 'flex', flexDirection: 'column' }}>
-            <span style={{ fontSize: '13px', color: 'var(--mu)', fontWeight: 600 }}>Quem entra em cada fila e o que acontece depois</span>
-            <h1 style={{ margin: 0, fontSize: '28px', fontWeight: 800, letterSpacing: '-.02em' }}>Filas e regras</h1>
+            <span style={{ fontSize: 'var(--t3)', color: 'var(--mu)', fontWeight: 600 }}>Quem entra em cada fila e o que acontece depois</span>
+            <h1 style={{ margin: 0, fontSize: 'var(--t8)', fontWeight: 800, letterSpacing: '-.02em' }}>Filas e regras</h1>
           </span>
           {tabs}
         </header>
@@ -65,7 +65,7 @@ export function FilasScreen() {
   const { tab, tabs } = useTab();
   return (
     <div className={`rf s-Filas ${theme}`} style={{ position: 'relative', minHeight: '100vh', boxSizing: 'border-box', padding: '16px 16px 92px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
-      <h1 style={{ margin: 0, fontSize: '24px', fontWeight: 800, letterSpacing: '-.02em' }}>Filas e regras</h1>
+      <h1 style={{ margin: 0, fontSize: 'var(--t7)', fontWeight: 800, letterSpacing: '-.02em' }}>Filas e regras</h1>
       {tabs}
       <div style={{ height: 'calc(100vh - 190px)', display: 'flex', flexDirection: 'column' }}>{tab === 'board' ? <FlowBoard /> : builder}</div>
       <MobileTabBar active="conversas" />

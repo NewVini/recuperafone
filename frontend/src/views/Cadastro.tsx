@@ -13,7 +13,7 @@ export function CadastroView(v: any) {
         {' '}
         <header style={{ display: "flex", alignItems: "center", gap: "12px", height: "44px" }}>
           {' '}
-          <a href="#/login" aria-label="Voltar para entrar" className="g" style={{ width: "44px", height: "44px", borderRadius: "14px", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--tx)" }}>
+          <a href="#/login" aria-label="Voltar para entrar" className="g" style={{ width: "44px", height: "44px", borderRadius: "var(--r2)", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--tx)" }}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M15 18l-6-6 6-6" />
             </svg>
@@ -21,11 +21,11 @@ export function CadastroView(v: any) {
           {' '}
           <div style={{ flex: "1", display: "grid", gridTemplateColumns: "repeat(5, minmax(0, 1fr))", gap: "4px" }} aria-label="Etapa 1 de 5">
             {' '}
-            <span style={{ height: "4px", borderRadius: "4px", background: "var(--ac)" }} />
-            <span style={{ height: "4px", borderRadius: "4px", background: "var(--line)" }} />
-            <span style={{ height: "4px", borderRadius: "4px", background: "var(--line)" }} />
-            <span style={{ height: "4px", borderRadius: "4px", background: "var(--line)" }} />
-            <span style={{ height: "4px", borderRadius: "4px", background: "var(--line)" }} />
+            <span style={{ height: "4px", borderRadius: "var(--r0)", background: "var(--ac)" }} />
+            <span style={{ height: "4px", borderRadius: "var(--r0)", background: "var(--line)" }} />
+            <span style={{ height: "4px", borderRadius: "var(--r0)", background: "var(--line)" }} />
+            <span style={{ height: "4px", borderRadius: "var(--r0)", background: "var(--line)" }} />
+            <span style={{ height: "4px", borderRadius: "var(--r0)", background: "var(--line)" }} />
             {' '}
           </div>
           {' '}
@@ -33,15 +33,15 @@ export function CadastroView(v: any) {
         {' '}
         <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
           {' '}
-          <span style={{ fontSize: "12px", fontWeight: "800", color: "var(--act)", letterSpacing: ".06em" }}>
+          <span style={{ fontSize: "var(--t2)", fontWeight: "800", color: "var(--act)", letterSpacing: ".06em" }}>
             {"ETAPA 1 DE 5"}
           </span>
           {' '}
-          <h1 style={{ margin: "0", fontSize: "26px", lineHeight: "32px", fontWeight: "800", letterSpacing: "-.02em" }}>
+          <h1 style={{ margin: "0", fontSize: "var(--t7)", lineHeight: "32px", fontWeight: "800", letterSpacing: "-.02em" }}>
             {"Crie sua conta"}
           </h1>
           {' '}
-          <p style={{ margin: "0", fontSize: "14px", lineHeight: "20px", color: "var(--mu)" }}>
+          <p style={{ margin: "0", fontSize: "var(--t3)", lineHeight: "20px", color: "var(--mu)" }}>
             {"Leva 5 minutos para deixar a IA atendendo no seu WhatsApp."}
           </p>
           {' '}
@@ -49,19 +49,19 @@ export function CadastroView(v: any) {
         {' '}
         <form id="cadastro-form" onSubmit={v.onSubmit} noValidate style={{ display: "flex", flexDirection: "column", gap: "12px", margin: "0" }}>
           {' '}
-          <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "13px", fontWeight: "700", color: "var(--mu)" }}>
+          <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "var(--t3)", fontWeight: "700", color: "var(--mu)" }}>
             {"Seu nome"}
             <input className="fld" type="text" placeholder="Como devemos te chamar" autoComplete="name" required {...v.f('ownerName')} />
           </label>
           {' '}
           <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "10px" }}>
             {' '}
-            <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "13px", fontWeight: "700", color: "var(--mu)" }}>
+            <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "var(--t3)", fontWeight: "700", color: "var(--mu)" }}>
               {"Nome da loja"}
               <input className="fld" type="text" placeholder="Loja Aurora" required {...v.f('storeName')} />
             </label>
             {' '}
-            <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "13px", fontWeight: "700", color: "var(--mu)" }}>
+            <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "var(--t3)", fontWeight: "700", color: "var(--mu)" }}>
               {"Segmento"}
               <Select className="fld" {...v.f('segment')}>
                 <option>
@@ -84,37 +84,37 @@ export function CadastroView(v: any) {
             {' '}
           </div>
           {' '}
-          <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "13px", fontWeight: "700", color: "var(--mu)" }}>
+          <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "var(--t3)", fontWeight: "700", color: "var(--mu)" }}>
             {"WhatsApp para contato"}
             <input className="fld" type="tel" placeholder="(85) 99999-0000" autoComplete="tel" required {...v.f('phone')} />
           </label>
           {' '}
-          <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "13px", fontWeight: "700", color: "var(--mu)" }}>
+          <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "var(--t3)", fontWeight: "700", color: "var(--mu)" }}>
             {"E-mail"}
             <input className="fld" type="email" placeholder="voce@sualoja.com.br" autoComplete="email" required {...v.f('email')} />
           </label>
           {' '}
-          <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "13px", fontWeight: "700", color: "var(--mu)" }}>
+          <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "var(--t3)", fontWeight: "700", color: "var(--mu)" }}>
             {"Senha"}
             <input className="fld" type="password" placeholder="Mínimo de 8 caracteres" autoComplete="new-password" required {...v.f('password')} />
           </label>
           {' '}
-          <label style={{ display: "flex", alignItems: "flex-start", gap: "10px", fontSize: "13px", lineHeight: "19px", color: "var(--mu)", fontWeight: "600", paddingTop: "4px" }}>
+          <label style={{ display: "flex", alignItems: "flex-start", gap: "10px", fontSize: "var(--t3)", lineHeight: "19px", color: "var(--mu)", fontWeight: "600", paddingTop: "4px" }}>
             <input type="checkbox" checked={v.terms} onChange={(e: any) => v.setTerms(e.target.checked)} style={{ width: "20px", height: "20px", margin: "0", accentColor: "#2BD97C", flex: "none" }} />
             {"Li e aceito os Termos de uso e a Política de privacidade (LGPD)."}
           </label>
           {' '}
-          {v.error ? <p role="alert" style={{ margin: 0, color: "var(--rd)", fontSize: "13px", fontWeight: 700 }}>{v.error}</p> : null}
+          {v.error ? <p role="alert" style={{ margin: 0, color: "var(--rd)", fontSize: "var(--t3)", fontWeight: 700 }}>{v.error}</p> : null}
         </form>
       </main>
       {' '}
       <div style={{ position: "absolute", left: "24px", right: "24px", bottom: "36px", display: "flex", flexDirection: "column", gap: "12px" }}>
         {' '}
-        <button type="submit" form="cadastro-form" disabled={v.busy} style={{ border: "0", width: "100%", cursor: "pointer", fontFamily: "inherit", padding: "0", height: "54px", borderRadius: "16px", background: "var(--ac)", color: "var(--onac)", fontSize: "16px", fontWeight: "800", textDecoration: "none", display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <button type="submit" form="cadastro-form" disabled={v.busy} style={{ border: "0", width: "100%", cursor: "pointer", fontFamily: "inherit", padding: "0", height: "54px", borderRadius: "var(--r2)", background: "var(--ac)", color: "var(--onac)", fontSize: "var(--t4)", fontWeight: "800", textDecoration: "none", display: "flex", alignItems: "center", justifyContent: "center" }}>
           {v.busy ? "Criando conta…" : "Continuar"}
         </button>
         {' '}
-        <p style={{ margin: "0", textAlign: "center", fontSize: "14px", color: "var(--mu)", fontWeight: "600" }}>
+        <p style={{ margin: "0", textAlign: "center", fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600" }}>
           {"Já tem conta? "}
           <a href="#/login" style={{ fontWeight: "800", textDecoration: "none" }}>
             {"Entrar"}

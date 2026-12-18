@@ -14,17 +14,17 @@ export function FilasView(v: any) {
         {' '}
         <header style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: "44px" }}>
           {' '}
-          <a href="#/conversas" aria-label="Voltar para conversas" className="g" style={{ width: "44px", height: "44px", borderRadius: "14px", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--tx)" }}>
+          <a href="#/conversas" aria-label="Voltar para conversas" className="g" style={{ width: "44px", height: "44px", borderRadius: "var(--r2)", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--tx)" }}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M15 18l-6-6 6-6" />
             </svg>
           </a>
           {' '}
-          <h1 style={{ margin: "0", fontSize: "17px", fontWeight: "800" }}>
+          <h1 style={{ margin: "0", fontSize: "var(--t5)", fontWeight: "800" }}>
             {"Filas e regras"}
           </h1>
           {' '}
-          <button aria-label="Nova fila" onClick={v.focusNew} style={{ width: "44px", height: "44px", borderRadius: "14px", border: "0", background: "var(--ac)", color: "var(--onac)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
+          <button aria-label="Nova fila" onClick={v.focusNew} style={{ width: "44px", height: "44px", borderRadius: "var(--r2)", border: "0", background: "var(--ac)", color: "var(--onac)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
               <path d="M12 5v14M5 12h14" />
             </svg>
@@ -37,28 +37,28 @@ export function FilasView(v: any) {
           {(v.queues as any[]).map((q: any, i5: number) => (
             <React.Fragment key={i5}>
               {' '}
-              <div className="g" style={{ display: "flex", alignItems: "center", gap: "12px", padding: "12px 14px", borderRadius: "18px", opacity: q.op }}>
+              <div className="g" style={{ display: "flex", alignItems: "center", gap: "12px", padding: "12px 14px", borderRadius: "var(--r3)", opacity: q.op }}>
                 {' '}
                 <span style={{ flex: "none", width: "10px", height: "10px", borderRadius: "50%", background: q.color }} />
                 {' '}
                 <span style={{ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", gap: "2px" }}>
                   {' '}
                   <span style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                    <span style={{ fontWeight: "800", fontSize: "14px" }}>
+                    <span style={{ fontWeight: "800", fontSize: "var(--t3)" }}>
                       {q.name}
                     </span>
-                    <span className="num" style={{ fontSize: "11px", fontWeight: "800", padding: "2px 7px", borderRadius: "999px", background: "var(--line)" }}>
+                    <span className="num" style={{ fontSize: "var(--t1)", fontWeight: "800", padding: "2px 7px", borderRadius: "var(--rp)", background: "var(--line)" }}>
                       {q.count}
                     </span>
                   </span>
                   {' '}
-                  <span style={{ fontSize: "12px", lineHeight: "16px", color: "var(--mu)", fontWeight: "600" }}>
+                  <span style={{ fontSize: "var(--t2)", lineHeight: "16px", color: "var(--mu)", fontWeight: "600" }}>
                     {q.rule}
                   </span>
                   {' '}
                 </span>
                 {' '}
-                <button role="switch" aria-checked={q.aria} aria-label={q.aLabel} onClick={q.toggle} style={{ flex: "none", position: "relative", width: "44px", height: "26px", borderRadius: "13px", border: "0", cursor: "pointer", padding: "0", background: q.swBg }}>
+                <button role="switch" aria-checked={q.aria} aria-label={q.aLabel} onClick={q.toggle} style={{ flex: "none", position: "relative", width: "44px", height: "26px", borderRadius: "var(--r2)", border: "0", cursor: "pointer", padding: "0", background: q.swBg }}>
                   <span style={{ position: "absolute", top: "3px", left: q.knob, width: "20px", height: "20px", borderRadius: "50%", background: "#FFFFFF" }} />
                 </button>
                 {' '}
@@ -69,32 +69,32 @@ export function FilasView(v: any) {
           {' '}
         </div>
         {' '}
-        <section className="g" style={{ borderRadius: "22px", padding: "16px", display: "flex", flexDirection: "column", gap: "12px" }}>
+        <section className="g" style={{ borderRadius: "var(--r4)", padding: "16px", display: "flex", flexDirection: "column", gap: "12px" }}>
           {' '}
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <h2 style={{ margin: "0", fontSize: "15px", fontWeight: "800" }}>
+            <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "800" }}>
               {"Nova fila"}
             </h2>
-            <span style={{ fontSize: "11px", fontWeight: "800", padding: "3px 8px", borderRadius: "999px", background: "var(--acs)", color: "var(--act)" }}>
+            <span style={{ fontSize: "var(--t1)", fontWeight: "800", padding: "3px 8px", borderRadius: "var(--rp)", background: "var(--acs)", color: "var(--act)" }}>
               {"Rascunho"}
             </span>
           </div>
           {' '}
-          <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "12px", fontWeight: "700", color: "var(--mu)" }}>
+          <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "var(--t2)", fontWeight: "700", color: "var(--mu)" }}>
             {"Nome da fila "}
-            <input type="text" ref={v.nameRef} value={v.name} onChange={(e: any) => v.setName(e.target.value)} style={{ height: "40px", borderRadius: "12px", border: "1px solid var(--gb)", background: "var(--glass2)", color: "var(--tx)", fontSize: "14px", fontWeight: "700", padding: "0 12px", outline: "none" }} />
+            <input type="text" ref={v.nameRef} value={v.name} onChange={(e: any) => v.setName(e.target.value)} style={{ height: "40px", borderRadius: "var(--r1)", border: "1px solid var(--gb)", background: "var(--glass2)", color: "var(--tx)", fontSize: "var(--t3)", fontWeight: "700", padding: "0 12px", outline: "none" }} />
             {' '}
           </label>
           {' '}
           <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
             {' '}
-            <span style={{ fontSize: "12px", fontWeight: "700", color: "var(--mu)" }}>
+            <span style={{ fontSize: "var(--t2)", fontWeight: "700", color: "var(--mu)" }}>
               {"Entra na fila quando"}
             </span>
             {' '}
             {(v.conds as any[]).map((c: any, k: number) => (
               <div key={k} style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-                <span style={{ flex: "none", width: "26px", fontSize: "11px", fontWeight: "800", color: "var(--act)" }}>{k === 0 ? "SE" : "E"}</span>
+                <span style={{ flex: "none", width: "26px", fontSize: "var(--t1)", fontWeight: "800", color: "var(--act)" }}>{k === 0 ? "SE" : "E"}</span>
                 <label style={{ flex: "1.3", display: "flex" }}>
                   <span className="sr">{"Campo"}</span>
                   <Select className="sel" style={{ flex: "1" }} value={c.field} onChange={(e: any) => v.setCond(k, { field: e.target.value })}>
@@ -114,7 +114,7 @@ export function FilasView(v: any) {
               </div>
             ))}
             {' '}
-            <button type="button" onClick={v.addCond} style={{ alignSelf: "flex-start", height: "32px", padding: "0 10px", borderRadius: "10px", border: "1px dashed var(--gb)", background: "transparent", color: "var(--act)", fontSize: "12px", fontWeight: "800", cursor: "pointer" }}>
+            <button type="button" onClick={v.addCond} style={{ alignSelf: "flex-start", height: "32px", padding: "0 10px", borderRadius: "var(--r1)", border: "1px dashed var(--gb)", background: "transparent", color: "var(--act)", fontSize: "var(--t2)", fontWeight: "800", cursor: "pointer" }}>
               {"+ Adicionar condição"}
             </button>
             {' '}
@@ -122,7 +122,7 @@ export function FilasView(v: any) {
           {' '}
           <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
             {' '}
-            <span style={{ fontSize: "12px", fontWeight: "700", color: "var(--mu)" }}>
+            <span style={{ fontSize: "var(--t2)", fontWeight: "700", color: "var(--mu)" }}>
               {"Então"}
             </span>
             {' '}
@@ -166,8 +166,8 @@ export function FilasView(v: any) {
             {' '}
           </div>
           {' '}
-          {v.err ? <p role="alert" style={{ margin: 0, color: "var(--rd)", fontSize: "13px", fontWeight: 700 }}>{v.err}</p> : null}
-          <button onClick={v.save} disabled={v.saving} style={{ height: "48px", borderRadius: "14px", border: "0", background: "var(--ac)", color: "var(--onac)", fontSize: "15px", fontWeight: "800", cursor: "pointer" }}>
+          {v.err ? <p role="alert" style={{ margin: 0, color: "var(--rd)", fontSize: "var(--t3)", fontWeight: 700 }}>{v.err}</p> : null}
+          <button onClick={v.save} disabled={v.saving} style={{ height: "48px", borderRadius: "var(--r2)", border: "0", background: "var(--ac)", color: "var(--onac)", fontSize: "var(--t4)", fontWeight: "800", cursor: "pointer" }}>
             {"Salvar fila"}
           </button>
           {' '}
