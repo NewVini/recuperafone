@@ -2,7 +2,7 @@
    UI única do sistema (padrão da tela "Plano e cobrança"): painéis opacos, sem textura, sem
    brilho de fundo e sem botões em 3D; verde só nas ações principais e nos status.
    Só regras de componente: a paleta que ficava aqui virou tokens.css, carregado antes de tudo.
-   Os gráficos do painel (holograma) e os balões das conversas mantêm o próprio estilo.
+   Os gráficos do painel e os balões das conversas mantêm a própria cor.
    ========================================================================================== */
 
 /* cartões: opacos, borda fina, sombra discreta (sem granulado, sem luz no topo) */

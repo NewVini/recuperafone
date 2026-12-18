@@ -73,57 +73,36 @@ function Num({ value, format, final }: { value: number; format: (v: number) => s
   const v = useCount(value);
   return <span className="num">{Math.abs(v - value) < 0.5 && final && value ? final : format(v)}</span>;
 }
-/** Cartão que inclina em 3D seguindo o mouse, com reflexo de luz. */
+/** Cartão do painel. Fora da tela, para as animações de dentro (data-off) e poupa CPU. */
 function Tilt({ className = '', children, label, sec }: { className?: string; children: any; label?: string; sec?: string }) {
   const ref = useRef<any>(null);
-  const raf = useRef(0); const pt = useRef({ x: 0, y: 0 });
-  // fora da tela: pausa as animações do cartão (data-off), economizando CPU/GPU numa página longa
   useEffect(() => {
     const el = ref.current;
     if (!el || typeof IntersectionObserver === 'undefined') return;
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) el.removeAttribute('data-off'); else el.setAttribute('data-off', ''); }, { rootMargin: '60px' });
     io.observe(el);
-    return () => { io.disconnect(); cancelAnimationFrame(raf.current); };
+    return () => io.disconnect();
   }, []);
-  const move = (e: any) => {
-    if (reduceMotion() || !ref.current) return;
-    pt.current = { x: e.clientX, y: e.clientY };
-    if (raf.current) return;
-    raf.current = requestAnimationFrame(() => {
-      raf.current = 0;
-      const el = ref.current; if (!el) return;
-      const r = el.getBoundingClientRect();
-      const x = (pt.current.x - r.left) / r.width - 0.5, y = (pt.current.y - r.top) / r.height - 0.5;
-      el.style.setProperty('--rx', `${(-y * 6).toFixed(2)}deg`); el.style.setProperty('--ry', `${(x * 8).toFixed(2)}deg`);
-      el.style.setProperty('--mx', `${((x + 0.5) * 100).toFixed(1)}%`); el.style.setProperty('--my', `${((y + 0.5) * 100).toFixed(1)}%`);
-    });
-  };
-  const leave = () => { cancelAnimationFrame(raf.current); raf.current = 0; ref.current?.style.setProperty('--rx', '0deg'); ref.current?.style.setProperty('--ry', '0deg'); };
-  return <section ref={ref} data-sec={sec} className={`g hud-card hud-tilt ${className}`} onMouseMove={move} onMouseLeave={leave} aria-label={label}>{children}</section>;
+  return <section ref={ref} data-sec={sec} className={`g hud-card ${className}`} aria-label={label}>{children}</section>;
 }
 const Delta = ({ v, invert = false, suffix = '' }: { v: number; invert?: boolean; suffix?: string }) => {
   const good = invert ? v <= 0 : v >= 0;
   return <span className={`hud-delta ${good ? 'up' : 'down'}`}>{v >= 0 ? '▲' : '▼'} {pctTxt(Math.abs(v))}{suffix}</span>;
 };
-/** Minigráfico holográfico: fita 3D (linha da frente + linha de trás deslocada), cortina de luz e ponto pulsando. */
+/** Minigráfico: área preenchida, linha por cima e um ponto no último valor. */
 function Spark({ values }: { values: number[] }) {
   const max = Math.max(1, ...values), n = Math.max(1, values.length - 1);
-  const DX = 2.4, DY = -3.4;
-  const y = (v: number) => 30 - (v / max) * 21;
-  const P = values.map((v, i) => [(i / n) * 94, y(v)] as const);
-  const front = P.map(([x, yy]) => `${x},${yy}`).join(' ');
-  const back = P.map(([x, yy]) => `${x + DX},${yy + DY}`).join(' ');
-  const ribbon = `${front} ${[...P].reverse().map(([x, yy]) => `${x + DX},${yy + DY}`).join(' ')}`;
+  const y = (v: number) => 30 - (v / max) * 22;
+  const P = values.map((v, i) => [(i / n) * 98, y(v)] as const);
+  const line = P.map(([x, yy]) => `${x},${yy}`).join(' ');
   const last = P.length ? P[P.length - 1][1] : 30;
   return (
     <div className="hud-spark" aria-hidden="true">
       <svg viewBox="0 0 100 32" preserveAspectRatio="none">
-        <polygon className="sk-curtain" points={`0,32 ${front} 94,32`} />
-        <polygon className="sk-ribbon" points={ribbon} />
-        <polyline className="sk-back" points={back} />
-        <polyline className="sk-front hud-draw" points={front} pathLength={1} />
+        <polygon className="sk-fill" points={`0,32 ${line} 98,32`} />
+        <polyline className="sk-front hud-draw" points={line} pathLength={1} />
       </svg>
-      <i className="hud-spark-dot" style={{ left: '94%', top: `${(last / 32) * 100}%` }} />
+      <i className="hud-spark-dot" style={{ left: '98%', top: `${(last / 32) * 100}%` }} />
     </div>
   );
 }
@@ -157,141 +136,79 @@ function Reactor({ rate, sales, entered }: { rate: number; sales: number; entere
   );
 }
 
-/**
- * Receita por dia em holograma: prismas de vidro (faces translúcidas, arestas acesas) sobre uma grade de projeção, num
- * plano inclinado que flutua. Mensagens numa fita 3D com pinos de dados. Varredura de luz e linhas de scan.
- */
-function Chart3D({ series }: { series: any[] }) {
+/** Receita por dia em colunas, com as mensagens numa linha por cima e a dica do dia sob o mouse. */
+function Chart({ series }: { series: any[] }) {
   const [hover, setHover] = useState<number | null>(null);
-  const W = 640, H = 224, B = H - 26, T = 16, P = 10, DX = 8, DY = -6; // B = chão; DX/DY = profundidade isométrica
+  const W = 640, H = 224, B = H - 26, T = 16, P = 10;
   const n = Math.max(1, series.length);
   const maxR = Math.max(1, ...series.map((s) => s.revenueCents)), maxM = Math.max(1, ...series.map((s) => s.messages));
-  const slot = (W - 2 * P - DX) / n;
-  const bw = Math.max(5, Math.min(48, slot * 0.56));
+  const slot = (W - 2 * P) / n;
+  const bw = Math.max(5, Math.min(40, slot * 0.52));
   const cx = (i: number) => P + slot * i + slot / 2;
-  const hR = (v: number) => Math.max(v > 0 ? 3 : 0, (v / maxR) * (B - T + DY));
+  const hR = (v: number) => Math.max(v > 0 ? 3 : 0, (v / maxR) * (B - T));
   const yM = (v: number) => B - 8 - (v / maxM) * (B - T - 14);
   const best = series.reduce((bi: number, s: any, i: number) => (s.revenueCents > (series[bi]?.revenueCents ?? -1) ? i : bi), 0);
-  const pts = series.map((s, i) => [cx(i) + DX / 2, yM(s.messages)] as const);
+  const pts = series.map((s, i) => [cx(i), yM(s.messages)] as const);
   const mline = pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x},${y}`).join(' ');
-  const mribbon = pts.length ? `M${pts.map(([x, y]) => `${x},${y}`).join(' L')} L${[...pts].reverse().map(([x, y]) => `${x + DX},${y + DY}`).join(' L')} Z` : '';
   const step = Math.ceil(series.length / 8);
   const h = hover != null ? series[hover] : null;
   const onMove = (e: any) => { const r = e.currentTarget.getBoundingClientRect(); const i = Math.floor(((e.clientX - r.left) / r.width) * n); setHover(Math.max(0, Math.min(series.length - 1, i))); };
   return (
-    <div className="hud-chart holo" onMouseMove={onMove} onMouseLeave={() => setHover(null)}>
-      <div className="holo-stage">
-        <div className="holo-pad" aria-hidden="true" />
-        <div className="holo-plane">
-          <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" role="img" aria-label="Receita e mensagens por dia">
-            <defs>
-              <linearGradient id="holo-f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="var(--hud-a)" stopOpacity=".42" /><stop offset="1" stopColor="var(--hud-a)" stopOpacity=".06" /></linearGradient>
-              <linearGradient id="holo-fb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="var(--hud-a)" stopOpacity=".85" /><stop offset="1" stopColor="var(--hud-a)" stopOpacity=".25" /></linearGradient>
-            </defs>
-            <polygon className="holo-floor" points={`${P},${B} ${W - P - DX},${B} ${W - P},${B + DY} ${P + DX},${B + DY}`} />
-            {Array.from({ length: n + 1 }, (_, i) => P + slot * i).map((x) => <line key={x} className="holo-ftick" x1={x} y1={B} x2={x + DX} y2={B + DY} />)}
-            {[0.25, 0.5, 0.75, 1].map((g) => { const y = B + DY - g * (B - T + DY); return <line key={g} className="holo-lvl" x1={P + DX} x2={W - P} y1={y} y2={y} />; })}
-            <g className="holo-cols">
-              {series.map((s, i) => {
-                const x0 = cx(i) - bw / 2, hh = hR(s.revenueCents), y = B - hh;
-                return (
-                  <g key={s.day} className={`hud-col${i === best ? ' best' : ''}${hover === i ? ' on' : ''}${hover != null && hover !== i ? ' dim' : ''}`} style={{ animationDelay: `${i * (600 / n)}ms` }}>
-                    <polygon className="s" points={`${x0 + bw},${y} ${x0 + bw + DX},${y + DY} ${x0 + bw + DX},${B + DY} ${x0 + bw},${B}`} />
-                    <rect className="f" x={x0} y={y} width={bw} height={hh} />
-                    <polygon className="t" points={`${x0},${y} ${x0 + DX},${y + DY} ${x0 + bw + DX},${y + DY} ${x0 + bw},${y}`} />
-                  </g>
-                );
-              })}
-            </g>
-            {pts.map(([x, y], i) => <line key={i} className="holo-pin" x1={x} y1={y} x2={x} y2={B - 1} />)}
-            <path d={mribbon} className="holo-mribbon" />
-            <path d={mline} className="holo-mline" fill="none" />
-            {series.map((s, i) => (i % step === 0 || i === series.length - 1 ? <text key={s.day} x={cx(i)} y={H - 6} textAnchor="middle" className="hud-axis">{s.label}</text> : null))}
-          </svg>
-          <i className="holo-sweep" aria-hidden="true" />
-          <div className="holo-dots" aria-hidden="true">{pts.map(([x, y], i) => <i key={i} style={{ left: `${(x / W) * 100}%`, top: `${(y / H) * 100}%`, animationDelay: `${i * 180}ms` }} />)}</div>
-        </div>
-      </div>
-      {h ? <div className="hud-tip" style={cx(hover!) > W * 0.6 ? { left: `${((cx(hover!) - bw / 2) / W) * 100}%`, top: '24px', transform: 'translateX(calc(-100% - 10px))' } : { left: `${((cx(hover!) + bw / 2 + DX) / W) * 100}%`, top: '24px', transform: 'translateX(10px)' }}><b>{h.label}</b><span>{brl(h.revenueCents)} em vendas</span><span>{int(h.messages)} mensagens · {int(h.recovered)} recuperadas</span></div> : null}
+    <div className="hud-chart" onMouseMove={onMove} onMouseLeave={() => setHover(null)}>
+      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" role="img" aria-label="Receita e mensagens por dia">
+        {[0, 0.25, 0.5, 0.75, 1].map((g) => { const y = B - g * (B - T); return <line key={g} className={g ? 'ch-lvl' : 'ch-base'} x1={P} x2={W - P} y1={y} y2={y} />; })}
+        {series.map((s, i) => {
+          const hh = hR(s.revenueCents);
+          return <rect key={s.day} className={`ch-col${i === best ? ' best' : ''}${hover === i ? ' on' : ''}${hover != null && hover !== i ? ' dim' : ''}`} x={cx(i) - bw / 2} y={B - hh} width={bw} height={hh} rx="2" style={{ animationDelay: `${i * (600 / n)}ms` }} />;
+        })}
+        <path d={mline} className="ch-line" fill="none" />
+        {series.map((s, i) => (i % step === 0 || i === series.length - 1 ? <text key={s.day} x={cx(i)} y={H - 6} textAnchor="middle" className="hud-axis">{s.label}</text> : null))}
+      </svg>
+      <div className="ch-dots" aria-hidden="true">{pts.map(([x, y], i) => <i key={i} style={{ left: `${(x / W) * 100}%`, top: `${(y / H) * 100}%` }} />)}</div>
+      {h ? <div className="hud-tip" style={cx(hover!) > W * 0.6 ? { left: `${((cx(hover!) - bw / 2) / W) * 100}%`, top: '24px', transform: 'translateX(calc(-100% - 10px))' } : { left: `${((cx(hover!) + bw / 2) / W) * 100}%`, top: '24px', transform: 'translateX(10px)' }}><b>{h.label}</b><span>{brl(h.revenueCents)} em vendas</span><span>{int(h.messages)} mensagens · {int(h.recovered)} recuperadas</span></div> : null}
       <div className="hud-legend"><span><i className="lg-a" />Receita</span><span><i className="lg-n" />Mensagens</span></div>
     </div>
   );
 }
 
-/**
- * Funil holográfico: discos de vidro empilhados (largura = quantidade de conversas), com aro girando e flutuando,
- * atravessados por um feixe de luz; a etapa final (compras) acesa. Rótulos em HTML ao lado, alinhados a cada disco.
- */
-function HoloFunnel({ steps }: { steps: { label: string; value: number }[] }) {
-  const W = 200, CX = 96, MAXRX = 88, GAP = 60, TOP = 26, TH = 13;
-  const H = TOP + GAP * Math.max(0, steps.length - 1) + 46;
+/** Funil: uma barra deitada por etapa, largura pela quantidade, a etapa de compra acesa. */
+function Funnel({ steps }: { steps: { label: string; value: number }[] }) {
   const max = Math.max(1, ...steps.map((s) => s.value));
-  const geo = steps.map((s, i) => { const rx = Math.max(0.24, s.value / max) * MAXRX; return { rx, ry: Math.max(5, rx * 0.21), cy: TOP + i * GAP }; });
   return (
-    <div className="hf holo">
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={steps.map((s) => `${s.label}: ${int(s.value)}`).join(', ')}>
-        <defs>
-          <linearGradient id="hf-beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="var(--hud-a)" stopOpacity="0" /><stop offset=".45" stopColor="var(--hud-a)" stopOpacity=".55" /><stop offset="1" stopColor="var(--hud-a)" stopOpacity="0" /></linearGradient>
-          <linearGradient id="hf-side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="var(--hud-a)" stopOpacity=".08" /><stop offset=".5" stopColor="var(--hud-a)" stopOpacity=".34" /><stop offset="1" stopColor="var(--hud-a)" stopOpacity=".08" /></linearGradient>
-          <linearGradient id="hf-side-hi" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="var(--hud-a)" stopOpacity=".35" /><stop offset=".5" stopColor="var(--hud-a)" stopOpacity=".85" /><stop offset="1" stopColor="var(--hud-a)" stopOpacity=".35" /></linearGradient>
-        </defs>
-        <ellipse className="hf-pad" cx={CX} cy={H - 12} rx={MAXRX * 0.7} ry="9" />
-        <rect className="hf-beam" x={CX - 2} y="4" width="4" height={H - 18} fill="url(#hf-beam)" />
-        {steps.map((s, i) => {
-          const { rx, ry, cy } = geo[i];
-          const last = i === steps.length - 1;
-          const band = `M${CX - rx},${cy} L${CX - rx},${cy + TH} A${rx},${ry} 0 0 0 ${CX + rx},${cy + TH} L${CX + rx},${cy} A${rx},${ry} 0 0 1 ${CX - rx},${cy} Z`;
-          return (
-            <g key={s.label} className={`hf-disc${last ? ' last' : ''}`} style={{ animationDelay: `${i * 170}ms` }}>
-              <g>
-                <path className="hf-band" d={band} fill={last ? 'url(#hf-side-hi)' : 'url(#hf-side)'} />
-                <ellipse className="hf-top" cx={CX} cy={cy} rx={rx} ry={ry} />
-                <ellipse className="hf-rim" cx={CX} cy={cy} rx={rx} ry={ry} />
-                <text className="hf-val" x={CX} y={cy + 4} textAnchor="middle">{int(s.value)}</text>
-              </g>
-              <line className="hf-lead" x1={CX + rx + 5} y1={cy + TH / 2} x2={W} y2={cy + TH / 2} />
-            </g>
-          );
-        })}
-      </svg>
-      {steps.map((s, i) => (
-        <div key={s.label} className={`hf-l${i === steps.length - 1 ? ' last' : ''}`} style={{ top: `${((geo[i].cy + TH / 2) / H) * 100}%` }}>
-          <b>{s.label}</b>
-          {i > 0 && steps[i - 1].value ? <em>{`${pctTxt((s.value / steps[i - 1].value) * 100)} da etapa anterior`}</em> : <em>{'entrada'}</em>}
-        </div>
-      ))}
-    </div>
+    <ol className="hf" aria-label={steps.map((s) => `${s.label}: ${int(s.value)}`).join(', ')}>
+      {steps.map((s, i) => {
+        const last = i === steps.length - 1;
+        return (
+          <li key={s.label} className={`hf-step${last ? ' last' : ''}`}>
+            <span className="hf-track"><i style={{ width: `${(s.value / max) * 100}%` }} /><b className="num">{int(s.value)}</b></span>
+            <span className="hf-l">
+              <b>{s.label}</b>
+              <em>{i > 0 && steps[i - 1].value ? `${pctTxt((s.value / steps[i - 1].value) * 100)} da etapa anterior` : 'entrada'}</em>
+            </span>
+          </li>
+        );
+      })}
+    </ol>
   );
 }
 
-/**
- * Anel 3D inclinado (tons de uma cor só, destaque no maior pedaço): camadas empilhadas dão a espessura. Parado de
- * propósito: girar redesenhava todas as camadas a cada quadro.
- */
+/** Anel: um arco por fatia, maior fatia na cor de destaque. */
 function Donut({ items }: { items: { label: string; count: number; pct: number; revenue: string }[] }) {
-  const R = 34, C = 2 * Math.PI * R, LAYERS = 9;
+  const R = 36, C = 2 * Math.PI * R;
   const shades = ['var(--hud-a)', 'var(--hud-o2)', 'var(--hud-o3)', 'var(--hud-o4)'];
-  const sides = ['var(--hud-a-side)', 'var(--hud-n-side)', 'var(--hud-n-side)', 'var(--hud-n-side)'];
   const [on, setOn] = useState(false);
   useEffect(() => { const t = setTimeout(() => setOn(true), 60); return () => clearTimeout(t); }, []);
-  const ring = (colors: string[], key: string) => {
-    let acc = 0;
-    return (
-      <g key={key}>
-        {key === 'top' ? <circle cx="50" cy="50" r={R} fill="none" stroke="var(--hud-n-base)" strokeWidth="12" /> : null}
-        {items.map((it, i) => { const len = (it.pct / 100) * C; const el = <circle key={it.label} cx="50" cy="50" r={R} fill="none" stroke={colors[i % colors.length]} strokeWidth="12" strokeDasharray={`${on ? Math.max(0, len - 1.2) : 0} ${C}`} strokeDashoffset={-acc} transform="rotate(-90 50 50)" style={{ transition: 'stroke-dasharray 1.1s cubic-bezier(.2,.8,.2,1)' }} />; acc += len; return el; })}
-      </g>
-    );
-  };
+  let acc = 0;
   return (
     <div className="hud-donut">
-      <svg viewBox="0 0 100 74" aria-hidden="true">
-        <ellipse cx="50" cy="50" rx="45" ry="19" className="hud-donut-shadow" />
-        {/* espessura: cópias mais escuras empilhadas para baixo; por cima, o anel com as cores */}
-        {Array.from({ length: LAYERS }, (_, k) => LAYERS - k).map((k) => (
-          <g key={k} className="hd-side" transform={`translate(0 ${k * 0.86 - 13}) translate(50 50) scale(1 .52) translate(-50 -50)`}>{ring(sides, `s${k}`)}</g>
-        ))}
-        <g className="hd-top" transform="translate(0 -13) translate(50 50) scale(1 .52) translate(-50 -50)">{ring(shades, 'top')}</g>
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r={R} fill="none" stroke="var(--hud-n-base)" strokeWidth="13" />
+        {items.map((it, i) => {
+          const len = (it.pct / 100) * C;
+          const el = <circle key={it.label} cx="50" cy="50" r={R} fill="none" stroke={shades[i % shades.length]} strokeWidth="13" strokeDasharray={`${on ? Math.max(0, len - 1.4) : 0} ${C}`} strokeDashoffset={-acc} transform="rotate(-90 50 50)" style={{ transition: 'stroke-dasharray 1.1s cubic-bezier(.2,.8,.2,1)' }} />;
+          acc += len;
+          return el;
+        })}
       </svg>
       <ul>{items.map((it, i) => <li key={it.label}><i style={{ background: shades[i % shades.length] }} /><span>{it.label}</span><b className="num">{pctTxt(it.pct)}</b><em>{it.revenue}</em></li>)}</ul>
     </div>
@@ -424,11 +341,11 @@ export function Hud({ data, period, setPeriod, userName, storeName, onExport }: 
       <div className="hud-row r2">
         <Tilt sec="chart" className={`hud-wide ${cls('chart')}`} label="Receita por dia">
           <div className="hud-title"><h2>Receita e mensagens por dia</h2><span className="hud-tag">ao vivo</span></div>
-          {on('chart') ? <Chart3D series={series} /> : <div className="hud-chart-ph" />}
+          {on('chart') ? <Chart series={series} /> : <div className="hud-chart-ph" />}
         </Tilt>
         <Tilt sec="funnel" className={cls('funnel')} label="Funil de recuperação">
           <div className="hud-title"><h2>Funil</h2></div>
-          {data && on('funnel') ? <HoloFunnel steps={data.funnel} /> : <div className="hud-chart-ph" />}
+          {data && on('funnel') ? <Funnel steps={data.funnel} /> : <div className="hud-chart-ph" />}
         </Tilt>
       </div>
 

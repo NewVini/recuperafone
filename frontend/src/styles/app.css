@@ -164,8 +164,8 @@
 /* ===== UI mais 3D (todas as telas): borda iluminada, sombra em camadas, botões que afundam ao clicar ===== */
 
 /* ===== Centro de comando (dashboard) ===== */
-.hud{--hud-a:#2BD97C;--hud-n:#fff;--hud-n2:rgba(255,255,255,.42);--hud-n3:rgba(255,255,255,.24);--hud-n4:rgba(255,255,255,.12);--hud-core:#07110c;position:relative;display:flex;flex-direction:column;gap:var(--s4);min-width:0}
-.rf.claro .hud{--hud-a:#0B9F57;--hud-n:#101513;--hud-n2:rgba(16,21,19,.42);--hud-n3:rgba(16,21,19,.24);--hud-n4:rgba(16,21,19,.12);--hud-core:#0b2a1b}
+.hud{--hud-a:#2BD97C;--hud-n:#fff;--hud-n2:rgba(255,255,255,.42);--hud-n3:rgba(255,255,255,.24);--hud-n4:rgba(255,255,255,.12);--hud-core:#07110c;--hud-n-base:rgba(255,255,255,.08);--hud-o2:rgba(255,255,255,.38);--hud-o3:rgba(255,255,255,.22);--hud-o4:rgba(255,255,255,.12);position:relative;display:flex;flex-direction:column;gap:var(--s4);min-width:0}
+.rf.claro .hud{--hud-a:#0B9F57;--hud-n:#101513;--hud-n2:rgba(16,21,19,.42);--hud-n3:rgba(16,21,19,.24);--hud-n4:rgba(16,21,19,.12);--hud-core:#0b2a1b;--hud-n-base:rgba(16,21,19,.08);--hud-o2:rgba(16,21,19,.42);--hud-o3:rgba(16,21,19,.26);--hud-o4:rgba(16,21,19,.14)}
 .hud .num{font-variant-numeric:tabular-nums}
 .hud-grid-floor{position:fixed;left:0;right:0;bottom:-30vh;height:70vh;pointer-events:none;z-index:0;opacity:.07;background-image:linear-gradient(var(--hud-n) 1px,transparent 1px),linear-gradient(90deg,var(--hud-n) 1px,transparent 1px);background-size:56px 56px;transform:perspective(500px) rotateX(64deg);transform-origin:center top;mask-image:linear-gradient(transparent,#000 40%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 40%,transparent);animation:hud-floor 9s linear infinite}
 .rf.claro .hud-grid-floor{opacity:.05}
@@ -187,10 +187,6 @@
 .hud-seg button.on{background:var(--ac);color:var(--onac);box-shadow:0 6px 16px -8px var(--ac)}
 .hud-btn{height:40px;padding:0 var(--s4);border-radius:var(--r1);border:1px solid var(--gb);color:var(--tx);font:800 13px Manrope,system-ui,sans-serif;cursor:pointer}
 .hud-card{position:relative;border-radius:var(--r4);padding:var(--s5);overflow:hidden;min-width:0}
-.hud-tilt{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s;will-change:transform}
-.hud-tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,-20%),rgba(255,255,255,.10),transparent 45%);opacity:.9}
-.hud-tilt:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 30px 50px -24px rgba(0,0,0,.8),0 0 0 1px color-mix(in srgb,var(--hud-n) 16%,transparent)}
-.hud-card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(140deg,color-mix(in srgb,var(--hud-n) 18%,transparent),transparent 35%,transparent 70%,color-mix(in srgb,var(--hud-n) 8%,transparent));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
 .hud-hero{display:grid;grid-template-columns:minmax(260px,320px) 1fr;gap:var(--s4)}
 .hud-reactor-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s3)}
 .hud-reactor{position:relative;width:min(240px,100%);display:flex;flex-direction:column;align-items:center}
@@ -240,12 +236,6 @@
 .hud-tip span{color:var(--mu)}
 .hud-legend{display:flex;gap:var(--s4);font-size:var(--t2);font-weight:var(--w2);color:var(--mu);margin-top:var(--s2)}
 .hud-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:var(--s2);vertical-align:-1px}
-.hud-funnel{display:flex;flex-direction:column;gap:var(--s3);perspective:600px}
-.hud-fstep{display:flex;flex-direction:column;align-items:center;gap:3px}
-.hud-fbar{display:flex;align-items:center;justify-content:center;height:38px;width:var(--w);min-width:60px;border-radius:var(--r1);background:var(--hud-n4);border:1px solid var(--gb);box-sizing:border-box;color:var(--tx);transform:rotateX(18deg);box-shadow:0 10px 18px -12px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.12);transition:width 1s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d)}
-.hud-fbar b{font-size:var(--t4)}
-.hud-flabel{font-size:var(--t1);font-weight:var(--w2);color:var(--mu);display:flex;gap:var(--s2)}
-.hud-flabel em{font-style:normal;color:var(--hud-a)}
 .hud-models{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--s3)}
 .hud-models li{display:grid;grid-template-columns:28px minmax(0,1fr) 72px;grid-template-rows:auto 6px;column-gap:var(--s2);row-gap:var(--s1);align-items:center}
 .hud-rank{grid-row:1/3;font-size:var(--t3);font-weight:var(--w3);color:var(--mu)}
@@ -390,7 +380,6 @@
 /* ===== Painel: paleta sóbria (um verde + neutros) ===== */
 .hud-legend i.lg-a{background:var(--hud-a)}
 .hud-legend i.lg-n{background:transparent;border:1.5px dashed var(--hud-n2);box-sizing:border-box}
-.hud-fstep:last-child .hud-fbar{background:var(--hud-a);border-color:transparent;color:#04140a}
 .hud-models li.lead .hud-rank{color:var(--hud-a)}
 .hud-models li.lead .hud-mbar i{background:var(--hud-a)}
 .hud-team li:first-child .hud-qbar b{background:var(--hud-a)}
@@ -403,7 +392,7 @@
 .hud.show .sec-focus{scale:1.012}
 .hud.show .hud-card.sec-focus,.hud.show .sec-focus .hud-kpi,.hud.show .sec-focus .hud-mini{box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 30px 60px -28px rgba(0,0,0,.85),0 0 0 1px color-mix(in srgb,var(--hud-a) 55%,transparent),0 0 40px -10px color-mix(in srgb,var(--hud-a) 35%,transparent)}
 .hud.show .hud-head{opacity:.35;transition:opacity .6s}
-.hud.show .hud-tilt{pointer-events:none}
+.hud.show .hud-card{pointer-events:none}
 .hud.show{padding-bottom:110px}
 
 /* abertura */
@@ -556,72 +545,45 @@ body .rf .sb{transition:flex-basis .2s ease,width .2s ease,opacity .6s,filter .6
 @media (min-width:1240px){.rf.cv{height:100vh;flex-wrap:nowrap}.rf.cv>.cv-list,.rf.cv>.cv-chat,.rf.cv>.cv-side{height:calc(100vh - 40px);min-height:520px}}
 @media (max-width:1239px){.rf.cv>.cv-list{flex:0 1 300px;height:calc(100vh - 40px);min-height:520px}.rf.cv>.cv-chat{flex:1 1 380px;height:calc(100vh - 40px);min-height:520px}.rf.cv>.cv-side{flex:1 1 100%;max-width:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));align-items:start;column-gap:var(--s6)}.rf.cv>.cv-side .cv-sect{border-top:0;padding-top:0}}
 
-/* ===== Painel: gráficos 3D e movimento (um verde + neutros, profundidade por sombreamento) ===== */
-.hud{--hud-bar:color-mix(in srgb,var(--hud-n) 17%,var(--bg));--hud-bar-top:color-mix(in srgb,var(--hud-n) 28%,var(--bg));--hud-bar-side:color-mix(in srgb,var(--hud-n) 9%,var(--bg));--hud-n-side:color-mix(in srgb,var(--hud-n) 9%,var(--bg));--hud-n-base:color-mix(in srgb,var(--hud-n) 6%,var(--bg));--hud-o2:color-mix(in srgb,var(--hud-n) 48%,var(--bg));--hud-o3:color-mix(in srgb,var(--hud-n) 32%,var(--bg));--hud-o4:color-mix(in srgb,var(--hud-n) 20%,var(--bg));--hud-a-top:color-mix(in srgb,var(--hud-a) 65%,#fff);--hud-a-side:color-mix(in srgb,var(--hud-a) 55%,#000);--hud-col-f:color-mix(in srgb,var(--hud-a) 40%,var(--bg));--hud-col-t:color-mix(in srgb,var(--hud-a) 58%,var(--bg));--hud-col-s:color-mix(in srgb,var(--hud-a) 24%,var(--bg))}
-.rf.claro .hud{--hud-bar:color-mix(in srgb,var(--hud-n) 22%,var(--bg));--hud-bar-top:color-mix(in srgb,var(--hud-n) 12%,var(--bg));--hud-bar-side:color-mix(in srgb,var(--hud-n) 34%,var(--bg));--hud-n-side:color-mix(in srgb,var(--hud-n) 34%,var(--bg));--hud-n-base:color-mix(in srgb,var(--hud-n) 8%,var(--bg));--hud-o2:color-mix(in srgb,var(--hud-n) 55%,var(--bg));--hud-o3:color-mix(in srgb,var(--hud-n) 38%,var(--bg));--hud-o4:color-mix(in srgb,var(--hud-n) 24%,var(--bg));--hud-col-f:color-mix(in srgb,var(--hud-a) 50%,var(--bg));--hud-col-t:color-mix(in srgb,var(--hud-a) 32%,var(--bg));--hud-col-s:color-mix(in srgb,var(--hud-a) 70%,#000)}
-@keyframes hud-shine{0%{transform:translateX(-100%)}45%,100%{transform:translateX(100%)}}
-
-/* colunas 3D da receita */
+/* ===== Painel: gráficos planos (um verde + neutros, sem relevo nem brilho) ===== */
+/* receita: colunas em pé sobre linhas de grade, mensagens numa linha por cima */
 .hud-chart svg{height:226px}
-.hud-floor3d{fill:var(--hud-n);opacity:.05}
-.hud-col{transform-box:fill-box;transform-origin:50% 100%;animation:hud-rise3d 1s cubic-bezier(.2,.85,.25,1.05) both;transition:opacity .2s}
-@keyframes hud-rise3d{from{transform:scaleY(0)}}
-.hud-col .f{fill:var(--hud-col-f)}
-.hud-col .t{fill:var(--hud-col-t)}
-.hud-col .s{fill:var(--hud-col-s)}
-.hud-col.best .f,.hud-col.on .f{fill:var(--hud-a)}
-.hud-col.best .t,.hud-col.on .t{fill:var(--hud-a-top)}
-.hud-col.best .s,.hud-col.on .s{fill:var(--hud-a-side)}
-.hud-col.dim{opacity:.45}
-.hud-sweep{pointer-events:none;animation:hud-sweep 6s cubic-bezier(.45,0,.2,1) 1.6s infinite}
-@keyframes hud-sweep{0%{transform:translateX(0)}55%,100%{transform:translateX(760px)}}
-.hud-msgline{stroke-dasharray:5 5;animation:hud-march 1.4s linear infinite}
-@keyframes hud-march{to{stroke-dashoffset:-10}}
+.ch-base{stroke:var(--edge2);vector-effect:non-scaling-stroke}
+.ch-lvl{stroke:var(--edge);stroke-dasharray:3 5;vector-effect:non-scaling-stroke}
+.ch-col{fill:var(--hud-a);fill-opacity:.4;transform-box:fill-box;transform-origin:50% 100%;animation:hud-rise 1s cubic-bezier(.2,.85,.25,1.05) both;transition:fill-opacity .18s}
+@keyframes hud-rise{from{transform:scaleY(0)}}
+.ch-col.best{fill-opacity:.8}
+.ch-col.on{fill-opacity:1}
+.ch-col.dim{fill-opacity:.18}
+.ch-line{stroke:var(--hud-n);stroke-opacity:.75;stroke-width:1.6;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.ch-dots{position:absolute;inset:0;pointer-events:none}
+.ch-dots i{position:absolute;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:var(--hud-n)}
 
-/* reator: balança em 3D; ponto no fim do arco */
-.hud-reactor svg,.hud-reactor-c{animation:hud-wobble 11s ease-in-out infinite}
-@keyframes hud-wobble{0%,100%{transform:perspective(700px) rotateX(10deg) rotateY(-10deg)}50%{transform:perspective(700px) rotateX(-8deg) rotateY(10deg)}}
-.hud-arc-dot{filter:drop-shadow(0 0 4px var(--hud-a));animation:hud-dotpulse 1.8s ease-in-out infinite}
+/* reator: ponto no fim do arco */
+.hud-arc-dot{animation:hud-dotpulse 1.8s ease-in-out infinite}
 @keyframes hud-dotpulse{50%{opacity:.55}}
 
-/* minigráficos: ponto pulsando no último valor */
+/* minigráficos: área, linha e um ponto no último valor */
 .hud-spark svg{display:block;width:100%;height:100%}
-.hud-spark-dot{position:absolute;left:96%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:var(--hud-a);animation:hud-ping 1.8s infinite}
+.hud-spark-dot{position:absolute;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--hud-a)}
+.sk-fill{fill:var(--hud-a);opacity:.14}
+.sk-front{fill:none;stroke:var(--hud-a);stroke-width:1.7;vector-effect:non-scaling-stroke}
 
-/* horários: barras isométricas com onda de brilho */
-.hud-hours{gap:var(--s2);padding:var(--s3) var(--s1) 0 0}
-.hud-hours span{position:relative;border-radius:0;background:var(--hud-bar);animation:hud-wave 4.2s ease-in-out infinite;animation-delay:calc(var(--i,0) * 110ms)}
-.hud-hours span::before{content:"";position:absolute;left:0;top:-4px;width:100%;height:4px;background:var(--hud-bar-top);transform-origin:0 100%;transform:skewX(-45deg)}
-.hud-hours span::after{content:"";position:absolute;left:100%;top:0;width:4px;height:100%;background:var(--hud-bar-side);transform-origin:0 0;transform:skewY(-45deg)}
-.hud-hours span.peak{background:var(--hud-a)}
-.hud-hours span.peak::before{background:var(--hud-a-top)}
-.hud-hours span.peak::after{background:var(--hud-a-side)}
-@keyframes hud-wave{0%,55%,100%{filter:none}27%{filter:brightness(1.4)}}
+/* funil: uma barra deitada por etapa, a de compra acesa */
+.hf{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--s3)}
+.hf-step{display:grid;grid-template-columns:minmax(0,1fr) 132px;align-items:center;gap:var(--s3)}
+.hf-track{position:relative;display:flex;align-items:center;justify-content:flex-end;height:30px;min-width:0;padding:0 var(--s3);border-radius:var(--r0);background:var(--sf3);overflow:hidden;box-sizing:border-box}
+.hf-track i{position:absolute;left:0;top:0;bottom:0;border-radius:var(--r0);background:var(--acs);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.hf-step.last .hf-track i{background:var(--ac)}
+.hf-track b{position:relative;font-size:var(--t3);font-weight:var(--w3);color:var(--tx)}
+.hf-l{display:flex;flex-direction:column;gap:1px;min-width:0}
+.hf-l b{font-size:var(--t2);font-weight:var(--w3);color:var(--tx)}
+.hf-l em{font-style:normal;font-size:var(--t1);font-weight:var(--w2);color:var(--mu)}
+.hf-step.last .hf-l b{color:var(--act)}
 
-/* funil: degraus em bloco, com brilho percorrendo */
-.hud-funnel{gap:var(--s4)}
-.hud-fbar{position:relative;overflow:hidden;border:0;background:var(--hud-bar);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 7px 0 var(--hud-bar-side),0 16px 18px -8px rgba(0,0,0,.55)}
-.hud-fbar::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.2) 50%,transparent 70%);transform:translateX(-100%);animation:hud-shine 5s ease-in-out infinite;animation-delay:calc(var(--d,0ms) + 1.4s)}
-.hud-fbar b{position:relative;z-index:1}
-.hud-fstep:last-child .hud-fbar{background:var(--hud-a);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 7px 0 var(--hud-a-side),0 16px 18px -8px rgba(0,0,0,.55)}
-.rf.claro .hud-fbar{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 7px 0 var(--hud-bar-side),0 14px 16px -10px rgba(16,21,19,.35)}
-.rf.claro .hud-fstep:last-child .hud-fbar{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 7px 0 var(--hud-a-side),0 14px 16px -10px rgba(16,21,19,.35)}
-
-/* barras cilíndricas em trilho afundado */
-.hud-models li{grid-template-rows:auto 10px}
-.hud-mbar{height:10px;border-radius:var(--r0);background:var(--hud-n-base);box-shadow:inset 0 2px 3px rgba(0,0,0,.35)}
-.hud-qbar,.hud-bar{height:8px;border-radius:var(--r0);background:var(--hud-n-base);box-shadow:inset 0 2px 3px rgba(0,0,0,.32)}
-.rf.claro .hud-mbar,.rf.claro .hud-qbar,.rf.claro .hud-bar{box-shadow:inset 0 2px 3px rgba(16,21,19,.14)}
-.hud-mbar i,.hud-qbar b{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--hud-bar-top),var(--hud-bar) 55%,var(--hud-bar-side));box-shadow:0 2px 4px rgba(0,0,0,.28)}
-.hud-models li.lead .hud-mbar i,.hud-bar i,.hud-team li:first-child .hud-qbar b{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--hud-a-top),var(--hud-a) 55%,var(--hud-a-side))}
-.hud-models li.lead .hud-mbar i::after,.hud-team li:first-child .hud-qbar b::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.4) 50%,transparent 70%);transform:translateX(-100%);animation:hud-shine 4s ease-in-out 1.6s infinite}
-
-/* roscas 3D */
-.hud-donut{grid-template-columns:112px 1fr}
-.hud-donut svg{width:112px;height:auto;filter:none;overflow:visible}
-.hud-donut-shadow{fill:#000;opacity:.4;filter:blur(5px)}
-.rf.claro .hud-donut-shadow{opacity:.14}
-.hud-donut li i{border-radius:3px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+/* roscas: um arco por fatia, sem espessura */
+.hud-donut{grid-template-columns:104px 1fr}
+.hud-donut svg{width:104px;height:auto;overflow:visible}
 
 /* ===== Conversas: balões 3D (opacos, com espessura, luz no topo, entram "virando" e sobem ao passar o mouse) ===== */
 .rf.cv{--cv-in-top:#2c3631;--cv-in-edge:#161c19;--cv-out-top:#196a40;--cv-out-edge:#0a2a1a;--cv-agent-top:#24496f;--cv-agent-edge:#0d1f31;--cv-gloss:rgba(255,255,255,.14);--cv-sheen:rgba(255,255,255,.07)}
@@ -689,136 +651,20 @@ body .rf .sb{transition:flex-basis .2s ease,width .2s ease,opacity .6s,filter .6
 @keyframes rc-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.rc-flow.on svg{animation:none}}
 
-/* ===== Painel: estilo holograma (verde translúcido, arestas acesas, brilho, scan) ===== */
-.hud{--holo-glow:color-mix(in srgb,var(--hud-a) 55%,transparent);--holo-edge:color-mix(in srgb,var(--hud-a) 80%,transparent)}
-.rf.claro .hud{--holo-glow:color-mix(in srgb,var(--hud-a) 26%,transparent);--holo-edge:color-mix(in srgb,var(--hud-a) 90%,transparent)}
-
-/* linhas de scan + leve cintilação */
-.holo{position:relative;animation:holo-flicker 9s steps(1) infinite}
-.holo::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:var(--r1);background:repeating-linear-gradient(180deg,color-mix(in srgb,var(--hud-a) 10%,transparent) 0 1px,transparent 1px 4px);mix-blend-mode:screen;opacity:.5;animation:holo-scan 7s linear infinite}
-.rf.claro .holo::after{mix-blend-mode:multiply;opacity:.28}
-@keyframes holo-scan{to{background-position:0 64px}}
-@keyframes holo-flicker{0%,100%{opacity:1}46.2%{opacity:.86}46.6%{opacity:1}81%{opacity:.92}81.3%{opacity:1}}
-
-/* receita: plano de projeção inclinado, flutuando */
-.holo-stage{position:relative;perspective:1000px}
-.holo-plane{position:relative;transform-origin:50% 100%;transform:rotateX(14deg);animation:holo-float 7s ease-in-out infinite}
-@keyframes holo-float{0%,100%{transform:rotateX(14deg) translateY(0)}50%{transform:rotateX(9deg) translateY(-4px)}}
-.holo-pad{position:absolute;left:2%;right:2%;bottom:14px;height:96px;pointer-events:none;background:radial-gradient(ellipse at 50% 100%,color-mix(in srgb,var(--hud-a) 24%,transparent),transparent 65%),linear-gradient(color-mix(in srgb,var(--hud-a) 20%,transparent) 1px,transparent 1px) 0 0/100% 12px,linear-gradient(90deg,color-mix(in srgb,var(--hud-a) 20%,transparent) 1px,transparent 1px) 0 0/32px 100%;transform:perspective(420px) rotateX(64deg);transform-origin:50% 100%;-webkit-mask-image:radial-gradient(ellipse at 50% 100%,#000 22%,transparent 72%);mask-image:radial-gradient(ellipse at 50% 100%,#000 22%,transparent 72%)}
-.holo-floor{fill:color-mix(in srgb,var(--hud-a) 8%,transparent);stroke:color-mix(in srgb,var(--hud-a) 40%,transparent);stroke-width:1;vector-effect:non-scaling-stroke}
-.holo-ftick{stroke:color-mix(in srgb,var(--hud-a) 35%,transparent);stroke-width:1;vector-effect:non-scaling-stroke}
-.holo-lvl{stroke:color-mix(in srgb,var(--hud-a) 14%,transparent);stroke-dasharray:3 5;vector-effect:non-scaling-stroke}
-.holo-cols{filter:drop-shadow(0 0 5px var(--holo-glow))}
-.holo .hud-col .f,.holo .hud-col .s,.holo .hud-col .t{stroke:var(--holo-edge);stroke-opacity:.6;stroke-width:1;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.holo .hud-col .f{fill:url(#holo-f)}
-.holo .hud-col .s{fill:color-mix(in srgb,var(--hud-a) 14%,transparent)}
-.holo .hud-col .t{fill:color-mix(in srgb,var(--hud-a) 42%,transparent)}
-.holo .hud-col.best .f,.holo .hud-col.on .f{fill:url(#holo-fb)}
-.holo .hud-col.best .s,.holo .hud-col.on .s{fill:color-mix(in srgb,var(--hud-a) 38%,transparent)}
-.holo .hud-col.best .t,.holo .hud-col.on .t{fill:color-mix(in srgb,var(--hud-a) 80%,#fff)}
-.holo .hud-col.best .f,.holo .hud-col.best .s,.holo .hud-col.best .t,.holo .hud-col.on .f,.holo .hud-col.on .s,.holo .hud-col.on .t{stroke-opacity:1}
-.holo .hud-col.dim{opacity:.35}
-.holo-pin{stroke:var(--hud-n);stroke-opacity:.2;stroke-dasharray:2 3;vector-effect:non-scaling-stroke}
-.holo-mribbon{fill:var(--hud-n);opacity:.1}
-.holo-mline{stroke:var(--hud-n);stroke-opacity:.75;stroke-width:1.4;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 3px color-mix(in srgb,var(--hud-n) 45%,transparent))}
-.holo-dots{position:absolute;inset:0;pointer-events:none}
-.holo-dots i{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:var(--hud-n);box-shadow:0 0 0 2px color-mix(in srgb,var(--hud-n) 16%,transparent),0 0 10px color-mix(in srgb,var(--hud-n) 55%,transparent);animation:holo-dot 2.6s ease-in-out infinite}
-@keyframes holo-dot{50%{transform:scale(.65);opacity:.65}}
-
-/* minigráficos: fita 3D */
-.sk-curtain{fill:var(--hud-a);opacity:.07}
-.sk-ribbon{fill:var(--hud-a);opacity:.2}
-.sk-back{fill:none;stroke:var(--hud-a);stroke-opacity:.35;stroke-width:1;vector-effect:non-scaling-stroke}
-.sk-front{fill:none;stroke:var(--hud-a);stroke-width:1.7;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 3px var(--holo-glow))}
-
-/* funil: discos holográficos */
-.hf{position:relative;margin-top:2px}
-.hf svg{display:block;width:60%;height:auto;overflow:visible}
-.hf-pad{fill:var(--hud-a);opacity:.22;filter:blur(4px)}
-.hf-beam{animation:hf-beam 2.6s ease-in-out infinite}
-@keyframes hf-beam{50%{opacity:.35}}
-.hf-disc{transform-box:fill-box;transform-origin:50% 50%;animation:hf-in .9s cubic-bezier(.2,.85,.25,1.1) both;filter:drop-shadow(0 0 4px var(--holo-glow))}
-@keyframes hf-in{from{opacity:0;transform:translateY(-16px) scale(.55)}}
-.hf-float{animation:hf-float 4.6s ease-in-out infinite}
-@keyframes hf-float{50%{transform:translateY(-2.5px)}}
-.hf-band{stroke:var(--holo-edge);stroke-opacity:.55;stroke-width:.8}
-.hf-top{fill:color-mix(in srgb,var(--hud-a) 15%,transparent);stroke:var(--holo-edge);stroke-width:1}
-.hf-disc.last .hf-top{fill:color-mix(in srgb,var(--hud-a) 60%,transparent)}
-.hf-rim{fill:none;stroke:var(--hud-a);stroke-width:2.2;stroke-dasharray:3 10;opacity:.85;animation:hf-rim 7s linear infinite}
-@keyframes hf-rim{to{stroke-dashoffset:-260}}
-.hf-val{font:800 11px Manrope,system-ui,sans-serif;fill:var(--tx);paint-order:stroke;stroke:color-mix(in srgb,var(--bg) 60%,transparent);stroke-width:2px}
-.hf-lead{stroke:var(--hud-a);stroke-opacity:.35;stroke-width:.8;stroke-dasharray:2 3}
-.hf-l{position:absolute;left:62%;right:0;transform:translateY(-50%);display:flex;flex-direction:column;gap:1px;font-size:var(--t2);line-height:1.25}
-.hf-l b{font-size:var(--t2);font-weight:var(--w3);color:var(--tx)}
-.hf-l em{font-style:normal;font-size:var(--t1);font-weight:var(--w2);color:var(--mu)}
-.hf-l.last em,.hf-l.last b{color:var(--act)}
-
-/* horários: prismas holográficos num plano inclinado */
-.hud-hours{transform:perspective(700px) rotateX(12deg);transform-origin:50% 100%;background:linear-gradient(0deg,color-mix(in srgb,var(--hud-a) 10%,transparent),transparent 28%);border-bottom:1px solid color-mix(in srgb,var(--hud-a) 35%,transparent)}
-.hud-hours span{background:linear-gradient(0deg,color-mix(in srgb,var(--hud-a) 8%,transparent),color-mix(in srgb,var(--hud-a) 36%,transparent));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--hud-a) 48%,transparent)}
-.hud-hours span::before{background:color-mix(in srgb,var(--hud-a) 58%,transparent)}
-.hud-hours span::after{background:color-mix(in srgb,var(--hud-a) 18%,transparent);box-shadow:inset -1px 0 0 color-mix(in srgb,var(--hud-a) 45%,transparent)}
-.hud-hours span.peak{background:linear-gradient(0deg,color-mix(in srgb,var(--hud-a) 35%,transparent),color-mix(in srgb,var(--hud-a) 90%,transparent));box-shadow:inset 0 0 0 1px var(--hud-a),0 0 16px -2px var(--holo-glow)}
-.hud-hours span.peak::before{background:color-mix(in srgb,var(--hud-a) 70%,#fff)}
-.hud-hours span.peak::after{background:color-mix(in srgb,var(--hud-a) 45%,transparent)}
-
-/* barras e progresso: tubos de vidro com núcleo aceso e marcas de medição */
-.hud-mbar,.hud-qbar,.hud-bar,.rf .sb-bar{position:relative;height:12px;border-radius:var(--rp);overflow:visible;background:linear-gradient(180deg,color-mix(in srgb,var(--holo-c,var(--hud-a,var(--ac))) 14%,transparent),color-mix(in srgb,var(--holo-c,var(--hud-a,var(--ac))) 3%,transparent) 55%,color-mix(in srgb,var(--holo-c,var(--hud-a,var(--ac))) 12%,transparent));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--holo-c,var(--hud-a,var(--ac))) 30%,transparent),inset 0 1px 0 rgba(255,255,255,.12)}
-.hud-mbar::before,.hud-qbar::before,.hud-bar::before,.rf .sb-bar::before{content:"";position:absolute;inset:3px 8px;border-radius:var(--rp);pointer-events:none;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--holo-c,var(--hud-a,var(--ac))) 28%,transparent) 0 1px,transparent 1px 10%);opacity:.7}
-.rf .sb-bar{--holo-c:var(--ac)}
-.hud-mbar i,.hud-qbar b,.hud-bar i,.rf .sb-bar span{position:relative;display:block;height:100%;border-radius:var(--rp);overflow:hidden;background:linear-gradient(180deg,color-mix(in srgb,var(--holo-c,var(--hud-a,var(--ac))) 55%,#fff) 0%,color-mix(in srgb,var(--holo-c,var(--hud-a,var(--ac))) 80%,transparent) 26%,color-mix(in srgb,var(--holo-c,var(--hud-a,var(--ac))) 34%,transparent) 62%,color-mix(in srgb,var(--holo-c,var(--hud-a,var(--ac))) 72%,transparent) 100%);box-shadow:0 0 12px -2px color-mix(in srgb,var(--holo-c,var(--hud-a,var(--ac))) 75%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--holo-c,var(--hud-a,var(--ac))) 85%,transparent)}
-.hud-mbar i::before,.hud-qbar b::before,.hud-bar i::before,.rf .sb-bar span::before{content:"";position:absolute;right:0;top:0;bottom:0;width:5px;border-radius:50%;background:color-mix(in srgb,var(--holo-c,var(--hud-a,var(--ac))) 55%,#fff);box-shadow:0 0 6px var(--holo-c,var(--hud-a,var(--ac)))}
-.hud-mbar i::after,.hud-qbar b::after,.hud-bar i::after,.rf .sb-bar span::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-100%);animation:hud-shine 4.2s ease-in-out 1.4s infinite}
-.hud-models li:not(.lead) .hud-mbar i,.hud-team li:not(:first-child) .hud-qbar b{opacity:.55}
-.hud-models li{grid-template-rows:auto 12px}
-.rf .sb-bar span{height:100%}
-.rf.claro .hud-mbar i,.rf.claro .hud-qbar b,.rf.claro .hud-bar i,.rf.claro .sb-bar span{box-shadow:0 0 8px -3px color-mix(in srgb,var(--holo-c,var(--hud-a,var(--ac))) 60%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--holo-c,var(--hud-a,var(--ac))) 85%,transparent)}
-
-/* roscas: anel holográfico sobre base de projeção */
-.hd-side{opacity:.45}
-.hd-top{filter:drop-shadow(0 0 4px var(--holo-glow))}
-.hud-donut-shadow{fill:var(--hud-a);opacity:.22;filter:blur(6px)}
-.rf.claro .hud-donut-shadow{opacity:.14}
-@media (prefers-reduced-motion:reduce){.holo,.holo::after,.holo-plane,.hf-disc,.hf-float,.hf-rim,.hf-beam,.holo-dots i,.rf .sb-bar span::after{animation:none!important}}
-.hud .hud-models li .hud-mbar i,.hud .hud-team li .hud-qbar b{background:linear-gradient(180deg,color-mix(in srgb,var(--hud-a) 55%,#fff) 0%,color-mix(in srgb,var(--hud-a) 80%,transparent) 26%,color-mix(in srgb,var(--hud-a) 34%,transparent) 62%,color-mix(in srgb,var(--hud-a) 72%,transparent) 100%)}
-
-/* ===== Desempenho: só animações de transform/opacity (feitas pela GPU), sem desfoque de fundo, nada animando fora da tela ===== */
-/* vidro sem backdrop-filter (o desfoque era recalculado em cada cartão a cada quadro) e brilhos de fundo por máscara, sem blur */
+/* ===== Desempenho: só animações de transform/opacity (feitas pela GPU), nada animando fora da tela ===== */
 .rf .glow{display:none!important}
-/* grade do chão parada; cartões só viram camada de GPU quando o mouse está em cima */
 .hud-grid-floor{animation:none}
-.hud-tilt{will-change:auto}
-.hud-tilt:hover{will-change:transform}
 /* pulsos por opacidade (antes: box-shadow, que redesenha) */
 @keyframes hud-ping{0%,100%{opacity:1}50%{opacity:.4}}
 /* faixa de luz do reator: transform em vez de "top" (que refazia o layout a cada quadro) */
 .hud-scan{top:0;height:40%;transform:translateY(-100%);animation:hud-scan-t 5s ease-in-out infinite}
 @keyframes hud-scan-t{0%{transform:translateY(-100%)}60%,100%{transform:translateY(260%)}}
 /* reator em camadas: cada anel gira inteiro na GPU, o mostrador não é redesenhado */
-.hud-reactor svg,.hud-reactor-c{animation:none}
-.hud-reactor .hr-3d{position:relative;width:100%;aspect-ratio:1;animation:hud-wobble 11s ease-in-out infinite}
+.hud-reactor .hr-3d{position:relative;width:100%;aspect-ratio:1}
 .hud-reactor .hr-layer{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .hud-reactor .hr-ticks{animation:hud-spin 40s linear infinite}
 .hud-reactor .hr-ring{animation:hud-spin 18s linear infinite reverse}
 .hud-reactor .hr-core{animation:hud-spin 12s linear infinite}
-.hud-arc-dot{animation:none}
-/* holograma: scan e brilho parados; a varredura é um elemento HTML movido por transform */
-.holo,.holo::after{animation:none}
-.holo-plane{will-change:transform}
-.holo-sweep{position:absolute;top:6%;bottom:12%;left:0;width:14%;pointer-events:none;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--hud-a) 16%,transparent),transparent);transform:translateX(-120%);animation:holo-sweep 6s cubic-bezier(.45,0,.2,1) 1.6s infinite}
-@keyframes holo-sweep{0%{transform:translateX(-120%)}55%,100%{transform:translateX(720%)}}
-/* horários: uma faixa de luz passando (antes: filtro animado em 24 barras) */
-.hud-hours span{animation:none}
-.hud-hours{position:relative;overflow:hidden}
-.hud-hours::after{content:"";position:absolute;top:0;bottom:0;left:0;width:18%;pointer-events:none;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--hud-a) 18%,transparent),transparent);transform:translateX(-110%);animation:hud-hsweep 5s ease-in-out 1s infinite}
-@keyframes hud-hsweep{0%{transform:translateX(-110%)}60%,100%{transform:translateX(560%)}}
-/* funil: sem filtros e sem animação contínua dentro do SVG; só a etapa final brilha */
-.hf-disc{filter:none}
-.hf-disc.last{filter:drop-shadow(0 0 5px var(--holo-glow))}
-.hf-rim,.hf-beam{animation:none}
-/* tubos: brilho correndo só nos líderes e nas barras da faixa */
-.hud-mbar i::after,.hud-qbar b::after,.rf .sb-bar span::after{animation:none;display:none}
-.hud-models li.lead .hud-mbar i::after,.hud-team li:first-child .hud-qbar b::after{display:block;animation:hud-shine 4.2s ease-in-out 1.4s infinite}
 /* conversa: só os 12 últimos balões entram animados (conversa longa não anima centenas de uma vez) */
 .cv .msg-in,.cv .msg-out{animation:none}
 .cv .msg-in:nth-last-child(-n+12),.cv .msg-out:nth-last-child(-n+12){animation:msg-pop .45s cubic-bezier(.2,.9,.25,1.12) backwards}
