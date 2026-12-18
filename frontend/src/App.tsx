@@ -62,7 +62,7 @@ export function App() {
     else if (a === 'owner' && me && me.user.role !== 'owner') navigate('/painel', true);
   }, [ready, loc.path, me?.user?.id]);
 
-  useEffect(() => { document.body.style.background = theme === 'claro' ? '#DCE0DE' : '#070908'; }, [theme]);
+  useEffect(() => { document.body.style.background = theme === 'claro' ? '#E6EAE8' : '#070908'; /* = --bg de tokens.css */ }, [theme]);
 
   if (!ready || !found) return null;
   const a = found.r.auth;

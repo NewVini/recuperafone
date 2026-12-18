@@ -1,23 +1,9 @@
 /* ==========================================================================================
    UI única do sistema (padrão da tela "Plano e cobrança"): painéis opacos, sem textura, sem
    brilho de fundo e sem botões em 3D; verde só nas ações principais e nos status.
-   Carregado por último: remapeia os tokens antigos de cada tela (--glass, --glass2, --gb, --line)
-   para as superfícies opacas, então todas as telas (loja, admin, celular) mudam juntas.
+   Só regras de componente: a paleta que ficava aqui virou tokens.css, carregado antes de tudo.
    Os gráficos do painel (holograma) e os balões das conversas mantêm o próprio estilo.
    ========================================================================================== */
-.rf[class]{
-  --ui-panel:#101512;--ui-raise:#161c18;--ui-raise2:#1d241f;--ui-border:#222a25;--ui-border2:#2f3933;--ui-input:#0c100e;
-  --ui-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 18px 40px -30px rgba(0,0,0,.9);
-  --glass:var(--ui-panel);--glass2:var(--ui-raise);--gb:var(--ui-border);--line:var(--ui-border);
-  --sp-panel:var(--ui-panel);--sp-raise:var(--ui-raise);--sp-raise2:var(--ui-raise2);--sp-border:var(--ui-border);--sp-border2:var(--ui-border2);--sp-input:var(--ui-input);--sp-shadow:var(--ui-shadow);
-  --cv-panel:var(--ui-panel);--cv-raise:var(--ui-raise);--cv-raise2:var(--ui-raise2);--cv-border:var(--ui-border);--cv-shadow:var(--ui-shadow);
-  --sa-panel:var(--ui-panel);--sa-raise:var(--ui-raise);--sa-line:var(--ui-border);
-}
-.rf.claro[class]{
-  --bg:#E6EAE8;
-  --ui-panel:#ffffff;--ui-raise:#f3f6f4;--ui-raise2:#e8ede9;--ui-border:#dce2de;--ui-border2:#c8d1cb;--ui-input:#ffffff;
-  --ui-shadow:0 1px 2px rgba(16,21,19,.05),0 14px 32px -26px rgba(16,21,19,.4);
-}
 
 /* cartões: opacos, borda fina, sombra discreta (sem granulado, sem luz no topo) */
 .rf .g,.rf.claro .g{background-color:var(--ui-panel);background-image:none;border-color:var(--ui-border);box-shadow:var(--ui-shadow)}

@@ -46,9 +46,8 @@
 .s-Config .aip-tabs::-webkit-scrollbar{display:none}
 .s-Config .aip-tab{flex:none}
 
-/* ===== Cards com textura (todas as telas): granulado fino + luz no topo + profundidade ===== */
-.rf .g{background-color:var(--glass);background-image:linear-gradient(180deg,rgba(255,255,255,.095) 0%,rgba(255,255,255,0) 42%),radial-gradient(120% 80% at 0% 0%,rgba(255,255,255,.05),transparent 60%),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .12 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");background-size:auto,auto,180px 180px;box-shadow:inset 0 1px 0 rgba(255,255,255,.09),inset 0 -1px 0 rgba(0,0,0,.25),0 14px 34px -18px rgba(0,0,0,.65)}
-.rf.claro .g{background-image:linear-gradient(180deg,rgba(255,255,255,.65) 0%,rgba(255,255,255,0) 42%),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .085 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 14px 30px -20px rgba(16,21,19,.35)}
+/* ===== Cards de todas as telas: superfície plana, opaca, borda de 1 px ===== */
+.rf .g{background:var(--sf1);background-image:none;border:1px solid var(--edge);box-shadow:var(--e1)}
 
 /* a sidebar fica fixa ao rolar: 'clip' corta os brilhos sem criar área de rolagem (que anularia o sticky) */
 .rf[class*="s-Web-"]{overflow:clip!important}
@@ -163,8 +162,6 @@
 @media (max-width:1023px){.fb-pal{flex-basis:170px}.fb-canvas{min-height:60vh}}
 
 /* ===== UI mais 3D (todas as telas): borda iluminada, sombra em camadas, botões que afundam ao clicar ===== */
-.rf .g{box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -2px 0 rgba(0,0,0,.28),0 1px 0 rgba(255,255,255,.04),0 18px 38px -20px rgba(0,0,0,.75),0 6px 14px -8px rgba(0,0,0,.45)}
-.rf.claro .g{box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -2px 0 rgba(16,21,19,.06),0 18px 36px -22px rgba(16,21,19,.40),0 6px 12px -8px rgba(16,21,19,.22)}
 .rf .btn,.rf .fb-btn,.rf .mbtn,.rf .hud-btn{transition:transform .12s ease,box-shadow .12s ease,filter .12s ease;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 3px 0 rgba(0,0,0,.28),0 8px 16px -10px rgba(0,0,0,.6)}
 .rf .btn:active,.rf .fb-btn:active:not(:disabled),.rf .mbtn:active,.rf .hud-btn:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 1px 0 rgba(0,0,0,.28)}
 .rf .btn.pri,.rf .fb-btn.pri,.rf .mbtn.pri{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 0 color-mix(in srgb,var(--ac) 55%,#000),0 10px 20px -10px color-mix(in srgb,var(--ac) 70%,transparent)}
@@ -350,8 +347,6 @@
 .msg-del-q{margin:0 0 14px;color:var(--mu);font-size:14px;line-height:1.45}
 
 /* etiquetas de conversa */
-.rf{--pu:#B98CFF}
-.rf.claro{--pu:#6A3FD6}
 .tag-chip{font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;color:var(--tc);background:color-mix(in srgb,var(--tc) 16%,transparent);border:1px solid color-mix(in srgb,var(--tc) 35%,transparent);white-space:nowrap}
 .tag-ed{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .tag-add{height:24px;padding:0 10px;border-radius:999px;border:1px dashed var(--gb);background:transparent;color:var(--mu);font:800 11px Manrope,system-ui,sans-serif;cursor:pointer}
@@ -448,8 +443,8 @@ body .rf .sb{transition:flex-basis .2s ease,width .2s ease,opacity .6s,filter .6
 @media (prefers-reduced-motion:reduce){.hud .sec{transition:none!important}.hud.show .sec-off{opacity:1;translate:none;scale:none}}
 
 /* ===== Conversas (web): superfícies opacas ===== */
-.rf.cv{--cv-panel:#101412;--cv-raise:#171c19;--cv-raise2:#1f2521;--cv-border:#232a26;--cv-chat:#0a0d0b;--cv-dot:rgba(255,255,255,.045);--cv-in:#1b211e;--cv-in-b:#262e2a;--cv-out:#0e3a26;--cv-out-b:#15503a;--cv-out-tx:#E7F6ED;--cv-out-mu:rgba(231,246,237,.6);--cv-agent:#13283d;--cv-agent-b:#1d3a57;--cv-sel:#16201b;--cv-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 20px 40px -28px rgba(0,0,0,.9);position:relative;min-height:100vh;box-sizing:border-box;padding:20px;display:flex;flex-wrap:wrap;gap:16px;align-items:stretch;background:var(--bg)}
-.rf.cv.claro{--cv-panel:#FFFFFF;--cv-raise:#F1F4F2;--cv-raise2:#E7EBE9;--cv-border:#DFE4E1;--cv-chat:#ECEFED;--cv-dot:rgba(16,21,19,.07);--cv-in:#FFFFFF;--cv-in-b:#DFE4E1;--cv-out:#D3F2E0;--cv-out-b:#B7E5CB;--cv-out-tx:#0D1F15;--cv-out-mu:rgba(13,31,21,.55);--cv-agent:#DCEBFB;--cv-agent-b:#BFD8F4;--cv-sel:#E6F5EC;--cv-shadow:0 1px 2px rgba(16,21,19,.06),0 16px 36px -26px rgba(16,21,19,.4)}
+.rf.cv{--cv-chat:#0a0d0b;--cv-dot:rgba(255,255,255,.045);--cv-in:#1b211e;--cv-in-b:#262e2a;--cv-out:#0e3a26;--cv-out-b:#15503a;--cv-out-tx:#E7F6ED;--cv-out-mu:rgba(231,246,237,.6);--cv-agent:#13283d;--cv-agent-b:#1d3a57;--cv-sel:#16201b;position:relative;min-height:100vh;box-sizing:border-box;padding:20px;display:flex;flex-wrap:wrap;gap:16px;align-items:stretch;background:var(--bg)}
+.rf.cv.claro{--cv-chat:#ECEFED;--cv-dot:rgba(16,21,19,.07);--cv-in:#FFFFFF;--cv-in-b:#DFE4E1;--cv-out:#D3F2E0;--cv-out-b:#B7E5CB;--cv-out-tx:#0D1F15;--cv-out-mu:rgba(13,31,21,.55);--cv-agent:#DCEBFB;--cv-agent-b:#BFD8F4;--cv-sel:#E6F5EC}
 .rf.cv>.g:not(.sb){background:var(--cv-panel);background-image:none;border:1px solid var(--cv-border);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:var(--cv-shadow);border-radius:22px;box-sizing:border-box;min-width:0}
 .cv button,.cv input{font-family:inherit}
 .cv input::placeholder{color:var(--mu)}
@@ -792,8 +787,7 @@ body .rf .sb{transition:flex-basis .2s ease,width .2s ease,opacity .6s,filter .6
 
 /* ===== Desempenho: só animações de transform/opacity (feitas pela GPU), sem desfoque de fundo, nada animando fora da tela ===== */
 /* vidro sem backdrop-filter (o desfoque era recalculado em cada cartão a cada quadro) e brilhos de fundo por máscara, sem blur */
-.rf .g{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-.rf .glow{filter:none!important;-webkit-mask-image:radial-gradient(closest-side,#000,transparent);mask-image:radial-gradient(closest-side,#000,transparent);opacity:.75}
+.rf .glow{display:none!important}
 /* grade do chão parada; cartões só viram camada de GPU quando o mouse está em cima */
 .hud-grid-floor{animation:none}
 .hud-tilt{will-change:auto}
@@ -863,8 +857,7 @@ body .rf .sb{transition:flex-basis .2s ease,width .2s ease,opacity .6s,filter .6
 @media (max-width:640px){.wam-steps li{grid-template-columns:28px 1fr}.wam-steps li>.btn,.wam-steps li>a.btn{grid-column:2}}
 
 /* ===== Admin do SaaS (cobrança, planos, assinaturas, cupons, afiliados) — superfícies opacas ===== */
-.rf.sa{--sa-panel:color-mix(in srgb,var(--tx) 4%,var(--bg));--sa-raise:color-mix(in srgb,var(--tx) 8%,var(--bg));--sa-line:color-mix(in srgb,var(--tx) 12%,var(--bg));position:relative;min-height:100vh;box-sizing:border-box;padding:20px;display:flex;gap:20px;align-items:flex-start;background:var(--bg);color:var(--tx);font-family:Manrope,system-ui,sans-serif}
-.rf.sa.claro{--sa-panel:#fff;--sa-raise:#f1f4f2;--sa-line:#dfe4e1}
+.rf.sa{position:relative;min-height:100vh;box-sizing:border-box;padding:20px;display:flex;gap:20px;align-items:flex-start;background:var(--bg);color:var(--tx);font-family:Manrope,system-ui,sans-serif}
 .sa-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:18px}
 .sa-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
 .sa-head h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.02em}
@@ -986,8 +979,7 @@ textarea.sa-in{height:auto;padding:8px 10px;resize:vertical;line-height:1.4}
 @media (max-width:760px){.rf.sa{flex-direction:column}.sa-grid,.sa-periods{grid-template-columns:1fr}.sa-cols{grid-template-columns:1fr}}
 
 /* ===== Loja: Plano e cobrança (painéis opacos, verde só no que importa) ===== */
-.rf.sp-web,.rf.sp-mob{--sp-panel:#101512;--sp-raise:#161c18;--sp-raise2:#1d241f;--sp-border:#222a25;--sp-border2:#2f3933;--sp-input:#0c100e;--sp-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 18px 40px -30px rgba(0,0,0,.9);background:var(--bg);color:var(--tx);font-family:Manrope,system-ui,sans-serif}
-.rf.sp-web.claro,.rf.sp-mob.claro{--bg:#E6EAE8;--sp-panel:#ffffff;--sp-raise:#f3f6f4;--sp-raise2:#e8ede9;--sp-border:#dce2de;--sp-border2:#c8d1cb;--sp-input:#ffffff;--sp-shadow:0 1px 2px rgba(16,21,19,.05),0 14px 32px -26px rgba(16,21,19,.4)}
+.rf.sp-web,.rf.sp-mob{background:var(--bg);color:var(--tx);font-family:Manrope,system-ui,sans-serif}
 .rf.sp-web{position:relative;min-height:100vh;box-sizing:border-box;padding:20px;display:flex;gap:20px;align-items:flex-start}
 .sp-web-main{flex:1 1 560px;min-width:0;display:flex;justify-content:center}
 .rf.sp-mob{position:relative;width:100%;height:100vh;overflow:hidden}
@@ -1851,9 +1843,6 @@ textarea.sa-in{height:auto;padding:8px 10px;resize:vertical;line-height:1.4}
    Superfícies sólidas (sem vidro): derivadas do --bg da tela,
    então funcionam no tema escuro e no claro sem transparência.
    ============================================================ */
-.rf{--sf1:color-mix(in srgb,var(--tx) 4%,var(--bg));--sf2:color-mix(in srgb,var(--tx) 8%,var(--bg));--sf3:color-mix(in srgb,var(--tx) 12%,var(--bg));--edge:color-mix(in srgb,var(--tx) 16%,var(--bg));--sfb:var(--bg)}
-/* No claro as superfícies vão para o branco (como o menu lateral), senão a tela fica apagada */
-.rf.claro{--sf1:color-mix(in srgb,#fff 74%,var(--bg));--sf2:#fff;--sf3:color-mix(in srgb,var(--tx) 8%,#fff);--edge:color-mix(in srgb,var(--tx) 15%,var(--bg));--sfb:#fff}
 
 /* ============================================================
    Carrossel 3D de indicadores

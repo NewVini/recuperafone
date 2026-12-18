@@ -3,7 +3,12 @@
 Converte as telas do design (design/*.dc.html: template <x-dc> com holes {{x}}, <sc-for>, <sc-if>)
 em (1) CSS com escopo por tela (frontend/src/styles/screens.css) e (2) um esqueleto TSX por tela
 (frontend/src/screens/_gen/<Tela>.tsx) que serve de ponto de partida fiel para os componentes React.
-Uso: python3 tools/dc2tsx.py
+Uso: python3 tools/dc2tsx.py --sobrescrever
+
+APOSENTADO em 18/12/2026. O design/ congelou em 02/12 e as views/ passaram a ser editadas
+à mão; a paleta das 33 telas saiu do screens.css e virou um bloco só em tokens.css.
+Rodar isto de novo sobrescreve screens.css e os _gen, trazendo o visual antigo de volta —
+por isso exige --sobrescrever. Ver DESIGN-SYSTEM.md.
 """
 import re, os, sys, json
 from html.parser import HTMLParser
@@ -183,6 +188,10 @@ def scope_css(css, scope):
   return '\n'.join(out_global), '\n'.join(out_scoped)
 
 def main():
+  if '--sobrescrever' not in sys.argv:
+    print('dc2tsx.py está aposentado: sobrescreveria screens.css e traria a paleta antiga de volta.')
+    print('Se é isso mesmo que você quer, rode com --sobrescrever. Ver DESIGN-SYSTEM.md.')
+    return
   os.makedirs(OUT_GEN, exist_ok=True)
   globals_, scoped = set(), []
   names = sorted(f[:-8] for f in os.listdir(DESIGN) if f.endswith('.dc.html') and f != 'Fluxo.dc.html')

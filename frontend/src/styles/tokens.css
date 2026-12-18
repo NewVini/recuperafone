@@ -1,0 +1,145 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   DESIGN SYSTEM DO RECUPERAFONE — camada única de tokens.
+   Mapa das telas e plano das ondas: DESIGN-SYSTEM.md
+
+   Antes disto o produto tinha CINCO paletas paralelas dizendo a mesma coisa:
+     --glass/--gb   nas 33 telas geradas (screens.css)
+     --ui-*         na camada que achatou tudo (ui.css)
+     --sp-*         em Plano e cobrança, Equipe e Disparos
+     --cv-*         em Conversas
+     --sa-*         no admin do SaaS
+   Cada família escolhia o próprio cinza para dizer "card". Agora existe UMA
+   escala, e as famílias viraram apelidos dela: mudar um tom aqui muda as 49
+   telas, no escuro e no claro, sem tocar em JSX.
+
+   Os gráficos (--hud-*, --holo-*) e os balões da conversa (--cv-in, --cv-out,
+   --cv-agent, --cv-chat) seguem com cor própria: são semântica, não superfície.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rf {
+  font-family: Manrope, system-ui, sans-serif;
+  color: var(--tx);
+  background: var(--bg);
+
+  /* ── superfície ───────────────────────────────────────────────────────────
+     Opaca e plana: sem vidro, sem granulado, sem gradiente, sem brilho de
+     fundo. Cada degrau é um tom acima do anterior.                          */
+  --bg:    #070908;   /* fundo da página                                     */
+  --sf1:   #101512;   /* card, painel — a superfície do dia a dia            */
+  --sf2:   #161C18;   /* card sobre card, linha sob o cursor                 */
+  --sf3:   #1D241F;   /* botão secundário, trilho, aba inativa               */
+  --in:    #0C100E;   /* fundo de campo (afunda em vez de subir)             */
+  --edge:  #222A25;   /* borda de 1 px das superfícies                       */
+  --edge2: #2F3933;   /* borda de controle: botão, campo                     */
+  --line:  #222A25;   /* divisória interna                                   */
+  --bar:   rgba(255,255,255,.22);  /* trilho de barra de progresso           */
+  --sfb:   #0D0F0E;   /* base das misturas color-mix                         */
+
+  /* ── texto ───────────────────────────────────────────────────────────── */
+  --tx: #F2F5F3;   /* principal                                             */
+  --mu: #9AA5A0;   /* secundário: rótulo, legenda, apoio                    */
+  --fa: #6E7A75;   /* terciário: eixo de gráfico, marca d'água              */
+
+  /* ── acento (verde da marca) ─────────────────────────────────────────────
+     Regra da casa: verde só em ação e em estado, nunca como decoração.     */
+  --ac:   #2BD97C;              /* botão principal, barra cheia             */
+  --act:  #2BD97C;              /* texto e ícone em verde                   */
+  --acs:  rgba(43,217,124,.14); /* fundo fraco de chip e destaque           */
+  --onac: #04140A;              /* texto sobre o verde cheio                */
+
+  /* ── estado ──────────────────────────────────────────────────────────── */
+  --or: #F5B544; --ors: rgba(245,181,68,.14);   /* atenção                  */
+  --bl: #7AB8FF; --bls: rgba(122,184,255,.14);  /* informação               */
+  --rd: #FF8A8A; --rds: rgba(255,122,122,.14);  /* erro, atraso             */
+  --pu: #B98CFF; --pus: rgba(185,140,255,.14);  /* IA, automático           */
+
+  /* ── raio ────────────────────────────────────────────────────────────────
+     Seis degraus no lugar dos 12 valores cravados que havia no JSX.        */
+  --r0:  6px;   /* ponto, barrinha, tag miúda                               */
+  --r1: 10px;   /* chip, botão pequeno                                      */
+  --r2: 14px;   /* botão, campo                                             */
+  --r3: 18px;   /* card                                                     */
+  --r4: 22px;   /* painel, modal, barra de abas                             */
+  --rp: 999px;  /* pílula, avatar                                           */
+
+  /* ── espaço (base 4) ─────────────────────────────────────────────────── */
+  --s1: 4px;  --s2: 8px;  --s3: 12px; --s4: 16px;
+  --s5: 20px; --s6: 24px; --s7: 32px; --s8: 40px;
+
+  /* ── tipografia ──────────────────────────────────────────────────────────
+     Denso como as referências: o corpo do produto vive entre 11 e 15 px.   */
+  --t1: 11px; /* rótulo de chip, legenda de eixo                            */
+  --t2: 12px; /* rótulo de campo, texto de apoio                            */
+  --t3: 13px; /* corpo — o tamanho mais usado do produto                    */
+  --t4: 15px; /* corpo em destaque, item de lista                           */
+  --t5: 17px; /* título de card                                             */
+  --t6: 20px; /* título de seção                                            */
+  --t7: 24px; /* número de indicador                                        */
+  --t8: 28px; /* título de tela                                             */
+  --t9: 32px; /* número grande do painel                                    */
+  --w1: 600; --w2: 700; --w3: 800;
+
+  /* ── profundidade ────────────────────────────────────────────────────────
+     Discreta: o que separa as superfícies é o tom e a borda, não a sombra. */
+  --e1: 0 1px 2px rgba(0,0,0,.28);
+  --e2: inset 0 1px 0 rgba(255,255,255,.035), 0 18px 40px -30px rgba(0,0,0,.9);
+  --e3: 0 24px 56px -28px rgba(0,0,0,.92);
+
+  /* ══ apelidos das famílias antigas ═══════════════════════════════════════
+     Enquanto as ondas 2 a 7 não trocarem as classes, todas as regras que já
+     existem continuam valendo — só que apontando para a escala acima.      */
+
+  /* telas geradas (screens.css) e a classe .g, usada 351 vezes no JSX */
+  --glass: var(--sf1); --glass2: var(--sf2); --gb: var(--edge);
+  --glow: transparent; --glow2: transparent;   /* o brilho de fundo acabou */
+
+  /* camada "Plano e cobrança" (ui.css) */
+  --ui-panel: var(--sf1); --ui-raise: var(--sf2); --ui-raise2: var(--sf3);
+  --ui-border: var(--edge); --ui-border2: var(--edge2); --ui-input: var(--in);
+  --ui-shadow: var(--e2);
+
+  /* Plano e cobrança, Equipe, Disparos */
+  --sp-panel: var(--sf1); --sp-raise: var(--sf2); --sp-raise2: var(--sf3);
+  --sp-border: var(--edge); --sp-border2: var(--edge2); --sp-input: var(--in);
+  --sp-shadow: var(--e2);
+
+  /* Conversas (só as superfícies; os balões ficam no app.css) */
+  --cv-panel: var(--sf1); --cv-raise: var(--sf2); --cv-raise2: var(--sf3);
+  --cv-border: var(--edge); --cv-shadow: var(--e2);
+
+  /* admin do SaaS */
+  --sa-panel: var(--sf1); --sa-raise: var(--sf2); --sa-line: var(--edge);
+}
+
+/* ══ tema claro ════════════════════════════════════════════════════════════
+   As superfícies vão para o branco, como o menu lateral: sem isso a tela
+   fica apagada. O verde cheio (--ac) continua o da marca, com texto escuro
+   por cima; o verde de texto escurece para ter contraste no claro.         */
+.rf.claro {
+  --bg:    #E6EAE8;
+  --sf1:   #FFFFFF;
+  --sf2:   #F3F6F4;
+  --sf3:   #E8EDE9;
+  --in:    #FFFFFF;
+  --edge:  #DCE2DE;
+  --edge2: #C8D1CB;
+  --line:  #DCE2DE;
+  --bar:   rgba(16,21,19,.18);
+  --sfb:   #FFFFFF;
+
+  --tx: #101513;
+  --mu: #4A5450;
+  --fa: #6E7873;
+
+  --act: #0B7A43;
+  --acs: rgba(22,163,74,.16);
+
+  --or: #8A5300; --ors: rgba(245,165,36,.22);
+  --bl: #1F5FAF; --bls: rgba(90,169,255,.22);
+  --rd: #B42318; --rds: rgba(220,60,40,.14);
+  --pu: #6A3FD6; --pus: rgba(106,63,214,.16);
+
+  --e1: 0 1px 2px rgba(16,21,19,.05);
+  --e2: 0 1px 2px rgba(16,21,19,.05), 0 14px 32px -26px rgba(16,21,19,.4);
+  --e3: 0 20px 48px -26px rgba(16,21,19,.45);
+}

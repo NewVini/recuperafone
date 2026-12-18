@@ -1,0 +1,264 @@
+# Mapa das telas e plano do novo design system
+
+Levantamento de **tudo que tem interface** no Recuperafone, feito para trocar o visual de todas as
+telas de uma vez. Números medidos no código em 18/12/2026.
+
+---
+
+## 1. Como o visual é montado hoje
+
+```
+design/*.dc.html  ──(tools/dc2tsx.py)──>  frontend/src/views/*.tsx   (JSX, só layout)
+                                                    ^
+                                                    │ recebe dados
+                                          frontend/src/screens/*.tsx (estado, API, SSE, modais)
+                                                    │
+                                          frontend/src/components/*  (o que é grande demais p/ view)
+
+CSS (concatenado em dist/app.css pelo build.mjs, nesta ordem):
+  fonts.css → base.css → screens.css → app.css → ui.css → fields.css
+```
+
+Três coisas importantes antes de qualquer plano:
+
+**O pipeline do design está congelado.** O último commit em `design/` é de 02/12; `views/` foi
+editado à mão até 17/12. Na prática `views/` virou a fonte da verdade e `design/*.dc.html` +
+`frontend/src/screens/_gen/` (33 arquivos, ~9.000 linhas) são **código morto** — `_gen` não é
+importado em lugar nenhum. O design system novo entra em `views/` e no CSS, não no `design/`.
+
+**Os tokens estão duplicados 33 vezes.** `screens.css` tem um bloco por tela
+(`.rf.s-Web-Painel{...}` + `.rf.s-Web-Painel.claro{...}`) e **todos declaram as mesmas 20
+variáveis**, quase sempre com os mesmos valores. É o ponto de alavanca: um único bloco compartilhado
+muda as 33 telas.
+
+**O problema não era o vidro: eram cinco paletas paralelas.** A classe `.g` aparece 351 vezes no
+JSX, mas o `ui.css` já a achatava em tempo de execução — as telas **já renderizavam opacas**. O que
+havia de verdade eram cinco conjuntos de variáveis dizendo a mesma coisa, cada um com o seu cinza
+para "card": `--glass/--gb` (33 telas geradas), `--ui-*` (camada de achatamento), `--sp-*` (Plano e
+cobrança, Equipe, Disparos), `--cv-*` (Conversas) e `--sa-*` (admin do SaaS). Cada família de tela
+inventou a própria superfície — é por isso que nada parecia do mesmo produto.
+
+---
+
+## 2. Telas da loja (SPA)
+
+Abaixo de 1024 px usa a coluna "mobile"; de 1024 px pra cima, a "web". `WebSidebar` é o menu único
+de todas as telas web; `MobileTabBar` é a barra de baixo no celular.
+
+| # | Rota | Mobile | Web | Classe de tema | Peso |
+|---|---|---|---|---|---|
+| 1 | `/login` | `views/Login` | `views/WebLogin` | `s-Login` / `s-Web-Login` | leve |
+| 2 | `/cadastro` | `views/Cadastro` | `views/WebCadastro` | `s-Cadastro` / `s-Web-Cadastro` | leve |
+| 3 | `/onboarding/plano` | `views/OnbPlano` | `views/WebOnboarding` (1 tela, 5 passos) | `s-OnbPlano` / `s-Web-Onboarding` | médio |
+| 4 | `/onboarding/chip` | `views/OnbChip` | idem | `s-OnbChip` | médio |
+| 5 | `/onboarding/estoque` | `views/OnbEstoque` | idem | `s-OnbEstoque` | médio |
+| 6 | `/onboarding/ia` | `views/OnbIA` | idem | `s-OnbIA` | médio |
+| 7 | `/onboarding/pronto` | `views/OnbPronto` | idem | `s-OnbPronto` | leve |
+| 8 | `/painel` | `views/Main` | `components/Hud` (505 l.) | `s-Main` / `s-Web-Painel` | **pesado** |
+| 9 | `/conversas` | `views/Conversas` | `views/WebConversas` + `Messages` (293 l.) | `s-Conversas` / `s-Web-Conversas` | **pesado** |
+| 10 | `/conversas/:id` | `views/Chat` | (a web é a mesma de cima, em 3 colunas) | `s-Chat` | **pesado** |
+| 11 | `/clientes` | `views/Clientes` | `views/WebClientes` | `s-Clientes` / `s-Web-Clientes` | médio |
+| 12 | `/clientes/:id` | `views/Cliente` | `views/WebCliente` | `s-Cliente` / `s-Web-Cliente` | médio |
+| 13 | `/estoque` | `views/Estoque` | `views/WebEstoque` + `ProductSheet` | `s-Estoque` / `s-Web-Estoque` | médio |
+| 14 | `/filas` | JSX próprio | JSX próprio | `s-Filas` / `s-Web-Filas` | **pesado** |
+| 15 | `/galeria` | JSX próprio + `MediaLibrary` | idem | empresta `s-Filas` | médio |
+| 16 | `/config` | `views/Config` | `views/WebConfig` | `s-Config` / `s-Web-Config` | **pesado** |
+| 17 | `/assinatura` | `components/Subscription` (473 l.) | idem | `s-Assinatura` / `s-Web-Assinatura` | **pesado** |
+| 18 | `/equipe` | JSX próprio | idem | empresta `s-Assinatura` | médio |
+| 19 | `/disparos` e `/disparos/:id` | `screens/disparos.tsx` (852 l.) | idem | empresta `s-Assinatura` | **pesado** |
+| 20 | `/perfil` | `views/Perfil` | `views/WebPerfil` | `s-Perfil` / `s-Web-Perfil` | médio |
+
+**Abas dentro das telas** (não têm rota, mas são telas de verdade pra quem usa):
+
+- `/filas` → **Fluxograma** (`FlowBuilder`, 439 l.) e **Visualizar funil** (`FlowBoard`, 194 l.)
+- `/config` → WhatsApp e horário · Assistente de IA (`AIConfigPanel`) · Áudios (`AudioLibrary`) ·
+  Respostas rápidas · Integrações (`Agenda`) · Logo da loja (`StoreLogoCard`) — **6 abas**
+- `/disparos` → quadro kanban em 4 colunas (Rascunho, Em andamento, Pausado, Concluído) + modal da campanha
+
+As telas 15, 18 e 19 **emprestam o bloco de token de outra tela** porque foram feitas depois que o
+`screens.css` congelou. Isso confirma na prática que o lugar certo dos tokens é um bloco só.
+
+---
+
+## 3. Telas do admin da plataforma
+
+Sem variante mobile: a mesma tela em qualquer largura. `AdminSidebarOverview` / `AdminSidebarDetail`
+são os menus.
+
+| # | Rota | Arquivo | Classe de tema |
+|---|---|---|---|
+| 21 | `/admin` e `/admin/lojas` | `views/Admin` (360 l.) | `s-Admin` |
+| 22 | `/admin/lojas/:id` | `views/AdminLoja` (241 l.) | `s-Admin-Loja` |
+| 23 | `/admin/chips` | `views/AdminChips` | `s-Admin-Chips` |
+| 24 | `/admin/faturas` | `views/AdminFaturas` | `s-Admin-Faturas` |
+| 25 | `/admin/cobranca` | `screens/adminSaas.tsx` | empresta `s-Admin-Faturas` |
+| 26 | `/admin/planos` | idem | idem |
+| 27 | `/admin/assinaturas` | idem | idem |
+| 28 | `/admin/cupons` | idem | idem |
+| 29 | `/admin/afiliados` | idem | idem |
+| 30 | `/admin/seguranca` | `screens/adminSecurity.tsx` (491 l.) | idem |
+| 31 | `/admin/infra` | idem | idem |
+
+As telas 25–31 já usam um visual próprio e consistente (`Shell` + `Drawer` + `sa-*`), diferente das
+21–24, que ainda são as geradas do design. São **dois dialetos convivendo dentro do admin**.
+
+---
+
+## 4. Interface fora do SPA
+
+| # | O quê | Arquivos | CSS |
+|---|---|---|---|
+| 32 | Página de vendas | `frontend/landing/index.html` (374 l.) | `landing.css` próprio, 379 l. |
+| 33 | Programa do Windows — tela inicial | `desktop/web/inicio.html` | `inicio.css` próprio |
+| 34 | Extensão do Chrome — popup | `extension/popup.html` | `popup.css` próprio |
+
+Esses três **não compartilham token nenhum** com o painel. Se a marca mudar de cor, mudam à mão.
+
+---
+
+## 5. Modais, gavetas e painéis
+
+Sem rota própria, mas cada um é uma superfície que o design system precisa cobrir:
+
+- **Base:** `Modal` (centralizado), `Drawer` do admin (lateral), `Hud` (painel web inteiro)
+- **Loja:** QR do chip, 2FA no login, entrar com código no WhatsApp, editar cliente, nova resposta
+  rápida, alterar senha, convidar atendente, ficha do produto, transferir conversa, etiquetas,
+  anotações, gravador de voz, seletor de lista, notificações, novidades da versão, modal da campanha
+- **Admin:** plano, cupom, afiliado, assinatura da loja, bloquear/liberar IP, novo administrador,
+  segredo gerado
+
+São ~20 superfícies. Hoje cada grupo tem o seu estilo (`modal`, `sa-drawer`, `dpm`, `tr-pop`, `tag-pop`).
+
+---
+
+## 6. Contagem final
+
+| | |
+|---|---|
+| Telas da loja (mobile + web) | **20 rotas**, 35 arquivos de tela |
+| Telas do admin | **11** |
+| Fora do SPA | **3** |
+| Abas internas que valem como tela | **~12** |
+| Modais e gavetas | **~20** |
+
+---
+
+## 7. O que as referências pedem
+
+Lendo as seis imagens (Haulix e Skymetrics), o que define o visual delas:
+
+| Elemento | O que a referência faz | O que temos hoje |
+|---|---|---|
+| Fundo | quase preto chapado, sem textura | `#070908` chapado — **igual** |
+| Superfície | card opaco um tom acima do fundo, borda de 1 px fininha | `.g` com granulado e gradiente em 351 lugares |
+| Acento | lima/oliva (`#D7F56C`), usado só em 1 botão por tela | verde `#2BD97C`, uso parecido |
+| Raio | 16–20 px nos cards, 999 px nos chips | 12 valores diferentes, 323 ocorrências cravadas no JSX |
+| Chip de status | bolinha + texto, 11 px, fundo bem fraco da cor | já existe, sem padrão único |
+| Card de indicador | título pequeno, número grande, variação ao lado, mini-gráfico embaixo | existe em Disparos e no Hud, cada um do seu jeito |
+| Barra superior | pílulas de métrica (ícone + rótulo + número) | só o Hud tem algo parecido |
+| Menu lateral | trilho só de ícones, flutuante, item ativo em pílula | `WebSidebar` recolhe pra ícones — **perto** |
+| Densidade | muita informação, pouco espaço vazio, tipografia 11–13 px | 13 px e 12 px são os tamanhos mais usados — **igual** |
+| Gráficos | gauge, rosca, sparkline, barra segmentada | sparkline e barra existem; gauge e rosca só no Hud |
+
+A distância não é grande. **O que separa o nosso visual do das referências é a textura do `.g` e a
+falta de um padrão único de card, chip e raio** — não a paleta nem a densidade.
+
+---
+
+## 8. Onde está o custo real
+
+Medido, não estimado:
+
+| Medida | Número | O que significa |
+|---|---|---|
+| Cores cravadas em hex no JSX vivo | **24** | ótimo: a cor já passa por `var(--*)`, então trocar token chega em quase tudo |
+| `backdrop-filter` no CSS | 77 | o vidro a remover |
+| `gradient(` no CSS | 54 | idem |
+| `var(--glass*)` no CSS | 102 | idem |
+| `className="g"` no JSX | 351 | decidir: redefinir `.g` (barato) ou trocar classe a classe (caro) |
+| `div.glow` no JSX | 97 | o brilho de fundo a remover |
+| `borderRadius` cravado no JSX | 323, em 12 valores | **não** se resolve com token: precisa de varredura |
+| `fontSize` cravado no JSX | ~620, em 14 valores | idem |
+| `style={{` no JSX | 3.763 | herança do gerador; é o que trava a mudança |
+| Variáveis de cor declaradas no CSS (antes da Onda 1) | ~800 em 5 paletas | viraram **1 bloco de 145 linhas** |
+
+**Conclusão:** cor e tema trocam fácil (um bloco de token). Raio, tipografia e espaçamento **não**,
+porque estão cravados inline em 3.763 lugares. Esses dois grupos têm custos muito diferentes e
+merecem decisões separadas.
+
+---
+
+## 9. Decisões tomadas (18/12/2026)
+
+| Decisão | Escolha |
+|---|---|
+| Cor de acento | **Manter o verde `#2BD97C`** da marca. A troca fica em superfície, card, chip e raio. |
+| Tema claro | **Manter os dois temas.** Toda peça nova nasce com escuro e claro. |
+| Profundidade | **Pele + varredura completa.** Entram também os 323 `borderRadius`, ~620 `fontSize` e os 3.763 `style={{}}` inline. |
+| Mobile | **Tudo junto.** Web e celular na mesma passada, tela por tela. |
+
+É o escopo máximo dos quatro. O ganho é um sistema de verdade: depois disso, mudar raio,
+espaçamento ou tipografia do produto inteiro custa uma linha.
+
+---
+
+## 10. Ordem de execução
+
+### Onda 0 — limpar o terreno · sem mudança visual · **FEITA**
+- [x] Apagados `frontend/src/screens/_gen/` — 33 arquivos, 9.524 linhas, nenhum import no app
+- [x] `design/` fica como referência histórica e fonte da marca (`design/marca/`)
+- [x] `tools/dc2tsx.py` **travado**: rodá-lo sobrescreveria o `screens.css` e traria a paleta antiga
+      de volta, então agora exige `--sobrescrever` e explica o porquê
+- [x] `design-qa/ref/*.png` é referência vencida. Não está em script do `package.json` nem em CI,
+      então não quebra nada sozinho
+
+### Onda 1 — fundação · muda as 49 telas de uma vez · **FEITA**
+- [x] `frontend/src/styles/tokens.css`: um bloco `.rf` e um `.rf.claro` com **cor, superfície,
+      raio, espaço, tipografia e sombra** — 145 linhas que substituem ~800 variáveis espalhadas
+- [x] Entra no `build.mjs` logo depois do `base.css`
+- [x] `screens.css`: **66 blocos de paleta removidos**; ficaram as 418 regras de layout
+- [x] `app.css`: `--sf*`, `--pu`, `--cv-*`, `--sa-*` e `--sp-*` de superfície saíram
+      (os balões da conversa e as cores dos gráficos continuam lá, que são semântica)
+- [x] `ui.css`: o bloco de 34 variáveis saiu; ficaram só as regras de componente
+- [x] `.g` virou superfície plana de uma linha; `.glow` escondida
+- [x] As cinco famílias viraram apelidos da escala nova, então nenhuma regra existente quebrou
+
+**Como ficou:** `npx tsc --noEmit` passa, `node frontend/build.mjs` passa, 19 capturas em escuro e
+claro (web e celular) sem erro de página, conferidas contra a versão anterior.
+
+**A única mudança visível:** bordas que eram brancas sobre branco no tema claro (`var(--gb)`,
+38 usos inline no JSX) agora aparecem, porque `--gb` deixou de ser `rgba(255,255,255,.9)` e virou
+a borda de verdade. Os filtros de Clientes, por exemplo, ganharam contorno — era assim que o
+desenho já pedia; o vidro é que escondia.
+
+### Onda 2 — as peças · `ui.css`
+- [ ] Card e cabeçalho de card
+- [ ] Chip de status (bolinha + texto)
+- [ ] Card de indicador: rótulo, número, variação, mini-gráfico
+- [ ] Pílula de métrica da barra superior
+- [ ] Botão (primário, secundário, perigo, fantasma)
+- [ ] Tabela e linha
+- [ ] Modal e gaveta
+
+### Onda 3 — telas pesadas (web + mobile)
+- [ ] Painel (`views/Main`, `components/Hud`)
+- [ ] Conversas e Chat (`views/Conversas`, `WebConversas`, `Chat`, `Messages`)
+- [ ] Config, as 6 abas (`views/Config`, `WebConfig`, `AIConfigPanel`, `AudioLibrary`, `Agenda`)
+- [ ] Disparos (`screens/disparos.tsx`)
+
+### Onda 4 — telas de rotina
+- [ ] Clientes e Cliente · Estoque e ficha do produto · Filas (fluxograma e funil)
+- [ ] Galeria · Plano e cobrança · Equipe · Perfil
+
+### Onda 5 — entrada
+- [ ] Login · Cadastro · os 5 passos do onboarding (mobile e web)
+
+### Onda 6 — admin
+- [ ] As 4 telas geradas (Admin, Loja, Chips, Faturas), pra alinhar com as 7 que já estão no padrão
+- [ ] Revisar `Shell`, `Drawer` e as classes `sa-*` contra as peças da Onda 2
+
+### Onda 7 — fora do painel
+- [ ] Página de vendas · programa do Windows · popup da extensão
+
+Cada onda fecha com `npx tsc -p frontend/tsconfig.json --noEmit`, `node frontend/build.mjs` e
+captura de tela no escuro e no claro.
