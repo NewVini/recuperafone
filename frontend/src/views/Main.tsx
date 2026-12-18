@@ -21,11 +21,11 @@ export function MainView(v: any) {
             {' '}
             <div style={{ display: "flex", flexDirection: "column" }}>
               {' '}
-              <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600" }}>
+              <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
                 {`Olá, ${v.storeName}`}
               </span>
               {' '}
-              <h1 style={{ margin: "0", fontSize: "var(--t7)", fontWeight: "800", letterSpacing: "-.02em" }}>
+              <h1 style={{ margin: "0", fontSize: "var(--t7)", fontWeight: "var(--w3)", letterSpacing: "-.02em" }}>
                 {"Painel"}
               </h1>
               {' '}
@@ -37,7 +37,7 @@ export function MainView(v: any) {
             {' '}
             <NotificationBell className="ntf-mob" placement="left" />
             {' '}
-            <a href="#/perfil" className="g" aria-label="Meu perfil" style={{ width: "44px", height: "44px", borderRadius: "var(--r2)", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--tx)", textDecoration: "none", fontWeight: "800", fontSize: "var(--t3)" }}>
+            <a href="#/perfil" className="g" aria-label="Meu perfil" style={{ width: "44px", height: "44px", borderRadius: "var(--r2)", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--tx)", textDecoration: "none", fontWeight: "var(--w3)", fontSize: "var(--t3)" }}>
               {v.initials}
             </a>
             {' '}
@@ -52,7 +52,7 @@ export function MainView(v: any) {
             {(v.periods as any[]).map((p: any, i6: number) => (
               <React.Fragment key={i6}>
                 {' '}
-                <button onClick={p.pick} aria-pressed={p.on} style={{ border: "0", cursor: "pointer", height: "34px", padding: "0 var(--s4)", borderRadius: "var(--r1)", fontSize: "var(--t3)", fontWeight: "700", background: p.bg, color: p.fg }}>
+                <button onClick={p.pick} aria-pressed={p.on} style={{ border: "0", cursor: "pointer", height: "34px", padding: "0 var(--s4)", borderRadius: "var(--r1)", fontSize: "var(--t3)", fontWeight: "var(--w2)", background: p.bg, color: p.fg }}>
                   {p.label}
                 </button>
                 {' '}
@@ -61,11 +61,11 @@ export function MainView(v: any) {
             {' '}
           </div>
           {' '}
-          <a href="#/assinatura" className="g" style={{ height: "42px", padding: "0 var(--s3)", borderRadius: "var(--r2)", display: "flex", flexDirection: "column", justifyContent: "center", textDecoration: "none", color: "var(--tx)", fontSize: "var(--t1)", fontWeight: "600" }}>
+          <a href="#/assinatura" className="g" style={{ height: "42px", padding: "0 var(--s3)", borderRadius: "var(--r2)", display: "flex", flexDirection: "column", justifyContent: "center", textDecoration: "none", color: "var(--tx)", fontSize: "var(--t1)", fontWeight: "var(--w1)" }}>
             <span style={{ color: "var(--mu)" }}>
               {"Leads do mês"}
             </span>
-            <span className="num" style={{ fontWeight: "800", fontSize: "var(--t3)" }}>
+            <span className="num" style={{ fontWeight: "var(--w3)", fontSize: "var(--t3)" }}>
               {v.leads}
             </span>
           </a>
@@ -76,17 +76,17 @@ export function MainView(v: any) {
           {' '}
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             {' '}
-            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600" }}>
+            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
               {"Receita recuperada"}
             </span>
             {' '}
-            <span style={{ fontSize: "var(--t2)", fontWeight: "800", color: "var(--act)", background: "var(--acs)", padding: "var(--s1) var(--s2)", borderRadius: "var(--rp)" }}>
+            <span style={{ fontSize: "var(--t2)", fontWeight: "var(--w3)", color: "var(--act)", background: "var(--acs)", padding: "var(--s1) var(--s2)", borderRadius: "var(--rp)" }}>
               {v.d.delta}
             </span>
             {' '}
           </div>
           {' '}
-          <span className="num" style={{ fontSize: "var(--t9)", fontWeight: "800" }}>
+          <span className="num" style={{ fontSize: "var(--t9)", fontWeight: "var(--w3)" }}>
             {v.d.receita}
           </span>
           {' '}
@@ -100,11 +100,11 @@ export function MainView(v: any) {
           {' '}
           <div className="g" style={{ borderRadius: "var(--r3)", padding: "var(--s4)", height: "88px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
             {' '}
-            <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "600" }}>
+            <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
               {"Mensagens recebidas"}
             </span>
             {' '}
-            <span className="num" style={{ fontSize: "var(--t7)", fontWeight: "800" }}>
+            <span className="num" style={{ fontSize: "var(--t7)", fontWeight: "var(--w3)" }}>
               {v.d.msgs}
             </span>
             {' '}
@@ -112,11 +112,11 @@ export function MainView(v: any) {
           {' '}
           <div className="g" style={{ borderRadius: "var(--r3)", padding: "var(--s4)", height: "88px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
             {' '}
-            <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "600" }}>
+            <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
               {"Conversas recuperadas"}
             </span>
             {' '}
-            <span className="num" style={{ fontSize: "var(--t7)", fontWeight: "800" }}>
+            <span className="num" style={{ fontSize: "var(--t7)", fontWeight: "var(--w3)" }}>
               {v.d.conv}
             </span>
             {' '}
@@ -124,11 +124,11 @@ export function MainView(v: any) {
           {' '}
           <div className="g" style={{ borderRadius: "var(--r3)", padding: "var(--s4)", height: "88px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
             {' '}
-            <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "600" }}>
+            <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
               {"Vendas recuperadas"}
             </span>
             {' '}
-            <span className="num" style={{ fontSize: "var(--t7)", fontWeight: "800", color: "var(--act)" }}>
+            <span className="num" style={{ fontSize: "var(--t7)", fontWeight: "var(--w3)", color: "var(--act)" }}>
               {v.d.vendas}
             </span>
             {' '}
@@ -136,11 +136,11 @@ export function MainView(v: any) {
           {' '}
           <div className="g" style={{ borderRadius: "var(--r3)", padding: "var(--s4)", height: "88px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
             {' '}
-            <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "600" }}>
+            <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
               {"Taxa de recuperação"}
             </span>
             {' '}
-            <span className="num" style={{ fontSize: "var(--t7)", fontWeight: "800" }}>
+            <span className="num" style={{ fontSize: "var(--t7)", fontWeight: "var(--w3)" }}>
               {v.d.taxa}
             </span>
             {' '}
@@ -152,11 +152,11 @@ export function MainView(v: any) {
           {' '}
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             {' '}
-            <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "800" }}>
+            <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "var(--w3)" }}>
               {"Funil de recuperação"}
             </h2>
             {' '}
-            <a href="#/conversas" style={{ fontSize: "var(--t2)", fontWeight: "700", textDecoration: "none" }}>
+            <a href="#/conversas" style={{ fontSize: "var(--t2)", fontWeight: "var(--w2)", textDecoration: "none" }}>
               {"Ver filas"}
             </a>
             {' '}
@@ -165,10 +165,10 @@ export function MainView(v: any) {
           <div style={{ display: "flex", flexDirection: "column", gap: "var(--s1)" }}>
             {' '}
             <div style={{ display: "flex", justifyContent: "space-between", fontSize: "var(--t2)" }}>
-              <span style={{ color: "var(--mu)", fontWeight: "600" }}>
+              <span style={{ color: "var(--mu)", fontWeight: "var(--w1)" }}>
                 {"Entraram em recuperação"}
               </span>
-              <span className="num" style={{ fontWeight: "800" }}>
+              <span className="num" style={{ fontWeight: "var(--w3)" }}>
                 {v.d.f1}
               </span>
             </div>
@@ -182,10 +182,10 @@ export function MainView(v: any) {
           <div style={{ display: "flex", flexDirection: "column", gap: "var(--s1)" }}>
             {' '}
             <div style={{ display: "flex", justifyContent: "space-between", fontSize: "var(--t2)" }}>
-              <span style={{ color: "var(--mu)", fontWeight: "600" }}>
+              <span style={{ color: "var(--mu)", fontWeight: "var(--w1)" }}>
                 {"Responderam"}
               </span>
-              <span className="num" style={{ fontWeight: "800" }}>
+              <span className="num" style={{ fontWeight: "var(--w3)" }}>
                 {v.d.f2}
               </span>
             </div>
@@ -199,10 +199,10 @@ export function MainView(v: any) {
           <div style={{ display: "flex", flexDirection: "column", gap: "var(--s1)" }}>
             {' '}
             <div style={{ display: "flex", justifyContent: "space-between", fontSize: "var(--t2)" }}>
-              <span style={{ color: "var(--mu)", fontWeight: "600" }}>
+              <span style={{ color: "var(--mu)", fontWeight: "var(--w1)" }}>
                 {"Compraram"}
               </span>
-              <span className="num" style={{ fontWeight: "800" }}>
+              <span className="num" style={{ fontWeight: "var(--w3)" }}>
                 {v.d.vendas}
               </span>
             </div>

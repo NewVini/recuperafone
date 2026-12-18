@@ -15,11 +15,11 @@ export function ConfigView(v: any) {
         {' '}
         <header style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: "44px" }}>
           {' '}
-          <h1 style={{ margin: "0", fontSize: "var(--t7)", fontWeight: "800", letterSpacing: "-.02em" }}>
+          <h1 style={{ margin: "0", fontSize: "var(--t7)", fontWeight: "var(--w3)", letterSpacing: "-.02em" }}>
             {"Configuração"}
           </h1>
           {' '}
-          <span style={{ fontSize: "var(--t2)", fontWeight: "800", color: "var(--act)", background: "var(--acs)", padding: "var(--s1) var(--s3)", borderRadius: "var(--rp)" }}>
+          <span style={{ fontSize: "var(--t2)", fontWeight: "var(--w3)", color: "var(--act)", background: "var(--acs)", padding: "var(--s1) var(--s3)", borderRadius: "var(--rp)" }}>
             {v.steps}
           </span>
           {' '}
@@ -38,15 +38,15 @@ export function ConfigView(v: any) {
             </span>
             {' '}
             <span style={{ flex: "1", display: "flex", flexDirection: "column", gap: "2px" }}>
-              <span style={{ fontWeight: "800", fontSize: "var(--t4)" }}>
+              <span style={{ fontWeight: "var(--w3)", fontSize: "var(--t4)" }}>
                 {"Chip do WhatsApp"}
               </span>
-              <span className="num" style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600" }}>
+              <span className="num" style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
                 {v.chipNumber}
               </span>
             </span>
             {' '}
-            <span style={{ display: "flex", alignItems: "center", gap: "var(--s2)", fontSize: "var(--t2)", fontWeight: "800", color: v.chipOk ? "var(--act)" : "var(--or)" }}>
+            <span style={{ display: "flex", alignItems: "center", gap: "var(--s2)", fontSize: "var(--t2)", fontWeight: "var(--w3)", color: v.chipOk ? "var(--act)" : "var(--or)" }}>
               <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: v.chipOk ? "var(--ac)" : "var(--or)" }} />
               {v.chipLabel}
             </span>
@@ -55,11 +55,11 @@ export function ConfigView(v: any) {
           {' '}
           <div style={{ display: "flex", gap: "var(--s2)" }}>
             {' '}
-            <button onClick={v.showQr} style={{ flex: "1", height: "40px", borderRadius: "var(--r1)", border: "1px solid var(--gb)", background: "var(--glass2)", color: "var(--tx)", fontSize: "var(--t3)", fontWeight: "800", cursor: "pointer" }}>
+            <button onClick={v.showQr} style={{ flex: "1", height: "40px", borderRadius: "var(--r1)", border: "1px solid var(--gb)", background: "var(--glass2)", color: "var(--tx)", fontSize: "var(--t3)", fontWeight: "var(--w3)", cursor: "pointer" }}>
               {"Ver QR code"}
             </button>
             {' '}
-            <button onClick={v.changeChip} style={{ flex: "1", height: "40px", borderRadius: "var(--r1)", border: "1px solid var(--gb)", background: "var(--glass2)", color: "var(--tx)", fontSize: "var(--t3)", fontWeight: "800", cursor: "pointer" }}>
+            <button onClick={v.changeChip} style={{ flex: "1", height: "40px", borderRadius: "var(--r1)", border: "1px solid var(--gb)", background: "var(--glass2)", color: "var(--tx)", fontSize: "var(--t3)", fontWeight: "var(--w3)", cursor: "pointer" }}>
               {"Trocar chip"}
             </button>
             {' '}
@@ -69,14 +69,14 @@ export function ConfigView(v: any) {
         {' '}
         <section className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s4)", display: "flex", flexDirection: "column", gap: "var(--s3)" }}>
           {' '}
-          <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "800", display: "flex", alignItems: "center", gap: "var(--s2)" }}>
-            <span style={{ fontSize: "var(--t1)", fontWeight: "800", padding: "3px var(--s2)", borderRadius: "var(--r0)", background: "var(--acs)", color: "var(--act)" }}>
+          <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "var(--w3)", display: "flex", alignItems: "center", gap: "var(--s2)" }}>
+            <span style={{ fontSize: "var(--t1)", fontWeight: "var(--w3)", padding: "3px var(--s2)", borderRadius: "var(--r0)", background: "var(--acs)", color: "var(--act)" }}>
               {"IA"}
             </span>
             {"Assistente de atendimento"}
           </h2>
           {' '}
-          <label style={{ display: "flex", flexDirection: "column", gap: "var(--s2)", fontSize: "var(--t2)", fontWeight: "700", color: "var(--mu)" }}>
+          <label style={{ display: "flex", flexDirection: "column", gap: "var(--s2)", fontSize: "var(--t2)", fontWeight: "var(--w2)", color: "var(--mu)" }}>
             {"Nome do assistente "}
             <input className="fld" type="text" value={v.name} onChange={(e: any) => v.setName(e.target.value)} onBlur={v.saveBasics} />
             {' '}
@@ -84,7 +84,7 @@ export function ConfigView(v: any) {
           {' '}
           <div style={{ display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
             {' '}
-            <span style={{ fontSize: "var(--t2)", fontWeight: "700", color: "var(--mu)" }}>
+            <span style={{ fontSize: "var(--t2)", fontWeight: "var(--w2)", color: "var(--mu)" }}>
               {"Tom de voz"}
             </span>
             {' '}
@@ -93,7 +93,7 @@ export function ConfigView(v: any) {
               {(v.tons as any[]).map((t: any, i7: number) => (
                 <React.Fragment key={i7}>
                   {' '}
-                  <button role="radio" aria-checked={t.on} onClick={t.pick} style={{ height: "38px", borderRadius: "var(--r1)", border: "1px solid var(--gb)", cursor: "pointer", fontSize: "var(--t3)", fontWeight: "800", background: t.bg, color: t.fg }}>
+                  <button role="radio" aria-checked={t.on} onClick={t.pick} style={{ height: "38px", borderRadius: "var(--r1)", border: "1px solid var(--gb)", cursor: "pointer", fontSize: "var(--t3)", fontWeight: "var(--w3)", background: t.bg, color: t.fg }}>
                     {t.label}
                   </button>
                   {' '}
@@ -104,17 +104,17 @@ export function ConfigView(v: any) {
             {' '}
           </div>
           {' '}
-          <label style={{ display: "flex", flexDirection: "column", gap: "var(--s2)", fontSize: "var(--t2)", fontWeight: "700", color: "var(--mu)" }}>
+          <label style={{ display: "flex", flexDirection: "column", gap: "var(--s2)", fontSize: "var(--t2)", fontWeight: "var(--w2)", color: "var(--mu)" }}>
             {"Contexto do negócio "}
-            <textarea className="fld" rows="4" style={{ resize: "none", lineHeight: "20px", fontWeight: "500" }} value={v.context} onChange={(e: any) => v.setContext(e.target.value)} onBlur={v.saveBasics} />
+            <textarea className="fld" rows="4" style={{ resize: "none", lineHeight: "20px", fontWeight: "var(--w0)" }} value={v.context} onChange={(e: any) => v.setContext(e.target.value)} onBlur={v.saveBasics} />
             {' '}
           </label>
           {' '}
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "600" }}>
+            <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
               {"Anexar catálogo, FAQ ou políticas"}
             </span>
-            <button onClick={v.attach} style={{ height: "32px", padding: "0 var(--s3)", borderRadius: "var(--r1)", border: "1px dashed var(--gb)", background: "transparent", color: "var(--act)", fontSize: "var(--t2)", fontWeight: "800", cursor: "pointer" }}>
+            <button onClick={v.attach} style={{ height: "32px", padding: "0 var(--s3)", borderRadius: "var(--r1)", border: "1px dashed var(--gb)", background: "transparent", color: "var(--act)", fontSize: "var(--t2)", fontWeight: "var(--w3)", cursor: "pointer" }}>
               {"+ Arquivo"}
             </button>
           </div>
@@ -125,10 +125,10 @@ export function ConfigView(v: any) {
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "var(--s3)", paddingTop: "var(--s3)", borderTop: "1px solid var(--line)" }}>
                 {' '}
                 <span style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
-                  <span style={{ fontSize: "var(--t3)", fontWeight: "700" }}>
+                  <span style={{ fontSize: "var(--t3)", fontWeight: "var(--w2)" }}>
                     {s.label}
                   </span>
-                  <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "600" }}>
+                  <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
                     {s.hint}
                   </span>
                 </span>
@@ -147,13 +147,13 @@ export function ConfigView(v: any) {
         {' '}
         <section className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s4)", display: "flex", flexDirection: "column", gap: "var(--s3)" }}>
           {' '}
-          <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "800" }}>
+          <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "var(--w3)" }}>
             {"Recuperação automática"}
           </h2>
           {' '}
           <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "var(--s2)" }}>
             {' '}
-            <label style={{ display: "flex", flexDirection: "column", gap: "var(--s2)", fontSize: "var(--t2)", fontWeight: "700", color: "var(--mu)" }}>
+            <label style={{ display: "flex", flexDirection: "column", gap: "var(--s2)", fontSize: "var(--t2)", fontWeight: "var(--w2)", color: "var(--mu)" }}>
               {"1º follow-up "}
               <Select className="sel" value={v.firstFu} onChange={(e: any) => v.setRecovery({ firstFollowupHours: Number(e.target.value) })}>
                 <option value="24">{"após 24 horas"}</option>
@@ -163,7 +163,7 @@ export function ConfigView(v: any) {
               {' '}
             </label>
             {' '}
-            <label style={{ display: "flex", flexDirection: "column", gap: "var(--s2)", fontSize: "var(--t2)", fontWeight: "700", color: "var(--mu)" }}>
+            <label style={{ display: "flex", flexDirection: "column", gap: "var(--s2)", fontSize: "var(--t2)", fontWeight: "var(--w2)", color: "var(--mu)" }}>
               {"Máx. de tentativas "}
               <Select className="sel" value={v.maxAtt} onChange={(e: any) => v.setRecovery({ maxAttempts: Number(e.target.value) })}>
                 <option value="3">{"3 tentativas"}</option>
@@ -181,10 +181,10 @@ export function ConfigView(v: any) {
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "var(--s3)", paddingTop: "var(--s3)", borderTop: "1px solid var(--line)" }}>
                 {' '}
                 <span style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
-                  <span style={{ fontSize: "var(--t3)", fontWeight: "700" }}>
+                  <span style={{ fontSize: "var(--t3)", fontWeight: "var(--w2)" }}>
                     {s.label}
                   </span>
-                  <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "600" }}>
+                  <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
                     {s.hint}
                   </span>
                 </span>
@@ -202,30 +202,30 @@ export function ConfigView(v: any) {
         {' '}
         <nav className="g" aria-label="Mais ajustes" style={{ borderRadius: "var(--r4)", padding: "var(--s1) var(--s4)", display: "flex", flexDirection: "column" }}>
           {' '}
-          <a href="#/estoque" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: "52px", textDecoration: "none", color: "var(--tx)", fontSize: "var(--t3)", fontWeight: "700", borderBottom: "1px solid var(--line)" }}>
+          <a href="#/estoque" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: "52px", textDecoration: "none", color: "var(--tx)", fontSize: "var(--t3)", fontWeight: "var(--w2)", borderBottom: "1px solid var(--line)" }}>
             {"Estoque e catálogo"}
-            <span style={{ color: "var(--mu)", fontSize: "var(--t2)", fontWeight: "700" }}>
+            <span style={{ color: "var(--mu)", fontSize: "var(--t2)", fontWeight: "var(--w2)" }}>
               {v.navProducts}
             </span>
           </a>
           {' '}
-          <a href="#/filas" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: "52px", textDecoration: "none", color: "var(--tx)", fontSize: "var(--t3)", fontWeight: "700", borderBottom: "1px solid var(--line)" }}>
+          <a href="#/filas" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: "52px", textDecoration: "none", color: "var(--tx)", fontSize: "var(--t3)", fontWeight: "var(--w2)", borderBottom: "1px solid var(--line)" }}>
             {"Filas e regras"}
-            <span style={{ color: "var(--mu)", fontSize: "var(--t2)", fontWeight: "700" }}>
+            <span style={{ color: "var(--mu)", fontSize: "var(--t2)", fontWeight: "var(--w2)" }}>
               {v.navQueues}
             </span>
           </a>
           {' '}
-          <a href="#/perfil" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: "52px", textDecoration: "none", color: "var(--tx)", fontSize: "var(--t3)", fontWeight: "700", borderBottom: "1px solid var(--line)" }}>
+          <a href="#/perfil" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: "52px", textDecoration: "none", color: "var(--tx)", fontSize: "var(--t3)", fontWeight: "var(--w2)", borderBottom: "1px solid var(--line)" }}>
             {"Equipe e atendentes"}
-            <span style={{ color: "var(--mu)", fontSize: "var(--t2)", fontWeight: "700" }}>
+            <span style={{ color: "var(--mu)", fontSize: "var(--t2)", fontWeight: "var(--w2)" }}>
               {v.navTeam}
             </span>
           </a>
           {' '}
-          <a href="#/config" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: "52px", textDecoration: "none", color: "var(--tx)", fontSize: "var(--t3)", fontWeight: "700" }}>
+          <a href="#/config" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: "52px", textDecoration: "none", color: "var(--tx)", fontSize: "var(--t3)", fontWeight: "var(--w2)" }}>
             {"Pagamentos (pix e link)"}
-            <span style={{ color: "var(--or)", fontSize: "var(--t2)", fontWeight: "800" }}>
+            <span style={{ color: "var(--or)", fontSize: "var(--t2)", fontWeight: "var(--w3)" }}>
               {"Pendente ›"}
             </span>
           </a>

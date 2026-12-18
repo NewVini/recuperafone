@@ -16,10 +16,10 @@ export function AdminFaturasView(v: any) {
         <header style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "var(--s3)", minHeight: "52px" }}>
           {' '}
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600" }}>
+            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
               {`Cobranças de ${v.month}`}
             </span>
-            <h1 style={{ margin: "0", fontSize: "var(--t8)", fontWeight: "800", letterSpacing: "-.02em" }}>
+            <h1 style={{ margin: "0", fontSize: "var(--t8)", fontWeight: "var(--w3)", letterSpacing: "-.02em" }}>
               {"Faturas"}
             </h1>
           </div>
@@ -38,46 +38,46 @@ export function AdminFaturasView(v: any) {
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: "var(--s4)" }}>
           {' '}
           <div className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s5)", display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
-            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600" }}>
+            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
               {"Faturado no mês"}
             </span>
-            <span className="num" style={{ fontSize: "var(--t8)", fontWeight: "800" }}>
+            <span className="num" style={{ fontSize: "var(--t8)", fontWeight: "var(--w3)" }}>
               {v.p.billed}
             </span>
-            <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "700" }}>
+            <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "var(--w2)" }}>
               {`inclui ${v.p.overage} de excedente`}
             </span>
           </div>
           {' '}
           <div className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s5)", display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
-            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600" }}>
+            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
               {"Recebido"}
             </span>
-            <span className="num" style={{ fontSize: "var(--t8)", fontWeight: "800", color: "var(--act)" }}>
+            <span className="num" style={{ fontSize: "var(--t8)", fontWeight: "var(--w3)", color: "var(--act)" }}>
               {v.p.received}
             </span>
           </div>
           {' '}
           <div className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s5)", display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
-            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600" }}>
+            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
               {"Pendentes"}
             </span>
-            <span className="num" style={{ fontSize: "var(--t8)", fontWeight: "800" }}>
+            <span className="num" style={{ fontSize: "var(--t8)", fontWeight: "var(--w3)" }}>
               {v.p.dueSoon}
             </span>
-            <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "700" }}>
+            <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "var(--w2)" }}>
               {"vencem nos próximos 5 dias"}
             </span>
           </div>
           {' '}
           <div className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s5)", display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
-            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600" }}>
+            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
               {"Vencidas"}
             </span>
-            <span className="num" style={{ fontSize: "var(--t8)", fontWeight: "800", color: "var(--rd)" }}>
+            <span className="num" style={{ fontSize: "var(--t8)", fontWeight: "var(--w3)", color: "var(--rd)" }}>
               {v.overdueTotal}
             </span>
-            <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "700" }}>
+            <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "var(--w2)" }}>
               {`${v.overdueCount} lojas · inadimplência ${v.p.delinquency}`}
             </span>
           </div>
@@ -93,7 +93,7 @@ export function AdminFaturasView(v: any) {
               {(v.filters as any[]).map((f: any, i7: number) => (
                 <React.Fragment key={i7}>
                   {' '}
-                  <button role="tab" aria-selected={f.on} onClick={f.pick} style={{ height: "34px", padding: "0 var(--s3)", borderRadius: "var(--r1)", border: "1px solid var(--gb)", cursor: "pointer", fontSize: "var(--t2)", fontWeight: "800", background: f.bg, color: f.fg }}>
+                  <button role="tab" aria-selected={f.on} onClick={f.pick} style={{ height: "34px", padding: "0 var(--s3)", borderRadius: "var(--r1)", border: "1px solid var(--gb)", cursor: "pointer", fontSize: "var(--t2)", fontWeight: "var(--w3)", background: f.bg, color: f.fg }}>
                     {f.label}
                   </button>
                   {' '}
@@ -102,7 +102,7 @@ export function AdminFaturasView(v: any) {
               {' '}
             </div>
             {' '}
-            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "700" }}>
+            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "var(--w2)" }}>
               {"Cobrança automática: cartão no dia 1º, pix e boleto com 5 dias de prazo"}
             </span>
             {' '}
@@ -145,7 +145,7 @@ export function AdminFaturasView(v: any) {
                   <React.Fragment key={i8}>
                     {' '}
                     <tr>
-                      <td style={{ fontWeight: "800" }}>
+                      <td style={{ fontWeight: "var(--w3)" }}>
                         {r.loja}
                       </td>
                       <td>
@@ -154,7 +154,7 @@ export function AdminFaturasView(v: any) {
                       <td className="num">
                         {r.leads}
                       </td>
-                      <td className="num" style={{ fontWeight: "800" }}>
+                      <td className="num" style={{ fontWeight: "var(--w3)" }}>
                         {r.valor}
                       </td>
                       <td>

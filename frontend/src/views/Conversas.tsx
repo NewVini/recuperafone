@@ -17,11 +17,11 @@ export function ConversasView(v: any) {
           {' '}
           <div style={{ display: "flex", alignItems: "center", gap: "var(--s3)" }}>
             {' '}
-            <h1 style={{ margin: "0", fontSize: "var(--t7)", fontWeight: "800", letterSpacing: "-.02em" }}>
+            <h1 style={{ margin: "0", fontSize: "var(--t7)", fontWeight: "var(--w3)", letterSpacing: "-.02em" }}>
               {"Conversas"}
             </h1>
             {' '}
-            <span style={{ display: "flex", alignItems: "center", gap: "var(--s2)", fontSize: "var(--t2)", fontWeight: "700", color: "var(--act)", background: "var(--acs)", padding: "var(--s1) var(--s3)", borderRadius: "var(--rp)" }}>
+            <span style={{ display: "flex", alignItems: "center", gap: "var(--s2)", fontSize: "var(--t2)", fontWeight: "var(--w2)", color: "var(--act)", background: "var(--acs)", padding: "var(--s1) var(--s3)", borderRadius: "var(--rp)" }}>
               <span className="live" style={{ width: "7px", height: "7px", borderRadius: "50%", background: "var(--ac)" }} />
               {"Ao vivo"}
             </span>
@@ -66,9 +66,9 @@ export function ConversasView(v: any) {
           {(v.queues as any[]).map((q: any, i5: number) => (
             <React.Fragment key={i5}>
               {' '}
-              <button role="tab" aria-selected={q.on} onClick={q.pick} style={{ flex: "none", height: "38px", padding: "0 var(--s3)", borderRadius: "var(--r1)", border: "1px solid var(--gb)", cursor: "pointer", display: "flex", alignItems: "center", gap: "var(--s2)", fontSize: "var(--t3)", fontWeight: "700", background: q.bg, color: q.fg }}>
+              <button role="tab" aria-selected={q.on} onClick={q.pick} style={{ flex: "none", height: "38px", padding: "0 var(--s3)", borderRadius: "var(--r1)", border: "1px solid var(--gb)", cursor: "pointer", display: "flex", alignItems: "center", gap: "var(--s2)", fontSize: "var(--t3)", fontWeight: "var(--w2)", background: q.bg, color: q.fg }}>
                 {q.label}
-                <span className="num" style={{ fontSize: "var(--t1)", fontWeight: "800", padding: "2px var(--s2)", borderRadius: "var(--rp)", background: "var(--line)" }}>
+                <span className="num" style={{ fontSize: "var(--t1)", fontWeight: "var(--w3)", padding: "2px var(--s2)", borderRadius: "var(--rp)", background: "var(--line)" }}>
                   {q.count}
                 </span>
               </button>
@@ -86,17 +86,17 @@ export function ConversasView(v: any) {
               {' '}
               <a href={`#/conversas/${c.id}`} className="g" style={{ display: "flex", gap: "var(--s3)", padding: "var(--s3)", borderRadius: "var(--r3)", textDecoration: "none", color: "var(--tx)" }}>
                 {' '}
-                <span style={{ flex: "none", width: "44px", height: "44px", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: "800", fontSize: "var(--t3)", background: c.avBg, color: c.avFg }}>
+                <span style={{ flex: "none", width: "44px", height: "44px", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: "var(--w3)", fontSize: "var(--t3)", background: c.avBg, color: c.avFg }}>
                   <Face src={c.avatar} initials={c.ini} />
                 </span>
                 {' '}
                 <span style={{ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", gap: "var(--s1)" }}>
                   {' '}
                   <span style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "var(--s2)" }}>
-                    <span style={{ fontWeight: "800", fontSize: "var(--t4)" }}>
+                    <span style={{ fontWeight: "var(--w3)", fontSize: "var(--t4)" }}>
                       {c.name}
                     </span>
-                    <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "600", flex: "none" }}>
+                    <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "var(--w1)", flex: "none" }}>
                       {c.time}
                     </span>
                   </span>
@@ -107,7 +107,7 @@ export function ConversasView(v: any) {
                     </span>
                     {c.unread ? (
                       <>
-                        <span className="num" style={{ flex: "none", minWidth: "20px", height: "20px", borderRadius: "var(--r1)", background: "var(--ac)", color: "var(--onac)", fontSize: "var(--t1)", fontWeight: "800", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                        <span className="num" style={{ flex: "none", minWidth: "20px", height: "20px", borderRadius: "var(--r1)", background: "var(--ac)", color: "var(--onac)", fontSize: "var(--t1)", fontWeight: "var(--w3)", display: "flex", alignItems: "center", justifyContent: "center" }}>
                           {c.unread}
                         </span>
                       </>
@@ -116,7 +116,7 @@ export function ConversasView(v: any) {
                   {' '}
                   <span style={{ display: "flex", gap: "var(--s2)", flexWrap: "wrap" }}>
                     {' '}
-                    <span style={{ fontSize: "var(--t1)", fontWeight: "700", padding: "3px var(--s2)", borderRadius: "var(--rp)", background: c.qBg, color: c.qFg }}>
+                    <span style={{ fontSize: "var(--t1)", fontWeight: "var(--w2)", padding: "3px var(--s2)", borderRadius: "var(--rp)", background: c.qBg, color: c.qFg }}>
                       {c.qLabel}
                     </span>
                     {c.whoBadge ? <span className={`cv-badge who ${c.whoBadge.cls}`} style={{ fontSize: "var(--t1)", padding: "3px var(--s2)" }}>{c.whoBadge.label}</span> : null}
@@ -125,7 +125,7 @@ export function ConversasView(v: any) {
                     {' '}
                     {c.sold ? (
                       <>
-                        <span style={{ display: "flex", alignItems: "center", gap: "var(--s1)", fontSize: "var(--t1)", fontWeight: "800", padding: "3px var(--s2)", borderRadius: "var(--rp)", background: "var(--ac)", color: "var(--onac)" }}>
+                        <span style={{ display: "flex", alignItems: "center", gap: "var(--s1)", fontSize: "var(--t1)", fontWeight: "var(--w3)", padding: "3px var(--s2)", borderRadius: "var(--rp)", background: "var(--ac)", color: "var(--onac)" }}>
                           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                             <path d="M5 12l5 5L20 7" />
                           </svg>
@@ -136,7 +136,7 @@ export function ConversasView(v: any) {
                     {' '}
                     {c.status ? (
                       <>
-                        <span style={{ fontSize: "var(--t1)", fontWeight: "700", padding: "3px var(--s2)", borderRadius: "var(--rp)", background: "var(--line)", color: "var(--mu)" }}>
+                        <span style={{ fontSize: "var(--t1)", fontWeight: "var(--w2)", padding: "3px var(--s2)", borderRadius: "var(--rp)", background: "var(--line)", color: "var(--mu)" }}>
                           {c.status}
                         </span>
                       </>

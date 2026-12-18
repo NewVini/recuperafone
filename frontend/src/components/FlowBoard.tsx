@@ -39,8 +39,8 @@ export function FlowBoard() {
     });
   }, [data, q, onlyMine]);
 
-  if (err && !data) return <p role="alert" style={{ color: 'var(--rd)', fontWeight: 700 }}>{err}</p>;
-  if (!filtered) return <p style={{ color: 'var(--mu)', fontWeight: 700 }}>Carregando o funil…</p>;
+  if (err && !data) return <p role="alert" style={{ color: 'var(--rd)', fontWeight: "var(--w2)" }}>{err}</p>;
+  if (!filtered) return <p style={{ color: 'var(--mu)', fontWeight: "var(--w2)" }}>Carregando o funil…</p>;
 
   const shownCols = filtered.filter((c: any) => !hidden.includes(c.key || 'none'));
   const max = Math.max(1, ...filtered.map((c: any) => c.total));

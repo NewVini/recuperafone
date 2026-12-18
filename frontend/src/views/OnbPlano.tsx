@@ -30,11 +30,11 @@ export function OnbPlanoView(v: any) {
         {' '}
         <div style={{ display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
           {' '}
-          <span style={{ fontSize: "var(--t2)", fontWeight: "800", color: "var(--act)", letterSpacing: ".06em" }}>
+          <span style={{ fontSize: "var(--t2)", fontWeight: "var(--w3)", color: "var(--act)", letterSpacing: ".06em" }}>
             {"ETAPA 2 DE 5"}
           </span>
           {' '}
-          <h1 style={{ margin: "0", fontSize: "var(--t7)", lineHeight: "32px", fontWeight: "800", letterSpacing: "-.02em" }}>
+          <h1 style={{ margin: "0", fontSize: "var(--t7)", lineHeight: "32px", fontWeight: "var(--w3)", letterSpacing: "-.02em" }}>
             {"Quantos clientes novos falam com você por mês?"}
           </h1>
           {' '}
@@ -43,10 +43,10 @@ export function OnbPlanoView(v: any) {
         <section className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s5)", display: "flex", flexDirection: "column", gap: "var(--s3)" }}>
           {' '}
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
-            <span style={{ fontSize: "var(--t3)", fontWeight: "700", color: "var(--mu)" }}>
+            <span style={{ fontSize: "var(--t3)", fontWeight: "var(--w2)", color: "var(--mu)" }}>
               {"Leads por mês"}
             </span>
-            <span className="num" style={{ fontSize: "var(--t8)", fontWeight: "800" }}>
+            <span className="num" style={{ fontSize: "var(--t8)", fontWeight: "var(--w3)" }}>
               {v.leadsTxt}
             </span>
           </div>
@@ -58,7 +58,7 @@ export function OnbPlanoView(v: any) {
             <input type="range" min="100" max="4000" step="50" value={v.leads} onChange={v.onRange} style={{ width: "100%" }} />
           </label>
           {' '}
-          <div style={{ display: "flex", justifyContent: "space-between", fontSize: "var(--t1)", color: "var(--mu)", fontWeight: "700" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", fontSize: "var(--t1)", color: "var(--mu)", fontWeight: "var(--w2)" }}>
             <span>
               {"100"}
             </span>
@@ -79,27 +79,27 @@ export function OnbPlanoView(v: any) {
                 <span style={{ flex: "1", display: "flex", flexDirection: "column", gap: "2px" }}>
                   {' '}
                   <span style={{ display: "flex", alignItems: "center", gap: "var(--s2)" }}>
-                    <span style={{ fontSize: "var(--t4)", fontWeight: "800" }}>
+                    <span style={{ fontSize: "var(--t4)", fontWeight: "var(--w3)" }}>
                       {p.name}
                     </span>
                     {p.rec ? (
                       <>
-                        <span style={{ fontSize: "var(--t1)", fontWeight: "800", padding: "2px var(--s2)", borderRadius: "var(--rp)", background: "var(--ac)", color: "var(--onac)" }}>
+                        <span style={{ fontSize: "var(--t1)", fontWeight: "var(--w3)", padding: "2px var(--s2)", borderRadius: "var(--rp)", background: "var(--ac)", color: "var(--onac)" }}>
                           {"Recomendado"}
                         </span>
                       </>
                     ) : null}
                   </span>
                   {' '}
-                  <span className="num" style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "600" }}>
+                  <span className="num" style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
                     {p.leads}
                   </span>
                   {' '}
                 </span>
                 {' '}
-                <span className="num" style={{ fontSize: "var(--t5)", fontWeight: "800" }}>
+                <span className="num" style={{ fontSize: "var(--t5)", fontWeight: "var(--w3)" }}>
                   {p.price}
-                  <span style={{ fontSize: "var(--t1)", color: "var(--mu)", fontWeight: "600" }}>
+                  <span style={{ fontSize: "var(--t1)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
                     {"/mês"}
                   </span>
                 </span>
@@ -119,7 +119,7 @@ export function OnbPlanoView(v: any) {
       {' '}
       <div style={{ position: "absolute", left: "24px", right: "24px", bottom: "36px" }}>
         {' '}
-        <button onClick={v.next} disabled={v.busy} style={{ padding: "0", border: "0", width: "100%", cursor: "pointer", fontFamily: "inherit", height: "54px", borderRadius: "var(--r2)", background: "var(--ac)", color: "var(--onac)", fontSize: "var(--t4)", fontWeight: "800", textDecoration: "none", display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <button onClick={v.next} disabled={v.busy} style={{ padding: "0", border: "0", width: "100%", cursor: "pointer", fontFamily: "inherit", height: "54px", borderRadius: "var(--r2)", background: "var(--ac)", color: "var(--onac)", fontSize: "var(--t4)", fontWeight: "var(--w3)", textDecoration: "none", display: "flex", alignItems: "center", justifyContent: "center" }}>
           {"Continuar com "}{v.selName}
         </button>
         {' '}

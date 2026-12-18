@@ -20,7 +20,7 @@ export function WebCadastroView(v: any) {
         {' '}
         <div style={{ display: "flex", flexDirection: "column", gap: "var(--s3)", maxWidth: "520px" }}>
           {' '}
-          <h1 style={{ margin: "0", fontSize: "44px", lineHeight: "50px", fontWeight: "800", letterSpacing: "-.03em" }}>
+          <h1 style={{ margin: "0", fontSize: "44px", lineHeight: "50px", fontWeight: "var(--w3)", letterSpacing: "-.03em" }}>
             {"Em 5 minutos a IA está atendendo no seu número."}
           </h1>
           {' '}
@@ -33,11 +33,11 @@ export function WebCadastroView(v: any) {
         <ol style={{ margin: "0", padding: "0", listStyle: "none", display: "flex", flexDirection: "column", gap: "var(--s4)" }}>
           {' '}
           <li style={{ display: "flex", gap: "var(--s4)", alignItems: "center" }}>
-            <span style={{ flex: "none", width: "36px", height: "36px", borderRadius: "var(--r1)", background: "var(--ac)", color: "var(--onac)", fontWeight: "800", display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <span style={{ flex: "none", width: "36px", height: "36px", borderRadius: "var(--r1)", background: "var(--ac)", color: "var(--onac)", fontWeight: "var(--w3)", display: "flex", alignItems: "center", justifyContent: "center" }}>
               {"1"}
             </span>
             <span style={{ display: "flex", flexDirection: "column" }}>
-              <span style={{ fontSize: "var(--t4)", fontWeight: "800" }}>
+              <span style={{ fontSize: "var(--t4)", fontWeight: "var(--w3)" }}>
                 {"Crie sua conta"}
               </span>
               <span style={{ fontSize: "var(--t3)", color: "var(--mu)" }}>
@@ -47,11 +47,11 @@ export function WebCadastroView(v: any) {
           </li>
           {' '}
           <li style={{ display: "flex", gap: "var(--s4)", alignItems: "center" }}>
-            <span style={{ flex: "none", width: "36px", height: "36px", borderRadius: "var(--r1)", background: "var(--line)", fontWeight: "800", display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <span style={{ flex: "none", width: "36px", height: "36px", borderRadius: "var(--r1)", background: "var(--line)", fontWeight: "var(--w3)", display: "flex", alignItems: "center", justifyContent: "center" }}>
               {"2"}
             </span>
             <span style={{ display: "flex", flexDirection: "column" }}>
-              <span style={{ fontSize: "var(--t4)", fontWeight: "800" }}>
+              <span style={{ fontSize: "var(--t4)", fontWeight: "var(--w3)" }}>
                 {"Escolha o plano por leads"}
               </span>
               <span style={{ fontSize: "var(--t3)", color: "var(--mu)" }}>
@@ -61,11 +61,11 @@ export function WebCadastroView(v: any) {
           </li>
           {' '}
           <li style={{ display: "flex", gap: "var(--s4)", alignItems: "center" }}>
-            <span style={{ flex: "none", width: "36px", height: "36px", borderRadius: "var(--r1)", background: "var(--line)", fontWeight: "800", display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <span style={{ flex: "none", width: "36px", height: "36px", borderRadius: "var(--r1)", background: "var(--line)", fontWeight: "var(--w3)", display: "flex", alignItems: "center", justifyContent: "center" }}>
               {"3"}
             </span>
             <span style={{ display: "flex", flexDirection: "column" }}>
-              <span style={{ fontSize: "var(--t4)", fontWeight: "800" }}>
+              <span style={{ fontSize: "var(--t4)", fontWeight: "var(--w3)" }}>
                 {"Conecte o chip"}
               </span>
               <span style={{ fontSize: "var(--t3)", color: "var(--mu)" }}>
@@ -75,11 +75,11 @@ export function WebCadastroView(v: any) {
           </li>
           {' '}
           <li style={{ display: "flex", gap: "var(--s4)", alignItems: "center" }}>
-            <span style={{ flex: "none", width: "36px", height: "36px", borderRadius: "var(--r1)", background: "var(--line)", fontWeight: "800", display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <span style={{ flex: "none", width: "36px", height: "36px", borderRadius: "var(--r1)", background: "var(--line)", fontWeight: "var(--w3)", display: "flex", alignItems: "center", justifyContent: "center" }}>
               {"4"}
             </span>
             <span style={{ display: "flex", flexDirection: "column" }}>
-              <span style={{ fontSize: "var(--t4)", fontWeight: "800" }}>
+              <span style={{ fontSize: "var(--t4)", fontWeight: "var(--w3)" }}>
                 {"Ensine a IA"}
               </span>
               <span style={{ fontSize: "var(--t3)", color: "var(--mu)" }}>
@@ -89,11 +89,11 @@ export function WebCadastroView(v: any) {
           </li>
           {' '}
           <li style={{ display: "flex", gap: "var(--s4)", alignItems: "center" }}>
-            <span style={{ flex: "none", width: "36px", height: "36px", borderRadius: "var(--r1)", background: "var(--line)", fontWeight: "800", display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <span style={{ flex: "none", width: "36px", height: "36px", borderRadius: "var(--r1)", background: "var(--line)", fontWeight: "var(--w3)", display: "flex", alignItems: "center", justifyContent: "center" }}>
               {"5"}
             </span>
             <span style={{ display: "flex", flexDirection: "column" }}>
-              <span style={{ fontSize: "var(--t4)", fontWeight: "800" }}>
+              <span style={{ fontSize: "var(--t4)", fontWeight: "var(--w3)" }}>
                 {"Traga o estoque"}
               </span>
               <span style={{ fontSize: "var(--t3)", color: "var(--mu)" }}>
@@ -111,10 +111,10 @@ export function WebCadastroView(v: any) {
         <div style={{ width: "100%", maxWidth: "460px", display: "flex", flexDirection: "column", gap: "var(--s5)" }}>
           {' '}
           <div style={{ display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
-            <span style={{ fontSize: "var(--t2)", fontWeight: "800", color: "var(--act)", letterSpacing: ".06em" }}>
+            <span style={{ fontSize: "var(--t2)", fontWeight: "var(--w3)", color: "var(--act)", letterSpacing: ".06em" }}>
               {"ETAPA 1 DE 5"}
             </span>
-            <h2 style={{ margin: "0", fontSize: "var(--t8)", fontWeight: "800", letterSpacing: "-.02em" }}>
+            <h2 style={{ margin: "0", fontSize: "var(--t8)", fontWeight: "var(--w3)", letterSpacing: "-.02em" }}>
               {"Crie sua conta"}
             </h2>
           </div>
@@ -123,22 +123,22 @@ export function WebCadastroView(v: any) {
             {' '}
             <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "var(--s3)" }}>
               {' '}
-              <label style={{ display: "flex", flexDirection: "column", gap: "var(--s2)", fontSize: "var(--t3)", fontWeight: "700", color: "var(--mu)" }}>
+              <label style={{ display: "flex", flexDirection: "column", gap: "var(--s2)", fontSize: "var(--t3)", fontWeight: "var(--w2)", color: "var(--mu)" }}>
                 {"Seu nome"}
                 <input className="fld" placeholder="Como devemos te chamar" autoComplete="name" required {...v.f('ownerName')} style={{ height: "48px" }} />
               </label>
               {' '}
-              <label style={{ display: "flex", flexDirection: "column", gap: "var(--s2)", fontSize: "var(--t3)", fontWeight: "700", color: "var(--mu)" }}>
+              <label style={{ display: "flex", flexDirection: "column", gap: "var(--s2)", fontSize: "var(--t3)", fontWeight: "var(--w2)", color: "var(--mu)" }}>
                 {"Nome da loja"}
                 <input className="fld" placeholder="Loja Aurora" required {...v.f('storeName')} style={{ height: "48px" }} />
               </label>
               {' '}
-              <label style={{ display: "flex", flexDirection: "column", gap: "var(--s2)", fontSize: "var(--t3)", fontWeight: "700", color: "var(--mu)" }}>
+              <label style={{ display: "flex", flexDirection: "column", gap: "var(--s2)", fontSize: "var(--t3)", fontWeight: "var(--w2)", color: "var(--mu)" }}>
                 {"WhatsApp"}
                 <input className="fld" type="tel" placeholder="(85) 99999-0000" autoComplete="tel" required {...v.f('phone')} style={{ height: "48px" }} />
               </label>
               {' '}
-              <label style={{ display: "flex", flexDirection: "column", gap: "var(--s2)", fontSize: "var(--t3)", fontWeight: "700", color: "var(--mu)" }}>
+              <label style={{ display: "flex", flexDirection: "column", gap: "var(--s2)", fontSize: "var(--t3)", fontWeight: "var(--w2)", color: "var(--mu)" }}>
                 {"Segmento"}
                 <Select className="fld" {...v.f('segment')} style={{ height: "48px" }}>
                   <option>
@@ -161,31 +161,31 @@ export function WebCadastroView(v: any) {
               {' '}
             </div>
             {' '}
-            <label style={{ display: "flex", flexDirection: "column", gap: "var(--s2)", fontSize: "var(--t3)", fontWeight: "700", color: "var(--mu)" }}>
+            <label style={{ display: "flex", flexDirection: "column", gap: "var(--s2)", fontSize: "var(--t3)", fontWeight: "var(--w2)", color: "var(--mu)" }}>
               {"E-mail"}
               <input className="fld" type="email" placeholder="voce@sualoja.com.br" autoComplete="email" required {...v.f('email')} style={{ height: "48px" }} />
             </label>
             {' '}
-            <label style={{ display: "flex", flexDirection: "column", gap: "var(--s2)", fontSize: "var(--t3)", fontWeight: "700", color: "var(--mu)" }}>
+            <label style={{ display: "flex", flexDirection: "column", gap: "var(--s2)", fontSize: "var(--t3)", fontWeight: "var(--w2)", color: "var(--mu)" }}>
               {"Senha"}
               <input className="fld" type="password" placeholder="Mínimo de 8 caracteres" autoComplete="new-password" required {...v.f('password')} style={{ height: "48px" }} />
             </label>
             {' '}
-            <label style={{ display: "flex", alignItems: "flex-start", gap: "var(--s3)", fontSize: "var(--t3)", lineHeight: "19px", color: "var(--mu)", fontWeight: "600" }}>
+            <label style={{ display: "flex", alignItems: "flex-start", gap: "var(--s3)", fontSize: "var(--t3)", lineHeight: "19px", color: "var(--mu)", fontWeight: "var(--w1)" }}>
               <input type="checkbox" checked={v.terms} onChange={(e: any) => v.setTerms(e.target.checked)} style={{ width: "18px", height: "18px", margin: "0", accentColor: "#2BD97C", flex: "none" }} />
               {"Li e aceito os Termos de uso e a Política de privacidade (LGPD)."}
             </label>
             {' '}
-            {v.error ? <p role="alert" style={{ margin: 0, color: "var(--rd)", fontSize: "var(--t3)", fontWeight: 700 }}>{v.error}</p> : null}
+            {v.error ? <p role="alert" style={{ margin: 0, color: "var(--rd)", fontSize: "var(--t3)", fontWeight: "var(--w2)" }}>{v.error}</p> : null}
             <button type="submit" disabled={v.busy} className="btn pri" style={{ height: "52px", fontSize: "var(--t4)" }}>
               {v.busy ? "Criando conta…" : "Continuar"}
             </button>
             {' '}
           </form>
           {' '}
-          <p style={{ margin: "0", textAlign: "center", fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600" }}>
+          <p style={{ margin: "0", textAlign: "center", fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
             {"Já tem conta? "}
-            <a href="#/login" style={{ fontWeight: "800", textDecoration: "none" }}>
+            <a href="#/login" style={{ fontWeight: "var(--w3)", textDecoration: "none" }}>
               {"Entrar"}
             </a>
           </p>

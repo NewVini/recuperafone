@@ -20,7 +20,7 @@ function useFlow() {
   const askAi = async (messages: any[], graph: FlowGraph) => (await post('/flow/ai', { messages, graph })) as any;
   const builder = flow.data ? (
     <FlowBuilder key={flow.data.updatedAt ?? 'novo'} initial={flow.data.graph} catalog={flow.data.catalog} issues={flow.data.issues} queues={stats ?? flow.data.queues} readOnly={ro} onSave={save} loadTemplate={loadTemplate} toast={toast} compact={!useDesktopHint()} askAi={ro ? undefined : askAi} aiExamples={examples.data?.examples ?? []} />
-  ) : flow.error ? <p role="alert" style={{ color: 'var(--rd)', fontWeight: 700 }}>{flow.error.message}</p> : <p style={{ color: 'var(--mu)', fontWeight: 700 }}>Carregando o fluxo…</p>;
+  ) : flow.error ? <p role="alert" style={{ color: 'var(--rd)', fontWeight: "var(--w2)" }}>{flow.error.message}</p> : <p style={{ color: 'var(--mu)', fontWeight: "var(--w2)" }}>Carregando o fluxo…</p>;
   return { theme, builder };
 }
 const useDesktopHint = () => typeof window === 'undefined' || window.innerWidth >= 1024;
@@ -49,8 +49,8 @@ export function WebFilasScreen() {
       <main style={{ position: 'relative', flex: '1 1 0', minWidth: 0, height: 'calc(100vh - 40px)', display: 'flex', flexDirection: 'column', gap: 'var(--s4)' }}>
         <header style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: 'var(--s3)' }}>
           <span style={{ display: 'flex', flexDirection: 'column' }}>
-            <span style={{ fontSize: 'var(--t3)', color: 'var(--mu)', fontWeight: 600 }}>Quem entra em cada fila e o que acontece depois</span>
-            <h1 style={{ margin: 0, fontSize: 'var(--t8)', fontWeight: 800, letterSpacing: '-.02em' }}>Filas e regras</h1>
+            <span style={{ fontSize: 'var(--t3)', color: 'var(--mu)', fontWeight: "var(--w1)" }}>Quem entra em cada fila e o que acontece depois</span>
+            <h1 style={{ margin: 0, fontSize: 'var(--t8)', fontWeight: "var(--w3)", letterSpacing: '-.02em' }}>Filas e regras</h1>
           </span>
           {tabs}
         </header>
@@ -65,7 +65,7 @@ export function FilasScreen() {
   const { tab, tabs } = useTab();
   return (
     <div className={`rf s-Filas ${theme}`} style={{ position: 'relative', minHeight: '100vh', boxSizing: 'border-box', padding: 'var(--s4) var(--s4) 92px', display: 'flex', flexDirection: 'column', gap: 'var(--s3)' }}>
-      <h1 style={{ margin: 0, fontSize: 'var(--t7)', fontWeight: 800, letterSpacing: '-.02em' }}>Filas e regras</h1>
+      <h1 style={{ margin: 0, fontSize: 'var(--t7)', fontWeight: "var(--w3)", letterSpacing: '-.02em' }}>Filas e regras</h1>
       {tabs}
       <div style={{ height: 'calc(100vh - 190px)', display: 'flex', flexDirection: 'column' }}>{tab === 'board' ? <FlowBoard /> : builder}</div>
       <MobileTabBar active="conversas" />

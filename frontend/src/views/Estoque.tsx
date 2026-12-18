@@ -14,13 +14,13 @@ export function EstoqueView(v: any) {
         {' '}
         <header style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: "44px" }}>
           {' '}
-          <h1 style={{ margin: "0", fontSize: "var(--t7)", fontWeight: "800", letterSpacing: "-.02em" }}>
+          <h1 style={{ margin: "0", fontSize: "var(--t7)", fontWeight: "var(--w3)", letterSpacing: "-.02em" }}>
             {"Estoque"}
           </h1>
           {' '}
           <div style={{ display: "flex", gap: "var(--s2)" }}>
             {' '}
-            <button className="g" onClick={v.importCsv} aria-label="Importar planilha CSV" style={{ height: "44px", padding: "0 var(--s3)", borderRadius: "var(--r2)", color: "var(--tx)", fontSize: "var(--t3)", fontWeight: "800", cursor: "pointer", display: "flex", alignItems: "center", gap: "var(--s2)" }}>
+            <button className="g" onClick={v.importCsv} aria-label="Importar planilha CSV" style={{ height: "44px", padding: "0 var(--s3)", borderRadius: "var(--r2)", color: "var(--tx)", fontSize: "var(--t3)", fontWeight: "var(--w3)", cursor: "pointer", display: "flex", alignItems: "center", gap: "var(--s2)" }}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M12 3v12" />
                 <path d="M7 8l5-5 5 5" />
@@ -42,28 +42,28 @@ export function EstoqueView(v: any) {
         <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "var(--s2)" }}>
           {' '}
           <div className="g" style={{ borderRadius: "var(--r3)", padding: "var(--s3)", display: "flex", flexDirection: "column", gap: "var(--s1)" }}>
-            <span style={{ fontSize: "var(--t1)", color: "var(--mu)", fontWeight: "600" }}>
+            <span style={{ fontSize: "var(--t1)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
               {"Produtos"}
             </span>
-            <span className="num" style={{ fontSize: "var(--t7)", fontWeight: "800" }}>
+            <span className="num" style={{ fontSize: "var(--t7)", fontWeight: "var(--w3)" }}>
               {v.sum.totalLabel}
             </span>
           </div>
           {' '}
           <div className="g" style={{ borderRadius: "var(--r3)", padding: "var(--s3)", display: "flex", flexDirection: "column", gap: "var(--s1)" }}>
-            <span style={{ fontSize: "var(--t1)", color: "var(--mu)", fontWeight: "600" }}>
+            <span style={{ fontSize: "var(--t1)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
               {"Em baixa"}
             </span>
-            <span className="num" style={{ fontSize: "var(--t7)", fontWeight: "800", color: "var(--or)" }}>
+            <span className="num" style={{ fontSize: "var(--t7)", fontWeight: "var(--w3)", color: "var(--or)" }}>
               {v.sum.low}
             </span>
           </div>
           {' '}
           <div className="g" style={{ borderRadius: "var(--r3)", padding: "var(--s3)", display: "flex", flexDirection: "column", gap: "var(--s1)" }}>
-            <span style={{ fontSize: "var(--t1)", color: "var(--mu)", fontWeight: "600" }}>
+            <span style={{ fontSize: "var(--t1)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
               {"Saídas via IA"}
             </span>
-            <span className="num" style={{ fontSize: "var(--t7)", fontWeight: "800", color: "var(--act)" }}>
+            <span className="num" style={{ fontSize: "var(--t7)", fontWeight: "var(--w3)", color: "var(--act)" }}>
               {v.aiOut}
             </span>
           </div>
@@ -79,10 +79,10 @@ export function EstoqueView(v: any) {
           </span>
           {' '}
           <span style={{ display: "flex", flexDirection: "column", gap: "1px" }}>
-            <span style={{ fontSize: "var(--t3)", fontWeight: "800" }}>
+            <span style={{ fontSize: "var(--t3)", fontWeight: "var(--w3)" }}>
               {`${v.lastSale?.product} · ${v.lastSale?.deltaLabel} un.`}
             </span>
-            <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "600" }}>
+            <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
               {`${(v.lastSale?.description ?? "").replace(" pela IA", "")}${v.lastSale?.customer ? " de " + v.lastSale.customer : ""} · ${v.lastSale?.ago}`}
             </span>
           </span>
@@ -109,7 +109,7 @@ export function EstoqueView(v: any) {
           {(v.filters as any[]).map((f: any, i5: number) => (
             <React.Fragment key={i5}>
               {' '}
-              <button role="tab" aria-selected={f.on} onClick={f.pick} style={{ height: "36px", padding: "0 var(--s3)", borderRadius: "var(--r1)", border: "1px solid var(--gb)", cursor: "pointer", fontSize: "var(--t3)", fontWeight: "700", background: f.bg, color: f.fg }}>
+              <button role="tab" aria-selected={f.on} onClick={f.pick} style={{ height: "36px", padding: "0 var(--s3)", borderRadius: "var(--r1)", border: "1px solid var(--gb)", cursor: "pointer", fontSize: "var(--t3)", fontWeight: "var(--w2)", background: f.bg, color: f.fg }}>
                 {f.label}
               </button>
               {' '}
@@ -131,11 +131,11 @@ export function EstoqueView(v: any) {
                 {' '}
                 <span style={{ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", gap: "3px" }}>
                   {' '}
-                  <span style={{ fontSize: "var(--t3)", fontWeight: "800" }}>
+                  <span style={{ fontSize: "var(--t3)", fontWeight: "var(--w3)" }}>
                     {p.name}
                   </span>
                   {' '}
-                  <span className="num" style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "600" }}>
+                  <span className="num" style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
                     {p.sku}{" · "}{p.price}
                   </span>
                   {' '}
@@ -146,10 +146,10 @@ export function EstoqueView(v: any) {
                 </span>
                 {' '}
                 <span style={{ flex: "none", display: "flex", flexDirection: "column", alignItems: "flex-end", gap: "2px" }}>
-                  <span className="num" style={{ fontSize: "var(--t5)", fontWeight: "800" }}>
+                  <span className="num" style={{ fontSize: "var(--t5)", fontWeight: "var(--w3)" }}>
                     {p.qty}
                   </span>
-                  <span style={{ fontSize: "var(--t1)", fontWeight: "800", color: p.tc }}>
+                  <span style={{ fontSize: "var(--t1)", fontWeight: "var(--w3)", color: p.tc }}>
                     {p.state}
                   </span>
                 </span>

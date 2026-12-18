@@ -25,7 +25,7 @@ export function QrModal({ onClose, create = false, chipId, title }: { onClose: (
   useEffect(() => { const t = setInterval(() => { if (status !== 'connected') void get(`${base}/qr`).then((r) => { if (r.qr) setQr(r.qr); }).catch(() => undefined); }, 15000); return () => clearInterval(t); }, [status]);
   return (
     <Modal title={title ?? 'Conectar o chip da loja'} onClose={onClose}>
-      {status === 'connected' ? <p style={{ margin: 0, fontWeight: 800, color: 'var(--act)' }}>Chip conectado! A IA já pode atender.</p>
+      {status === 'connected' ? <p style={{ margin: 0, fontWeight: "var(--w3)", color: 'var(--act)' }}>Chip conectado! A IA já pode atender.</p>
         : <>
           <p style={{ margin: 0, fontSize: 13, color: 'var(--mu)' }}>No WhatsApp do celular: Aparelhos conectados → Conectar um aparelho → aponte para o código.</p>
           {qr ? <img src={qr} alt="QR code para conectar o WhatsApp" width={220} height={220} style={{ alignSelf: 'center', background: '#fff', borderRadius: 12, imageRendering: 'pixelated' }} /> : <p style={{ margin: 0 }}>{err || 'Gerando QR code…'}</p>}

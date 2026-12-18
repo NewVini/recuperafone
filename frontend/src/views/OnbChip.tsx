@@ -29,11 +29,11 @@ export function OnbChipView(v: any) {
         {' '}
         <div style={{ display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
           {' '}
-          <span style={{ fontSize: "var(--t2)", fontWeight: "800", color: "var(--act)", letterSpacing: ".06em" }}>
+          <span style={{ fontSize: "var(--t2)", fontWeight: "var(--w3)", color: "var(--act)", letterSpacing: ".06em" }}>
             {"ETAPA 3 DE 5"}
           </span>
           {' '}
-          <h1 style={{ margin: "0", fontSize: "var(--t7)", lineHeight: "32px", fontWeight: "800", letterSpacing: "-.02em" }}>
+          <h1 style={{ margin: "0", fontSize: "var(--t7)", lineHeight: "32px", fontWeight: "var(--w3)", letterSpacing: "-.02em" }}>
             {"Conecte o chip da loja"}
           </h1>
           {' '}
@@ -50,13 +50,13 @@ export function OnbChipView(v: any) {
               {' '}
               <div style={{ position: "relative", width: "224px", height: "224px", borderRadius: "var(--r3)", background: "#FFFFFF", padding: "var(--s3)", boxSizing: "border-box", overflow: "hidden" }}>
                 {' '}
-                {v.qrImg ? <img src={v.qrImg} alt="QR code para conectar o WhatsApp" width={200} height={200} style={{ display: "block", imageRendering: "pixelated" }} /> : <span role="status" style={{ display: "flex", width: 200, height: 200, alignItems: "center", justifyContent: "center", color: "#4A5450", fontSize: 13, fontWeight: 700 }}>{v.qrErr || "Gerando QR code…"}</span>}
+                {v.qrImg ? <img src={v.qrImg} alt="QR code para conectar o WhatsApp" width={200} height={200} style={{ display: "block", imageRendering: "pixelated" }} /> : <span role="status" style={{ display: "flex", width: 200, height: 200, alignItems: "center", justifyContent: "center", color: "#4A5450", fontSize: 13, fontWeight: "var(--w2)" }}>{v.qrErr || "Gerando QR code…"}</span>}
                 {' '}
                 <span className="scan" style={{ position: "absolute", left: "12px", right: "12px", height: "3px", borderRadius: "3px", background: "#2BD97C", boxShadow: "0 0 12px #2BD97C" }} />
                 {' '}
               </div>
               {' '}
-              <span style={{ display: "flex", alignItems: "center", gap: "var(--s2)", fontSize: "var(--t3)", fontWeight: "700", color: "var(--mu)" }}>
+              <span style={{ display: "flex", alignItems: "center", gap: "var(--s2)", fontSize: "var(--t3)", fontWeight: "var(--w2)", color: "var(--mu)" }}>
                 <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: "var(--or)" }} />
                 {v.waitLabel}
               </span>
@@ -66,21 +66,21 @@ export function OnbChipView(v: any) {
             <ol style={{ margin: "0", padding: "0", listStyle: "none", display: "flex", flexDirection: "column", gap: "var(--s3)", fontSize: "var(--t3)", lineHeight: "20px" }}>
               {' '}
               <li style={{ display: "flex", gap: "var(--s3)", alignItems: "flex-start" }}>
-                <span style={{ flex: "none", width: "24px", height: "24px", borderRadius: "var(--r0)", background: "var(--acs)", color: "var(--act)", fontSize: "var(--t2)", fontWeight: "800", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <span style={{ flex: "none", width: "24px", height: "24px", borderRadius: "var(--r0)", background: "var(--acs)", color: "var(--act)", fontSize: "var(--t2)", fontWeight: "var(--w3)", display: "flex", alignItems: "center", justifyContent: "center" }}>
                   {"1"}
                 </span>
                 {"Abra o WhatsApp no celular do chip"}
               </li>
               {' '}
               <li style={{ display: "flex", gap: "var(--s3)", alignItems: "flex-start" }}>
-                <span style={{ flex: "none", width: "24px", height: "24px", borderRadius: "var(--r0)", background: "var(--acs)", color: "var(--act)", fontSize: "var(--t2)", fontWeight: "800", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <span style={{ flex: "none", width: "24px", height: "24px", borderRadius: "var(--r0)", background: "var(--acs)", color: "var(--act)", fontSize: "var(--t2)", fontWeight: "var(--w3)", display: "flex", alignItems: "center", justifyContent: "center" }}>
                   {"2"}
                 </span>
                 {"Toque em Aparelhos conectados › Conectar aparelho"}
               </li>
               {' '}
               <li style={{ display: "flex", gap: "var(--s3)", alignItems: "flex-start" }}>
-                <span style={{ flex: "none", width: "24px", height: "24px", borderRadius: "var(--r0)", background: "var(--acs)", color: "var(--act)", fontSize: "var(--t2)", fontWeight: "800", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <span style={{ flex: "none", width: "24px", height: "24px", borderRadius: "var(--r0)", background: "var(--acs)", color: "var(--act)", fontSize: "var(--t2)", fontWeight: "var(--w3)", display: "flex", alignItems: "center", justifyContent: "center" }}>
                   {"3"}
                 </span>
                 {"Aponte a câmera para o código acima"}
@@ -102,11 +102,11 @@ export function OnbChipView(v: any) {
                 </svg>
               </span>
               {' '}
-              <span style={{ fontSize: "var(--t6)", fontWeight: "800" }}>
+              <span style={{ fontSize: "var(--t6)", fontWeight: "var(--w3)" }}>
                 {"Chip conectado"}
               </span>
               {' '}
-              <span style={{ fontSize: "var(--t4)", fontWeight: "700" }}>
+              <span style={{ fontSize: "var(--t4)", fontWeight: "var(--w2)" }}>
                 {v.number}
               </span>
               {' '}
@@ -126,7 +126,7 @@ export function OnbChipView(v: any) {
         {v.waiting ? (
           <>
             {' '}
-            <button onClick={v.simulate} style={{ height: "54px", borderRadius: "var(--r2)", border: "1px solid var(--gb)", background: "var(--glass2)", color: "var(--tx)", fontSize: "var(--t4)", fontWeight: "800", cursor: "pointer" }}>
+            <button onClick={v.simulate} style={{ height: "54px", borderRadius: "var(--r2)", border: "1px solid var(--gb)", background: "var(--glass2)", color: "var(--tx)", fontSize: "var(--t4)", fontWeight: "var(--w3)", cursor: "pointer" }}>
               {v.simulateLabel}
             </button>
             {' '}
@@ -136,7 +136,7 @@ export function OnbChipView(v: any) {
         {v.connected ? (
           <>
             {' '}
-            <button onClick={v.next} style={{ padding: "0", border: "0", width: "100%", cursor: "pointer", fontFamily: "inherit", height: "54px", borderRadius: "var(--r2)", background: "var(--ac)", color: "var(--onac)", fontSize: "var(--t4)", fontWeight: "800", textDecoration: "none", display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <button onClick={v.next} style={{ padding: "0", border: "0", width: "100%", cursor: "pointer", fontFamily: "inherit", height: "54px", borderRadius: "var(--r2)", background: "var(--ac)", color: "var(--onac)", fontSize: "var(--t4)", fontWeight: "var(--w3)", textDecoration: "none", display: "flex", alignItems: "center", justifyContent: "center" }}>
               {"Continuar"}
             </button>
             {' '}

@@ -74,7 +74,7 @@ export function RecoveryControl({ conv, onChanged, compact = false }: { conv: an
     return (
       <button type="button" role="radio" aria-checked={on ? 'true' : 'false'} disabled={on || (key === 'in_recovery' ? status !== 'none' : !conv.canMarkRecovered)}
         onClick={() => (key === 'in_recovery' ? startRecovery() : setOpen(true))}
-        style={{ flex: 1, minHeight: 34, padding: 'var(--s1) var(--s2)', borderRadius: 10, border: 0, cursor: on ? 'default' : 'pointer', background: bg, color, fontSize: 12, fontWeight: 800, fontFamily: 'inherit' }}>{label}</button>
+        style={{ flex: 1, minHeight: 34, padding: 'var(--s1) var(--s2)', borderRadius: 10, border: 0, cursor: on ? 'default' : 'pointer', background: bg, color, fontSize: 12, fontWeight: "var(--w3)", fontFamily: 'inherit' }}>{label}</button>
     );
   };
   return (
@@ -84,7 +84,7 @@ export function RecoveryControl({ conv, onChanged, compact = false }: { conv: an
         {seg('recovered', 'Recuperado com sucesso')}
       </div>
       <button type="button" onClick={() => setOpen(true)} disabled={!conv.canMarkRecovered} title={status === 'recovered' ? 'Venda já confirmada nesta conversa' : undefined}
-        style={{ height: 42, borderRadius: 12, border: 0, cursor: conv.canMarkRecovered ? 'pointer' : 'not-allowed', background: conv.canMarkRecovered ? 'var(--ac)' : 'var(--line)', color: conv.canMarkRecovered ? 'var(--onac)' : 'var(--mu)', fontSize: 13, fontWeight: 800, fontFamily: 'inherit' }}>
+        style={{ height: 42, borderRadius: 12, border: 0, cursor: conv.canMarkRecovered ? 'pointer' : 'not-allowed', background: conv.canMarkRecovered ? 'var(--ac)' : 'var(--line)', color: conv.canMarkRecovered ? 'var(--onac)' : 'var(--mu)', fontSize: 13, fontWeight: "var(--w3)", fontFamily: 'inherit' }}>
         {status === 'recovered' ? '✓ Venda confirmada' : 'Marcar venda recuperada feita'}
       </button>
       {open ? <MarkRecoveredModal conv={conv} onClose={() => setOpen(false)} onDone={(r: any) => { setOpen(false); toast(conv.recoveryStatus === 'in_recovery' || conv.everInRecovery ? `Venda recuperada confirmada · ${r?.amount ?? ''}` : `Venda confirmada · ${r?.amount ?? ''}`); onChanged(); }} /> : null}

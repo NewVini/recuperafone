@@ -13,7 +13,7 @@ export function AdminSidebarDetail({ active, overdue, chipsOff }: { active: stri
     {' '}
     <BrandLogo height={46} />
     {' '}
-    <span style={{ fontSize: "var(--t1)", fontWeight: "800", color: "var(--act)" }}>{"ADMIN"}</span>
+    <span style={{ fontSize: "var(--t1)", fontWeight: "var(--w3)", color: "var(--act)" }}>{"ADMIN"}</span>
     {' '}
   </div>
   {' '}
@@ -43,7 +43,7 @@ export function AdminSidebarDetail({ active, overdue, chipsOff }: { active: stri
         <path d="M9 13h6M9 17h6" />
       </svg>
       {"Faturas"}
-      <span className="num" style={{ marginLeft: "auto", fontSize: "var(--t1)", fontWeight: "800", padding: "2px var(--s2)", borderRadius: "var(--rp)", background: "var(--rds)", color: "var(--rd)" }}>
+      <span className="num" style={{ marginLeft: "auto", fontSize: "var(--t1)", fontWeight: "var(--w3)", padding: "2px var(--s2)", borderRadius: "var(--rp)", background: "var(--rds)", color: "var(--rd)" }}>
         {overdue ?? 0}
       </span>
     </a>
@@ -54,7 +54,7 @@ export function AdminSidebarDetail({ active, overdue, chipsOff }: { active: stri
         <path d="M11 18h2" />
       </svg>
       {"Chips e instâncias"}
-      <span className="num" style={{ marginLeft: "auto", fontSize: "var(--t1)", fontWeight: "800", padding: "2px var(--s2)", borderRadius: "var(--rp)", background: "var(--ors)", color: "var(--or)" }}>
+      <span className="num" style={{ marginLeft: "auto", fontSize: "var(--t1)", fontWeight: "var(--w3)", padding: "2px var(--s2)", borderRadius: "var(--rp)", background: "var(--ors)", color: "var(--or)" }}>
         {chipsOff ?? 0}
       </span>
     </a>

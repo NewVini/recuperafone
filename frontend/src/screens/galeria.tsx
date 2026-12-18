@@ -14,8 +14,8 @@ export function WebGaleriaScreen() {
       <WebSidebar active="galeria" />
       <main style={{ position: 'relative', flex: '1 1 0', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 'var(--s4)' }}>
         <header style={{ display: 'flex', flexDirection: 'column' }}>
-          <span style={{ fontSize: 'var(--t3)', color: 'var(--mu)', fontWeight: 600 }}>{'Vídeos, fotos e PDFs que o fluxograma e a IA enviam no WhatsApp'}</span>
-          <h1 style={{ margin: 0, fontSize: 'var(--t8)', fontWeight: 800, letterSpacing: '-.02em' }}>Galeria de mídia</h1>
+          <span style={{ fontSize: 'var(--t3)', color: 'var(--mu)', fontWeight: "var(--w1)" }}>{'Vídeos, fotos e PDFs que o fluxograma e a IA enviam no WhatsApp'}</span>
+          <h1 style={{ margin: 0, fontSize: 'var(--t8)', fontWeight: "var(--w3)", letterSpacing: '-.02em' }}>Galeria de mídia</h1>
         </header>
         <section className="g" style={{ borderRadius: 'var(--r4)', padding: 'var(--s5)' }}><MediaGallery owner={owner} /></section>
       </main>
@@ -28,7 +28,7 @@ export function GaleriaScreen() {
   const owner = me?.user?.role === 'owner';
   return (
     <div className={`rf s-Filas s-Galeria ${theme}`} style={{ position: 'relative', minHeight: '100vh', boxSizing: 'border-box', padding: 'var(--s4) var(--s4) 110px', display: 'flex', flexDirection: 'column', gap: 'var(--s3)' }}>
-      <h1 style={{ margin: 0, fontSize: 'var(--t7)', fontWeight: 800, letterSpacing: '-.02em' }}>Galeria de mídia</h1>
+      <h1 style={{ margin: 0, fontSize: 'var(--t7)', fontWeight: "var(--w3)", letterSpacing: '-.02em' }}>Galeria de mídia</h1>
       <MediaGallery owner={owner} />
       <MobileTabBar active="config" />
     </div>

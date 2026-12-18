@@ -30,11 +30,11 @@ export function OnbEstoqueView(v: any) {
         {' '}
         <div style={{ display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
           {' '}
-          <span style={{ fontSize: "var(--t2)", fontWeight: "800", color: "var(--act)", letterSpacing: ".06em" }}>
+          <span style={{ fontSize: "var(--t2)", fontWeight: "var(--w3)", color: "var(--act)", letterSpacing: ".06em" }}>
             {"ETAPA 5 DE 5"}
           </span>
           {' '}
-          <h1 style={{ margin: "0", fontSize: "var(--t7)", lineHeight: "32px", fontWeight: "800", letterSpacing: "-.02em" }}>
+          <h1 style={{ margin: "0", fontSize: "var(--t7)", lineHeight: "32px", fontWeight: "var(--w3)", letterSpacing: "-.02em" }}>
             {"Traga seu estoque"}
           </h1>
           {' '}
@@ -49,7 +49,7 @@ export function OnbEstoqueView(v: any) {
           {(v.modes as any[]).map((m: any, i5: number) => (
             <React.Fragment key={i5}>
               {' '}
-              <button role="radio" aria-checked={m.on} onClick={m.pick} style={{ height: "40px", borderRadius: "var(--r1)", border: "1px solid var(--gb)", cursor: "pointer", fontSize: "var(--t2)", fontWeight: "800", background: m.bg, color: m.fg }}>
+              <button role="radio" aria-checked={m.on} onClick={m.pick} style={{ height: "40px", borderRadius: "var(--r1)", border: "1px solid var(--gb)", cursor: "pointer", fontSize: "var(--t2)", fontWeight: "var(--w3)", background: m.bg, color: m.fg }}>
                 {m.label}
               </button>
               {' '}
@@ -72,15 +72,15 @@ export function OnbEstoqueView(v: any) {
               </span>
               {' '}
               <span style={{ flex: "1", display: "flex", flexDirection: "column", gap: "2px" }}>
-                <span style={{ fontSize: "var(--t3)", fontWeight: "800" }}>
+                <span style={{ fontSize: "var(--t3)", fontWeight: "var(--w3)" }}>
                   {v.fileName}
                 </span>
-                <span className="num" style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "600" }}>
+                <span className="num" style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
                   {v.fileInfo}
                 </span>
               </span>
               {' '}
-              <button onClick={v.pickFile} style={{ height: "34px", padding: "0 var(--s3)", borderRadius: "var(--r1)", border: "1px solid var(--gb)", background: "var(--glass2)", color: "var(--tx)", fontSize: "var(--t2)", fontWeight: "800", cursor: "pointer" }}>
+              <button onClick={v.pickFile} style={{ height: "34px", padding: "0 var(--s3)", borderRadius: "var(--r1)", border: "1px solid var(--gb)", background: "var(--glass2)", color: "var(--tx)", fontSize: "var(--t2)", fontWeight: "var(--w3)", cursor: "pointer" }}>
                 {v.hasFile ? "Trocar" : "Escolher"}
               </button>
               {' '}
@@ -88,11 +88,11 @@ export function OnbEstoqueView(v: any) {
             {' '}
             <section className="g" style={{ borderRadius: "var(--r3)", padding: "var(--s4) var(--s4)", display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
               {' '}
-              <span style={{ fontSize: "var(--t1)", fontWeight: "800", color: "var(--mu)", letterSpacing: ".06em" }}>
+              <span style={{ fontSize: "var(--t1)", fontWeight: "var(--w3)", color: "var(--mu)", letterSpacing: ".06em" }}>
                 {"COLUNAS RECONHECIDAS"}
               </span>
               {(v.mapping as any[]).map((m: any) => (
-                <span key={m[0]} style={{ display: "flex", justifyContent: "space-between", fontSize: "var(--t3)", fontWeight: "700" }}>
+                <span key={m[0]} style={{ display: "flex", justifyContent: "space-between", fontSize: "var(--t3)", fontWeight: "var(--w2)" }}>
                   <span style={{ color: "var(--mu)" }}>{m[0]}</span>
                   <span style={{ color: m[2] ? "var(--act)" : "var(--or)" }}>{m[1]}</span>
                 </span>
@@ -108,7 +108,7 @@ export function OnbEstoqueView(v: any) {
             {' '}
             <section className="g" style={{ borderRadius: "var(--r3)", padding: "var(--s5)", display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
               {' '}
-              <span style={{ fontSize: "var(--t4)", fontWeight: "800" }}>
+              <span style={{ fontSize: "var(--t4)", fontWeight: "var(--w3)" }}>
                 {"Cadastro manual"}
               </span>
               {' '}
@@ -126,7 +126,7 @@ export function OnbEstoqueView(v: any) {
             {' '}
             <section style={{ borderRadius: "var(--r3)", padding: "var(--s5)", display: "flex", flexDirection: "column", gap: "var(--s2)", background: "var(--ors)", border: "1px solid var(--gb)" }}>
               {' '}
-              <span style={{ fontSize: "var(--t4)", fontWeight: "800", color: "var(--or)" }}>
+              <span style={{ fontSize: "var(--t4)", fontWeight: "var(--w3)", color: "var(--or)" }}>
                 {"Sem estoque, a IA não confirma disponibilidade"}
               </span>
               {' '}
@@ -142,10 +142,10 @@ export function OnbEstoqueView(v: any) {
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "var(--s3)" }}>
           {' '}
           <span style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
-            <span style={{ fontSize: "var(--t3)", fontWeight: "700" }}>
+            <span style={{ fontSize: "var(--t3)", fontWeight: "var(--w2)" }}>
               {"Baixa automática a cada venda"}
             </span>
-            <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "600" }}>
+            <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
               {"Inclusive vendas recuperadas pela IA"}
             </span>
           </span>
@@ -160,7 +160,7 @@ export function OnbEstoqueView(v: any) {
       {' '}
       <div style={{ position: "absolute", left: "24px", right: "24px", bottom: "36px" }}>
         {' '}
-        <button onClick={v.next} disabled={v.busy} style={{ padding: "0", border: "0", width: "100%", cursor: "pointer", fontFamily: "inherit", height: "54px", borderRadius: "var(--r2)", background: "var(--ac)", color: "var(--onac)", fontSize: "var(--t4)", fontWeight: "800", textDecoration: "none", display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <button onClick={v.next} disabled={v.busy} style={{ padding: "0", border: "0", width: "100%", cursor: "pointer", fontFamily: "inherit", height: "54px", borderRadius: "var(--r2)", background: "var(--ac)", color: "var(--onac)", fontSize: "var(--t4)", fontWeight: "var(--w3)", textDecoration: "none", display: "flex", alignItems: "center", justifyContent: "center" }}>
           {v.cta}
         </button>
         {' '}

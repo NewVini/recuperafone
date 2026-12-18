@@ -33,11 +33,11 @@ export function CadastroView(v: any) {
         {' '}
         <div style={{ display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
           {' '}
-          <span style={{ fontSize: "var(--t2)", fontWeight: "800", color: "var(--act)", letterSpacing: ".06em" }}>
+          <span style={{ fontSize: "var(--t2)", fontWeight: "var(--w3)", color: "var(--act)", letterSpacing: ".06em" }}>
             {"ETAPA 1 DE 5"}
           </span>
           {' '}
-          <h1 style={{ margin: "0", fontSize: "var(--t7)", lineHeight: "32px", fontWeight: "800", letterSpacing: "-.02em" }}>
+          <h1 style={{ margin: "0", fontSize: "var(--t7)", lineHeight: "32px", fontWeight: "var(--w3)", letterSpacing: "-.02em" }}>
             {"Crie sua conta"}
           </h1>
           {' '}
@@ -49,19 +49,19 @@ export function CadastroView(v: any) {
         {' '}
         <form id="cadastro-form" onSubmit={v.onSubmit} noValidate style={{ display: "flex", flexDirection: "column", gap: "var(--s3)", margin: "0" }}>
           {' '}
-          <label style={{ display: "flex", flexDirection: "column", gap: "var(--s2)", fontSize: "var(--t3)", fontWeight: "700", color: "var(--mu)" }}>
+          <label style={{ display: "flex", flexDirection: "column", gap: "var(--s2)", fontSize: "var(--t3)", fontWeight: "var(--w2)", color: "var(--mu)" }}>
             {"Seu nome"}
             <input className="fld" type="text" placeholder="Como devemos te chamar" autoComplete="name" required {...v.f('ownerName')} />
           </label>
           {' '}
           <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "var(--s3)" }}>
             {' '}
-            <label style={{ display: "flex", flexDirection: "column", gap: "var(--s2)", fontSize: "var(--t3)", fontWeight: "700", color: "var(--mu)" }}>
+            <label style={{ display: "flex", flexDirection: "column", gap: "var(--s2)", fontSize: "var(--t3)", fontWeight: "var(--w2)", color: "var(--mu)" }}>
               {"Nome da loja"}
               <input className="fld" type="text" placeholder="Loja Aurora" required {...v.f('storeName')} />
             </label>
             {' '}
-            <label style={{ display: "flex", flexDirection: "column", gap: "var(--s2)", fontSize: "var(--t3)", fontWeight: "700", color: "var(--mu)" }}>
+            <label style={{ display: "flex", flexDirection: "column", gap: "var(--s2)", fontSize: "var(--t3)", fontWeight: "var(--w2)", color: "var(--mu)" }}>
               {"Segmento"}
               <Select className="fld" {...v.f('segment')}>
                 <option>
@@ -84,39 +84,39 @@ export function CadastroView(v: any) {
             {' '}
           </div>
           {' '}
-          <label style={{ display: "flex", flexDirection: "column", gap: "var(--s2)", fontSize: "var(--t3)", fontWeight: "700", color: "var(--mu)" }}>
+          <label style={{ display: "flex", flexDirection: "column", gap: "var(--s2)", fontSize: "var(--t3)", fontWeight: "var(--w2)", color: "var(--mu)" }}>
             {"WhatsApp para contato"}
             <input className="fld" type="tel" placeholder="(85) 99999-0000" autoComplete="tel" required {...v.f('phone')} />
           </label>
           {' '}
-          <label style={{ display: "flex", flexDirection: "column", gap: "var(--s2)", fontSize: "var(--t3)", fontWeight: "700", color: "var(--mu)" }}>
+          <label style={{ display: "flex", flexDirection: "column", gap: "var(--s2)", fontSize: "var(--t3)", fontWeight: "var(--w2)", color: "var(--mu)" }}>
             {"E-mail"}
             <input className="fld" type="email" placeholder="voce@sualoja.com.br" autoComplete="email" required {...v.f('email')} />
           </label>
           {' '}
-          <label style={{ display: "flex", flexDirection: "column", gap: "var(--s2)", fontSize: "var(--t3)", fontWeight: "700", color: "var(--mu)" }}>
+          <label style={{ display: "flex", flexDirection: "column", gap: "var(--s2)", fontSize: "var(--t3)", fontWeight: "var(--w2)", color: "var(--mu)" }}>
             {"Senha"}
             <input className="fld" type="password" placeholder="Mínimo de 8 caracteres" autoComplete="new-password" required {...v.f('password')} />
           </label>
           {' '}
-          <label style={{ display: "flex", alignItems: "flex-start", gap: "var(--s3)", fontSize: "var(--t3)", lineHeight: "19px", color: "var(--mu)", fontWeight: "600", paddingTop: "var(--s1)" }}>
+          <label style={{ display: "flex", alignItems: "flex-start", gap: "var(--s3)", fontSize: "var(--t3)", lineHeight: "19px", color: "var(--mu)", fontWeight: "var(--w1)", paddingTop: "var(--s1)" }}>
             <input type="checkbox" checked={v.terms} onChange={(e: any) => v.setTerms(e.target.checked)} style={{ width: "20px", height: "20px", margin: "0", accentColor: "#2BD97C", flex: "none" }} />
             {"Li e aceito os Termos de uso e a Política de privacidade (LGPD)."}
           </label>
           {' '}
-          {v.error ? <p role="alert" style={{ margin: 0, color: "var(--rd)", fontSize: "var(--t3)", fontWeight: 700 }}>{v.error}</p> : null}
+          {v.error ? <p role="alert" style={{ margin: 0, color: "var(--rd)", fontSize: "var(--t3)", fontWeight: "var(--w2)" }}>{v.error}</p> : null}
         </form>
       </main>
       {' '}
       <div style={{ position: "absolute", left: "24px", right: "24px", bottom: "36px", display: "flex", flexDirection: "column", gap: "var(--s3)" }}>
         {' '}
-        <button type="submit" form="cadastro-form" disabled={v.busy} style={{ border: "0", width: "100%", cursor: "pointer", fontFamily: "inherit", padding: "0", height: "54px", borderRadius: "var(--r2)", background: "var(--ac)", color: "var(--onac)", fontSize: "var(--t4)", fontWeight: "800", textDecoration: "none", display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <button type="submit" form="cadastro-form" disabled={v.busy} style={{ border: "0", width: "100%", cursor: "pointer", fontFamily: "inherit", padding: "0", height: "54px", borderRadius: "var(--r2)", background: "var(--ac)", color: "var(--onac)", fontSize: "var(--t4)", fontWeight: "var(--w3)", textDecoration: "none", display: "flex", alignItems: "center", justifyContent: "center" }}>
           {v.busy ? "Criando conta…" : "Continuar"}
         </button>
         {' '}
-        <p style={{ margin: "0", textAlign: "center", fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600" }}>
+        <p style={{ margin: "0", textAlign: "center", fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
           {"Já tem conta? "}
-          <a href="#/login" style={{ fontWeight: "800", textDecoration: "none" }}>
+          <a href="#/login" style={{ fontWeight: "var(--w3)", textDecoration: "none" }}>
             {"Entrar"}
           </a>
         </p>

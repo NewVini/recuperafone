@@ -30,24 +30,24 @@ export function OnbIAView(v: any) {
         {' '}
         <div style={{ display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
           {' '}
-          <span style={{ fontSize: "var(--t2)", fontWeight: "800", color: "var(--act)", letterSpacing: ".06em" }}>
+          <span style={{ fontSize: "var(--t2)", fontWeight: "var(--w3)", color: "var(--act)", letterSpacing: ".06em" }}>
             {"ETAPA 4 DE 5"}
           </span>
           {' '}
-          <h1 style={{ margin: "0", fontSize: "var(--t7)", lineHeight: "32px", fontWeight: "800", letterSpacing: "-.02em" }}>
+          <h1 style={{ margin: "0", fontSize: "var(--t7)", lineHeight: "32px", fontWeight: "var(--w3)", letterSpacing: "-.02em" }}>
             {"Ensine a IA sobre sua loja"}
           </h1>
           {' '}
         </div>
         {' '}
-        <label style={{ display: "flex", flexDirection: "column", gap: "var(--s2)", fontSize: "var(--t3)", fontWeight: "700", color: "var(--mu)" }}>
+        <label style={{ display: "flex", flexDirection: "column", gap: "var(--s2)", fontSize: "var(--t3)", fontWeight: "var(--w2)", color: "var(--mu)" }}>
           {"Nome do assistente"}
           <input className="fld" type="text" value={v.name} onChange={(e: any) => v.setName(e.target.value)} />
         </label>
         {' '}
         <div style={{ display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
           {' '}
-          <span style={{ fontSize: "var(--t3)", fontWeight: "700", color: "var(--mu)" }}>
+          <span style={{ fontSize: "var(--t3)", fontWeight: "var(--w2)", color: "var(--mu)" }}>
             {"Tom de voz"}
           </span>
           {' '}
@@ -56,7 +56,7 @@ export function OnbIAView(v: any) {
             {(v.tons as any[]).map((t: any, i6: number) => (
               <React.Fragment key={i6}>
                 {' '}
-                <button role="radio" aria-checked={t.on} onClick={t.pick} style={{ height: "40px", borderRadius: "var(--r1)", border: "1px solid var(--gb)", cursor: "pointer", fontSize: "var(--t3)", fontWeight: "800", background: t.bg, color: t.fg }}>
+                <button role="radio" aria-checked={t.on} onClick={t.pick} style={{ height: "40px", borderRadius: "var(--r1)", border: "1px solid var(--gb)", cursor: "pointer", fontSize: "var(--t3)", fontWeight: "var(--w3)", background: t.bg, color: t.fg }}>
                   {t.label}
                 </button>
                 {' '}
@@ -67,15 +67,15 @@ export function OnbIAView(v: any) {
           {' '}
         </div>
         {' '}
-        <label style={{ display: "flex", flexDirection: "column", gap: "var(--s2)", fontSize: "var(--t3)", fontWeight: "700", color: "var(--mu)" }}>
+        <label style={{ display: "flex", flexDirection: "column", gap: "var(--s2)", fontSize: "var(--t3)", fontWeight: "var(--w2)", color: "var(--mu)" }}>
           {"O que a IA precisa saber "}
-          <textarea className="fld" rows="4" style={{ resize: "none", lineHeight: "20px", fontWeight: "500" }} value={v.context} onChange={(e: any) => v.setContext(e.target.value)} placeholder="O que você vende, prazos, formas de pagamento, regras de desconto…" defaultValue={"Vendemos calçados esportivos. Entrega em 24h em Fortaleza. Pix, cartão em até 3x. Desconto máximo de 10%."} />
+          <textarea className="fld" rows="4" style={{ resize: "none", lineHeight: "20px", fontWeight: "var(--w0)" }} value={v.context} onChange={(e: any) => v.setContext(e.target.value)} placeholder="O que você vende, prazos, formas de pagamento, regras de desconto…" defaultValue={"Vendemos calçados esportivos. Entrega em 24h em Fortaleza. Pix, cartão em até 3x. Desconto máximo de 10%."} />
           {' '}
         </label>
         {' '}
         <div style={{ display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
           {' '}
-          <span style={{ fontSize: "var(--t3)", fontWeight: "700", color: "var(--mu)" }}>
+          <span style={{ fontSize: "var(--t3)", fontWeight: "var(--w2)", color: "var(--mu)" }}>
             {"A IA pode"}
           </span>
           {' '}
@@ -84,7 +84,7 @@ export function OnbIAView(v: any) {
             {(v.perms as any[]).map((p: any, i6: number) => (
               <React.Fragment key={i6}>
                 {' '}
-                <button aria-pressed={p.on} onClick={p.toggle} style={{ height: "34px", padding: "0 var(--s3)", borderRadius: "var(--rp)", border: "1px solid var(--gb)", cursor: "pointer", fontSize: "var(--t2)", fontWeight: "800", background: p.bg, color: p.fg }}>
+                <button aria-pressed={p.on} onClick={p.toggle} style={{ height: "34px", padding: "0 var(--s3)", borderRadius: "var(--rp)", border: "1px solid var(--gb)", cursor: "pointer", fontSize: "var(--t2)", fontWeight: "var(--w3)", background: p.bg, color: p.fg }}>
                   {p.label}
                 </button>
                 {' '}
@@ -97,7 +97,7 @@ export function OnbIAView(v: any) {
         {' '}
         <section className="g" style={{ borderRadius: "var(--r3)", padding: "var(--s4)", display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
           {' '}
-          <span style={{ fontSize: "var(--t1)", fontWeight: "800", color: "var(--mu)", letterSpacing: ".06em" }}>
+          <span style={{ fontSize: "var(--t1)", fontWeight: "var(--w3)", color: "var(--mu)", letterSpacing: ".06em" }}>
             {"PRÉVIA DA PRIMEIRA RESPOSTA"}
           </span>
           {' '}
@@ -111,7 +111,7 @@ export function OnbIAView(v: any) {
       {' '}
       <div style={{ position: "absolute", left: "24px", right: "24px", bottom: "36px" }}>
         {' '}
-        <button onClick={v.next} disabled={v.busy} style={{ padding: "0", border: "0", width: "100%", cursor: "pointer", fontFamily: "inherit", height: "54px", borderRadius: "var(--r2)", background: "var(--ac)", color: "var(--onac)", fontSize: "var(--t4)", fontWeight: "800", textDecoration: "none", display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <button onClick={v.next} disabled={v.busy} style={{ padding: "0", border: "0", width: "100%", cursor: "pointer", fontFamily: "inherit", height: "54px", borderRadius: "var(--r2)", background: "var(--ac)", color: "var(--onac)", fontSize: "var(--t4)", fontWeight: "var(--w3)", textDecoration: "none", display: "flex", alignItems: "center", justifyContent: "center" }}>
           {"Continuar"}
         </button>
         {' '}

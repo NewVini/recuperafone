@@ -77,7 +77,7 @@
   --t7: 24px; /* número de indicador                                        */
   --t8: 28px; /* título de tela                                             */
   --t9: 32px; /* número grande do painel                                    */
-  --w1: 600; --w2: 700; --w3: 800;
+  --w0: 500; --w1: 600; --w2: 700; --w3: 800;   /* 400 e 900 continuam literais: são exceção */
 
   /* ── profundidade ────────────────────────────────────────────────────────
      Discreta: o que separa as superfícies é o tom e a borda, não a sombra. */

@@ -24,15 +24,15 @@ export function ChatView(v: any) {
         {' '}
         <a href={`#/clientes/${v.c.customer.id}`} style={{ flex: "1", minWidth: "0", display: "flex", alignItems: "center", gap: "var(--s3)", textDecoration: "none", color: "var(--tx)" }}>
           {' '}
-          <span style={{ flex: "none", width: "42px", height: "42px", borderRadius: "50%", background: "var(--acs)", color: "var(--act)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: "800", fontSize: "var(--t3)" }}>
+          <span style={{ flex: "none", width: "42px", height: "42px", borderRadius: "50%", background: "var(--acs)", color: "var(--act)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: "var(--w3)", fontSize: "var(--t3)" }}>
             <Face src={v.c.customer.avatar} initials={v.c.customer.initials} />
           </span>
           {' '}
           <span style={{ display: "flex", flexDirection: "column", minWidth: "0" }}>
-            <span style={{ fontWeight: "800", fontSize: "var(--t4)" }}>
+            <span style={{ fontWeight: "var(--w3)", fontSize: "var(--t4)" }}>
               {v.c.customer.name}
             </span>
-            <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "600" }}>
+            <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
               {`${v.c.customer.phone} · Ver ficha`}
             </span>
             <span style={{ marginTop: 'var(--s1)' }} onClick={(e: any) => e.preventDefault()}><TagEditor conversationId={v.c.id} tags={v.c.tags ?? []} onChanged={v.reload} /></span>
@@ -59,13 +59,13 @@ export function ChatView(v: any) {
         </span>
         {' '}
         <span style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
-          <span style={{ fontWeight: "800", fontSize: "var(--t3)", color: "var(--act)" }}>
+          <span style={{ fontWeight: "var(--w3)", fontSize: "var(--t3)", color: "var(--act)" }}>
             {"Venda recuperada · "}
             <span className="num">
               {v.sale?.amount}
             </span>
           </span>
-          <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "600" }}>
+          <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
             {v.saleLine}
           </span>
         </span>
@@ -81,7 +81,7 @@ export function ChatView(v: any) {
         {' '}
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           {' '}
-          <span style={{ display: "flex", alignItems: "center", gap: "var(--s3)", fontSize: "var(--t3)", fontWeight: "700" }}>
+          <span style={{ display: "flex", alignItems: "center", gap: "var(--s3)", fontSize: "var(--t3)", fontWeight: "var(--w2)" }}>
             {' '}
             <button role="switch" aria-checked={v.iaAria} aria-label="IA atende automaticamente" onClick={v.toggle} style={{ position: "relative", width: "46px", height: "28px", borderRadius: "var(--r2)", border: "0", cursor: "pointer", padding: "0", background: v.swBg }}>
               <span style={{ position: "absolute", top: "3px", left: v.knob, width: "22px", height: "22px", borderRadius: "50%", background: "#FFFFFF" }} />
@@ -91,7 +91,7 @@ export function ChatView(v: any) {
           {' '}
           <span style={{ display: "flex", alignItems: "center", gap: "var(--s2)" }}>
           {v.transfer}
-          <button onClick={v.toggle} style={{ height: "34px", padding: "0 var(--s3)", borderRadius: "var(--r1)", border: "1px solid var(--gb)", background: "var(--glass2)", color: "var(--tx)", fontSize: "var(--t2)", fontWeight: "800", cursor: "pointer" }}>
+          <button onClick={v.toggle} style={{ height: "34px", padding: "0 var(--s3)", borderRadius: "var(--r1)", border: "1px solid var(--gb)", background: "var(--glass2)", color: "var(--tx)", fontSize: "var(--t2)", fontWeight: "var(--w3)", cursor: "pointer" }}>
             {v.acao}
           </button>
           </span>

@@ -9,7 +9,7 @@ export function ErrorState({ error, onRetry }: { error: any; onRetry?: () => voi
   return (
     <div className="state err" role="alert">
       {error?.message ?? 'Não foi possível carregar.'}
-      {onRetry ? <button onClick={onRetry} style={{ height: 36, padding: '0 var(--s4)', borderRadius: 10, border: '1px solid var(--gb)', background: 'var(--glass2)', color: 'var(--tx)', fontWeight: 800, cursor: 'pointer' }}>Tentar de novo</button> : null}
+      {onRetry ? <button onClick={onRetry} style={{ height: 36, padding: '0 var(--s4)', borderRadius: 10, border: '1px solid var(--gb)', background: 'var(--glass2)', color: 'var(--tx)', fontWeight: "var(--w3)", cursor: 'pointer' }}>Tentar de novo</button> : null}
     </div>
   );
 }

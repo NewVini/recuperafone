@@ -13,7 +13,7 @@ export function PerfilView(v: any) {
         {' '}
         <header style={{ display: "flex", alignItems: "center", height: "44px" }}>
           {' '}
-          <h1 style={{ margin: "0", fontSize: "var(--t7)", fontWeight: "800", letterSpacing: "-.02em" }}>
+          <h1 style={{ margin: "0", fontSize: "var(--t7)", fontWeight: "var(--w3)", letterSpacing: "-.02em" }}>
             {"Meu perfil"}
           </h1>
           {' '}
@@ -21,21 +21,21 @@ export function PerfilView(v: any) {
         {' '}
         <section className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s5)", display: "flex", alignItems: "center", gap: "var(--s4)" }}>
           {' '}
-          <span style={{ flex: "none", width: "60px", height: "60px", borderRadius: "var(--r3)", background: "var(--ac)", color: "var(--onac)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: "800", fontSize: "var(--t6)" }}>
+          <span style={{ flex: "none", width: "60px", height: "60px", borderRadius: "var(--r3)", background: "var(--ac)", color: "var(--onac)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: "var(--w3)", fontSize: "var(--t6)" }}>
             {v.u.initials}
           </span>
           {' '}
           <span style={{ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", gap: "2px" }}>
             {' '}
-            <span style={{ fontWeight: "800", fontSize: "var(--t5)" }}>
+            <span style={{ fontWeight: "var(--w3)", fontSize: "var(--t5)" }}>
               {v.u.name}
             </span>
             {' '}
-            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600" }}>
+            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
               {`${v.u.title ?? ""} · ${v.storeName}`}
             </span>
             {' '}
-            <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "600" }}>
+            <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
               {v.u.email}
             </span>
             {' '}
@@ -52,7 +52,7 @@ export function PerfilView(v: any) {
         {' '}
         <section className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s4)", display: "flex", flexDirection: "column", gap: "var(--s3)" }}>
           {' '}
-          <h2 style={{ margin: "0", fontSize: "var(--t3)", fontWeight: "800" }}>
+          <h2 style={{ margin: "0", fontSize: "var(--t3)", fontWeight: "var(--w3)" }}>
             {"Aparência"}
           </h2>
           {' '}
@@ -61,7 +61,7 @@ export function PerfilView(v: any) {
             {(v.temas as any[]).map((t: any, i6: number) => (
               <React.Fragment key={i6}>
                 {' '}
-                <button role="radio" aria-checked={t.on} onClick={t.pick} style={{ height: "44px", borderRadius: "var(--r2)", border: "1px solid var(--gb)", cursor: "pointer", fontSize: "var(--t3)", fontWeight: "800", display: "flex", alignItems: "center", justifyContent: "center", gap: "var(--s2)", background: t.bg, color: t.fg }}>
+                <button role="radio" aria-checked={t.on} onClick={t.pick} style={{ height: "44px", borderRadius: "var(--r2)", border: "1px solid var(--gb)", cursor: "pointer", fontSize: "var(--t3)", fontWeight: "var(--w3)", display: "flex", alignItems: "center", justifyContent: "center", gap: "var(--s2)", background: t.bg, color: t.fg }}>
                   <span style={{ width: "16px", height: "16px", borderRadius: "50%", border: "1px solid var(--gb)", background: t.sw }} />
                   {t.label}
                 </button>
@@ -77,56 +77,56 @@ export function PerfilView(v: any) {
           {' '}
           <a href="#/assinatura" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: "56px", textDecoration: "none", color: "var(--tx)", borderBottom: "1px solid var(--line)" }}>
             <span style={{ display: "flex", flexDirection: "column" }}>
-              <span style={{ fontSize: "var(--t3)", fontWeight: "700" }}>
+              <span style={{ fontSize: "var(--t3)", fontWeight: "var(--w2)" }}>
                 {"Assinatura e pagamento"}
               </span>
-              <span className="num" style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "600" }}>
+              <span className="num" style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
                 {v.planLine}
               </span>
             </span>
-            <span style={{ color: "var(--mu)", fontWeight: "800" }} aria-hidden="true">
+            <span style={{ color: "var(--mu)", fontWeight: "var(--w3)" }} aria-hidden="true">
               {"›"}
             </span>
           </a>
           {' '}
           <a href="#/config" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: "56px", textDecoration: "none", color: "var(--tx)", borderBottom: "1px solid var(--line)" }}>
             <span style={{ display: "flex", flexDirection: "column" }}>
-              <span style={{ fontSize: "var(--t3)", fontWeight: "700" }}>
+              <span style={{ fontSize: "var(--t3)", fontWeight: "var(--w2)" }}>
                 {"Dados da empresa"}
               </span>
-              <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "600" }}>
+              <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
                 {"CNPJ, endereço, horário"}
               </span>
             </span>
-            <span style={{ color: "var(--mu)", fontWeight: "800" }} aria-hidden="true">
+            <span style={{ color: "var(--mu)", fontWeight: "var(--w3)" }} aria-hidden="true">
               {"›"}
             </span>
           </a>
           {' '}
           <a href="#/equipe" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: "56px", textDecoration: "none", color: "var(--tx)" }}>
             <span style={{ display: "flex", flexDirection: "column" }}>
-              <span style={{ fontSize: "var(--t3)", fontWeight: "700" }}>
+              <span style={{ fontSize: "var(--t3)", fontWeight: "var(--w2)" }}>
                 {"Equipe e segurança"}
               </span>
-              <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "600" }}>
+              <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
                 {v.teamLine}
               </span>
             </span>
-            <span style={{ color: "var(--mu)", fontWeight: "800" }} aria-hidden="true">
+            <span style={{ color: "var(--mu)", fontWeight: "var(--w3)" }} aria-hidden="true">
               {"›"}
             </span>
           </a>
           {' '}
           {v.owner ? <a href="#/disparos" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: "56px", textDecoration: "none", color: "var(--tx)", borderTop: "1px solid var(--line)" }}>
             <span style={{ display: "flex", flexDirection: "column" }}>
-              <span style={{ fontSize: "var(--t3)", fontWeight: "700" }}>
+              <span style={{ fontSize: "var(--t3)", fontWeight: "var(--w2)" }}>
                 {"Disparos"}
               </span>
-              <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "600" }}>
+              <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
                 {"Mensagens para clientes, no ritmo humano"}
               </span>
             </span>
-            <span style={{ color: "var(--mu)", fontWeight: "800" }} aria-hidden="true">
+            <span style={{ color: "var(--mu)", fontWeight: "var(--w3)" }} aria-hidden="true">
               {"›"}
             </span>
           </a> : null}
@@ -139,7 +139,7 @@ export function PerfilView(v: any) {
               {' '}
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "var(--s3)", height: "52px", borderBottom: "1px solid var(--line)" }}>
                 {' '}
-                <span style={{ fontSize: "var(--t3)", fontWeight: "700" }}>
+                <span style={{ fontSize: "var(--t3)", fontWeight: "var(--w2)" }}>
                   {s.label}
                 </span>
                 {' '}
@@ -152,7 +152,7 @@ export function PerfilView(v: any) {
             </React.Fragment>
           ))}
           {' '}
-          <a href="#/login" onClick={v.logout} style={{ display: "flex", alignItems: "center", height: "48px", color: "var(--rd)", fontSize: "var(--t3)", fontWeight: "800", textDecoration: "none" }}>
+          <a href="#/login" onClick={v.logout} style={{ display: "flex", alignItems: "center", height: "48px", color: "var(--rd)", fontSize: "var(--t3)", fontWeight: "var(--w3)", textDecoration: "none" }}>
             {"Sair da conta"}
           </a>
           {' '}

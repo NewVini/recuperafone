@@ -17,7 +17,7 @@ export function AssinaturaView(v: any) {
             </svg>
           </a>
           {' '}
-          <h1 style={{ margin: "0", fontSize: "var(--t5)", fontWeight: "800" }}>
+          <h1 style={{ margin: "0", fontSize: "var(--t5)", fontWeight: "var(--w3)" }}>
             {"Assinatura"}
           </h1>
           {' '}
@@ -29,19 +29,19 @@ export function AssinaturaView(v: any) {
         <section className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s5)", display: "flex", flexDirection: "column", gap: "var(--s3)" }}>
           {' '}
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "700" }}>
+            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "var(--w2)" }}>
               {"Uso deste mês"}
             </span>
-            <span style={{ fontSize: "var(--t2)", fontWeight: "800", color: "var(--act)", background: "var(--acs)", padding: "var(--s1) var(--s2)", borderRadius: "var(--rp)" }}>
+            <span style={{ fontSize: "var(--t2)", fontWeight: "var(--w3)", color: "var(--act)", background: "var(--acs)", padding: "var(--s1) var(--s2)", borderRadius: "var(--rp)" }}>
               {`Plano ${v.s.plan.name}`}
             </span>
           </div>
           {' '}
           <div style={{ display: "flex", alignItems: "baseline", gap: "var(--s2)" }}>
-            <span className="num" style={{ fontSize: "var(--t9)", fontWeight: "800" }}>
+            <span className="num" style={{ fontSize: "var(--t9)", fontWeight: "var(--w3)" }}>
               {v.s.usage.usedLabel}
             </span>
-            <span className="num" style={{ fontSize: "var(--t4)", color: "var(--mu)", fontWeight: "700" }}>
+            <span className="num" style={{ fontSize: "var(--t4)", color: "var(--mu)", fontWeight: "var(--w2)" }}>
               {`de ${v.s.usage.capLabel} leads`}
             </span>
           </div>
@@ -50,7 +50,7 @@ export function AssinaturaView(v: any) {
             <div style={{ height: "10px", borderRadius: "var(--r1)", width: `${Math.min(100, v.s.usage.pct)}%`, background: "var(--ac)" }} />
           </div>
           {' '}
-          <div style={{ display: "flex", justifyContent: "space-between", fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "600" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
             <span>
               {v.s.usage.remaining != null ? `${v.s.usage.remaining} leads restantes` : "Sem limite"}
             </span>
@@ -67,7 +67,7 @@ export function AssinaturaView(v: any) {
         {' '}
         <section style={{ display: v.legacy ? "flex" : "none", flexDirection: "column", gap: "var(--s2)" }}>
           {' '}
-          <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "800" }}>
+          <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "var(--w3)" }}>
             {"Planos por lead"}
           </h2>
           {' '}
@@ -85,29 +85,29 @@ export function AssinaturaView(v: any) {
                   <span style={{ flex: "1", display: "flex", flexDirection: "column", gap: "2px" }}>
                     {' '}
                     <span style={{ display: "flex", alignItems: "center", gap: "var(--s2)" }}>
-                      <span style={{ fontSize: "var(--t4)", fontWeight: "800" }}>
+                      <span style={{ fontSize: "var(--t4)", fontWeight: "var(--w3)" }}>
                         {p.name}
                       </span>
                       {p.tag ? (
                         <>
-                          <span style={{ fontSize: "var(--t1)", fontWeight: "800", padding: "2px var(--s2)", borderRadius: "var(--rp)", background: "var(--line)", color: "var(--mu)" }}>
+                          <span style={{ fontSize: "var(--t1)", fontWeight: "var(--w3)", padding: "2px var(--s2)", borderRadius: "var(--rp)", background: "var(--line)", color: "var(--mu)" }}>
                             {p.tag}
                           </span>
                         </>
                       ) : null}
                     </span>
                     {' '}
-                    <span className="num" style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "600" }}>
+                    <span className="num" style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
                       {p.leads}{" · "}{p.per}
                     </span>
                     {' '}
                   </span>
                   {' '}
                   <span style={{ flex: "none", display: "flex", flexDirection: "column", alignItems: "flex-end" }}>
-                    <span className="num" style={{ fontSize: "var(--t5)", fontWeight: "800" }}>
+                    <span className="num" style={{ fontSize: "var(--t5)", fontWeight: "var(--w3)" }}>
                       {p.price}
                     </span>
-                    <span style={{ fontSize: "var(--t1)", color: "var(--mu)", fontWeight: "600" }}>
+                    <span style={{ fontSize: "var(--t1)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
                       {p.unit}
                     </span>
                   </span>
@@ -127,7 +127,7 @@ export function AssinaturaView(v: any) {
         {' '}
         <section className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s4)", display: "flex", flexDirection: "column", gap: "var(--s3)" }}>
           {' '}
-          <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "800" }}>
+          <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "var(--w3)" }}>
             {v.legacy ? "Pagamento" : "Faturas"}
           </h2>
           {' '}
@@ -141,15 +141,15 @@ export function AssinaturaView(v: any) {
             </span>
             {' '}
             <span style={{ flex: "1", display: "flex", flexDirection: "column" }}>
-              <span className="num" style={{ fontSize: "var(--t3)", fontWeight: "800" }}>
+              <span className="num" style={{ fontSize: "var(--t3)", fontWeight: "var(--w3)" }}>
                 {v.s.payment.label}
               </span>
-              <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "600" }}>
+              <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
                 {"Cobrança automática todo dia 1º"}
               </span>
             </span>
             {' '}
-            <button onClick={v.changeCard} style={{ height: "34px", padding: "0 var(--s3)", borderRadius: "var(--r1)", border: "1px solid var(--gb)", background: "var(--glass2)", color: "var(--tx)", fontSize: "var(--t2)", fontWeight: "800", cursor: "pointer" }}>
+            <button onClick={v.changeCard} style={{ height: "34px", padding: "0 var(--s3)", borderRadius: "var(--r1)", border: "1px solid var(--gb)", background: "var(--glass2)", color: "var(--tx)", fontSize: "var(--t2)", fontWeight: "var(--w3)", cursor: "pointer" }}>
               {"Trocar"}
             </button>
             {' '}
@@ -159,10 +159,10 @@ export function AssinaturaView(v: any) {
             {' '}
             {(v.invoices as any[]).slice(0, 2).map((i: any, k: number) => (
             <div key={i.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", height: "44px", fontSize: "var(--t3)", ...(k === 0 ? { borderBottom: "1px solid var(--line)" } : {}) }}>
-              <span style={{ fontWeight: "700" }}>{i.month}</span>
+              <span style={{ fontWeight: "var(--w2)" }}>{i.month}</span>
               <span style={{ display: "flex", gap: "var(--s3)", alignItems: "center" }}>
-                <span className="num" style={{ fontWeight: "800" }}>{i.amount}</span>
-                <span style={{ fontSize: "var(--t1)", fontWeight: "800", color: i.status === "paid" ? "var(--act)" : i.status === "overdue" ? "var(--rd)" : "var(--or)" }}>{i.statusLabel}</span>
+                <span className="num" style={{ fontWeight: "var(--w3)" }}>{i.amount}</span>
+                <span style={{ fontSize: "var(--t1)", fontWeight: "var(--w3)", color: i.status === "paid" ? "var(--act)" : i.status === "overdue" ? "var(--rd)" : "var(--or)" }}>{i.statusLabel}</span>
               </span>
             </div>
           ))}
@@ -174,15 +174,15 @@ export function AssinaturaView(v: any) {
       <footer className="g" style={{ position: "absolute", left: "0", right: "0", bottom: "0", padding: "var(--s4) var(--s5) var(--s7)", borderRadius: "var(--r4) var(--r4) 0 0", borderBottom: "0", display: v.legacy ? "flex" : "none", alignItems: "center", gap: "var(--s3)", boxSizing: "border-box" }}>
         {' '}
         <span style={{ flex: "1", display: "flex", flexDirection: "column" }}>
-          <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "700" }}>
+          <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "var(--w2)" }}>
             {v.selLabel}
           </span>
-          <span className="num" style={{ fontSize: "var(--t5)", fontWeight: "800" }}>
+          <span className="num" style={{ fontSize: "var(--t5)", fontWeight: "var(--w3)" }}>
             {v.selPrice}
           </span>
         </span>
         {' '}
-        <button onClick={v.cta} disabled={v.busy} style={{ height: "50px", padding: "0 var(--s5)", borderRadius: "var(--r2)", border: "0", background: "var(--ac)", color: "var(--onac)", fontSize: "var(--t4)", fontWeight: "800", cursor: "pointer" }}>
+        <button onClick={v.cta} disabled={v.busy} style={{ height: "50px", padding: "0 var(--s5)", borderRadius: "var(--r2)", border: "0", background: "var(--ac)", color: "var(--onac)", fontSize: "var(--t4)", fontWeight: "var(--w3)", cursor: "pointer" }}>
           {v.ctaLabel}
         </button>
         {' '}

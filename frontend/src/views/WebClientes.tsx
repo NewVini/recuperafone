@@ -17,10 +17,10 @@ export function WebClientesView(v: any) {
         <header style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "var(--s3)", minHeight: "52px" }}>
           {' '}
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600" }}>
+            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
               {v.mineOnly ? "Os clientes das conversas que você atende ou pode puxar" : "Identificados automaticamente pelo número do WhatsApp"}
             </span>
-            <h1 style={{ margin: "0", fontSize: "var(--t8)", fontWeight: "800", letterSpacing: "-.02em" }}>
+            <h1 style={{ margin: "0", fontSize: "var(--t8)", fontWeight: "var(--w3)", letterSpacing: "-.02em" }}>
               {"Clientes"}
             </h1>
           </div>
@@ -39,37 +39,37 @@ export function WebClientesView(v: any) {
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "var(--s4)" }}>
           {' '}
           <div className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s5)", display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
-            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600" }}>
+            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
               {"Clientes na base"}
             </span>
-            <span className="num" style={{ fontSize: "var(--t8)", fontWeight: "800" }}>
+            <span className="num" style={{ fontSize: "var(--t8)", fontWeight: "var(--w3)" }}>
               {v.stats.customers}
             </span>
           </div>
           {' '}
           <div className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s5)", display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
-            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600" }}>
+            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
               {"Novos neste mês"}
             </span>
-            <span className="num" style={{ fontSize: "var(--t8)", fontWeight: "800" }}>
+            <span className="num" style={{ fontSize: "var(--t8)", fontWeight: "var(--w3)" }}>
               {v.stats.newThisMonth}
             </span>
           </div>
           {' '}
           <div className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s5)", display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
-            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600" }}>
+            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
               {"Recuperados no mês"}
             </span>
-            <span className="num" style={{ fontSize: "var(--t8)", fontWeight: "800", color: "var(--act)" }}>
+            <span className="num" style={{ fontSize: "var(--t8)", fontWeight: "var(--w3)", color: "var(--act)" }}>
               {v.stats.recoveredThisMonth}
             </span>
           </div>
           {' '}
           <div className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s5)", display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
-            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600" }}>
+            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
               {"Taxa de recompra"}
             </span>
-            <span className="num" style={{ fontSize: "var(--t8)", fontWeight: "800" }}>
+            <span className="num" style={{ fontSize: "var(--t8)", fontWeight: "var(--w3)" }}>
               {v.stats.repurchase}
             </span>
           </div>
@@ -96,7 +96,7 @@ export function WebClientesView(v: any) {
               {(v.segs as any[]).map((s: any, i7: number) => (
                 <React.Fragment key={i7}>
                   {' '}
-                  <button role="tab" aria-selected={s.on} onClick={s.pick} style={{ height: "36px", padding: "0 var(--s3)", borderRadius: "var(--r1)", border: "1px solid var(--gb)", cursor: "pointer", fontSize: "var(--t2)", fontWeight: "800", background: s.bg, color: s.fg }}>
+                  <button role="tab" aria-selected={s.on} onClick={s.pick} style={{ height: "36px", padding: "0 var(--s3)", borderRadius: "var(--r1)", border: "1px solid var(--gb)", cursor: "pointer", fontSize: "var(--t2)", fontWeight: "var(--w3)", background: s.bg, color: s.fg }}>
                     {s.label}
                   </button>
                   {' '}
@@ -147,10 +147,10 @@ export function WebClientesView(v: any) {
                     <tr>
                       <td>
                         <span style={{ display: "flex", alignItems: "center", gap: "var(--s3)" }}>
-                          <span style={{ width: "34px", height: "34px", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "var(--t2)", fontWeight: "800", background: c.bg, color: c.fg }}>
+                          <span style={{ width: "34px", height: "34px", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "var(--t2)", fontWeight: "var(--w3)", background: c.bg, color: c.fg }}>
                             <Face src={c.avatar} initials={c.ini} />
                           </span>
-                          <a href={`#/clientes/${c.id}`} style={{ fontWeight: "800", color: "var(--tx)", textDecoration: "none" }}>
+                          <a href={`#/clientes/${c.id}`} style={{ fontWeight: "var(--w3)", color: "var(--tx)", textDecoration: "none" }}>
                             {c.name}
                           </a>
                         </span>
@@ -172,7 +172,7 @@ export function WebClientesView(v: any) {
                       <td className="num">
                         {c.orders}
                       </td>
-                      <td className="num" style={{ fontWeight: "800" }}>
+                      <td className="num" style={{ fontWeight: "var(--w3)" }}>
                         {c.total}
                       </td>
                       <td>
@@ -189,7 +189,7 @@ export function WebClientesView(v: any) {
             {' '}
           </div>
           {' '}
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "var(--s2) var(--s3) var(--s3)", fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "700" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "var(--s2) var(--s3) var(--s3)", fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "var(--w2)" }}>
             <span>
               {`Mostrando ${v.count} de ${v.totalLabel}`}
             </span>

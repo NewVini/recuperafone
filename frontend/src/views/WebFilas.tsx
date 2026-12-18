@@ -17,10 +17,10 @@ export function WebFilasView(v: any) {
         <header style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "var(--s3)", minHeight: "52px" }}>
           {' '}
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600" }}>
+            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
               {"Cada conversa entra na primeira fila cujas regras ela cumpre, de cima para baixo"}
             </span>
-            <h1 style={{ margin: "0", fontSize: "var(--t8)", fontWeight: "800", letterSpacing: "-.02em" }}>
+            <h1 style={{ margin: "0", fontSize: "var(--t8)", fontWeight: "var(--w3)", letterSpacing: "-.02em" }}>
               {"Filas e regras"}
             </h1>
           </div>
@@ -35,7 +35,7 @@ export function WebFilasView(v: any) {
           {' '}
           <section className="g" style={{ flex: "1 1 300px", maxWidth: "380px", borderRadius: "var(--r4)", padding: "var(--s4)", display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
             {' '}
-            <span style={{ fontSize: "var(--t2)", fontWeight: "800", color: "var(--mu)", padding: "var(--s1) var(--s2)", letterSpacing: ".06em" }}>
+            <span style={{ fontSize: "var(--t2)", fontWeight: "var(--w3)", color: "var(--mu)", padding: "var(--s1) var(--s2)", letterSpacing: ".06em" }}>
               {"ORDEM DE PRIORIDADE"}
             </span>
             {' '}
@@ -44,22 +44,22 @@ export function WebFilasView(v: any) {
                 {' '}
                 <button onClick={q.pick} aria-pressed={q.on} style={{ display: "flex", alignItems: "center", gap: "var(--s3)", padding: "var(--s3)", borderRadius: "var(--r2)", border: `1px solid ${q.border}`, background: q.bg, color: "var(--tx)", cursor: "pointer", textAlign: "left" }}>
                   {' '}
-                  <span className="num" style={{ flex: "none", width: "22px", fontSize: "var(--t3)", fontWeight: "800", color: "var(--mu)" }}>
+                  <span className="num" style={{ flex: "none", width: "22px", fontSize: "var(--t3)", fontWeight: "var(--w3)", color: "var(--mu)" }}>
                     {q.pos}
                   </span>
                   {' '}
                   <span style={{ flex: "none", width: "10px", height: "10px", borderRadius: "50%", background: q.color }} />
                   {' '}
                   <span style={{ flex: "1", display: "flex", flexDirection: "column", gap: "2px" }}>
-                    <span style={{ fontSize: "var(--t3)", fontWeight: "800" }}>
+                    <span style={{ fontSize: "var(--t3)", fontWeight: "var(--w3)" }}>
                       {q.name}
                     </span>
-                    <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "600" }}>
+                    <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
                       {q.summary}
                     </span>
                   </span>
                   {' '}
-                  <span className="num" style={{ fontSize: "var(--t3)", fontWeight: "800", padding: "3px var(--s2)", borderRadius: "var(--rp)", background: "var(--line)" }}>
+                  <span className="num" style={{ fontSize: "var(--t3)", fontWeight: "var(--w3)", padding: "3px var(--s2)", borderRadius: "var(--rp)", background: "var(--line)" }}>
                     {q.count}
                   </span>
                   {' '}
@@ -74,12 +74,12 @@ export function WebFilasView(v: any) {
             {' '}
             <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--s3)", alignItems: "flex-end" }}>
               {' '}
-              <label style={{ flex: "1 1 240px", display: "flex", flexDirection: "column", gap: "var(--s2)", fontSize: "var(--t2)", fontWeight: "700", color: "var(--mu)" }}>
+              <label style={{ flex: "1 1 240px", display: "flex", flexDirection: "column", gap: "var(--s2)", fontSize: "var(--t2)", fontWeight: "var(--w2)", color: "var(--mu)" }}>
                 {"Nome da fila"}
                 <input className="fld" value={v.sel.name} onChange={(e: any) => v.setName(e.target.value)} />
               </label>
               {' '}
-              <span style={{ display: "flex", alignItems: "center", gap: "var(--s2)", height: "42px", padding: "0 var(--s4)", borderRadius: "var(--r1)", background: "var(--acs)", color: "var(--act)", fontSize: "var(--t3)", fontWeight: "800" }}>
+              <span style={{ display: "flex", alignItems: "center", gap: "var(--s2)", height: "42px", padding: "0 var(--s4)", borderRadius: "var(--r1)", background: "var(--acs)", color: "var(--act)", fontSize: "var(--t3)", fontWeight: "var(--w3)" }}>
                 <span className="num">
                   {v.sel.count}
                 </span>
@@ -90,7 +90,7 @@ export function WebFilasView(v: any) {
             {' '}
             <div style={{ display: "flex", flexDirection: "column", gap: "var(--s3)" }}>
               {' '}
-              <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "800" }}>
+              <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "var(--w3)" }}>
                 {"Entra nesta fila quando"}
               </h2>
               {' '}
@@ -99,7 +99,7 @@ export function WebFilasView(v: any) {
                   {' '}
                   <div style={{ display: "grid", gridTemplateColumns: "44px minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) 42px", gap: "var(--s2)", alignItems: "center" }}>
                     {' '}
-                    <span style={{ fontSize: "var(--t2)", fontWeight: "800", color: "var(--act)" }}>
+                    <span style={{ fontSize: "var(--t2)", fontWeight: "var(--w3)", color: "var(--act)" }}>
                       {c.join}
                     </span>
                     {' '}
@@ -145,7 +145,7 @@ export function WebFilasView(v: any) {
             {' '}
             <div style={{ display: "flex", flexDirection: "column", gap: "var(--s3)" }}>
               {' '}
-              <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "800" }}>
+              <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "var(--w3)" }}>
                 {"Sequência automática"}
               </h2>
               {' '}
@@ -156,15 +156,15 @@ export function WebFilasView(v: any) {
                     {' '}
                     <div style={{ display: "flex", alignItems: "center", gap: "var(--s4)", padding: "var(--s3) var(--s4)", borderRadius: "var(--r2)", background: "var(--line)" }}>
                       {' '}
-                      <span className="num" style={{ flex: "none", width: "64px", fontSize: "var(--t3)", fontWeight: "800", color: "var(--act)" }}>
+                      <span className="num" style={{ flex: "none", width: "64px", fontSize: "var(--t3)", fontWeight: "var(--w3)", color: "var(--act)" }}>
                         {s.when}
                       </span>
                       {' '}
                       <span style={{ flex: "1", display: "flex", flexDirection: "column", gap: "2px" }}>
-                        <span style={{ fontSize: "var(--t3)", fontWeight: "800" }}>
+                        <span style={{ fontSize: "var(--t3)", fontWeight: "var(--w3)" }}>
                           {s.what}
                         </span>
-                        <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "600" }}>
+                        <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
                           {s.detail}
                         </span>
                       </span>
@@ -188,7 +188,7 @@ export function WebFilasView(v: any) {
             {' '}
             <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--s3)", justifyContent: "flex-end", paddingTop: "var(--s4)", borderTop: "1px solid var(--line)" }}>
               {' '}
-              {v.err ? <span role="alert" style={{ color: "var(--rd)", fontSize: "var(--t3)", fontWeight: 700, alignSelf: "center" }}>{v.err}</span> : null}
+              {v.err ? <span role="alert" style={{ color: "var(--rd)", fontSize: "var(--t3)", fontWeight: "var(--w2)", alignSelf: "center" }}>{v.err}</span> : null}
               <button className="btn" onClick={v.togglePause} disabled={!v.sel.id}>
                 {v.sel.active === false ? "Reativar fila" : "Pausar fila"}
               </button>

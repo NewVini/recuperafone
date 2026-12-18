@@ -77,7 +77,7 @@ export function Sandbox({ compact = false }: { compact?: boolean }) {
   };
   return (
     <div className="aip" data-testid="ai-sandbox">
-      {compact ? <span style={{ fontSize: 13, fontWeight: 800 }}>Teste a IA <span className="chip" style={{ background: 'var(--acs)', color: 'var(--act)' }}>Sandbox</span></span> : null}
+      {compact ? <span style={{ fontSize: 13, fontWeight: "var(--w3)" }}>Teste a IA <span className="chip" style={{ background: 'var(--acs)', color: 'var(--act)' }}>Sandbox</span></span> : null}
       {res ? <>
         <div className="bubble" style={{ alignSelf: 'flex-start', maxWidth: '85%', background: 'var(--line)', borderRadius: 'var(--r2) var(--r2) var(--r2) var(--r0)' }}>{q}</div>
         <div className="bubble" style={{ alignSelf: 'flex-end', maxWidth: '85%', background: 'var(--acs)', border: '1px solid var(--gb)', borderRadius: 'var(--r2) var(--r2) var(--r0) var(--r2)' }} data-testid="ai-reply">{res.reply}</div>
@@ -149,7 +149,7 @@ export function AIConfigPanel({ initialTab = 'id', showSandbox = true, allowNoTa
         <span className="hint" data-testid="ctx-count">{`${(p.businessContext ?? '').length.toLocaleString('pt-BR')} de 8.000 caracteres · a IA lê o texto inteiro a cada resposta`}</span>
         <div className="aip-grid">{T('O que vende', p.business.sells, (v) => setIn('business', { sells: v }))}{T('Prazos', p.business.deadlines, (v) => setIn('business', { deadlines: v }))}{T('Frete', p.business.shipping, (v) => setIn('business', { shipping: v }))}{T('Pagamento', p.business.payment, (v) => setIn('business', { payment: v }))}{T('Trocas', p.business.exchanges, (v) => setIn('business', { exchanges: v }))}{T('Horário', p.business.hours, (v) => setIn('business', { hours: v }))}{T('Endereço', p.business.address, (v) => setIn('business', { address: v }))}</div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}><span className="hint">Arquivos de referência:</span>
-          {(p.references ?? []).map((r: any) => <span key={r.id} className="chip" title={r.text.slice(0, 200)}>{`${r.name} · ${r.text.length.toLocaleString('pt-BR')} caracteres`}{owner ? <button type="button" aria-label={`Remover ${r.name}`} onClick={async () => { await del(`/ai/references/${r.id}`); void load(); }} style={{ border: 0, background: 'transparent', color: 'var(--mu)', cursor: 'pointer', fontWeight: 800 }}>×</button> : null}</span>)}
+          {(p.references ?? []).map((r: any) => <span key={r.id} className="chip" title={r.text.slice(0, 200)}>{`${r.name} · ${r.text.length.toLocaleString('pt-BR')} caracteres`}{owner ? <button type="button" aria-label={`Remover ${r.name}`} onClick={async () => { await del(`/ai/references/${r.id}`); void load(); }} style={{ border: 0, background: 'transparent', color: 'var(--mu)', cursor: 'pointer', fontWeight: "var(--w3)" }}>×</button> : null}</span>)}
           {owner ? <label className="btn2" style={{ display: 'inline-flex', alignItems: 'center', height: 30, fontSize: 12, borderStyle: 'dashed', color: 'var(--act)' }}>+ Anexar<input type="file" accept=".txt,.csv,.md,.json,image/png,image/jpeg,image/webp" onChange={upload} style={{ display: 'none' }} /></label> : null}</div>
         <span className="hint">Texto, Markdown e CSV são lidos direto; imagens passam pelo imagem → texto do Google.</span>
         {(p.references ?? []).length ? (() => {

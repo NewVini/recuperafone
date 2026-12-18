@@ -17,7 +17,7 @@ export function AdminLojaView(v: any) {
           {' '}
           <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
             {' '}
-            <nav aria-label="Trilha" style={{ fontSize: "var(--t3)", fontWeight: "700", color: "var(--mu)" }}>
+            <nav aria-label="Trilha" style={{ fontSize: "var(--t3)", fontWeight: "var(--w2)", color: "var(--mu)" }}>
               <a href="#/admin" style={{ textDecoration: "none" }}>
                 {"Lojas"}
               </a>
@@ -25,7 +25,7 @@ export function AdminLojaView(v: any) {
             </nav>
             {' '}
             <div style={{ display: "flex", alignItems: "center", gap: "var(--s3)" }}>
-              <h1 style={{ margin: "0", fontSize: "var(--t8)", fontWeight: "800", letterSpacing: "-.02em" }}>
+              <h1 style={{ margin: "0", fontSize: "var(--t8)", fontWeight: "var(--w3)", letterSpacing: "-.02em" }}>
                 {v.t.name}
               </h1>
               <span className="pill" style={v.t.status === "active" ? { background: "var(--acs)", color: "var(--act)" } : { background: "var(--rds)", color: "var(--rd)" }}>
@@ -33,7 +33,7 @@ export function AdminLojaView(v: any) {
               </span>
             </div>
             {' '}
-            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600" }}>
+            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
               {v.ownerLine}
             </span>
             {' '}
@@ -56,22 +56,22 @@ export function AdminLojaView(v: any) {
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: "var(--s4)" }}>
           {' '}
           <div className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s5)", display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
-            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600" }}>
+            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
               {"Plano"}
             </span>
-            <span style={{ fontSize: "var(--t7)", fontWeight: "800" }}>
+            <span style={{ fontSize: "var(--t7)", fontWeight: "var(--w3)" }}>
               {v.t.plan}
             </span>
-            <span className="num" style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "700" }}>
+            <span className="num" style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "var(--w2)" }}>
               {`${v.t.planPrice} · desde ${v.t.planSince}`}
             </span>
           </div>
           {' '}
           <div className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s5)", display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
-            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600" }}>
+            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
               {"Leads no mês"}
             </span>
-            <span className="num" style={{ fontSize: "var(--t7)", fontWeight: "800" }}>
+            <span className="num" style={{ fontSize: "var(--t7)", fontWeight: "var(--w3)" }}>
               {v.t.leads}
             </span>
             <span style={{ height: "6px", borderRadius: "var(--r0)", background: "var(--line)" }}>
@@ -80,25 +80,25 @@ export function AdminLojaView(v: any) {
           </div>
           {' '}
           <div className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s5)", display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
-            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600" }}>
+            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
               {"Vendas recuperadas"}
             </span>
-            <span className="num" style={{ fontSize: "var(--t7)", fontWeight: "800", color: "var(--act)" }}>
+            <span className="num" style={{ fontSize: "var(--t7)", fontWeight: "var(--w3)", color: "var(--act)" }}>
               {`${v.t.salesLabel} · ${v.t.revenue}`}
             </span>
-            <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "700" }}>
+            <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "var(--w2)" }}>
               {`ROI de ${v.t.roi} sobre o plano`}
             </span>
           </div>
           {' '}
           <div className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s5)", display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
-            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600" }}>
+            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
               {"Saúde da conta"}
             </span>
-            <span style={{ fontSize: "var(--t7)", fontWeight: "800", color: "var(--act)" }}>
+            <span style={{ fontSize: "var(--t7)", fontWeight: "var(--w3)", color: "var(--act)" }}>
               {v.t.health.label}
             </span>
-            <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "700" }}>
+            <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "var(--w2)" }}>
               {v.t.health.detail}
             </span>
           </div>
@@ -112,7 +112,7 @@ export function AdminLojaView(v: any) {
             <section className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s6)", display: "flex", flexDirection: "column", gap: "var(--s3)" }}>
               {' '}
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "800" }}>
+                <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "var(--w3)" }}>
                   {"Chip e instância"}
                 </h2>
                 <button className="btn" onClick={v.restart} disabled={!v.t.instance} style={{ height: "34px" }}>
@@ -123,37 +123,37 @@ export function AdminLojaView(v: any) {
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", gap: "var(--s3)" }}>
                 {' '}
                 <span style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
-                  <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "700" }}>
+                  <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "var(--w2)" }}>
                     {"Número"}
                   </span>
-                  <span className="num" style={{ fontWeight: "800" }}>
+                  <span className="num" style={{ fontWeight: "var(--w3)" }}>
                     {v.t.instance?.number ?? "—"}
                   </span>
                 </span>
                 {' '}
                 <span style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
-                  <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "700" }}>
+                  <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "var(--w2)" }}>
                     {"Status"}
                   </span>
-                  <span style={{ fontWeight: "800", color: v.t.instance?.status === "connected" ? "var(--act)" : "var(--or)" }}>
+                  <span style={{ fontWeight: "var(--w3)", color: v.t.instance?.status === "connected" ? "var(--act)" : "var(--or)" }}>
                     {v.t.instance?.statusLabel ?? "Sem instância"}
                   </span>
                 </span>
                 {' '}
                 <span style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
-                  <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "700" }}>
+                  <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "var(--w2)" }}>
                     {"Disponibilidade (30 d)"}
                   </span>
-                  <span className="num" style={{ fontWeight: "800" }}>
+                  <span className="num" style={{ fontWeight: "var(--w3)" }}>
                     {v.t.instance?.uptime ?? "—"}
                   </span>
                 </span>
                 {' '}
                 <span style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
-                  <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "700" }}>
+                  <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "var(--w2)" }}>
                     {"Instância"}
                   </span>
-                  <span className="num" style={{ fontWeight: "800" }}>
+                  <span className="num" style={{ fontWeight: "var(--w3)" }}>
                     {v.t.instance?.server ?? "—"}
                   </span>
                 </span>
@@ -164,7 +164,7 @@ export function AdminLojaView(v: any) {
             {' '}
             <section className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s5) var(--s2) var(--s2)", display: "flex", flexDirection: "column", gap: "var(--s3)" }}>
               {' '}
-              <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "800", padding: "0 var(--s3)" }}>
+              <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "var(--w3)", padding: "0 var(--s3)" }}>
                 {"Faturas da loja"}
               </h2>
               {' '}
@@ -189,7 +189,7 @@ export function AdminLojaView(v: any) {
                   <tbody>
                     {(v.t.invoices as any[]).map((i: any) => (
                       <tr key={i.id}>
-                        <td>{i.monthShort}</td><td className="num" style={{ fontWeight: "800" }}>{i.amount}</td><td>{i.method === "Cartão" && v.card ? `Cartão •••• ${v.card}` : i.method}</td>
+                        <td>{i.monthShort}</td><td className="num" style={{ fontWeight: "var(--w3)" }}>{i.amount}</td><td>{i.method === "Cartão" && v.card ? `Cartão •••• ${v.card}` : i.method}</td>
                         <td><span className="pill" style={{ background: i.status === "paid" ? "var(--acs)" : i.status === "overdue" ? "var(--rds)" : "var(--ors)", color: i.status === "paid" ? "var(--act)" : i.status === "overdue" ? "var(--rd)" : "var(--or)" }}>{i.statusLabel}</span></td>
                       </tr>
                     ))}
@@ -201,7 +201,7 @@ export function AdminLojaView(v: any) {
             {' '}
             <section className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s6)", display: "flex", flexDirection: "column", gap: "var(--s3)" }}>
               {' '}
-              <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "800" }}>
+              <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "var(--w3)" }}>
                 {"Notas internas"}
               </h2>
               {' '}
@@ -218,15 +218,15 @@ export function AdminLojaView(v: any) {
           {' '}
           <section className="g" style={{ flex: "1 1 300px", minWidth: "0", borderRadius: "var(--r4)", padding: "var(--s6)", display: "flex", flexDirection: "column", gap: "var(--s4)" }}>
             {' '}
-            <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "800" }}>
+            <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "var(--w3)" }}>
               {"Linha do tempo"}
             </h2>
             {(v.t.timeline as any[]).map((e: any, k: number) => (
               <div key={k} style={{ display: "flex", gap: "var(--s3)" }}>
                 <span style={{ flex: "none", marginTop: "var(--s1)", width: "8px", height: "8px", borderRadius: "50%", background: e.color }} />
                 <span style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
-                  <span style={{ fontSize: "var(--t3)", fontWeight: "700" }}>{e.text}</span>
-                  <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "600" }}>{e.when}</span>
+                  <span style={{ fontSize: "var(--t3)", fontWeight: "var(--w2)" }}>{e.text}</span>
+                  <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "var(--w1)" }}>{e.when}</span>
                 </span>
               </div>
             ))}

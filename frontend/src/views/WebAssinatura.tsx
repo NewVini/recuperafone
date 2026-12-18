@@ -15,10 +15,10 @@ export function WebAssinaturaView(v: any) {
         <header style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "var(--s3)", minHeight: "52px" }}>
           {' '}
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "600" }}>
+            <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
               {"Você paga pelo número de leads atendidos no mês"}
             </span>
-            <h1 style={{ margin: "0", fontSize: "var(--t8)", fontWeight: "800", letterSpacing: "-.02em" }}>
+            <h1 style={{ margin: "0", fontSize: "var(--t8)", fontWeight: "var(--w3)", letterSpacing: "-.02em" }}>
               {"Assinatura"}
             </h1>
           </div>
@@ -31,19 +31,19 @@ export function WebAssinaturaView(v: any) {
           <section className="g" style={{ flex: "2 1 460px", minWidth: "0", borderRadius: "var(--r4)", padding: "var(--s6)", display: "flex", flexDirection: "column", gap: "var(--s3)" }}>
             {' '}
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "var(--s2)" }}>
-              <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "700" }}>
+              <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "var(--w2)" }}>
                 {`Uso de ${v.s.usage.monthName} · Plano ${v.s.plan.name}`}
               </span>
-              <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "700" }}>
+              <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "var(--w2)" }}>
                 {`Renova em ${v.s.usage.renewsAt}`}
               </span>
             </div>
             {' '}
             <div style={{ display: "flex", alignItems: "baseline", gap: "var(--s2)" }}>
-              <span className="num" style={{ fontSize: "44px", fontWeight: "800" }}>
+              <span className="num" style={{ fontSize: "44px", fontWeight: "var(--w3)" }}>
                 {v.s.usage.usedLabel}
               </span>
-              <span className="num" style={{ fontSize: "var(--t5)", color: "var(--mu)", fontWeight: "700" }}>
+              <span className="num" style={{ fontSize: "var(--t5)", color: "var(--mu)", fontWeight: "var(--w2)" }}>
                 {`de ${v.s.usage.capLabel} leads`}
               </span>
             </div>
@@ -53,7 +53,7 @@ export function WebAssinaturaView(v: any) {
               <div style={{ position: "absolute", left: "90%", top: "-4px", width: "2px", height: "20px", background: "var(--or)" }} />
             </div>
             {' '}
-            <div style={{ display: "flex", justifyContent: "space-between", fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "700" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "var(--w2)" }}>
               <span>
                 {"Previsão para o fim do mês: "}
                 <span className="num" style={{ color: "var(--tx)" }}>
@@ -69,7 +69,7 @@ export function WebAssinaturaView(v: any) {
           {' '}
           <section className="g" style={{ flex: "1 1 280px", minWidth: "0", borderRadius: "var(--r4)", padding: "var(--s6)", display: "flex", flexDirection: "column", gap: "var(--s3)" }}>
             {' '}
-            <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "800" }}>
+            <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "var(--w3)" }}>
               {"Se passar do limite"}
             </h2>
             {' '}
@@ -81,10 +81,10 @@ export function WebAssinaturaView(v: any) {
                   <button role="radio" aria-checked={p.on} onClick={p.pick} style={{ display: "flex", gap: "var(--s3)", alignItems: "flex-start", padding: "var(--s3)", borderRadius: "var(--r2)", border: `1px solid ${p.border}`, background: p.bg, color: "var(--tx)", textAlign: "left", cursor: "pointer" }}>
                     <span style={{ flex: "none", marginTop: "2px", width: "16px", height: "16px", borderRadius: "50%", border: `2px solid ${p.border}`, boxSizing: "border-box", background: p.dot }} />
                     <span style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
-                      <span style={{ fontSize: "var(--t3)", fontWeight: "800" }}>
+                      <span style={{ fontSize: "var(--t3)", fontWeight: "var(--w3)" }}>
                         {p.t}
                       </span>
-                      <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "600" }}>
+                      <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
                         {p.d}
                       </span>
                     </span>
@@ -107,7 +107,7 @@ export function WebAssinaturaView(v: any) {
               <button role="radio" aria-checked={p.on} onClick={p.pick} className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s5)", display: "flex", flexDirection: "column", gap: "var(--s3)", textAlign: "left", color: "var(--tx)", cursor: "pointer", outline: p.ring, outlineOffset: "-2px" }}>
                 {' '}
                 <span style={{ display: "flex", justifyContent: "space-between", alignItems: "center", width: "100%" }}>
-                  <span style={{ fontSize: "var(--t5)", fontWeight: "800" }}>
+                  <span style={{ fontSize: "var(--t5)", fontWeight: "var(--w3)" }}>
                     {p.name}
                   </span>
                   {p.tag ? (
@@ -119,18 +119,18 @@ export function WebAssinaturaView(v: any) {
                   ) : null}
                 </span>
                 {' '}
-                <span className="num" style={{ fontSize: "var(--t8)", fontWeight: "800" }}>
+                <span className="num" style={{ fontSize: "var(--t8)", fontWeight: "var(--w3)" }}>
                   {p.price}
-                  <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "700" }}>
+                  <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "var(--w2)" }}>
                     {" "}{p.unit}
                   </span>
                 </span>
                 {' '}
-                <span className="num" style={{ fontSize: "var(--t3)", fontWeight: "700" }}>
+                <span className="num" style={{ fontSize: "var(--t3)", fontWeight: "var(--w2)" }}>
                   {p.leads}
                 </span>
                 {' '}
-                <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "600", lineHeight: "18px" }}>
+                <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "var(--w1)", lineHeight: "18px" }}>
                   {p.desc}
                 </span>
                 {' '}
@@ -145,7 +145,7 @@ export function WebAssinaturaView(v: any) {
           {' '}
           <section className="g" style={{ flex: "1 1 300px", minWidth: "0", borderRadius: "var(--r4)", padding: "var(--s6)", display: v.legacy ? "flex" : "none", flexDirection: "column", gap: "var(--s3)" }}>
             {' '}
-            <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "800" }}>
+            <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "var(--w3)" }}>
               {"Forma de pagamento"}
             </h2>
             {' '}
@@ -157,10 +157,10 @@ export function WebAssinaturaView(v: any) {
                 </svg>
               </span>
               <span style={{ flex: "1", display: "flex", flexDirection: "column" }}>
-                <span className="num" style={{ fontWeight: "800" }}>
+                <span className="num" style={{ fontWeight: "var(--w3)" }}>
                   {v.s.payment.label}
                 </span>
-                <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "600" }}>
+                <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
                   {v.s.payment.detail}
                 </span>
               </span>
@@ -177,7 +177,7 @@ export function WebAssinaturaView(v: any) {
           {' '}
           <section className="g" style={{ flex: "2 1 460px", minWidth: "0", borderRadius: "var(--r4)", padding: "var(--s5) var(--s2) var(--s2)", display: "flex", flexDirection: "column", gap: "var(--s3)" }}>
             {' '}
-            <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "800", padding: "0 var(--s3)" }}>
+            <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "var(--w3)", padding: "0 var(--s3)" }}>
               {"Faturas"}
             </h2>
             {' '}
@@ -214,7 +214,7 @@ export function WebAssinaturaView(v: any) {
                   {(v.invoices as any[]).map((i: any) => (
                     <tr key={i.id}>
                       <td>{i.month}</td><td>{i.plan}</td><td className="num">{i.leads}</td><td className="num">{i.overage}</td>
-                      <td className="num" style={{ fontWeight: "800" }}>{i.amount}</td>
+                      <td className="num" style={{ fontWeight: "var(--w3)" }}>{i.amount}</td>
                       <td><span className="pill" style={{ background: i.status === "paid" ? "var(--acs)" : i.status === "overdue" ? "var(--rds)" : "var(--ors)", color: i.status === "paid" ? "var(--act)" : i.status === "overdue" ? "var(--rd)" : "var(--or)" }}>{i.statusLabel}</span></td>
                       <td><button className="btn" onClick={() => v.receipt(i)} style={{ height: "32px", fontSize: "var(--t2)" }}>{"Nota fiscal"}</button></td>
                     </tr>
