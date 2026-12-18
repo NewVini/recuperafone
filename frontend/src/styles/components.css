@@ -94,6 +94,8 @@
 .rf .ds-btn.ic.rd{border-radius:var(--rp)}
 .rf .ds-btn svg{width:16px;height:16px;flex-shrink:0}
 .rf .ds-btn:focus-visible{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px var(--acs)}
+/* o mesmo botão como link: sem o sublinhado que o navegador põe */
+.rf a.ds-btn{text-decoration:none}
 
 /* ── ABAS E FILTROS ──────────────────────────────────────────────────────
    Pílulas numa faixa; a ativa fica cheia. Com contador quando há quantos. */
@@ -135,6 +137,53 @@
 .rf .ds-head h1{margin:0;font-size:var(--t8);font-weight:var(--w3);letter-spacing:-.02em}
 .rf .ds-head .ds-acts{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2)}
 
+/* ── CAMPO DE BUSCA ──────────────────────────────────────────────────────
+   Afunda em vez de subir: fundo de campo, lupa apagada, sem borda grossa.  */
+.rf .ds-search{display:flex;align-items:center;gap:var(--s2);height:38px;padding:0 var(--s3);border-radius:var(--r2);background:var(--in);border:1px solid var(--edge2);color:var(--mu);box-sizing:border-box;min-width:0}
+.rf .ds-search:focus-within{border-color:var(--ac);box-shadow:0 0 0 3px var(--acs)}
+.rf .ds-search svg{width:16px;height:16px;flex-shrink:0}
+.rf .ds-search input{flex:1;min-width:0;border:0;background:transparent;outline:none;font-family:inherit;font-size:var(--t3);color:var(--tx)}
+.rf .ds-search input::placeholder{color:var(--mu)}
+
+/* ── AVATAR ─────────────────────────────────────────────────────────── */
+.rf .ds-ava{width:34px;height:34px;border-radius:var(--rp);display:inline-flex;align-items:center;justify-content:center;font-size:var(--t2);font-weight:var(--w3);background:var(--sf3);color:var(--mu);flex-shrink:0;overflow:hidden}
+.rf .ds-ava img{width:100%;height:100%;object-fit:cover}
+.rf .ds-ava.ok{background:var(--acs);color:var(--act)}
+.rf .ds-ava.wr{background:var(--ors);color:var(--or)}
+.rf .ds-ava.inf{background:var(--bls);color:var(--bl)}
+.rf .ds-ava.sm{width:28px;height:28px;font-size:var(--t1)}
+
+/* ── LINHA DE LISTA (celular) ────────────────────────────────────────────
+   Avatar · nome e apoio no meio · número à direita. O card da listagem no
+   celular, onde a tabela não cabe.                                        */
+.rf .ds-row{display:flex;align-items:center;gap:var(--s3);padding:var(--s3);border-radius:var(--r3);background:var(--sf1);border:1px solid var(--edge);text-decoration:none;color:var(--tx);box-sizing:border-box}
+.rf a.ds-row:active{background:var(--sf2)}
+.rf .ds-row-m{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.rf .ds-row-m>b{font-size:var(--t4);font-weight:var(--w2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rf .ds-row-m>span{font-size:var(--t2);color:var(--mu);font-weight:var(--w1);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rf .ds-row-e{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-align:right}
+.rf .ds-row-e>b{font-size:var(--t4);font-weight:var(--w3);font-variant-numeric:tabular-nums}
+.rf .ds-row-e>span{font-size:var(--t1);color:var(--mu);font-weight:var(--w2);font-variant-numeric:tabular-nums}
+.rf .ds-rows{display:flex;flex-direction:column;gap:var(--s2)}
+
+/* grupo de pílulas que rola de lado, quando não cabem na largura do celular */
+.rf .ds-tabs.roll{display:flex;overflow-x:auto;border-radius:var(--r2);scrollbar-width:none}
+.rf .ds-tabs.roll::-webkit-scrollbar{display:none}
+.rf .ds-tabs.roll>button{flex:none}
+
+
+/* ── RODAPÉ DE LISTA ─────────────────────────────────────────────────────
+   "Mostrando 8 de 53" à esquerda, paginação à direita.                    */
+.rf .ds-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3);font-size:var(--t2);font-weight:var(--w1);color:var(--mu)}
+.rf .ds-card.flush>.ds-foot{padding:var(--s3) var(--s5);border-top:1px solid var(--line)}
+.rf .ds-foot .ds-acts{display:flex;gap:var(--s2)}
+
+/* ── BARRA DE FILTROS ────────────────────────────────────────────────────
+   Busca que estica + grupo de pílulas, numa linha que quebra no celular.  */
+.rf .ds-bar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3)}
+.rf .ds-bar>.ds-search{flex:1 1 240px}
+.rf .ds-card.flush>.ds-bar{padding:var(--s4) var(--s5)}
+
 /* ── VAZIO ───────────────────────────────────────────────────────────── */
 .rf .ds-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s2);padding:var(--s7) var(--s4);text-align:center;color:var(--mu);font-size:var(--t3);font-weight:var(--w1)}
 .rf .ds-empty b{color:var(--tx);font-size:var(--t4);font-weight:var(--w2)}
@@ -151,3 +200,7 @@
 
 /* O menu do <select> é desenhado pelo sistema, não herda o tema: texto escuro sempre. */
 .rf .fld option,.rf .sel option,.rf .ui-sel option{color:#101513}
+
+/* Texto só para leitor de tela. Estava repetido em 15 telas e faltava nas outras,
+   então qualquer rótulo assim aparecia na tela onde a regra não existia. */
+.rf .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

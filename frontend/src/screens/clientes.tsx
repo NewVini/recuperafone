@@ -10,7 +10,8 @@ import { WebClientesView } from '../views/WebClientes';
 import { ClienteView } from '../views/Cliente';
 import { WebClienteView } from '../views/WebCliente';
 
-const SEG: Record<string, [string, string]> = { rec: ['var(--acs)', 'var(--act)'], comp: ['var(--bls)', 'var(--bl)'], emrec: ['var(--ors)', 'var(--or)'], sem: ['var(--line)', 'var(--mu)'] };
+// situação do cliente -> variante das peças do design system (.ds-chip, .ds-ava)
+const SEG: Record<string, string> = { rec: 'ok', comp: 'inf', emrec: 'wr', sem: '' };
 const SEGS: [string, string][] = [['todos', 'Todos'], ['rec', 'Recuperados'], ['comp', 'Compraram'], ['sem', 'Ainda não compraram']];
 
 function csvDownload(name: string, rows: any[][]) {
@@ -49,8 +50,8 @@ export function ClientesScreen() {
     : more ? <LoadMore key={String(more)} onLoad={x.loadMore} /> : null;
   return ClientesView({
     tema: theme, total: x.list.data?.totalLabel ?? '', q: x.q, onSearch: (e: any) => x.setQ(e.target.value), exportCsv: exportAll, stateEl,
-    segs: SEGS.map(([k, label]) => { const on = x.seg === k; return { label, on: on ? 'true' : 'false', bg: on ? 'var(--ac)' : 'var(--glass)', fg: on ? 'var(--onac)' : 'var(--tx)', pick: () => x.setSeg(k) }; }),
-    items: items.map((c: any) => ({ ...c, ini: c.initials, last: c.lastWithTopic, tag: c.segmentLabel, tBg: SEG[c.segment][0], tFg: SEG[c.segment][1], avBg: SEG[c.segment][0], avFg: SEG[c.segment][1], total: c.totalShort, orders: c.ordersLabel })),
+    segs: SEGS.map(([k, label]) => ({ label, on: x.seg === k, pick: () => x.setSeg(k) })),
+    items: items.map((c: any) => ({ ...c, ini: c.initials, last: c.lastWithTopic, tag: c.segmentLabel, variant: SEG[c.segment] ?? '', total: c.totalShort, orders: c.ordersLabel })),
   });
 }
 
@@ -62,8 +63,8 @@ export function WebClientesScreen() {
     tema: theme, mineOnly: !!x.list.data?.mineOnly, q: x.q, onSearch: (e: any) => x.setQ(e.target.value), count: rows.length, totalLabel: x.list.data?.totalLabel ?? '0',
     stats: x.list.data?.stats ?? { customers: '—', newThisMonth: '—', recoveredThisMonth: '—', repurchase: '—' },
     exportCsv: exportAll, importContacts: () => toast('Os clientes entram sozinhos quando falam com o seu WhatsApp. Importação de contatos chega em breve.'),
-    segs: SEGS.map(([k, label]) => { const on = x.seg === k; return { label, on: on ? 'true' : 'false', bg: on ? 'var(--ac)' : 'transparent', fg: on ? 'var(--onac)' : 'var(--tx)', pick: () => x.setSeg(k) }; }),
-    rows: rows.map((c: any) => ({ ...c, ini: c.initials, tel: c.phoneLocal, first: c.firstSeen, last: c.last, tag: c.segmentLabel, bg: SEG[c.segment][0], fg: SEG[c.segment][1], orders: String(c.orders), total: c.total, conv: c.openConversationId })),
+    segs: SEGS.map(([k, label]) => ({ label, on: x.seg === k, pick: () => x.setSeg(k) })),
+    rows: rows.map((c: any) => ({ ...c, ini: c.initials, tel: c.phoneLocal, first: c.firstSeen, last: c.last, tag: c.segmentLabel, variant: SEG[c.segment] ?? '', orders: String(c.orders), total: c.total, conv: c.openConversationId })),
     hasPrev: x.cursors.length > 1, hasNext: !!x.list.data?.nextCursor,
     prev: () => x.setCursors(x.cursors.slice(0, -1)), next: () => x.list.data?.nextCursor && x.setCursors([...x.cursors, x.list.data.nextCursor]),
   });
@@ -120,7 +121,7 @@ export function ClienteScreen({ params }: { params: { id: string } }) {
   const conv = useAsync(() => (x.c?.openConversationId ? get(`/conversations/${x.c.openConversationId}`) : Promise.resolve(null)), [x.c?.openConversationId]);
   if (!x.c) return <div className={`rf s-Cliente ${theme}`} style={{ minHeight: '100vh', paddingTop: 80 }}>{x.q.error ? <ErrorState error={x.q.error} onRetry={() => x.q.reload()} /> : <Loading />}</div>;
   return <>{ClienteView({
-    tema: theme, c: x.c, segBg: x.c.segment === 'rec' ? 'var(--ac)' : x.seg[0], segFg: x.c.segment === 'rec' ? 'var(--onac)' : x.seg[1], segLabel: x.segLabel,
+    tema: theme, c: x.c, segVariant: x.c.segment === 'rec' ? 'solid' : x.seg, segLabel: x.segLabel,
     back: x.c.openConversationId ? `#/conversas/${x.c.openConversationId}` : '#/clientes', edit: () => x.setEditing(true),
     conv: conv.data, reload: () => { void conv.reload(true); void x.q.reload(true); },
   })}{x.modal}</>;
@@ -133,7 +134,7 @@ export function WebClienteScreen({ params }: { params: { id: string } }) {
   const JB: Record<string, string> = { novos: 'var(--bls)', rec: 'var(--ors)', emrec: 'var(--ors)', recovered: 'var(--ac)', antigos: 'var(--line)', vip: 'var(--acs)' };
   const JF: Record<string, string> = { novos: 'var(--bl)', rec: 'var(--or)', emrec: 'var(--or)', vip: 'var(--act)' };
   return <>{WebClienteView({
-    tema: theme, c: x.c, segBg: x.c.segment === 'rec' ? 'var(--ac)' : x.seg[0], segFg: x.c.segment === 'rec' ? 'var(--onac)' : x.seg[1], segLabel: x.segLabel,
+    tema: theme, c: x.c, segVariant: x.c.segment === 'rec' ? 'solid' : x.seg, segLabel: x.segLabel,
     jbg: (k: string) => JB[k] ?? 'var(--line)', jfg: (k: string) => JF[k], edit: () => x.setEditing(true), note: x.note, setNote: x.setNote, saveNote: x.saveNote,
   })}{x.modal}</>;
 }

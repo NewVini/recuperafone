@@ -64,7 +64,7 @@ export function ClienteView(v: any) {
           {' '}
           <div style={{ display: "flex", gap: "var(--s2)", flexWrap: "wrap" }}>
             {' '}
-            <span style={{ fontSize: "var(--t1)", fontWeight: "var(--w3)", padding: "var(--s1) var(--s2)", borderRadius: "var(--rp)", background: v.segBg, color: v.segFg }}>
+            <span className={`ds-chip ${v.segVariant}`}>
               {v.segLabel}
             </span>
             {(v.c.tags as any[]).map((t: string) => (

@@ -39,7 +39,7 @@ export function WebClienteView(v: any) {
                 <span className="num" style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "var(--w1)", marginRight: "var(--s2)" }}>
                   {v.c.phone}
                 </span>
-                <span className="pill" style={{ background: v.segBg, color: v.segFg }}>{v.segLabel}</span>
+                <span className={`ds-chip ${v.segVariant}`}>{v.segLabel}</span>
                 {(v.c.tags as any[]).map((t: string) => <span key={t} className="pill" style={{ background: "var(--line)" }}>{t}</span>)}
               </span>
               {' '}
