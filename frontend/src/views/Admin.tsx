@@ -5,16 +5,9 @@ import { AdminSidebarOverview } from '../components/AdminSidebarOverview';
 export function AdminView(v: any) {
   return (
     <div className={`rf s-Admin ${v.tema}`} style={{ position: "relative", minHeight: "100vh", overflow: "hidden", boxSizing: "border-box", padding: "var(--s5)", display: "flex", flexWrap: "wrap", gap: "var(--s5)", alignItems: "flex-start" }}>
-      {' '}
-      {' '}
-      <div className="glow" style={{ width: "480px", height: "480px", left: "-200px", top: "600px", background: "var(--glow2)" }} />
-      {' '}
       <AdminSidebarOverview active="#/admin" overdue={v.badges?.overdue} chipsOff={v.badges?.chipsOff} />
-      {' '}
       <main style={{ position: "relative", flex: "999 1 560px", minWidth: "0", display: "flex", flexDirection: "column", gap: "var(--s5)" }}>
-        {' '}
         <header style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "var(--s3)", minHeight: "52px" }}>
-          {' '}
           <div style={{ display: "flex", flexDirection: "column" }}>
             <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
               {v.o.month}
@@ -23,26 +16,18 @@ export function AdminView(v: any) {
               {"Visão geral da plataforma"}
             </h1>
           </div>
-          {' '}
           <label className="g" style={{ display: "flex", alignItems: "center", gap: "var(--s3)", height: "44px", padding: "0 var(--s4)", borderRadius: "var(--r2)", color: "var(--mu)", minWidth: "280px", boxSizing: "border-box" }}>
-            {' '}
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
               <circle cx="11" cy="11" r="7" />
               <path d="M20 20l-3.5-3.5" />
             </svg>
-            {' '}
             <span className="sr">
               {"Buscar usuário"}
             </span>
-            {' '}
             <input type="search" placeholder="Buscar usuário, CNPJ ou telefone" value={v.q} onChange={v.onSearch} style={{ flex: "1", border: "0", background: "transparent", outline: "none", fontSize: "var(--t3)", color: "var(--tx)" }} />
-            {' '}
           </label>
-          {' '}
         </header>
-        {' '}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "var(--s4)" }}>
-          {' '}
           <div className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s5)", display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
             <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
               {"MRR"}
@@ -54,7 +39,6 @@ export function AdminView(v: any) {
               {v.o.mrrDelta}
             </span>
           </div>
-          {' '}
           <div className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s5)", display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
             <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
               {"Usuários ativos"}
@@ -69,7 +53,6 @@ export function AdminView(v: any) {
               {` novas · ${v.o.churned} cancelaram`}
             </span>
           </div>
-          {' '}
           <div className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s5)", display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
             <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
               {"Leads processados"}
@@ -81,7 +64,6 @@ export function AdminView(v: any) {
               {v.o.capacityPct}
             </span>
           </div>
-          {' '}
           <div className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s5)", display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
             <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
               {"Chips conectados"}
@@ -96,7 +78,6 @@ export function AdminView(v: any) {
               {`${v.o.chips.disconnected} desconectados`}
             </span>
           </div>
-          {' '}
           <div className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s5)", display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
             <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
               {"Vendas recuperadas (todos os usuários)"}
@@ -108,11 +89,8 @@ export function AdminView(v: any) {
               {`${v.o.recoveredSales} vendas no mês`}
             </span>
           </div>
-          {' '}
         </div>
-        {' '}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "var(--s3)" }}>
-          {' '}
           <div style={{ display: "flex", alignItems: "center", gap: "var(--s3)", padding: "var(--s4) var(--s4)", borderRadius: "var(--r3)", background: "var(--ors)", border: "1px solid var(--gb)" }}>
             <span style={{ flex: "none", width: "10px", height: "10px", borderRadius: "50%", background: "var(--or)" }} />
             <span style={{ flex: "1", fontSize: "var(--t3)", fontWeight: "var(--w2)" }}>
@@ -122,7 +100,6 @@ export function AdminView(v: any) {
               {"Ver"}
             </a>
           </div>
-          {' '}
           <div style={{ display: "flex", alignItems: "center", gap: "var(--s3)", padding: "var(--s4) var(--s4)", borderRadius: "var(--r3)", background: "var(--acs)", border: "1px solid var(--gb)" }}>
             <span style={{ flex: "none", width: "10px", height: "10px", borderRadius: "50%", background: "var(--ac)" }} />
             <span style={{ flex: "1", fontSize: "var(--t3)", fontWeight: "var(--w2)" }}>
@@ -132,7 +109,6 @@ export function AdminView(v: any) {
               {"Ver"}
             </a>
           </div>
-          {' '}
           <div style={{ display: "flex", alignItems: "center", gap: "var(--s3)", padding: "var(--s4) var(--s4)", borderRadius: "var(--r3)", background: "var(--rds)", border: "1px solid var(--gb)" }}>
             <span style={{ flex: "none", width: "10px", height: "10px", borderRadius: "50%", background: "var(--rd)" }} />
             <span style={{ flex: "1", fontSize: "var(--t3)", fontWeight: "var(--w2)" }}>
@@ -142,35 +118,23 @@ export function AdminView(v: any) {
               {"Ver"}
             </a>
           </div>
-          {' '}
         </div>
-        {' '}
         <section className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s5) var(--s2) var(--s2)", display: "flex", flexDirection: "column", gap: "var(--s3)" }}>
-          {' '}
           <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "var(--s3)", padding: "0 var(--s3)" }}>
-            {' '}
             <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "var(--w3)" }}>
               {"Usuários"}
             </h2>
-            {' '}
             <div role="tablist" aria-label="Filtro de usuários" style={{ display: "flex", gap: "var(--s2)" }}>
-              {' '}
               {(v.filters as any[]).map((f: any, i7: number) => (
                 <React.Fragment key={i7}>
-                  {' '}
                   <button role="tab" aria-selected={f.on} onClick={f.pick} style={{ height: "34px", padding: "0 var(--s3)", borderRadius: "var(--r1)", border: "1px solid var(--gb)", cursor: "pointer", fontSize: "var(--t2)", fontWeight: "var(--w3)", background: f.bg, color: f.fg }}>
                     {f.label}
                   </button>
-                  {' '}
                 </React.Fragment>
               ))}
-              {' '}
             </div>
-            {' '}
           </div>
-          {' '}
           <div style={{ overflowX: "auto" }}>
-            {' '}
             <table>
               <thead>
                 <tr>
@@ -205,7 +169,6 @@ export function AdminView(v: any) {
               <tbody>
                 {(v.rows as any[]).map((r: any, i8: number) => (
                   <React.Fragment key={i8}>
-                    {' '}
                     <tr>
                       <td>
                         <span style={{ display: "flex", flexDirection: "column" }}>
@@ -253,21 +216,15 @@ export function AdminView(v: any) {
                         </a>
                       </td>
                     </tr>
-                    {' '}
                   </React.Fragment>
                 ))}
                 {v.rowsState}
               </tbody>
             </table>
-            {' '}
           </div>
-          {' '}
         </section>
-        {' '}
         <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--s4)" }}>
-          {' '}
           <section className="g" style={{ flex: "2 1 460px", minWidth: "0", borderRadius: "var(--r4)", padding: "var(--s5)", display: "flex", flexDirection: "column", gap: "var(--s3)" }}>
-            {' '}
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "var(--w3)" }}>
                 {"Planos e preços"}
@@ -276,7 +233,6 @@ export function AdminView(v: any) {
                 {"Salvar alterações"}
               </button>
             </div>
-            {' '}
             <div style={{ display: "grid", gridTemplateColumns: "1.2fr 1fr 1fr 1fr 0.8fr", gap: "var(--s3)", fontSize: "var(--t2)", fontWeight: "var(--w2)", color: "var(--mu)" }}>
               <span>
                 {"Plano"}
@@ -294,7 +250,6 @@ export function AdminView(v: any) {
                 {"Usuários"}
               </span>
             </div>
-            {' '}
             {(v.plans as any[]).map((p: any) => (
             <div key={p.id} style={{ display: "grid", gridTemplateColumns: "1.2fr 1fr 1fr 1fr 0.8fr", gap: "var(--s3)", alignItems: "center" }}>
               <span style={{ fontWeight: "var(--w3)" }}>{p.name}</span>
@@ -304,15 +259,11 @@ export function AdminView(v: any) {
               <span className="num" style={{ fontWeight: "var(--w3)" }}>{p.stores}</span>
             </div>
           ))}
-            {' '}
           </section>
-          {' '}
           <section className="g" style={{ flex: "1 1 280px", minWidth: "0", borderRadius: "var(--r4)", padding: "var(--s5)", display: "flex", flexDirection: "column", gap: "var(--s3)" }}>
-            {' '}
             <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "var(--w3)" }}>
               {"Uso de IA no mês"}
             </h2>
-            {' '}
             <div style={{ display: "flex", justifyContent: "space-between", fontSize: "var(--t3)", fontWeight: "var(--w2)" }}>
               <span style={{ color: "var(--mu)" }}>
                 {"Mensagens geradas"}
@@ -321,7 +272,6 @@ export function AdminView(v: any) {
                 {v.o.ai?.messages ?? "—"}
               </span>
             </div>
-            {' '}
             <div style={{ display: "flex", justifyContent: "space-between", fontSize: "var(--t3)", fontWeight: "var(--w2)" }}>
               <span style={{ color: "var(--mu)" }}>
                 {"Custo estimado"}
@@ -330,7 +280,6 @@ export function AdminView(v: any) {
                 {v.o.ai?.cost ?? "—"}
               </span>
             </div>
-            {' '}
             <div style={{ display: "flex", justifyContent: "space-between", fontSize: "var(--t3)", fontWeight: "var(--w2)" }}>
               <span style={{ color: "var(--mu)" }}>
                 {"Margem bruta"}
@@ -339,7 +288,6 @@ export function AdminView(v: any) {
                 {v.o.ai?.margin ?? "—"}
               </span>
             </div>
-            {' '}
             <div style={{ display: "flex", justifyContent: "space-between", fontSize: "var(--t3)", fontWeight: "var(--w2)" }}>
               <span style={{ color: "var(--mu)" }}>
                 {"Transferidas para humano"}
@@ -348,13 +296,9 @@ export function AdminView(v: any) {
                 {v.o.ai?.handoff ?? "—"}
               </span>
             </div>
-            {' '}
           </section>
-          {' '}
         </div>
-        {' '}
       </main>
-      {' '}
     </div>
   );
 }

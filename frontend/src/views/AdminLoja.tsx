@@ -5,25 +5,16 @@ import { AdminSidebarDetail } from '../components/AdminSidebarDetail';
 export function AdminLojaView(v: any) {
   return (
     <div className={`rf s-Admin-Loja ${v.tema}`} style={{ position: "relative", minHeight: "100vh", overflow: "hidden", boxSizing: "border-box", padding: "var(--s5)", display: "flex", flexWrap: "wrap", gap: "var(--s5)", alignItems: "flex-start" }}>
-      {' '}
-      {' '}
-      <div className="glow" style={{ width: "520px", height: "520px", right: "-200px", top: "460px", background: "var(--glow2)" }} />
-      {' '}
       <AdminSidebarDetail active="#/admin/lojas" overdue={v.badges?.overdue} chipsOff={v.badges?.chipsOff} />
-      {' '}
       <main style={{ position: "relative", flex: "999 1 560px", minWidth: "0", display: "flex", flexDirection: "column", gap: "var(--s5)" }}>
-        {' '}
         <header style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "var(--s3)", minHeight: "52px" }}>
-          {' '}
           <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
-            {' '}
             <nav aria-label="Trilha" style={{ fontSize: "var(--t3)", fontWeight: "var(--w2)", color: "var(--mu)" }}>
               <a href="#/admin" style={{ textDecoration: "none" }}>
                 {"Lojas"}
               </a>
               {` › ${v.t.name}`}
             </nav>
-            {' '}
             <div style={{ display: "flex", alignItems: "center", gap: "var(--s3)" }}>
               <h1 style={{ margin: "0", fontSize: "var(--t8)", fontWeight: "var(--w3)", letterSpacing: "-.02em" }}>
                 {v.t.name}
@@ -32,13 +23,10 @@ export function AdminLojaView(v: any) {
                 {v.t.status === "active" ? "Ativa" : "Suspensa"}
               </span>
             </div>
-            {' '}
             <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
               {v.ownerLine}
             </span>
-            {' '}
           </div>
-          {' '}
           <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--s2)" }}>
             <button className="btn" onClick={v.impersonate}>
               {"Acessar como a loja"}
@@ -50,11 +38,8 @@ export function AdminLojaView(v: any) {
               {v.t.status === "active" ? "Suspender" : "Reativar"}
             </button>
           </div>
-          {' '}
         </header>
-        {' '}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: "var(--s4)" }}>
-          {' '}
           <div className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s5)", display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
             <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
               {"Plano"}
@@ -66,7 +51,6 @@ export function AdminLojaView(v: any) {
               {`${v.t.planPrice} · desde ${v.t.planSince}`}
             </span>
           </div>
-          {' '}
           <div className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s5)", display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
             <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
               {"Leads no mês"}
@@ -78,7 +62,6 @@ export function AdminLojaView(v: any) {
               <span style={{ display: "block", height: "6px", borderRadius: "var(--r0)", width: `${Math.min(100, v.t.pct)}%`, background: "var(--ac)" }} />
             </span>
           </div>
-          {' '}
           <div className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s5)", display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
             <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
               {"Vendas recuperadas"}
@@ -90,7 +73,6 @@ export function AdminLojaView(v: any) {
               {`ROI de ${v.t.roi} sobre o plano`}
             </span>
           </div>
-          {' '}
           <div className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s5)", display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
             <span style={{ fontSize: "var(--t3)", color: "var(--mu)", fontWeight: "var(--w1)" }}>
               {"Saúde da conta"}
@@ -102,15 +84,10 @@ export function AdminLojaView(v: any) {
               {v.t.health.detail}
             </span>
           </div>
-          {' '}
         </div>
-        {' '}
         <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--s4)", alignItems: "flex-start" }}>
-          {' '}
           <div style={{ flex: "2 1 460px", minWidth: "0", display: "flex", flexDirection: "column", gap: "var(--s4)" }}>
-            {' '}
             <section className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s6)", display: "flex", flexDirection: "column", gap: "var(--s3)" }}>
-              {' '}
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                 <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "var(--w3)" }}>
                   {"Chip e instância"}
@@ -119,9 +96,7 @@ export function AdminLojaView(v: any) {
                   {"Reiniciar instância"}
                 </button>
               </div>
-              {' '}
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", gap: "var(--s3)" }}>
-                {' '}
                 <span style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
                   <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "var(--w2)" }}>
                     {"Número"}
@@ -130,7 +105,6 @@ export function AdminLojaView(v: any) {
                     {v.t.instance?.number ?? "—"}
                   </span>
                 </span>
-                {' '}
                 <span style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
                   <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "var(--w2)" }}>
                     {"Status"}
@@ -139,7 +113,6 @@ export function AdminLojaView(v: any) {
                     {v.t.instance?.statusLabel ?? "Sem instância"}
                   </span>
                 </span>
-                {' '}
                 <span style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
                   <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "var(--w2)" }}>
                     {"Disponibilidade (30 d)"}
@@ -148,7 +121,6 @@ export function AdminLojaView(v: any) {
                     {v.t.instance?.uptime ?? "—"}
                   </span>
                 </span>
-                {' '}
                 <span style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
                   <span style={{ fontSize: "var(--t2)", color: "var(--mu)", fontWeight: "var(--w2)" }}>
                     {"Instância"}
@@ -157,17 +129,12 @@ export function AdminLojaView(v: any) {
                     {v.t.instance?.server ?? "—"}
                   </span>
                 </span>
-                {' '}
               </div>
-              {' '}
             </section>
-            {' '}
             <section className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s5) var(--s2) var(--s2)", display: "flex", flexDirection: "column", gap: "var(--s3)" }}>
-              {' '}
               <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "var(--w3)", padding: "0 var(--s3)" }}>
                 {"Faturas da loja"}
               </h2>
-              {' '}
               <div style={{ overflowX: "auto" }}>
                 <table>
                   <thead>
@@ -196,28 +163,20 @@ export function AdminLojaView(v: any) {
 </tbody>
                 </table>
               </div>
-              {' '}
             </section>
-            {' '}
             <section className="g" style={{ borderRadius: "var(--r4)", padding: "var(--s6)", display: "flex", flexDirection: "column", gap: "var(--s3)" }}>
-              {' '}
               <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "var(--w3)" }}>
                 {"Notas internas"}
               </h2>
-              {' '}
               <label>
                 <span className="sr">
                   {"Nota interna"}
                 </span>
                 <textarea className="fld" rows={3} placeholder="Visível só para a equipe Recuperafone" value={v.note} onChange={(e: any) => v.setNote(e.target.value)} onBlur={v.saveNote} />
               </label>
-              {' '}
             </section>
-            {' '}
           </div>
-          {' '}
           <section className="g" style={{ flex: "1 1 300px", minWidth: "0", borderRadius: "var(--r4)", padding: "var(--s6)", display: "flex", flexDirection: "column", gap: "var(--s4)" }}>
-            {' '}
             <h2 style={{ margin: "0", fontSize: "var(--t4)", fontWeight: "var(--w3)" }}>
               {"Linha do tempo"}
             </h2>
@@ -231,11 +190,8 @@ export function AdminLojaView(v: any) {
               </div>
             ))}
           </section>
-          {' '}
         </div>
-        {' '}
       </main>
-      {' '}
     </div>
   );
 }

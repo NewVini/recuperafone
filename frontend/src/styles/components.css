@@ -32,6 +32,7 @@
 .rf .ds-chip.inf{background:var(--bls);color:var(--bl)}
 .rf .ds-chip.ia{background:var(--pus);color:var(--pu)}
 .rf .ds-chip.solid{background:var(--ac);color:var(--onac)}
+.rf .ds-card>.ds-chip,.rf .ds-card>.ds-btn{align-self:flex-start}
 .rf .ds-chip.lg{height:26px;padding:0 var(--s3);font-size:var(--t2)}
 /* contador colado no rótulo, como nos filtros das referências */
 .rf .ds-chip .ds-n{font-variant-numeric:tabular-nums;opacity:.75}
