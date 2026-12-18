@@ -38,3 +38,6 @@ desktop/dist/
 # listas de leads (contatos de terceiros — nunca no repo)
 *.csv
 package-lock.json
+
+# extração de conversas da Aurora para análise (dados de terceiros)
+analise-aurora/
