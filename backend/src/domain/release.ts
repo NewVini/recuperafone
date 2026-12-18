@@ -6,7 +6,7 @@
  * Como mexer: para marcar uma entrega, adicione um novo item no início de RELEASES e suba APP_VERSION. Mantenha
  * `highlights` curtos (uma frase por item), em linguagem do usuário final (não técnico). Datas em ISO curto (yyyy-MM-dd).
  */
-export const APP_VERSION = '2.2.7';
+export const APP_VERSION = '2.2.8';
 
 export interface ReleaseNote {
   version: string;
@@ -16,6 +16,14 @@ export interface ReleaseNote {
 }
 
 export const RELEASES: ReleaseNote[] = [
+  {
+    version: '2.2.8',
+    date: '2026-12-18',
+    title: 'Tema claro mais claro',
+    highlights: [
+      'No tema claro os quadros de Disparos e de Filas e regras agora acompanham o branco do menu lateral, em vez de ficarem acinzentados.',
+    ],
+  },
   {
     version: '2.2.7',
     date: '2026-12-17',
