@@ -53,16 +53,21 @@ async function main() {
       const history: Message[] = [];
       const diz = (direction: 'in' | 'out_ai', text: string) => history.push({ id: `ensaio_${history.length}`, tenantId: tenant.id, conversationId: 'ensaio', direction, kind: 'text', text, meta: {}, createdAt: d.clock.now() } as Message);
       diz('out_ai', 'Oi');
-      let resposta = '';
+      const ditas: string[] = [];
       for (const fala of c.falas) {
         diz('in', fala);
         const r = await generateReply(d, tenant.id, { history: [...history], userText: fala, customer: null, profile });
-        resposta = r.text;
-        diz('out_ai', resposta);
-        console.log(`  pessoa:  ${fala}\n  Janaina: ${resposta.replace(/\n+/g, ' / ')}${r.blocked ? `  [BLOQUEADA: ${r.violations.join('; ')}]` : ''}`);
+        ditas.push(r.text);
+        diz('out_ai', r.text);
+        console.log(`  pessoa:  ${fala}\n  Janaina: ${r.text.replace(/\n+/g, ' / ')}${r.blocked ? `  [BLOQUEADA: ${r.violations.join('; ')}]` : ''}`);
       }
-      const faltou = (c.deve ?? []).filter((re) => !re.test(resposta));
-      const sobrou = (c.naoDeve ?? []).filter((re) => re.test(resposta));
+      // Os dois lados olham a conversa inteira, não só a última fala.
+      // "deve": o que importa é a pessoa ter recebido o link em algum momento — se ela
+      // agradece no fim e a Janaina responde "de nada", a conversa deu certo do mesmo jeito.
+      // "naoDeve": a promessa de "1 dia grátis" que queimou o lead interessado em 17/12 saiu
+      // num turno do meio; conferindo só o fim, o teste passaria e o erro voltaria pra produção.
+      const faltou = (c.deve ?? []).filter((re) => !ditas.some((t) => re.test(t)));
+      const sobrou = (c.naoDeve ?? []).filter((re) => ditas.some((t) => re.test(t)));
       if (faltou.length || sobrou.length) { reprovados++; console.log(`  REPROVADO${faltou.length ? ` · faltou ${faltou.join(' ')}` : ''}${sobrou.length ? ` · não podia ter ${sobrou.join(' ')}` : ''}`); }
       else console.log('  ok');
     }
