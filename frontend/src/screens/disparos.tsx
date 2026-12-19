@@ -5,7 +5,7 @@ import { useAsync, useDebounced } from '../lib/hooks';
 import { navigate } from '../lib/router';
 import { WebSidebar } from '../components/WebSidebar';
 import { Select } from '../components/ui/Select';
-import { Carousel3D, type Carousel3DItem } from '../components/Carousel3D';
+import { Kpi, Kpis, pctTxt } from '../components/charts';
 
 /**
  * Disparos: mensagens para os clientes da loja, uma de cada vez, no ritmo de uma pessoa. A dona escreve a mensagem
@@ -217,19 +217,20 @@ function List({ data, reload }: { data: any; reload: () => void }) {
   const sentToday = live.reduce((n, c) => n + (c.stats.sentToday ?? 0), 0);
   const sumSerie = (kind: 'sent' | 'replied') => items.reduce<number[]>((acc, c) => serieOf(c, kind).map((v, i) => (acc[i] ?? 0) + v), []);
 
-  const indicators: Carousel3DItem[] = [
-    { key: 'total', label: 'Enviadas no total', value: fmt(totalSent), color: 'var(--ac)', spark: norm(sumSerie('sent')), hint: `${items.length} ${items.length === 1 ? 'disparo' : 'disparos'}` },
-    { key: 'today', label: 'Enviadas hoje', value: fmt(sentToday), color: 'var(--bl)', spark: norm(sumSerie('sent')), hint: live.length ? `${live.length} em andamento` : 'nada rodando' },
-    { key: 'rep', label: 'Taxa de resposta', value: `${rate(totalRep, totalSent)}%`, color: 'var(--ac)', spark: norm(sumSerie('replied')), hint: `${fmt(totalRep)} responderam` },
-    { key: 'out', label: 'Pediram para sair', value: `${rate(totalOpt, totalSent)}%`, color: 'var(--or)', spark: norm(sumSerie('replied')).map((v) => v * 0.4), hint: `${fmt(totalOpt)} no total` },
-    { key: 'live', label: 'Em andamento', value: live.length, color: 'var(--bl)', spark: norm(COLS.map((col) => items.filter(col.of).length)), hint: `${items.filter((c) => c.status === 'draft').length} em rascunho` },
-    ...(totalFail ? [{ key: 'fail', label: 'Não foram', value: fmt(totalFail), color: 'var(--rd)', spark: norm(sumSerie('sent')).map((v) => v * 0.2), hint: `${rate(totalFail, totalSent)}% das tentativas` } as Carousel3DItem] : []),
-  ];
+  const serieSent = sumSerie('sent'), serieRep = sumSerie('replied');
+  const draft = items.filter((c) => c.status === 'draft').length;
 
   return <>
-    <section className="sp-card dp-bi" aria-label="Resumo dos disparos">
-      <div className="dp-bi-head"><h2>Visão geral</h2><button type="button" className="sp-btn pri" disabled={busy} onClick={create}>+ Novo disparo</button></div>
-      <Carousel3D items={indicators} ariaLabel="Indicadores dos disparos" />
+    <section className="ds-card hud-scope dp-bi" aria-label="Resumo dos disparos">
+      <div className="dp-bi-head"><h2>Visão geral</h2><button type="button" className="ds-btn pri" disabled={busy} onClick={create}>+ Novo disparo</button></div>
+      <Kpis cols={totalFail ? 3 : 5}>
+        <Kpi label="Enviadas no total" value={totalSent} final={fmt(totalSent)} sub={`${items.length} ${items.length === 1 ? 'disparo' : 'disparos'}`} spark={serieSent} accent />
+        <Kpi label="Enviadas hoje" value={sentToday} final={fmt(sentToday)} sub={live.length ? `${live.length} em andamento` : 'nada rodando'} spark={serieSent} />
+        <Kpi label="Taxa de resposta" value={rate(totalRep, totalSent)} format={pctTxt} sub={`${fmt(totalRep)} responderam`} spark={serieRep} />
+        <Kpi label="Pediram para sair" value={rate(totalOpt, totalSent)} format={pctTxt} sub={`${fmt(totalOpt)} no total`} />
+        <Kpi label="Em andamento" value={live.length} sub={`${draft} em rascunho`} />
+        {totalFail ? <Kpi label="Não foram" value={totalFail} final={fmt(totalFail)} sub={`${rate(totalFail, totalSent)}% das tentativas`} /> : null}
+      </Kpis>
     </section>
 
     {items.length ? (

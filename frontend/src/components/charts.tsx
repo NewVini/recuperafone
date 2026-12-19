@@ -148,3 +148,27 @@ export function Donut({ items }: { items: { label: string; count: number; pct: n
   );
 }
 
+
+/**
+ * Cartão de indicador: exatamente o do painel — rótulo pequeno, número grande que conta, variação
+ * ao lado e minigráfico no rodapé. Quem usa precisa de .hud-scope (ou .hud) num ancestral, que é
+ * onde moram os tokens --hud-*. Sem isso o minigráfico e a variação ficam sem cor.
+ */
+export function Kpi({ label, value, format = int, final, delta, deltaInvert, sub, spark, accent }: {
+  label: string; value?: number | null; format?: (v: number) => string; final?: string;
+  delta?: number | null; deltaInvert?: boolean; sub?: string; spark?: number[]; accent?: boolean;
+}) {
+  return (
+    <Tilt className={`hud-kpi${accent ? ' accent' : ''}`} label={label}>
+      <span className="hud-l">{label}</span>
+      <span className="hud-v">{value == null ? '—' : <Num value={value} format={format} final={final} />}</span>
+      {delta != null ? <Delta v={delta} invert={deltaInvert} /> : sub ? <span className="hud-sub">{sub}</span> : null}
+      {spark && spark.length > 1 ? <Spark values={spark} /> : null}
+    </Tilt>
+  );
+}
+
+/** Grade de cartões de indicador. Duas colunas por padrão, como no painel. */
+export function Kpis({ children, cols }: { children: any; cols?: number }) {
+  return <div className="hud-kpis" style={cols ? { gridTemplateColumns: `repeat(${cols},minmax(0,1fr))` } : undefined}>{children}</div>;
+}

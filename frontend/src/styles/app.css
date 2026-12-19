@@ -164,8 +164,12 @@
 /* ===== UI mais 3D (todas as telas): borda iluminada, sombra em camadas, botões que afundam ao clicar ===== */
 
 /* ===== Centro de comando (dashboard) ===== */
-.hud{--hud-a:var(--ac);--hud-n:#fff;--hud-n2:rgba(255,255,255,.42);--hud-n3:rgba(255,255,255,.24);--hud-n4:rgba(255,255,255,.12);--hud-core:#07110c;--hud-n-base:rgba(255,255,255,.08);--hud-o2:rgba(255,255,255,.38);--hud-o3:rgba(255,255,255,.22);--hud-o4:rgba(255,255,255,.12);position:relative;display:flex;flex-direction:column;gap:var(--s4);min-width:0}
-.rf.claro .hud{--hud-a:#0B9F57;/* mais escuro que --ac de propósito: preenchimento grande sobre branco */--hud-n:#101513;--hud-n2:rgba(16,21,19,.42);--hud-n3:rgba(16,21,19,.24);--hud-n4:rgba(16,21,19,.12);--hud-core:#0b2a1b;--hud-n-base:rgba(16,21,19,.08);--hud-o2:rgba(16,21,19,.42);--hud-o3:rgba(16,21,19,.26);--hud-o4:rgba(16,21,19,.14)}
+/* Os tokens dos gráficos moram numa classe própria para QUALQUER tela poder usar a biblioteca do
+   painel (Spark, Chart, Funnel, Donut, cartão de indicador). Quem precisa veste .hud-scope; o
+   painel veste .hud, que é a mesma coisa mais o layout em coluna dele. */
+.hud,.hud-scope{--hud-a:var(--ac);--hud-n:#fff;--hud-n2:rgba(255,255,255,.42);--hud-n3:rgba(255,255,255,.24);--hud-n4:rgba(255,255,255,.12);--hud-core:#07110c;--hud-n-base:rgba(255,255,255,.08);--hud-o2:rgba(255,255,255,.38);--hud-o3:rgba(255,255,255,.22);--hud-o4:rgba(255,255,255,.12)}
+.hud{position:relative;display:flex;flex-direction:column;gap:var(--s4);min-width:0}
+.rf.claro .hud,.rf.claro .hud-scope{--hud-a:#0B9F57;/* mais escuro que --ac de propósito: preenchimento grande sobre branco */--hud-n:#101513;--hud-n2:rgba(16,21,19,.42);--hud-n3:rgba(16,21,19,.24);--hud-n4:rgba(16,21,19,.12);--hud-core:#0b2a1b;--hud-n-base:rgba(16,21,19,.08);--hud-o2:rgba(16,21,19,.42);--hud-o3:rgba(16,21,19,.26);--hud-o4:rgba(16,21,19,.14)}
 .hud .num{font-variant-numeric:tabular-nums}
 .hud-grid-floor{position:fixed;left:0;right:0;bottom:-30vh;height:70vh;pointer-events:none;z-index:0;opacity:.07;background-image:linear-gradient(var(--hud-n) 1px,transparent 1px),linear-gradient(90deg,var(--hud-n) 1px,transparent 1px);background-size:56px 56px;transform:perspective(500px) rotateX(64deg);transform-origin:center top;mask-image:linear-gradient(transparent,#000 40%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 40%,transparent);animation:hud-floor 9s linear infinite}
 .rf.claro .hud-grid-floor{opacity:.05}
@@ -1772,10 +1776,10 @@ textarea.sa-in{height:auto;padding:var(--s2) var(--s3);resize:vertical;line-heig
 .fbd-cols::-webkit-scrollbar-thumb:hover{background:var(--edge);background-clip:padding-box;border:2px solid transparent}
 
 .fbd-col{flex:0 0 322px;display:flex;flex-direction:column;min-height:0;border-radius:var(--r3);border:1px solid var(--edge);background:var(--sf1);overflow:hidden}
-.fbd-col-h{display:flex;align-items:center;gap:var(--s2);padding:var(--s3) var(--s4);border:0;border-bottom:1px solid var(--edge);border-radius:0;background:color-mix(in srgb,var(--col-c) 11%,var(--sfb))}
+.fbd-col-h{display:flex;align-items:center;gap:var(--s2);padding:var(--s3) var(--s4);border:0;border-bottom:1px solid var(--edge);border-radius:0;background:var(--sf2)}
 .fbd-col-h b{flex:1;font-size:var(--t3);font-weight:var(--w3);letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--tx)}
 .fbd-dot{width:10px;height:10px;border-radius:50%;flex:none}
-.fbd-cnt{min-width:26px;height:23px;padding:0 var(--s2);border-radius:var(--rp);background:color-mix(in srgb,var(--col-c) 22%,var(--sfb));color:var(--tx);display:grid;place-items:center;font-size:var(--t2);font-weight:var(--w3);box-sizing:border-box}
+.fbd-cnt{min-width:26px;height:23px;padding:0 var(--s2);border-radius:var(--rp);background:var(--sf3);color:var(--mu);display:grid;place-items:center;font-size:var(--t2);font-weight:var(--w3);box-sizing:border-box}
 
 .fbd-stages{flex:1;min-height:0;overflow-y:auto;padding:var(--s3);display:flex;flex-direction:column;gap:var(--s4);scrollbar-width:thin;scrollbar-color:var(--sf3) transparent}
 .fbd-stages::-webkit-scrollbar{width:8px}
@@ -1830,15 +1834,18 @@ textarea.sa-in{height:auto;padding:var(--s2) var(--s3);resize:vertical;line-heig
 .dp-bi-head{display:flex;align-items:center;justify-content:space-between;gap:var(--s3)}
 .dp-bi-head h2{margin:0;font-size:var(--t4);font-weight:var(--w3)}
 
+/* Kanbans (Disparos e Funil): coluna é cartão do padrão (--sf1 + --edge), cabeçalho neutro e
+   pílula neutra. A cor do status aparece SÓ na bolinha — é a regra do painel e da referência:
+   um acento por tela, não um por coluna. Não voltar a tingir o cabeçalho com --col-c. */
 .dpk-cols{display:flex;gap:var(--s4);overflow-x:auto;overflow-y:hidden;align-items:stretch;padding:2px 2px var(--s3);scrollbar-width:thin;scrollbar-color:var(--sf3) transparent}
 .dpk-cols::-webkit-scrollbar{height:10px}
 .dpk-cols::-webkit-scrollbar-track{background:transparent}
 .dpk-cols::-webkit-scrollbar-thumb{background:var(--sf3);border-radius:var(--r1);border:2px solid transparent;background-clip:padding-box}
 .dpk-col{flex:1 1 280px;min-width:280px;display:flex;flex-direction:column;height:clamp(320px,calc(100vh - 392px),700px);border-radius:var(--r3);border:1px solid var(--edge);background:var(--sf1);overflow:hidden}
-.dpk-col-h{display:flex;align-items:center;gap:var(--s2);padding:var(--s3) var(--s4);border-bottom:1px solid var(--edge);background:color-mix(in srgb,var(--col-c) 11%,var(--sfb))}
+.dpk-col-h{display:flex;align-items:center;gap:var(--s2);padding:var(--s3) var(--s4);border-bottom:1px solid var(--edge);background:var(--sf2)}
 .dpk-col-h b{flex:1;font-size:var(--t3);font-weight:var(--w3);letter-spacing:-.01em}
 .dpk-dot{width:10px;height:10px;border-radius:50%;flex:none}
-.dpk-cnt{min-width:26px;height:23px;padding:0 var(--s2);border-radius:var(--rp);background:color-mix(in srgb,var(--col-c) 22%,var(--sfb));display:grid;place-items:center;font-size:var(--t2);font-weight:var(--w3);box-sizing:border-box}
+.dpk-cnt{min-width:26px;height:23px;padding:0 var(--s2);border-radius:var(--rp);background:var(--sf3);color:var(--mu);display:grid;place-items:center;font-size:var(--t2);font-weight:var(--w3);box-sizing:border-box}
 .dpk-stack{flex:1;min-height:0;overflow-y:auto;padding:var(--s3);display:flex;flex-direction:column;gap:var(--s3);scrollbar-width:thin;scrollbar-color:var(--sf3) transparent}
 .dpk-stack::-webkit-scrollbar{width:8px}
 .dpk-stack::-webkit-scrollbar-thumb{background:var(--sf3);border-radius:var(--r0)}
@@ -1899,3 +1906,10 @@ textarea.sa-in{height:auto;padding:var(--s2) var(--s3);resize:vertical;line-heig
   .dpm-back{padding:0;place-items:end stretch}
   .dpm{width:100%;max-height:92vh;border-radius:var(--r4) var(--r4) 0 0}
 }
+
+/* Cartão de indicador do funil: é clicável (rola até a coluna), então vai dentro de um botão.
+   O botão não desenha nada — quem desenha é o .hud-kpi do padrão do painel. */
+.rf .fbd-kpi-hit{display:block;padding:0;border:0;background:none;text-align:left;cursor:pointer;font:inherit;color:inherit;min-width:0}
+.rf .fbd-kpi-hit:focus-visible{outline:none}
+.rf .fbd-kpi-hit:focus-visible .hud-kpi{border-color:var(--ac);box-shadow:0 0 0 3px var(--acs)}
+.rf .fbd-kpi-hit:hover .hud-kpi{border-color:var(--mu)}

@@ -7,7 +7,7 @@ import { TagChips, TagEditor } from './Tags';
 import { FlowSection } from './Flow';
 import { TransferMenu } from './Transfer';
 import { SummarySection, NotesSection } from './Notes';
-import { Carousel3D, type Carousel3DItem } from './Carousel3D';
+import { Kpi, Kpis } from './charts';
 import { Accordion, Field, Toggle, PillPicker } from './Form';
 
 /**
@@ -48,13 +48,12 @@ export function FlowBoard() {
     const i = shownCols.findIndex((c: any) => (c.key || 'none') === key);
     (cols.current?.children[i] as HTMLElement | undefined)?.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
   };
-  const indicators: Carousel3DItem[] = filtered.map((c: any) => ({
+  const resumo = filtered.map((c: any) => ({
     key: c.key || 'none',
     label: c.name,
     value: c.total,
-    color: c.color,
     hint: `${Math.round((c.total / max) * 100)}% do maior`,
-    spark: (c.stages ?? []).slice(0, 7).map((s: any) => (c.total ? s.count / max : 0)),
+    spark: (c.stages ?? []).slice(0, 7).map((st: any) => st.count),
   }));
   const colItems = filtered.map((c: any) => ({ id: c.key || 'none', name: c.name, color: c.color }));
   const visibleKeys = colItems.filter((c: any) => !hidden.includes(c.id)).map((c: any) => c.id);
@@ -62,7 +61,15 @@ export function FlowBoard() {
 
   return (
     <div className="fbd" data-testid="flow-board">
-      <Carousel3D items={indicators} onPick={jump} ariaLabel="Clientes por fila" />
+      <div className="hud-scope" aria-label="Clientes por fila">
+        <Kpis cols={Math.min(4, Math.max(1, resumo.length))}>
+          {resumo.map((r: any) => (
+            <button key={r.key} type="button" className="fbd-kpi-hit" onClick={() => jump(r.key)}>
+              <Kpi label={r.label} value={r.value} sub={r.hint} spark={r.spark} />
+            </button>
+          ))}
+        </Kpis>
+      </div>
 
       <Accordion
         title="Filtrar e organizar"
