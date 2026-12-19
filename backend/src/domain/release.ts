@@ -6,7 +6,7 @@
  * Como mexer: para marcar uma entrega, adicione um novo item no início de RELEASES e suba APP_VERSION. Mantenha
  * `highlights` curtos (uma frase por item), em linguagem do usuário final (não técnico). Datas em ISO curto (yyyy-MM-dd).
  */
-export const APP_VERSION = '2.3.0';
+export const APP_VERSION = '2.4.0';
 
 export interface ReleaseNote {
   version: string;
@@ -16,6 +16,17 @@ export interface ReleaseNote {
 }
 
 export const RELEASES: ReleaseNote[] = [
+  {
+    version: '2.4.0',
+    date: '2026-12-18',
+    title: 'Disparos e Funil no mesmo padrão do Painel',
+    highlights: [
+      'Os indicadores de Disparos e do Funil agora são os mesmos quadros do Painel: rótulo, número grande e o minigráfico embaixo.',
+      'Os quadros de colunas pararam de pintar o cabeçalho de verde, azul, laranja e cinza. A cor da fila ficou só na bolinha, como no resto do sistema.',
+      'Os botões do sistema inteiro ficaram do mesmo tamanho e com o mesmo canto arredondado.',
+      'Sumiu o último brilho branco que ainda havia em alguns quadros e botões, inclusive no menu lateral.',
+    ],
+  },
   {
     version: '2.3.0',
     date: '2026-12-18',
